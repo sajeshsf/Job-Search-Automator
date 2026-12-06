@@ -17,7 +17,6 @@ Or install in one step (Claude Code 2.1.275 or later):
 /plugin install job-search-automator --marketplace sajeshsf/job-search-automator
 ```
 
-In the Claude app, you can also upload the packaged `.plugin` file from the Releases page.
 
 ## Skills
 
