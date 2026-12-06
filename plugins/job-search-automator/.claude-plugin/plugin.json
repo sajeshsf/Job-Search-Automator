@@ -1,0 +1,13 @@
+{
+  "name": "job-search-automator",
+  "version": "0.1.0",
+  "description": "Job Search Automator: a more targeted job search with Claude. Starts with a recruiter-style review of your resume against a job description; more skills coming.",
+  "author": {
+    "name": "Sam",
+    "url": "https://github.com/sajeshsf"
+  },
+  "homepage": "https://github.com/sajeshsf/job-search-automator",
+  "repository": "https://github.com/sajeshsf/job-search-automator",
+  "license": "MIT",
+  "keywords": ["job search", "resume", "career", "recruiting", "ats"]
+}

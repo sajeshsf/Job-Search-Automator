@@ -1,0 +1,20 @@
+{
+  "name": "sajeshsf-plugins",
+  "owner": {
+    "name": "Sam",
+    "url": "https://github.com/sajeshsf"
+  },
+  "metadata": {
+    "description": "Claude plugins by Sam (sajeshsf)"
+  },
+  "plugins": [
+    {
+      "name": "job-search-automator",
+      "source": "./plugins/job-search-automator",
+      "description": "A more targeted job search with Claude. Starts with a recruiter-style resume vs. job description review.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["job search", "resume", "career"]
+    }
+  ]
+}
