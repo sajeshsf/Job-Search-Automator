@@ -14,7 +14,7 @@ Take the day's top jobs from the tracker through two stages each, **recruiter re
 - Never edit or delete tracker rows written by other skills, except the Status cell and the columns this skill owns (see `references/reports.md`).
 
 ## Step 1: Inputs
-1. **Master CV**: use the master CV the user uploaded or attached from Google Drive in this conversation. If none is present, ask the user to upload it or attach it from Google Drive, and wait. Read it in full once and keep it in context for every job.
+1. **Master CV**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. Read it in full once and keep it in context for every job.
 2. **Config**: read `~/.job-search-automator/config.json` for `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily") and `top_n` (default 10).
 3. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`).
 

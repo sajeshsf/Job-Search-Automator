@@ -23,26 +23,29 @@ Or install in one step (Claude Code 2.1.275 or later):
 | Skill | What it does |
 |---|---|
 | resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
-| tailor-application | Rewrites your resume for one job description using the alignment review's gaps, drafts a matching cover letter, re-scores the result, and saves both as Google Docs in Drive. Only reframes facts already in your master resume, and never submits an application. |
-| linkedin-daily-job-scan | Opens your saved LinkedIn searches in your own Chrome (read-only), scores each new posting against your CV with the alignment review's rubric, logs them to a "Job Search Tracker" Google Sheet, and sends a push notification with the top matches. Built to run daily as a scheduled task. Stops if LinkedIn asks you to sign in or verify, and never applies. |
+| tailor-application | Builds a 1 or 2 page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, a before and after score, and a one-page report showing why each line was included and what gaps remain. Cover letter on request. Never submits an application. |
+| linkedin-daily-job-scan | Opens your saved LinkedIn searches in your own Chrome (read-only), scores each new posting against your CV with the alignment review's rubric, logs them to a "Job Search Tracker" Google Sheet, and sends a push notification with the top matches. Built to run daily as a scheduled task. For the top 10 it also lists up to 3 people to reach out to (hiring team or recruiters), scored for usefulness, without contacting anyone. Stops if LinkedIn asks you to sign in or verify, and never applies. |
+| daily-application-pipeline | Takes today's top 10 jobs from the tracker through two stages each: recruiter review, then tailored resume. Writes a one-page report per stage and a ranked daily summary, all saved to `Job Search/<date>/` in Google Drive. You take it from there: review, reach out and apply yourself. |
 
 ## How to use
 
 Ask something like "Review my resume against this JD" and attach or paste the job description and your resume.
 
-Then ask "Tailor my resume and write a cover letter for this job". It asks you a few questions about gaps first, then saves the tailored resume and cover letter to `Job Search/<Company> - <Role>/` in your Google Drive (needs the Google Drive connector).
+Then ask "Tailor my resume for this job" with your master resume uploaded or attached from Google Drive. It asks you a few questions about gaps first, then saves the tailored resume (Google Doc and PDF) and a one-page tailoring report to `Job Search/<Company> - <Role>/` in your Google Drive (needs the Google Drive connector). Ask for a cover letter too if you want one.
 
 To scan LinkedIn, set up your config (below), then ask "Run the linkedin-daily-job-scan skill". It needs Claude in Chrome, with you signed in to LinkedIn, and the Google Drive and Google Sheets connectors.
+
+After a scan, attach your master resume and ask "Run the daily application pipeline". It reviews and tailors your resume for the day's top 10 jobs and saves everything to `Job Search/<date>/` in Drive.
 
 Optional: fill in `plugins/job-search-automator/references/profile.md` with your target roles, preferences and dealbreakers so every skill can use them.
 
 ## LinkedIn daily scan: change your filters and schedule
 
-**Filters.** Your searches live in your own config file, `~/.job-search-automator/config.json`, not in the plugin. That keeps your CV link out of any public repo, and plugin updates won't overwrite your settings. To start, copy `plugins/job-search-automator/config/searches.example.json` to that path, or just run the skill once and it will ask you for the values.
+**Filters.** Your searches live in your own config file, `~/.job-search-automator/config.json`, not in the plugin. That keeps your settings out of any public repo, and plugin updates won't overwrite your settings. To start, copy `plugins/job-search-automator/config/searches.example.json` to that path, or just run the skill once and it will ask you for the values.
 
 - To add or change a search, run it on LinkedIn with the filters you want, copy the URL from the address bar, and add it to `searches` with a short `name`. The skill uses each URL exactly as written.
-- `cv` is a Google Drive link or file name, or an absolute local path.
-- `max_jobs_per_search` (default 25), `sheet_name`, `sheet_tab` and `top_n` (how many matches the notification lists) are optional.
+- Your master CV is not set in this file. Attach it in the chat (upload a PDF or attach it from Google Drive). An uploaded file is kept as a private copy in `~/.job-search-automator/`, and a Drive file is stored as a link and fetched fresh on every scheduled run. Attaching a new CV replaces the old one.
+- `max_jobs_per_search` (default 25), `sheet_name`, `sheet_tab` and `top_n` (default 10: how many top matches get contacts, appear in the notification and go through the daily pipeline) are optional.
 
 **Schedule.** The scan needs your own Chrome, so it runs as a local scheduled task in the Claude desktop app, not in the cloud. In the Code tab, open **Scheduled**, click **New task**, and set:
 
@@ -79,3 +82,5 @@ MIT. See [LICENSE](LICENSE).
 0.2.0: adds tailor-application and a shared profile template.
 
 0.3.0: adds linkedin-daily-job-scan, a daily LinkedIn shortlist scored against your CV and logged to Google Sheets.
+
+0.4.0: reworks tailor-application as a coach-directed copywriter (traceable lines, PDF, tailoring report), adds daily-application-pipeline, and adds top-10 contact discovery to the LinkedIn scan.

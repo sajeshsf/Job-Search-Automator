@@ -18,17 +18,17 @@ Collect new postings from the user's saved LinkedIn searches, score each against
 ## Step 1: Load config
 Read `~/.job-search-automator/config.json`. Its format matches `${CLAUDE_PLUGIN_ROOT}/config/searches.example.json`:
 - `searches`: list of `{ "name", "url" }`. Use each URL exactly as written.
-- `cv`: Google Drive link or file name, or an absolute local path.
+- `cv_drive_link` (optional): written by the skills when the user attaches the master CV from Google Drive. Never ask the user to type it.
 - `max_jobs_per_search` (default 25), `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily"), `top_n` (default 10).
 
-If the file is missing, or `searches` is empty, or `cv` still starts with `REPLACE`:
+If the file is missing, or `searches` is empty:
 - In an interactive session, ask the user for the missing values, write the file, and continue.
 - In an unattended run, send a push notification saying the config is missing or incomplete and where it lives, then stop.
 
 Never write the user's config into the plugin folder or a repository.
 
 ## Step 2: Read the CV once
-Read the CV in full: through the Google Drive connector for a link or file name, or from disk for a local path. Keep it in context for every score. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md`; if it has real values (not `TBD`), use its dealbreakers to flag jobs. If the CV cannot be read, notify and stop.
+Get the master CV exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes: in an interactive session, the CV attached in the chat (stored for later scheduled runs); in an unattended run, the stored Drive link fetched fresh, or else the private local copy. Read it in full once and keep it in context for every score. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md`; if it has real values (not `TBD`), use its dealbreakers to flag jobs. If the CV cannot be read, notify and stop.
 
 ## Step 3: Load the tracker
 Use the Google Sheets connector.

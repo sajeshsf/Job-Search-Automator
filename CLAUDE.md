@@ -26,6 +26,7 @@ plugins/job-search-automator/
 - Keep SKILL.md lean: under about 3,000 words. Move long detail (rubrics, templates, examples) into a `references/` folder inside the skill and point to it from SKILL.md.
 - Write skill bodies as imperative instructions to Claude ("Read the JD. Ask for..."), not as documentation for the user.
 - Personal config (search URLs, CV location) lives outside the repo at `~/.job-search-automator/config.json`. The plugin ships only placeholder examples in `plugins/job-search-automator/config/`. The repo is public.
+- The master CV is uploaded or attached from Google Drive in the chat by the user. Every skill follows `plugins/job-search-automator/references/master-cv.md`: an uploaded file is stored as a private copy in `~/.job-search-automator/`, and a Drive file is stored as `cv_drive_link` and fetched fresh on each scheduled run.
 - Profile data shared by every skill lives in one shared reference file inside the plugin (see Roadmap). Skills read it; they do not duplicate it. Never invent its contents: ask Sam for the details.
 
 ### READMEs
@@ -58,7 +59,8 @@ Build one skill at a time, in this order unless Sam says otherwise. Show Sam a s
 | # | Skill | Scope |
 |---|---|---|
 | 0 | resume-jd-alignment-review | **Shipped in v0.1.0.** Recruiter-style resume vs JD scoring. Diagnosis only. |
-| 1 | tailor-application | Rewrite the resume and draft a cover letter for one JD, using the alignment review's gaps. Save outputs to Google Drive. |
+| 1 | tailor-application | **Shipped in v0.2.0, reworked in v0.4.0.** Career coach directs a copywriter who selects and rephrases master-resume lines only (one source line per output line; never merge or invent roles or projects). Google Doc + PDF + one-page tailoring report. Cover letter on request. |
+| 1b | daily-application-pipeline | **Shipped in v0.4.0.** Top 10 from the tracker → recruiter review → tailored resume, one-page report per stage, saved to Drive `Job Search/<date>/`. Sam does everything after that manually. |
 | 2 | track-applications | Application tracker in Google Sheets. Build on the existing "Job Search Tracker" spreadsheet that linkedin-daily-job-scan creates; don't start a second one (company, role, link, date applied, status, next follow-up) plus a weekly summary. |
 | 3 | find-jobs | **Mostly shipped in v0.3.0 as `linkedin-daily-job-scan`** (saved searches from user config, scored with the alignment rubric, logged to the "Job Search Tracker" sheet, tab "LinkedIn Daily", run daily as a local Desktop scheduled task). Still open: flag stale or fake-looking postings. |
 | 4 | inbox-sweep | Scan Gmail for recruiter emails and application replies, update the tracker, and draft replies (drafts only). |

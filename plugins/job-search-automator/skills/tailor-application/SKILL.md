@@ -20,7 +20,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 
 ## Step 1: Gather inputs
 1. **Target JD**: full posting, plus company and role title. Ask if missing.
-2. **Master resume**: use the master CV the user uploaded or attached from Google Drive in this conversation. If none is present, ask the user to upload it or attach it from Google Drive, and wait. Do not look it up elsewhere. Read it in full.
+2. **Master resume**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (attached in the chat, stored for scheduled runs). Read it in full.
 3. **Recruiter review** of this resume against this JD from the resume-jd-alignment-review skill. Use one already in the conversation; otherwise run that skill's full review first (in interactive mode, show it).
 4. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`), for target level and dealbreakers. Flag any dealbreaker the JD hits.
 
