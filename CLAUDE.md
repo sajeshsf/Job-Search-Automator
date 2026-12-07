@@ -25,6 +25,7 @@ plugins/job-search-automator/
 - The `description` is written in the third person and includes clear trigger phrases (what the user would say that should load the skill).
 - Keep SKILL.md lean: under about 3,000 words. Move long detail (rubrics, templates, examples) into a `references/` folder inside the skill and point to it from SKILL.md.
 - Write skill bodies as imperative instructions to Claude ("Read the JD. Ask for..."), not as documentation for the user.
+- Personal config (search URLs, CV location) lives outside the repo at `~/.job-search-automator/config.json`. The plugin ships only placeholder examples in `plugins/job-search-automator/config/`. The repo is public.
 - Profile data shared by every skill lives in one shared reference file inside the plugin (see Roadmap). Skills read it; they do not duplicate it. Never invent its contents: ask Sam for the details.
 
 ### READMEs
@@ -56,8 +57,8 @@ Build one skill at a time, in this order unless Sam says otherwise. Show Sam a s
 |---|---|---|
 | 0 | resume-jd-alignment-review | **Shipped in v0.1.0.** Recruiter-style resume vs JD scoring. Diagnosis only. |
 | 1 | tailor-application | Rewrite the resume and draft a cover letter for one JD, using the alignment review's gaps. Save outputs to Google Drive. |
-| 2 | track-applications | Application tracker in Google Sheets (company, role, link, date applied, status, next follow-up) plus a weekly summary. |
-| 3 | find-jobs | Search LinkedIn via Claude in Chrome using filters Sam gives each time. Score each job against Sam's profile, flag stale or fake-looking postings, shortlist the best into the tracker. |
+| 2 | track-applications | Application tracker in Google Sheets. Build on the existing "Job Search Tracker" spreadsheet that linkedin-daily-job-scan creates; don't start a second one (company, role, link, date applied, status, next follow-up) plus a weekly summary. |
+| 3 | find-jobs | **Mostly shipped in v0.3.0 as `linkedin-daily-job-scan`** (saved searches from user config, scored with the alignment rubric, logged to the "Job Search Tracker" sheet, tab "LinkedIn Daily", run daily as a local Desktop scheduled task). Still open: flag stale or fake-looking postings. |
 | 4 | inbox-sweep | Scan Gmail for recruiter emails and application replies, update the tracker, and draft replies (drafts only). |
 | 5 | interview-prep | Company research, likely questions for Sam's stack, and the interview plus reminders added to Google Calendar. |
 
