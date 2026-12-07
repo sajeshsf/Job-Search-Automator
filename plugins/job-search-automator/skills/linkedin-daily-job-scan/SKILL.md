@@ -5,7 +5,7 @@ description: "This skill should be used when the user wants their saved LinkedIn
 
 # LinkedIn Daily Job Scan
 
-Collect new postings from the user's saved LinkedIn searches, score each against their CV, log them to a Google Sheet, and notify the user of the best matches. This often runs unattended on a schedule, so never wait for answers mid-run: when something blocks the run, stop and notify.
+Collect new postings from the user's saved LinkedIn searches, score each against their CV, log them to a Google Sheet, and notify the user of the best matches. This often runs unattended as a cloud scheduled task that drives the user's own Chrome through Claude in Chrome. In an unattended run, never wait for answers: when something blocks the run, stop and notify.
 
 ## Hard rules
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages and read them.
@@ -15,20 +15,22 @@ Collect new postings from the user's saved LinkedIn searches, score each against
 - **Use new tabs only.** Do not read, reuse, navigate or close any tab the user already had open.
 - **Never invent scores or facts.** Score only from the JD text actually read and the CV.
 
+## Step 0: Scheduled mode gate (scheduled runs only)
+Do this step only when the prompt says the run is scheduled (for example "in scheduled mode"). A cloud scheduled task fires this skill every hour from 8 AM to 8 PM in the user's time zone. The scan must run once a day, at the first hourly run where the user's Chrome is online. Follow `references/scheduled-runs.md`:
+1. Load the config (Step 1) and open the tracker's **Runs** tab (create it if missing).
+2. If today already has a run row whose Result is `Success` or starts with `Stopped`, end at once. Write nothing, and send no notification.
+3. Call `list_connected_browsers`. If the config's `browser_device_id` is not in the list, append a `Chrome offline` run row and end. Notify only if this is the last run of the day (8 PM or later local time): "LinkedIn scan didn't run today: Chrome was offline from 8 AM to 8 PM."
+4. Otherwise call `select_browser` with that device ID and carry on with Step 2. Never pick a different browser, and never broadcast a pairing request.
+
+At the end of a scheduled run (Step 9), or when it stops early, append one run row as `references/scheduled-runs.md` describes.
+
 ## Step 1: Load config
-Read `~/.job-search-automator/config.json`. Its format matches `${CLAUDE_PLUGIN_ROOT}/config/searches.example.json`:
-- `searches`: list of `{ "name", "url" }`. Use each URL exactly as written.
-- `cv_drive_link` (optional): written by the skills when the user attaches the master CV from Google Drive. Never ask the user to type it.
-- `max_jobs_per_search` (default 25), `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily"), `top_n` (default 10).
+Read the user config exactly as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the private file `Job Search/job-search-automator-config.json` in the user's Google Drive. Use `searches`, `max_jobs_per_search`, `sheet_name`, `sheet_tab`, `top_n` and, in scheduled mode, `browser_device_id`.
 
-If the file is missing, or `searches` is empty:
-- In an interactive session, ask the user for the missing values, write the file, and continue.
-- In an unattended run, send a push notification saying the config is missing or incomplete and where it lives, then stop.
-
-Never write the user's config into the plugin folder or a repository.
+In an interactive session, if `browser_device_id` is not set, call `list_connected_browsers` and ask the user which browser to use (list every connected browser, by name and device ID). Save the pick to the config, then call `select_browser`. In scheduled mode with no `browser_device_id`, notify that no browser has been picked and stop.
 
 ## Step 2: Read the CV once
-Get the master CV exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes: in an interactive session, the CV attached in the chat (stored for later scheduled runs); in an unattended run, the stored Drive link fetched fresh, or else the private local copy. Read it in full once and keep it in context for every score. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md`; if it has real values (not `TBD`), use its dealbreakers to flag jobs. If the CV cannot be read, notify and stop.
+Get the master CV exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. In an interactive session that means the CV attached in the chat (stored in Drive for scheduled runs). In an unattended run it means the stored Drive link, fetched fresh. Read it in full once and keep it in context for every score. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md`; if it has real values (not `TBD`), use its dealbreakers to flag jobs. If the CV cannot be read, notify and stop.
 
 ## Step 3: Load the tracker
 Use the Google Sheets connector.
@@ -39,7 +41,7 @@ Use the Google Sheets connector.
 If the Sheets connector is unavailable, notify and stop; without the tracker the run would re-score everything.
 
 ## Step 4: Collect listings
-Load the Claude in Chrome tools in one ToolSearch call (tabs context, tabs create, navigate, get page text, read page, find, computer, tabs close). Call the tabs-context tool first, then create one new tab for this run.
+Load the Claude in Chrome tools in one ToolSearch call (list connected browsers, select browser, tabs context, tabs create, navigate, get page text, read page, find, computer, tabs close). Make sure the browser chosen in Step 0 or Step 1 is selected. Call the tabs-context tool first, then create one new tab for this run.
 
 For each search in `searches`, in order:
 1. Navigate the run's tab to the search URL. Check for a checkpoint (see Hard rules).
@@ -82,9 +84,9 @@ Append one row per new job to the tab, in the order above, using the columns in 
 ## Step 8: Notify
 Send one push notification using the format in `references/sheet-and-notification.md`: the top `top_n` matches (title, company, score) and the sheet link, in one line under 200 characters. Job links go in the final message. If no new jobs were found, say so in one line with the sheet link.
 
-If the run stopped early (checkpoint, missing config, unreadable CV, no Sheets access, Chrome not connected), the notification says what stopped it, which search it reached, and what the user should do. Write any rows already scored before stopping.
+If the run stopped early (checkpoint, missing config, unreadable CV, no Sheets access, Chrome disconnected mid-run), the notification says what stopped it, which search it reached, and what the user should do. Write any rows already scored before stopping.
 
 If no push notification tool is available, put the same summary in the final message.
 
 ## Step 9: Clean up and report
-Close only the tab this run created. End with the final message from `references/sheet-and-notification.md`: the top `top_n` table with job links, run counts and the sheet link.
+Close only the tab this run created. In scheduled mode, append the run row (Step 0). End with the final message from `references/sheet-and-notification.md`: the top `top_n` table with job links, run counts and the sheet link.
