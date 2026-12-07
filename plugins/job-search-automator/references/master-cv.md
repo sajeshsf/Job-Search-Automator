@@ -1,23 +1,24 @@
 # Master CV handling
 
-Every skill that needs the master CV follows these rules. The CV and its link are private: never write either into the plugin folder or any repository.
+Every skill that needs the master CV follows these rules. The CV and its link are private: never write either into the plugin folder or any repository. The CV is kept in the user's Google Drive so that cloud scheduled tasks, which cannot see the user's computer, can read it.
 
 ## Where the CV comes from
 The user provides the master CV in the chat, in one of two ways:
-- **Uploaded file** (PDF or another document): save a private copy to `~/.job-search-automator/master-cv.<ext>` (keep the original extension, such as `.pdf`). Delete any other `master-cv.*` file there, and remove `cv_drive_link` from `~/.job-search-automator/config.json` if present.
-- **Attached from Google Drive** (a Drive file or link): write the file's Drive link to `cv_drive_link` in `~/.job-search-automator/config.json` (create the file and folder if needed, keep every other key). Delete any `~/.job-search-automator/master-cv.*` copy. Do not store the file's contents; fetch it fresh every time.
+- **Uploaded file** (PDF or another document): save it with the Google Drive connector to `Job Search/Master CV/` in My Drive, keeping the original file name and type (create the folders if needed). Write the new file's Drive link to `cv_drive_link` in the user settings (see `config.md`). If the upload cannot be saved to Drive, use the file for this session only and tell the user that scheduled runs need the CV in Drive: ask them to upload it there and attach it from Drive.
+- **Attached from Google Drive** (a Drive file or link): write the file's Drive link to `cv_drive_link` in the user settings. Do not copy the file's contents anywhere; fetch it fresh every time.
 
-The newest CV attached always replaces whichever one was stored. Tell the user in one line which kind was stored.
+The newest CV attached always replaces the stored link. Never delete an older CV file from Drive. Tell the user in one line which CV is now stored.
 
 ## Interactive runs (the user is present)
 1. If the user attached a CV in this conversation, store it as above and use it.
-2. Otherwise, if a stored CV exists, ask: "Use your stored master CV (<file name or Drive link>, saved <date>), or attach a new one?" Wait for the answer.
+2. Otherwise, if `cv_drive_link` is set, ask: "Use your stored master CV (<file name>), or attach a new one?" Wait for the answer.
 3. Otherwise, ask the user to upload the master CV or attach it from Google Drive, and wait.
 
 ## Unattended runs (scheduled tasks)
-1. If `cv_drive_link` is set in the config, fetch the file through the Google Drive connector on every run.
-2. Otherwise, if `~/.job-search-automator/master-cv.*` exists, read it.
-3. Otherwise, or if the read fails, send a push notification saying no master CV is stored and the user should attach one in an interactive session, then stop.
+1. If `cv_drive_link` is set, fetch the file through the Google Drive connector on every run.
+2. Otherwise, or if the fetch fails, notify that no master CV is stored or it could not be read, and that the user should attach one in an interactive session. Then stop.
+
+Older versions kept a local copy at `~/.job-search-automator/master-cv.*`. If such a file exists and `cv_drive_link` is not set, in an interactive session offer to save it to Drive as above. Never read it in an unattended run.
 
 ## Reading
-Read the CV in full once per run and keep it in context. For a PDF, also look at the rendered page so layout is understood.
+Read the CV in full once per run and keep it in context. For a PDF, also look at the rendered page so the layout is understood.

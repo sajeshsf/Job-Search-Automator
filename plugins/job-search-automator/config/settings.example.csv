@@ -1,0 +1,8 @@
+Setting,Value,URL
+search,Example: Engineering Manager,https://www.linkedin.com/jobs/search-results/?keywords=Engineering%20Manager
+search,Example: Staff Firmware Engineer,https://www.linkedin.com/jobs/search-results/?keywords=Staff%20Firmware%20Engineer
+max_jobs_per_search,25,
+sheet_tab,LinkedIn Daily,
+top_n,10,
+cv_drive_link,,
+browser_device_id,,

@@ -15,7 +15,7 @@ Take the day's top jobs from the tracker through two stages each, **recruiter re
 
 ## Step 1: Inputs
 1. **Master CV**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. Read it in full once and keep it in context for every job.
-2. **Config**: read `~/.job-search-automator/config.json` for `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily") and `top_n` (default 10).
+2. **Settings**: read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `sheet_tab` (default "LinkedIn Daily") and `top_n` (default 10). The tracker is the `Job Search Tracker` spreadsheet.
 3. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`).
 
 ## Step 2: Pick the jobs
