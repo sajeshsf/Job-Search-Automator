@@ -1,6 +1,6 @@
 ---
 name: "resume-jd-alignment-review"
-description: "Use when the user wants a CV or resume scored and critiqued against a job description by a senior recruiter: fit score, section scores, gaps, missing keywords, feedback. Diagnosis only."
+description: "This skill should be used when the user wants a CV or resume scored and critiqued against a job description by a senior recruiter, for example \"review my resume against this JD\", \"score my CV for this job\", \"how well does my resume match this posting\" or \"what is missing from my resume for this role\". It produces a fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for the user. Diagnosis only; it does not rewrite the resume."
 ---
 
 # Resume vs JD Review
