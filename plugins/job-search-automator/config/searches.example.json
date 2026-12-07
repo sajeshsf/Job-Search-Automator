@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy this file to ~/.job-search-automator/config.json and edit it there. Your copy stays private and survives plugin updates. Do not commit your real config to a public repo. You don't set your CV here: attach it in the chat (upload or Google Drive) and the skills store it privately. To get a search URL: run the search on LinkedIn with your filters, then copy the address bar.",
+  "_comment": "Example of the private config file the skills keep in your Google Drive at Job Search/job-search-automator-config.json. Edit it there, never in this public repo. The skills fill in cv_drive_link (when you attach your CV) and browser_device_id (when you pick which Chrome the scheduled scan may use). To get a search URL: run the search on LinkedIn with your filters, then copy the address bar.",
   "searches": [
     {
       "name": "Example: Engineering Manager, remote",
@@ -10,6 +10,8 @@
       "url": "https://www.linkedin.com/jobs/search-results/?keywords=Staff%20Firmware%20Engineer"
     }
   ],
+  "cv_drive_link": "",
+  "browser_device_id": "",
   "max_jobs_per_search": 25,
   "sheet_name": "Job Search Tracker",
   "sheet_tab": "LinkedIn Daily",
