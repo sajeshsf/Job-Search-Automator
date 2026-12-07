@@ -34,7 +34,7 @@ Get the master CV exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` des
 Use the Google Sheets connector.
 1. Find the spreadsheet named `sheet_name` in Drive. If it doesn't exist, create it.
 2. Find the tab `sheet_tab`. If it doesn't exist, create it and write the header row from `references/sheet-and-notification.md`.
-3. Read the Job ID column into a set of already-seen IDs.
+3. Read the Date found, Job ID, Title and Company columns. Build two sets of already-seen jobs: Job IDs, and **repost keys** (see `references/sheet-and-notification.md`) for rows whose Date found is within the last 60 days.
 
 If the Sheets connector is unavailable, notify and stop; without the tracker the run would re-score everything.
 
@@ -44,8 +44,9 @@ Load the Claude in Chrome tools in one ToolSearch call (tabs context, tabs creat
 For each search in `searches`, in order:
 1. Navigate the run's tab to the search URL. Check for a checkpoint (see Hard rules).
 2. Read the results list. Scroll the results pane, and use the next page control only if needed, until `max_jobs_per_search` listings are collected or the results end.
-3. For each listing, record: title, company, location, posted date (as LinkedIn shows it, such as "3 days ago"), job ID, and job URL in the form `https://www.linkedin.com/jobs/view/<jobId>/`. The job ID is the number in `currentJobId=` or `/jobs/view/<id>`.
+3. For each listing, record: title, company, location, posted date, job ID, and job URL in the form `https://www.linkedin.com/jobs/view/<jobId>/`. The job ID is the number in `currentJobId=` or `/jobs/view/<id>`. Convert the posted date to an actual calendar date as `references/sheet-and-notification.md` describes; never store relative text such as "3 days ago". Note whether LinkedIn labels it "Reposted".
 4. Drop any listing whose job ID is already in the tracker, or already collected earlier in this run (from another search). Keep the first search name it appeared in as its source.
+5. Drop any listing whose repost key matches a tracker row from the last 60 days or a job already collected in this run: it is the same role reposted under a new ID. Count these as reposts for the final message, and do not open their job pages.
 
 Then, for each new job, open its job URL in the same tab, wait for it to load, expand "See more" or "Show more" if present (expanding text is reading, not an action), and copy the full job description. If the JD will not load after one retry, record it as **JD unavailable** and move on.
 
@@ -75,7 +76,8 @@ Sort new jobs by fit score, highest first, with JD-unavailable jobs last. For th
    Keep the top 3 by score, ties broken by seniority.
 4. Record them as `Name (Title) – score – profile URL`, separated by ` · `. If none are found, write `None found`.
 
-## Step 7: Write to the sheet Append one row per new job to the tab, in the order above, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
+## Step 7: Write to the sheet
+Append one row per new job to the tab, in the order above, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
 
 ## Step 8: Notify
 Send one push notification using the format in `references/sheet-and-notification.md`: the top `top_n` matches (title, company, score) and the sheet link, in one line under 200 characters. Job links go in the final message. If no new jobs were found, say so in one line with the sheet link.

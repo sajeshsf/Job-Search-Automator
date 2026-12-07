@@ -10,7 +10,7 @@ Write this header row when creating the tab, in this order (columns A to N). If 
 | C | Title | Job title as listed |
 | D | Company | Company name |
 | E | Location | Location as listed, including Remote / Hybrid if shown |
-| F | Posted | Posted date as LinkedIn shows it, such as `2 days ago` |
+| F | Posted | Actual posted date, `YYYY-MM-DD`, worked out from the run date (see below). Never relative text like `2 days ago` |
 | G | URL | `https://www.linkedin.com/jobs/view/<jobId>/` |
 | H | Fit score | Overall score plus sub-scores, such as `72 (22/24/12/14)`; blank if JD unavailable |
 | I | Strengths | Top 3, separated by ` · ` |
@@ -22,6 +22,24 @@ Write this header row when creating the tab, in this order (columns A to N). If 
 
 Rules:
 - Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
+- Also skip reposts: never write a row whose repost key matches a row found in the last 60 days.
+
+## Posted date
+LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
+- minutes or hours ago → the run date
+- `N days ago` → run date minus N days
+- `N weeks ago` → run date minus 7×N days
+- `N months ago` → run date minus 30×N days
+- "Reposted N … ago" → the same rule, applied to the repost time
+If the job page shows an exact date, use it instead. Store as `YYYY-MM-DD`.
+
+## Repost key
+A reposted job gets a new Job ID, so also match on company plus normalized title:
+- **Company**: lowercase; drop trailing `inc`, `inc.`, `llc`, `ltd`, `limited`, `corp`, `corporation`, `co`, `gmbh`, `plc`; drop punctuation; collapse spaces.
+- **Title**: lowercase; remove anything in parentheses or brackets; remove a trailing ` - <location or work type>` part (for example `- Remote`, `- Bay Area`); drop punctuation; collapse spaces.
+- Key = `<company>|<title>`. For example, `Acme, Inc.` + `Head of Firmware (Remote)` → `acme|head of firmware`.
+
+Two listings with the same key are the same role. The key is only compared with rows found in the last 60 days, so a role that genuinely reopens months later is scored again.
 - Put the bare number first in Fit score so the column sorts sensibly.
 - The user (and later skills such as an application tracker) may change Status and add columns to the right of M. Never overwrite or reorder columns A to N, and never touch columns after N. Column O (Application folder) belongs to the daily-application-pipeline skill.
 
@@ -47,4 +65,4 @@ LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Sign 
 ```
 | # | Score | Title | Company | Location | Top contact | Link |
 ```
-Follow with: searches run, listings seen, new jobs scored, JD unavailable count, and the sheet link.
+Follow with: searches run, listings seen, new jobs scored, reposts skipped, JD unavailable count, and the sheet link.
