@@ -96,3 +96,5 @@ MIT. See [LICENSE](LICENSE).
 0.4.1: fixes the LinkedIn scan's Step 7 heading, stores the actual posted date instead of "3 days ago", skips reposted jobs by matching company and title, and updates the review skill's description to the standard format.
 
 0.5.0: runs the LinkedIn scan from the cloud: an hourly 8 AM to 8 PM scheduled task that drives your own Chrome and scans once a day, with settings in a Settings tab of your tracker sheet and the master CV in Google Drive.
+
+0.6.0: adds setup-daily-scan, so anyone can go from their CV to a scheduled daily top 10, and a Today tab with the day's top jobs.
