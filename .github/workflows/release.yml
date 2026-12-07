@@ -6,6 +6,8 @@ on:
     paths:
       - plugins/job-search-automator/.claude-plugin/plugin.json
       - .claude-plugin/marketplace.json
+      - .github/workflows/release.yml
+      - .github/scripts/release.sh
   workflow_dispatch:
 
 permissions:
