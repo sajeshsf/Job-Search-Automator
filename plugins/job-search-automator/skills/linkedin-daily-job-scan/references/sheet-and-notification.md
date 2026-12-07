@@ -1,7 +1,7 @@
 # Sheet layout and notification format
 
 ## Tracker tab columns
-Write this header row when creating the tab, in this order (columns A to M):
+Write this header row when creating the tab, in this order (columns A to N). If the tab exists without the N header, add it.
 
 | Column | Header | Value |
 |---|---|---|
@@ -18,11 +18,12 @@ Write this header row when creating the tab, in this order (columns A to M):
 | K | Missing keywords | Comma-separated, at most 8 |
 | L | Source search | The `name` of the search it came from |
 | M | Status | `New` |
+| N | Contacts | Up to 3 people to reach out to, for top-N jobs only: `Name (Title) – score – profile URL`, separated by ` · `; `None found` if none; blank for jobs outside the top N |
 
 Rules:
 - Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
 - Put the bare number first in Fit score so the column sorts sensibly.
-- The user (and later skills such as an application tracker) may change Status and add columns to the right of M. Never overwrite or reorder columns A to M, and never touch columns after M.
+- The user (and later skills such as an application tracker) may change Status and add columns to the right of M. Never overwrite or reorder columns A to N, and never touch columns after N. Column O (Application folder) belongs to the daily-application-pipeline skill.
 
 ## Push notification
 Push notifications are one line, under 200 characters, no markdown, so links to every job do not fit. Put the top matches (title, company, score) in the notification, then the sheet link. Shorten titles and drop matches from the end to stay under 200 characters, but always keep the sheet link. The full top-N with job links goes in the run's final message.
@@ -44,6 +45,6 @@ LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Sign 
 
 ## Final message (top-N table)
 ```
-| # | Score | Title | Company | Location | Link |
+| # | Score | Title | Company | Location | Top contact | Link |
 ```
 Follow with: searches run, listings seen, new jobs scored, JD unavailable count, and the sheet link.

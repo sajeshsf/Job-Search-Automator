@@ -10,7 +10,7 @@ Collect new postings from the user's saved LinkedIn searches, score each against
 ## Hard rules
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages and read them.
 - **Never submit an application** anywhere.
-- **Stop at any checkpoint.** If LinkedIn shows a sign-in page, captcha, "verify you're human", security check or unusual-activity warning, stop the whole run at once. Do not try to solve, bypass or retry it. Notify the user (see Step 7) and end.
+- **Stop at any checkpoint.** If LinkedIn shows a sign-in page, captcha, "verify you're human", security check or unusual-activity warning, stop the whole run at once. Do not try to solve, bypass or retry it. Notify the user (see Step 8) and end.
 - **Browse at a human pace.** Wait about 3–6 seconds between page loads, vary the delay, and open one page at a time. Never fire requests in parallel.
 - **Use new tabs only.** Do not read, reuse, navigate or close any tab the user already had open.
 - **Never invent scores or facts.** Score only from the JD text actually read and the CV.
@@ -19,7 +19,7 @@ Collect new postings from the user's saved LinkedIn searches, score each against
 Read `~/.job-search-automator/config.json`. Its format matches `${CLAUDE_PLUGIN_ROOT}/config/searches.example.json`:
 - `searches`: list of `{ "name", "url" }`. Use each URL exactly as written.
 - `cv`: Google Drive link or file name, or an absolute local path.
-- `max_jobs_per_search` (default 25), `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily"), `top_n` (default 5).
+- `max_jobs_per_search` (default 25), `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily"), `top_n` (default 10).
 
 If the file is missing, or `searches` is empty, or `cv` still starts with `REPLACE`:
 - In an interactive session, ask the user for the missing values, write the file, and continue.
@@ -62,15 +62,27 @@ Score each job independently and consistently, as if seeing it for the first tim
 
 Jobs marked JD unavailable get no score; leave the score cells blank.
 
-## Step 6: Rank and write to the sheet
-Sort new jobs by fit score, highest first, with JD-unavailable jobs last. Append one row per new job to the tab, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
+## Step 6: Find people to reach out to (top jobs only)
+Sort new jobs by fit score, highest first, with JD-unavailable jobs last. For the top `top_n` scored jobs only, find up to 3 people the user could reach out to. This is reading only: never connect, message, follow or view-request anyone, and stop the run at any checkpoint.
+1. On the job page already open, read the "Meet the hiring team" section (or "People you can reach out to") if present: name, title, profile URL.
+2. If that gives fewer than 3, open the company's LinkedIn People page with one keyword search for the role's function or for "recruiter" or "talent", and read the first results. One search per job at most, at a human pace.
+3. Score each person 1–5 for how useful an outreach would be:
+   - 5: listed as the job poster or hiring manager for this role
+   - 4: recruiter or talent partner for this role or function
+   - 3: likely manager or leader of the team the role sits in
+   - 2: other recruiter at the company
+   - 1: peer in the same function
+   Keep the top 3 by score, ties broken by seniority.
+4. Record them as `Name (Title) – score – profile URL`, separated by ` · `. If none are found, write `None found`.
 
-## Step 7: Notify
+## Step 7: Write to the sheet Append one row per new job to the tab, in the order above, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
+
+## Step 8: Notify
 Send one push notification using the format in `references/sheet-and-notification.md`: the top `top_n` matches (title, company, score) and the sheet link, in one line under 200 characters. Job links go in the final message. If no new jobs were found, say so in one line with the sheet link.
 
 If the run stopped early (checkpoint, missing config, unreadable CV, no Sheets access, Chrome not connected), the notification says what stopped it, which search it reached, and what the user should do. Write any rows already scored before stopping.
 
 If no push notification tool is available, put the same summary in the final message.
 
-## Step 8: Clean up and report
+## Step 9: Clean up and report
 Close only the tab this run created. End with the final message from `references/sheet-and-notification.md`: the top `top_n` table with job links, run counts and the sheet link.
