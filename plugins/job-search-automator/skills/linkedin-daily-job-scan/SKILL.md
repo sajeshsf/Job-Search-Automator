@@ -35,7 +35,7 @@ Get the master CV exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` des
 ## Step 3: Load the tracker
 Use the Google Sheets connector.
 1. Use the `Job Search Tracker` spreadsheet from Step 1.
-2. Find the tab `sheet_tab`. If it doesn't exist, create it and write the header row from `references/sheet-and-notification.md`.
+2. Find the tab `sheet_tab`. If it doesn't exist, create it and write the header row from `references/sheet-and-notification.md`. Do the same for the `Today` tab.
 3. Read the Date found, Job ID, Title and Company columns. Build two sets of already-seen jobs: Job IDs, and **repost keys** (see `references/sheet-and-notification.md`) for rows whose Date found is within the last 60 days.
 
 If the Sheets connector is unavailable, notify and stop; without the tracker the run would re-score everything.
@@ -80,6 +80,8 @@ Sort new jobs by fit score, highest first, with JD-unavailable jobs last. For th
 
 ## Step 7: Write to the sheet
 Append one row per new job to the tab, in the order above, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
+
+Then refresh the **Today** tab (create it with its header if missing), as `references/sheet-and-notification.md` describes: clear rows 2 and below, and write the top `top_n` scored jobs from this run, ranked. If this run found no new scored jobs, write one row saying `No new jobs on <date>` instead. The Today tab is the user's daily shortlist. Apart from this, never edit or delete existing rows.
 
 ## Step 8: Notify
 Send one push notification using the format in `references/sheet-and-notification.md`: the top `top_n` matches (title, company, score) and the sheet link, in one line under 200 characters. Job links go in the final message. If no new jobs were found, say so in one line with the sheet link.

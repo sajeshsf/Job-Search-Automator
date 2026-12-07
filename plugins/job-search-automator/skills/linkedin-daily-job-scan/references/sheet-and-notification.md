@@ -24,6 +24,23 @@ Rules:
 - Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
 - Also skip reposts: never write a row whose repost key matches a row found in the last 60 days.
 
+## Today tab
+The user's daily top list, rewritten by every scan that finishes. Header row:
+
+| Column | Header | Value |
+|---|---|---|
+| A | Rank | 1 to `top_n` |
+| B | Fit score | Same as the tracker's column H |
+| C | Title | |
+| D | Company | |
+| E | Location | |
+| F | Posted | `YYYY-MM-DD` |
+| G | URL | Job link |
+| H | Top contact | First contact from column N, or blank |
+| I | Date found | Run date |
+
+Clear rows 2 and below (values only), then write the new rows. Never touch the header. Status lives in the tracker tab, not here, so the user's edits there are never lost.
+
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
 - minutes or hours ago → the run date
