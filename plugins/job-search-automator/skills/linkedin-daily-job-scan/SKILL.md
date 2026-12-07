@@ -1,0 +1,76 @@
+---
+name: "linkedin-daily-job-scan"
+description: "This skill should be used when the user wants their saved LinkedIn job searches collected, scored against their CV and ranked into a shortlist, for example \"run the linkedin-daily-job-scan skill\", \"scan LinkedIn for new jobs\", \"run my daily job scan\" or \"find new jobs from my LinkedIn searches and score them\". It reads LinkedIn in the user's own Chrome (read-only), scores each new posting with the resume-jd-alignment-review rubric, appends rows to a Google Sheet tracker and sends a push notification with the top matches. It never applies to jobs."
+---
+
+# LinkedIn Daily Job Scan
+
+Collect new postings from the user's saved LinkedIn searches, score each against their CV, log them to a Google Sheet, and notify the user of the best matches. This often runs unattended on a schedule, so never wait for answers mid-run: when something blocks the run, stop and notify.
+
+## Hard rules
+- **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages and read them.
+- **Never submit an application** anywhere.
+- **Stop at any checkpoint.** If LinkedIn shows a sign-in page, captcha, "verify you're human", security check or unusual-activity warning, stop the whole run at once. Do not try to solve, bypass or retry it. Notify the user (see Step 7) and end.
+- **Browse at a human pace.** Wait about 3–6 seconds between page loads, vary the delay, and open one page at a time. Never fire requests in parallel.
+- **Use new tabs only.** Do not read, reuse, navigate or close any tab the user already had open.
+- **Never invent scores or facts.** Score only from the JD text actually read and the CV.
+
+## Step 1: Load config
+Read `~/.job-search-automator/config.json`. Its format matches `${CLAUDE_PLUGIN_ROOT}/config/searches.example.json`:
+- `searches`: list of `{ "name", "url" }`. Use each URL exactly as written.
+- `cv`: Google Drive link or file name, or an absolute local path.
+- `max_jobs_per_search` (default 25), `sheet_name` (default "Job Search Tracker"), `sheet_tab` (default "LinkedIn Daily"), `top_n` (default 5).
+
+If the file is missing, or `searches` is empty, or `cv` still starts with `REPLACE`:
+- In an interactive session, ask the user for the missing values, write the file, and continue.
+- In an unattended run, send a push notification saying the config is missing or incomplete and where it lives, then stop.
+
+Never write the user's config into the plugin folder or a repository.
+
+## Step 2: Read the CV once
+Read the CV in full: through the Google Drive connector for a link or file name, or from disk for a local path. Keep it in context for every score. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md`; if it has real values (not `TBD`), use its dealbreakers to flag jobs. If the CV cannot be read, notify and stop.
+
+## Step 3: Load the tracker
+Use the Google Sheets connector.
+1. Find the spreadsheet named `sheet_name` in Drive. If it doesn't exist, create it.
+2. Find the tab `sheet_tab`. If it doesn't exist, create it and write the header row from `references/sheet-and-notification.md`.
+3. Read the Job ID column into a set of already-seen IDs.
+
+If the Sheets connector is unavailable, notify and stop; without the tracker the run would re-score everything.
+
+## Step 4: Collect listings
+Load the Claude in Chrome tools in one ToolSearch call (tabs context, tabs create, navigate, get page text, read page, find, computer, tabs close). Call the tabs-context tool first, then create one new tab for this run.
+
+For each search in `searches`, in order:
+1. Navigate the run's tab to the search URL. Check for a checkpoint (see Hard rules).
+2. Read the results list. Scroll the results pane, and use the next page control only if needed, until `max_jobs_per_search` listings are collected or the results end.
+3. For each listing, record: title, company, location, posted date (as LinkedIn shows it, such as "3 days ago"), job ID, and job URL in the form `https://www.linkedin.com/jobs/view/<jobId>/`. The job ID is the number in `currentJobId=` or `/jobs/view/<id>`.
+4. Drop any listing whose job ID is already in the tracker, or already collected earlier in this run (from another search). Keep the first search name it appeared in as its source.
+
+Then, for each new job, open its job URL in the same tab, wait for it to load, expand "See more" or "Show more" if present (expanding text is reading, not an action), and copy the full job description. If the JD will not load after one retry, record it as **JD unavailable** and move on.
+
+If LinkedIn shows "No matching jobs", record nothing for that search and continue.
+
+## Step 5: Score each new JD
+For every job with a JD, apply the `resume-jd-alignment-review` skill's scoring rubric to the CV and that JD, exactly as that skill defines it (overall fit /100 from four sub-scores: hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Do not produce the full 12-section report for each job; produce only these fields:
+- **Fit score** with the four sub-scores, for example `72 (22/24/12/14)`.
+- **Strengths**: the top 3 CV achievements that match the JD's mandates, a few words each.
+- **Gaps**: the top 3 critical gaps or missing core requirements.
+- **Missing keywords**: high-weight JD keywords absent from the CV, comma-separated, at most 8.
+
+Score each job independently and consistently, as if seeing it for the first time. Never assume experience the CV doesn't show. If a JD hits a profile dealbreaker, add `Dealbreaker: <which>` as the first gap.
+
+Jobs marked JD unavailable get no score; leave the score cells blank.
+
+## Step 6: Rank and write to the sheet
+Sort new jobs by fit score, highest first, with JD-unavailable jobs last. Append one row per new job to the tab, using the columns in `references/sheet-and-notification.md`, with Status `New`. Append in a single call where possible. Never edit or delete existing rows.
+
+## Step 7: Notify
+Send one push notification using the format in `references/sheet-and-notification.md`: the top `top_n` matches (title, company, score) and the sheet link, in one line under 200 characters. Job links go in the final message. If no new jobs were found, say so in one line with the sheet link.
+
+If the run stopped early (checkpoint, missing config, unreadable CV, no Sheets access, Chrome not connected), the notification says what stopped it, which search it reached, and what the user should do. Write any rows already scored before stopping.
+
+If no push notification tool is available, put the same summary in the final message.
+
+## Step 8: Clean up and report
+Close only the tab this run created. End with the final message from `references/sheet-and-notification.md`: the top `top_n` table with job links, run counts and the sheet link.
