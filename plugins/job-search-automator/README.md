@@ -86,3 +86,5 @@ MIT. See [LICENSE](LICENSE).
 0.4.0: reworks tailor-application as a coach-directed copywriter (traceable lines, PDF, tailoring report), adds daily-application-pipeline, and adds top-10 contact discovery to the LinkedIn scan.
 
 0.4.1: fixes the LinkedIn scan's Step 7 heading, stores the actual posted date instead of "3 days ago", skips reposted jobs by matching company and title, and updates the review skill's description to the standard format.
+
+0.5.0: runs the LinkedIn scan from the cloud: an hourly 8 AM to 8 PM scheduled task that drives your own Chrome and scans once a day, with settings in a Settings tab of your tracker sheet and the master CV in Google Drive.
