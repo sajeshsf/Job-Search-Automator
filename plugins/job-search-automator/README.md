@@ -23,15 +23,19 @@ Or install in one step (Claude Code 2.1.275 or later):
 | Skill | What it does |
 |---|---|
 | resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
+| tailor-application | Rewrites your resume for one job description using the alignment review's gaps, drafts a matching cover letter, re-scores the result, and saves both as Google Docs in Drive. Only reframes facts already in your master resume, and never submits an application. |
 
 ## How to use
 
 Ask something like "Review my resume against this JD" and attach or paste the job description and your resume.
 
+Then ask "Tailor my resume and write a cover letter for this job". It asks you a few questions about gaps first, then saves the tailored resume and cover letter to `Job Search/<Company> - <Role>/` in your Google Drive (needs the Google Drive connector).
+
+Optional: fill in `plugins/job-search-automator/references/profile.md` with your target roles, preferences and dealbreakers so every skill can use them.
+
 ## Roadmap
 
 - Find and shortlist LinkedIn jobs from your own filters
-- Tailor resume and cover letter per job
 - Application tracker in Google Sheets
 - Gmail sweep for recruiter replies
 - Interview prep and Calendar scheduling
@@ -53,3 +57,5 @@ MIT. See [LICENSE](LICENSE).
 ## Version
 
 0.1.0: first release with one skill.
+
+0.2.0: adds tailor-application and a shared profile template.
