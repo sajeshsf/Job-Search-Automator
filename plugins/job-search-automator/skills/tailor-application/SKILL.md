@@ -1,62 +1,67 @@
 ---
 name: "tailor-application"
-description: "This skill should be used when the user wants a resume tailored to a specific job description and a matching cover letter drafted, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"write a cover letter for this role\" or \"prepare my application for this posting\". It reframes only facts already in the master resume, re-scores the result, and saves both documents to Google Drive. It never submits an application."
+description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, produces an inclusion table and gap report, and saves a Google Doc and PDF to Drive. It never submits an application."
 ---
 
 # Tailor Application
 
-Produce a tailored resume and a cover letter for one job description, grounded in the alignment review's gaps, and save both to Google Drive as Google Docs.
+Turn the master resume into a 1 or 2 page resume aimed at one job description, by working as two roles in sequence: an experienced **career coach** who decides what to select and how to reframe it, and a **copywriter** who assembles the resume from master-resume sentences exactly as the coach directs.
 
 ## Hard rules
-- **Never submit an application.** Do not click Apply, fill application forms, or send anything to an employer. Prepare the documents; the user applies themselves.
-- **Never invent experience.** Use only facts in the master resume or facts the user states in this conversation. Do not add tools, employers, titles, dates, team sizes, budgets, metrics, degrees or certifications that neither source contains. If a stronger claim might be true, ask.
-- Never change employers, titles, dates or education to make a better match.
-- If a JD requirement is genuinely missing, leave it off the resume. Address it in the cover letter only if there is an honest adjacent strength.
+- **Never submit an application.** Do not click Apply, fill application forms, or send anything to an employer. The user applies themselves.
+- **Select and rephrase only.** Every line of the tailored resume comes from exactly one sentence or bullet in the master resume (or one fact the user confirmed in this conversation). Rephrasing and repositioning are allowed; inventing is not.
+- **Never combine roles or projects.** Do not merge two roles into one, merge bullets from different roles or projects into one line, or move an achievement to a different role.
+- **Never create roles, projects, employers, titles, dates, tools, metrics, team sizes, budgets or outcomes** that the source does not contain. Do not round numbers or upgrade verbs beyond what happened ("supported" never becomes "led").
+- Keep employers, titles, dates and education exactly as in the master resume.
+
+## Modes
+- **Interactive** (default): one JD, the user is present. Ask the gap questions in Step 2. Draft a cover letter only if the user asks for one.
+- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, list the gap questions in the tailoring report, skip the cover letter, and save into the folder the pipeline gives.
 
 ## Step 1: Gather inputs
-Collect, one at a time, and do not start until all three are in hand:
-1. **Target JD**: the full posting, plus company and role title.
-2. **Master resume**: the full, untailored version. Ask the user to attach or paste it. Read attached files in full.
-3. **Alignment review** of this resume against this JD. If one from the resume-jd-alignment-review skill is already in the conversation, use it. Otherwise run that skill's full review first and show it to the user.
+1. **Target JD**: full posting, plus company and role title. Ask if missing.
+2. **Master resume**: use the master CV the user uploaded or attached from Google Drive in this conversation. If none is present, ask the user to upload it or attach it from Google Drive, and wait. Do not look it up elsewhere. Read it in full.
+3. **Recruiter review** of this resume against this JD from the resume-jd-alignment-review skill. Use one already in the conversation; otherwise run that skill's full review first (in interactive mode, show it).
+4. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`), for target level and dealbreakers. Flag any dealbreaker the JD hits.
 
-Also read the shared profile at `${CLAUDE_PLUGIN_ROOT}/references/profile.md`. Use it for target level, preferences and dealbreakers. If it is still the blank template, carry on without it. If the JD conflicts with a dealbreaker listed there, flag that before writing.
+Number the master resume before using it: label each sentence or bullet `R<role>.<n>` (for example `R2.4` is the fourth line of the second role listed), plus `S.<n>` for summary lines, `K.<n>` for skills, `E.<n>` for education and certifications. These labels are for tracing only; never print them in the resume.
 
-## Step 2: Close the gaps honestly
-From the review's "Top 5 missing keywords or requirements" and "Questions for the user":
-- Ask the user every "Likely has, not written" question, plus any missing metric or scope detail, as one short numbered list. Wait for answers.
-- Record each answer as **Confirmed** (may be used, in the user's own terms) or **Not true / unsure** (must not be used).
-- Treat "Genuinely lacks" items as off-limits for the resume.
+## Step 2: Close gaps (interactive mode only)
+From the review's missing items marked "Likely has, not written" and its questions, ask the user one short numbered list and wait. Record each answer as **Confirmed** (usable, in the user's own terms, attached to the role they name) or **Not usable**. Treat "Genuinely lacks" items as off-limits. In batch mode, skip this step and carry the questions into the report.
 
-## Step 3: Rewrite the resume
-Follow `references/resume-rewrite-rules.md`. In short:
-- Lead with a 3–4 line summary that answers "why this person for this role" in the JD's language.
-- Reorder and rewrite bullets as Action Verb + Scope/Context + Measurable Outcome, putting the most JD-relevant proof first in each role.
-- Work in the missing high-weight JD keywords only where the experience is real.
-- Trim or cut content that does not serve this JD.
-- Keep it ATS-safe: single column, standard headings, no tables or text boxes holding key info, consistent dates, exactly 1 or 2 full pages.
+## Step 3: Coach writes the brief
+Act as an experienced career coach who places mid-to-senior leaders (Senior Manager, Head of, Director, VP track). Using the JD and the review, write the brief exactly as `references/coach-brief.md` specifies: positioning, summary angle, page target, and for each role the selected source labels in order, with a rephrase direction for each, plus what to cut and why. Show the brief to the user in interactive mode only if they ask.
 
-After drafting, run the **fact check** from the rules file: every claim in the new resume must trace to a master resume line or a Confirmed answer. Remove anything that does not.
+## Step 4: Copywriter assembles the resume
+Act as a resume copywriter who follows the coach's brief and `references/copywriter-rules.md`:
+- Build each line from its one source label. Rephrase into the JD's terminology and reposition emphasis as the brief directs, without changing what is factually true.
+- Put the most JD-relevant line first in every section and every role.
+- No achievement, skill or keyword repeated across sections.
+- ATS-safe layout: single column, standard headings, no tables, text boxes, columns, graphics or icons holding key information, one date format.
+- Exactly 1 or 2 full pages, never a half-empty last page. Trim the least relevant lines to fit.
 
-## Step 4: Draft the cover letter
-Follow `references/cover-letter-guide.md`: 250–350 words, addressed to a named person if the JD gives one, built around the JD's top 2–3 mandates, with evidence drawn only from the tailored resume. No claims beyond it.
+## Step 5: Check the draft
+1. **Trace check**: every resume line maps to one source label or one Confirmed answer, from the same role. Delete or fix any line that does not, or that blends two sources.
+2. **Bottom-up review**: read the resume from the last line to the first. For each line ask "does this help get the interview for this JD?" Revise or remove any line that does not.
+3. **Page check**: confirm 1 or 2 full pages.
 
-## Step 5: Re-score
-Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (four sub-scores: hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Show a before/after table of the overall score and sub-scores, and list what moved each one. If the score barely moved, say why honestly (usually a genuine gap).
+## Step 6: Re-score
+Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
 
-## Step 6: Save to Google Drive
-Use the Google Drive connector. If it is not available, say so, and give the user both documents in the chat instead.
-1. Find or create the folder `Job Search` in My Drive, then the subfolder `<Company> - <Role>` inside it.
-2. Create two Google Docs in that subfolder:
-   - `<Your Name> - Resume - <Company> - <Role>`
-   - `<Your Name> - Cover Letter - <Company> - <Role>`
-   Take the name from the resume header.
-3. If files with those names already exist, do not overwrite them. Append ` (v2)`, ` (v3)` and so on.
-4. Use plain headings, paragraphs and bullet lists so the Docs stay ATS-safe when exported.
+## Step 7: Tailoring report
+Write a one-page report using the template in `references/copywriter-rules.md`: before/after scores, the inclusion justification table, the gap report (unmapped JD requirements; notable master-resume content left out, with reasons), and, in batch mode, the open questions.
+
+## Step 8: Cover letter (only on request)
+If the user asks for one, draft it with `references/cover-letter-guide.md`. Never in batch mode.
+
+## Step 9: Save to Google Drive
+Use the Google Drive connector. If it is unavailable, give the user everything in the chat and say so.
+1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search/<Company> - <Role>/` in My Drive.
+2. Create the resume as a Google Doc named `<Name> - Resume - <Company> - <Role>` (name from the resume header): upload it as HTML with plain headings, paragraphs and bullet lists and let Drive convert it.
+3. Export that Doc as PDF (download with export type `application/pdf`) and upload the PDF to the same folder with the same name, without conversion.
+4. Create the tailoring report as a Google Doc named `Tailoring report - <Company> - <Role>`.
+5. Cover letter, if drafted: Google Doc `<Name> - Cover Letter - <Company> - <Role>`.
+6. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
-End with a short message containing:
-- Links to the two Google Docs.
-- The before/after score table.
-- A bullet list of what changed and why, tied to JD requirements.
-- Any remaining gaps the user should be ready to discuss in an interview.
-- A reminder that nothing was submitted and the user applies themselves.
+In interactive mode, end with: links to the resume Doc, PDF and tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the links and the before/after scores to the pipeline.
