@@ -1,6 +1,6 @@
 {
   "name": "job-search-automator",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Job Search Automator: a more targeted job search with Claude. Recruiter-style resume vs. job description review, plus tailored resumes and cover letters saved to Google Drive, a daily LinkedIn shortlist scored against your CV, and a daily pipeline that reviews and tailors your resume for the top 10; more skills coming.",
   "author": {
     "name": "Sam",
