@@ -11,7 +11,7 @@ Title: `Weekly job search review – <YYYY-MM-DD>`
 3. **Project and domain areas:** up to 5 recurring project types or domains from the gaps, each with a count and one line on why it matters for the target roles.
 4. **Expertise to show more clearly:** up to 5 strengths the CV already shows that the JDs reward, each with the CV line and the JD wording to mirror. Only facts already in the CV.
 5. **What the scores say:** the weakest sub-score on average and what that usually means (for example, low language match means the CV's words don't match the postings). Also cover patterns by seniority, title and location.
-6. **Search performance:** a table with columns Search, Cards read, Deep-scored, Avg fit, and In Today lists.
+6. **Search performance:** a table with columns Search, Cards read, Deep-scored, Avg fit, and In daily top lists.
 7. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. For example: "Add a 'Director, Embedded Software' search: the 6 director-level jobs this week averaged 78 against 64 overall."
 8. **Questions for you:** anything marked Ask, plus any strategy change that needs the user's call.
 

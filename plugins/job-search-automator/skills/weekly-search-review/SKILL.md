@@ -14,7 +14,7 @@ Turn a week of scored jobs into honest, specific advice on how the user can impr
 
 ## Step 1: Load
 1. Read the settings and the master CV, as `${CLAUDE_PLUGIN_ROOT}/references/config.md` and `master-cv.md` describe.
-2. From the `sheet_tab` tab, read every row whose Date found is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search and status.
+2. From the master sheet's `All Jobs` tab (`sheet_tab`), read every row whose Date found is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search and status.
 3. From the `Runs` tab, read the same 7 days: cards read, new cards and deep-scored per run.
 
 If fewer than 5 jobs were scored this week, write a short report that says so and gives only the search-strategy section, then stop.
@@ -25,11 +25,11 @@ Follow `references/weekly-report.md` for each section. In short:
 - **Project and domain areas:** the kinds of projects or domains that keep showing up in gaps, such as safety certification or cloud connectivity.
 - **Expertise to show more clearly:** skills the CV does show, but too faintly. Typical signs are a low language-match sub-score while experience depth is high, or a keyword missing from the CV text while the CV describes the work.
 - **Score patterns:** the average and spread of fit scores, which sub-score is weakest most often, and how scores vary by title, seniority, company type and location.
-- **Search performance:** for each search, the cards read, the jobs deep-scored, the average fit score and how many reached the Today list. Note searches with low yield or low scores.
+- **Search performance:** for each search, the cards read, the jobs deep-scored, the average fit score and how many reached the day's ranked Tracker. Note searches with low yield or low scores.
 - **Search strategy:** 3 to 5 specific changes, such as a title to add or drop, a seniority filter, a location, a domain keyword or a search to split. Base each one on the numbers above.
 
 ## Step 3: Write the report
-Create a Google Doc named `Weekly job search review – <YYYY-MM-DD>` in the `Job Search/Weekly reviews/` folder (create it if needed), using the layout in `references/weekly-report.md`. Keep it to about 2 pages. Then append a row to the `Weekly` tab: week ending, jobs analysed, average fit, top missing skill, top suggested change, and the Doc link.
+Create a Google Doc named `Weekly job search review – <YYYY-MM-DD>` in the `Job Search Automator/Weekly reviews/` folder (create it if needed), using the layout in `references/weekly-report.md`. Keep it to about 2 pages. Then append a row to the `Weekly` tab: week ending, jobs analysed, average fit, top missing skill, top suggested change, and the Doc link.
 
 ## Step 4: Notify
 Notify once, in one line under 200 characters: `Weekly review: <N> jobs, avg fit <X>. Top gap: <skill>. Top change: <change>. <doc url>`. End with a short summary and the Doc link.

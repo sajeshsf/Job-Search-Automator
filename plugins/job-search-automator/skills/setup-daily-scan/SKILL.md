@@ -7,7 +7,7 @@ description: "This skill should be used when a user wants to set up, or change, 
 
 Walk a user from install to a ranked list of jobs every day, run from their own Chrome. Work for any user: never assume a name, time zone, role, location or seniority. Ask one short question at a time. Keep the user's data private: it goes only into their own Google Drive and Sheets, never into the plugin folder or a repository.
 
-If the user already has a `Job Search Tracker` with a filled-in `Settings` tab, show their current settings and ask what they want to change. Skip the steps they don't need.
+If the user already has a `Job Search Master` sheet with a filled-in `Settings` tab (or an older `Job Search Tracker`; rename it and its folder to match `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), show their current settings and ask what they want to change. Skip the steps they don't need.
 
 ## Hard rules
 - **Never submit an application,** and never message, connect, follow or save anything on LinkedIn.
@@ -25,23 +25,23 @@ Ask the user to upload their CV (PDF or document) or attach it from Google Drive
 ## Step 3: Searches from the CV
 Follow `references/search-from-cv.md`: read the target profile from the CV, propose 3 to 6 searches, and build their URLs with `references/search-urls.md`. Show them with one line each on why they fit, then ask the user to confirm, edit, or add their own LinkedIn search URLs (kept exactly as written). Also ask which locations and work types (remote, hybrid, on-site) they want, if the CV doesn't make it clear.
 
-## Step 4: Tracker and settings
-Follow `${CLAUDE_PLUGIN_ROOT}/references/config.md`:
-1. Find or create the `Job Search` folder in My Drive and the `Job Search Tracker` spreadsheet inside it.
-2. Set the spreadsheet's time zone to the user's. Ask if you can't tell; never assume.
-3. Create the tabs `Today`, `LinkedIn Daily`, `Runs`, `Weekly` and `Settings` if missing. Take the header rows from the scan skill's `references/sheet-and-notification.md` and `references/scheduled-runs.md`, the weekly-search-review skill's `references/weekly-report.md`, and `config.md`. Put `Today` first, since it's the tab the user opens every day.
-4. Write the `search` rows, `cv_drive_link` and the defaults from `config.md`. Ask whether they want a different daily list size than 25.
+## Step 4: Drive folder and master sheet
+Follow `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` and `config.md`:
+1. Find or create the `Job Search Automator` folder in My Drive and the `Job Search Master` sheet inside it.
+2. Set the sheet's time zone to the user's. Ask if you can't tell; never assume. The Job Refs use it.
+3. Create the tabs `Settings`, `All Jobs`, `Runs` and `Weekly` if missing. Take the header rows from `config.md`, the scan skill's `references/sheet-and-notification.md` and `references/scheduled-runs.md`, and the weekly-search-review skill's `references/weekly-report.md`.
+4. Write the `search` rows, `cv_drive_link` and the defaults from `config.md`. Ask whether they want a different daily list size than 25, or resumes for a different number of top jobs than 10.
 
 ## Step 5: Test scan
-Tell the user a short test will open a tab in their Chrome and read LinkedIn for a few minutes, and that they should stay signed in. Run the `linkedin-daily-job-scan` skill by hand on the first search only, with at most 2 result pages and 5 deep-scored jobs, skipping its once-a-day check. Don't write a Runs row for the test, so the real scan still runs today. Show the result and the link to the `Today` tab. If it stops at a checkpoint, explain what to do and repeat after the user confirms.
+Tell the user a short test will open a tab in their Chrome and read LinkedIn for a few minutes, and that they should stay signed in. Run the `linkedin-daily-job-scan` skill by hand on the first search only, with at most 2 result pages and 5 deep-scored jobs, skipping its once-a-day check. Don't write a Runs row for the test, so the real scan still runs today. It still creates today's folder and Tracker; show the user both. If it stops at a checkpoint, explain what to do and repeat after the user confirms.
 
 ## Step 6: Chrome shortcuts and schedules
-Give the user the two shortcut prompts from `references/chrome-shortcuts.md`, filled in with their repository and sheet URL, with the steps to save and schedule them: the daily scan at 8 AM and the review every Friday. If the plugin came from someone else's repository, tell them they can use it as it is (the shortcut reads the public files), or fork it first to control when updates reach them.
+Give the user the three shortcut prompts from `references/chrome-shortcuts.md`, filled in with their repository and master sheet URL, with the steps to save and schedule them: the scan daily at 8 AM, the resumes daily at 10 AM, and the review every Friday. If the plugin came from someone else's repository, tell them they can use it as it is (the shortcut reads the public files), or fork it first to control when updates reach them.
 
 ## Step 7: Wrap up
 Tell the user, in a few lines:
-- the scan runs from Chrome at 8 AM, so Chrome must be open and signed in to LinkedIn. It sweeps up to about 1,000 jobs per search and ranks the best 25 in the `Today` tab.
+- the scan runs from Chrome at 8 AM, so Chrome must be open and signed in to LinkedIn. It sweeps up to about 1,000 jobs per search, and ranks the best 25 in a dated folder in `Job Search Automator`, each with a Job Ref.
 - every Friday the review saves a Google Doc on missing skills, project areas and search strategy
 - how to change searches: edit the `Settings` tab, or run this skill again
-- they can ask "run the daily application pipeline" to get tailored resumes for the top jobs
+- at 10 AM, tailored resumes for the top 10 appear in the same dated folder as Google Docs named with their Job Ref. They review each resume and job there, and apply themselves.
 - automated browsing goes against LinkedIn's user agreement, so they use it at their own risk. The scan keeps a slow, read-only pace.
