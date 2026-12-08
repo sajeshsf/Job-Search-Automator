@@ -96,3 +96,5 @@ MIT. See [LICENSE](LICENSE).
 0.5.0: runs the LinkedIn scan from the cloud: an hourly 8 AM to 8 PM scheduled task that drives your own Chrome and scans once a day, with settings in a Settings tab of your tracker sheet and the master CV in Google Drive.
 
 0.6.0: adds setup-daily-scan, so anyone can go from their CV to a scheduled daily top 10, and a Today tab with the day's top jobs.
+
+0.7.0: runs entirely from your Chrome as scheduled Claude in Chrome shortcuts, sweeps up to 1,000 jobs per search and ranks the top 25 daily, builds searches from your CV, and adds a Friday weekly-search-review.
