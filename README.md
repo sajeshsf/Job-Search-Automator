@@ -112,3 +112,5 @@ MIT. See [LICENSE](LICENSE).
 0.6.0: adds setup-daily-scan, so anyone can go from their CV to a scheduled daily top 10, and a Today tab with the day's top jobs.
 
 0.7.0: runs entirely from your Chrome as scheduled Claude in Chrome shortcuts, sweeps up to 1,000 jobs per search and ranks the top 25 daily, builds searches from your CV, and adds a Friday weekly-search-review.
+
+0.8.0: one Job Search Automator folder in Drive with a master sheet and a dated folder per day holding that day's ranked Tracker and tailored resume Google Docs, each job tagged with a Job Ref.
