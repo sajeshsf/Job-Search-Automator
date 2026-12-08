@@ -1,7 +1,7 @@
 # Sheet layout and notification format
 
 ## Tracker tab columns
-Write this header row when creating the tab, in this order (columns A to N). If the tab exists without the N header, add it.
+Write this header row when creating the tab, in this order (columns A to N). If the tab exists without the N header, add it. Only deep-scored jobs get a row; swept cards that were not deep-scored are not written.
 
 | Column | Header | Value |
 |---|---|---|
@@ -18,7 +18,7 @@ Write this header row when creating the tab, in this order (columns A to N). If 
 | K | Missing keywords | Comma-separated, at most 8 |
 | L | Source search | The `name` of the search it came from |
 | M | Status | `New` |
-| N | Contacts | Up to 3 people to reach out to, for top-N jobs only: `Name (Title) – score – profile URL`, separated by ` · `; `None found` if none; blank for jobs outside the top N |
+| N | Contacts | Up to 3 people to reach out to, for the top `contacts_n` jobs only (see Contacts): `Name (Title) – score – profile URL`, separated by ` · `; `None found` if none; blank for other jobs |
 
 Rules:
 - Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
@@ -60,26 +60,29 @@ Two listings with the same key are the same role. The key is only compared with 
 - Put the bare number first in Fit score so the column sorts sensibly.
 - The user (and later skills such as an application tracker) may change Status and add columns to the right of M. Never overwrite or reorder columns A to N, and never touch columns after N. Column O (Application folder) belongs to the daily-application-pipeline skill.
 
-## Push notification
-Push notifications are one line, under 200 characters, no markdown, so links to every job do not fit. Put the top matches (title, company, score) in the notification, then the sheet link. Shorten titles and drop matches from the end to stay under 200 characters, but always keep the sheet link. The full top-N with job links goes in the run's final message.
+## Contacts
+For each of the top `contacts_n` jobs:
+1. On its job page, read the "Meet the hiring team" section (or "People you can reach out to") if present: name, title, profile URL.
+2. If that gives fewer than 3, open the company's LinkedIn People page with one keyword search for the role's function or for "recruiter" or "talent", and read the first results. One search per job at most.
+3. Score each person 1–5 for outreach value: 5 job poster or hiring manager for this role; 4 recruiter or talent partner for this function; 3 likely manager of the team; 2 other recruiter at the company; 1 peer in the same function. Keep the top 3, breaking ties by seniority.
+4. Write them in column N as `Name (Title) – score – profile URL`, separated by ` · `, or `None found`. Leave N blank for jobs outside the top `contacts_n`.
 
-Normal run:
+## Notification
+One line, under 200 characters, no markdown:
 ```
-LinkedIn scan: 9 new. 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. Sheet: <url>
+LinkedIn scan: 25 ranked today from 2,140 jobs. Top: 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. <sheet url>
 ```
-
 No new jobs:
 ```
-LinkedIn scan: no new jobs today. Sheet: <url>
+LinkedIn scan: no new jobs today from 1,980 checked. <sheet url>
 ```
-
 Stopped early:
 ```
-LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Sign in or verify in Chrome, then re-run.
+LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Verify in Chrome, then run the scan again.
 ```
 
-## Final message (top-N table)
+## Final message
 ```
 | # | Score | Title | Company | Location | Top contact | Link |
 ```
-Follow with: searches run, listings seen, new jobs scored, reposts skipped, JD unavailable count, and the sheet link.
+Then: cards read, new cards, deep-scored, reposts skipped, JD unavailable, and the sheet link.
