@@ -1,7 +1,7 @@
 # Sheet layout and notification format
 
-## Tracker tab columns
-Write this header row when creating the tab, in this order (columns A to N). If the tab exists without the N header, add it. Only deep-scored jobs get a row; swept cards that were not deep-scored are not written.
+## All Jobs tab (master sheet)
+Write this header row when creating the tab, in this order (columns A to P). If the tab exists without the later headers, add them. Only deep-scored jobs get a row; swept cards that were not deep-scored are not written.
 
 | Column | Header | Value |
 |---|---|---|
@@ -19,27 +19,34 @@ Write this header row when creating the tab, in this order (columns A to N). If 
 | L | Source search | The `name` of the search it came from |
 | M | Status | `New` |
 | N | Contacts | Up to 3 people to reach out to, for the top `contacts_n` jobs only (see Contacts): `Name (Title) – score – profile URL`, separated by ` · `; `None found` if none; blank for other jobs |
+| O | Resume | Link to the tailored resume Doc, written by the daily-application-pipeline skill |
+| P | Job Ref | The day's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) for jobs in the day's top `top_n`; blank for others |
 
 Rules:
 - Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
 - Also skip reposts: never write a row whose repost key matches a row found in the last 60 days.
 
-## Today tab
-The user's daily top list, rewritten by every scan that finishes. Header row:
+## Daily Tracker (one sheet per day)
+A Google Sheet named `<YYYY-MM-DD> Tracker` in that day's folder, holding the top `top_n` jobs, ranked. Header row:
 
 | Column | Header | Value |
 |---|---|---|
-| A | Rank | 1 to `top_n` |
-| B | Fit score | Same as the tracker's column H |
-| C | Title | |
-| D | Company | |
-| E | Location | |
-| F | Posted | `YYYY-MM-DD` |
-| G | URL | Job link |
-| H | Top contact | First contact from column N, or blank |
-| I | Date found | Run date |
+| A | Job Ref | `DDMMYYYYHHMMxx_`, see `drive-layout.md` |
+| B | Rank | 1 to `top_n` |
+| C | Fit score | Same as All Jobs column H |
+| D | Title | |
+| E | Company | |
+| F | Location | |
+| G | Posted | `YYYY-MM-DD` |
+| H | Job link | `https://www.linkedin.com/jobs/view/<jobId>/` |
+| I | Strengths | Same as All Jobs column I |
+| J | Gaps | Same as All Jobs column J |
+| K | Contacts | Same as All Jobs column N |
+| L | Resume | Written later by the daily-application-pipeline skill: link to the tailored resume Doc |
+| M | Score after | Written later by the pipeline: the tailored resume's fit score |
+| N | Status | `New`. The user may change it, for example to `Applied` |
 
-Clear rows 2 and below (values only), then write the new rows. Never touch the header. Status lives in the tracker tab, not here, so the user's edits there are never lost.
+If the scan finds no new scored jobs, still create the folder and the sheet, with one row: `No new jobs on <date>`.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
@@ -58,7 +65,7 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 
 Two listings with the same key are the same role. The key is only compared with rows found in the last 60 days, so a role that genuinely reopens months later is scored again.
 - Put the bare number first in Fit score so the column sorts sensibly.
-- The user (and later skills such as an application tracker) may change Status and add columns to the right of M. Never overwrite or reorder columns A to N, and never touch columns after N. Column O (Application folder) belongs to the daily-application-pipeline skill.
+- The user may change Status. Never overwrite or reorder columns A to P. Column O belongs to the daily-application-pipeline skill. Leave anything after P to the user.
 
 ## Contacts
 For each of the top `contacts_n` jobs:
@@ -70,11 +77,11 @@ For each of the top `contacts_n` jobs:
 ## Notification
 One line, under 200 characters, no markdown:
 ```
-LinkedIn scan: 25 ranked today from 2,140 jobs. Top: 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. <sheet url>
+LinkedIn scan: 25 ranked today from 2,140 jobs. Top: 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. <tracker url>
 ```
 No new jobs:
 ```
-LinkedIn scan: no new jobs today from 1,980 checked. <sheet url>
+LinkedIn scan: no new jobs today from 1,980 checked. <tracker url>
 ```
 Stopped early:
 ```
@@ -83,6 +90,6 @@ LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Verif
 
 ## Final message
 ```
-| # | Score | Title | Company | Location | Top contact | Link |
+| Job Ref | Score | Title | Company | Location | Top contact | Link |
 ```
-Then: cards read, new cards, deep-scored, reposts skipped, JD unavailable, and the sheet link.
+Then: cards read, new cards, deep-scored, reposts skipped, JD unavailable, and links to the day's folder and Tracker.
