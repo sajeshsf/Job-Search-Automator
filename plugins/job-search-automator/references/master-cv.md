@@ -4,8 +4,8 @@ Every skill that needs the master CV follows these rules. The CV and its link ar
 
 ## Where the CV comes from
 The user provides the master CV in the chat, in one of two ways:
-- **Uploaded file** (PDF or another document): save it with the Google Drive connector to `Job Search/Master CV/` in My Drive, keeping the original file name and type (create the folders if needed). Write the new file's Drive link to `cv_drive_link` in the user settings (see `config.md`). If the upload cannot be saved to Drive, use the file for this session only and tell the user that scheduled runs need the CV in Drive: ask them to upload it there and attach it from Drive.
-- **Attached from Google Drive** (a Drive file or link): write the file's Drive link to `cv_drive_link` in the user settings. Do not copy the file's contents anywhere; fetch it fresh every time.
+- **Uploaded file** (PDF or another document): save a copy to `Job Search Automator/Master CV/` in My Drive (see `drive-layout.md`), keeping the original file name and type (create the folders if needed). Write the new file's Drive link to `cv_drive_link` in the user settings (see `config.md`). If the upload cannot be saved to Drive, use the file for this session only and tell the user that scheduled runs need the CV in Drive: ask them to upload it there and attach it from Drive.
+- **Attached from Google Drive** (a Drive file or link): store only the link, in `cv_drive_link` in the user settings. Never copy the file, and never save its contents anywhere. Fetch it fresh every time.
 
 The newest CV attached always replaces the stored link. Never delete an older CV file from Drive. Tell the user in one line which CV is now stored.
 

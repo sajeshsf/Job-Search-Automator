@@ -13,14 +13,17 @@ When a skill points to a file under `${CLAUDE_PLUGIN_ROOT}/` and that path can't
 If no Google Sheets connector is available, use the spreadsheet in a tab. The shortcut prompt gives its URL.
 - **Read a tab:** open the tab (its name is at the bottom of the page), then read the page text. If the grid is too long to read reliably, export the tab as CSV in the same tab: `https://docs.google.com/spreadsheets/d/<id>/export?format=csv&gid=<gid>` (the gid is in the address bar when the tab is open), read the text, then go back.
 - **Append rows:** go to the tab, click the Name Box (top left, shows a cell reference such as `A1`), type the first empty cell of column A (for example `A245`) and press Enter. Then type each row with Tab between cells and Enter at the end of the row. Sheets returns to column A after Enter. Never type over cells that hold data.
-- **Rewrite the Today tab:** select `A2:Z1000` through the Name Box, press Delete (this clears values only), then type the new rows from `A2`.
 - **Update one Settings value:** select that cell through the Name Box and type the new value.
 - Keep text short. Replace any tab or line break inside a value with a space before typing it.
 - After writing, read back the rows you wrote and fix any that landed in the wrong cells.
 
+## Creating a sheet or folder through the page
+- **Folder:** open the parent folder in Drive, click New > New folder, type the name and press Enter.
+- **Sheet:** open the target folder in Drive and click New > Google Sheets, so it's created in that folder. Rename it by clicking the title at the top left.
+
 ## Google Drive and Docs through the page
 - **Read the CV:** open `cv_drive_link`. For a Google Doc, read the page text. For a PDF, read the text from Drive's viewer. If the viewer shows no text, open the file's preview and read it page by page.
-- **Create a Google Doc:** open `https://docs.new`, type the title over "Untitled document" (top left), then type the body. Plain paragraphs and "- " bullets are enough. Move it into the right folder with File > Move, if the shortcut asks for a folder.
+- **Create a Google Doc in a folder:** open the folder in Drive and click New > Google Docs. Click the title (top left) and type the name, then type the body. Use Format > Paragraph styles for headings, and start bullet lines with "- ".
 
 ## Notifications
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.

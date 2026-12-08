@@ -1,9 +1,9 @@
 # User config
 
-Every skill that needs the user's settings reads them from a private **Settings** tab in the user's tracker spreadsheet, so the same settings work in a Claude Code session and in a Claude in Chrome shortcut, and the user can edit them in Google Sheets. Never write the settings, or any value from them, into the plugin folder or a repository: the repository is public.
+Every skill that needs the user's settings reads them from a private **Settings** tab in the user's master spreadsheet, so the same settings work in a Claude Code session and in a Claude in Chrome shortcut, and the user can edit them in Google Sheets. Never write the settings, or any value from them, into the plugin folder or a repository: the repository is public.
 
 ## Location
-The spreadsheet named `Job Search Tracker` in the user's Google Drive, tab `Settings`. Use the Google Sheets and Google Drive connectors when available. In a Chrome shortcut, the prompt gives the spreadsheet's URL: read and write it through the page as `running-in-chrome.md` describes. The spreadsheet name is fixed so every skill can find it.
+The spreadsheet `Job Search Master` in the `Job Search Automator` folder of the user's My Drive (see `drive-layout.md`), tab `Settings`. Use the Google Sheets and Google Drive connectors when available. In a Chrome shortcut, the prompt gives the spreadsheet's URL: read and write it through the page as `running-in-chrome.md` describes. The spreadsheet name is fixed so every skill can find it.
 
 ## Layout
 Columns A to C, with the header row `Setting | Value | URL`. One row per setting, plus one row per search. `${CLAUDE_PLUGIN_ROOT}/config/settings.example.csv` shows the layout with placeholder values.
@@ -15,10 +15,10 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
 | `deep_score_n` | New jobs fully read and scored in pass 2 | | 75 |
-| `top_n` | Jobs in the Today tab | | 25 |
+| `top_n` | Jobs ranked in each day's Tracker | | 25 |
 | `contacts_n` | Top jobs that get contacts looked up | | 10 |
-| `pipeline_n` | Top jobs the daily application pipeline tailors a resume for | | 10 |
-| `sheet_tab` | Tracker tab for scanned jobs | | `LinkedIn Daily` |
+| `pipeline_n` | Top jobs that get a tailored resume each day | | 10 |
+| `sheet_tab` | Master tab that holds every scored job | | `All Jobs` |
 
 Ignore blank rows and rows whose Setting is not listed above.
 
