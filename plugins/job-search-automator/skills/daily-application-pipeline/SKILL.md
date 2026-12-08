@@ -15,14 +15,14 @@ Take the day's top jobs from the tracker through two stages each, **recruiter re
 
 ## Step 1: Inputs
 1. **Master CV**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. Read it in full once and keep it in context for every job.
-2. **Settings**: read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `sheet_tab` (default "LinkedIn Daily") and `top_n` (default 10). The tracker is the `Job Search Tracker` spreadsheet.
+2. **Settings**: read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `sheet_tab` (default "LinkedIn Daily") and `pipeline_n` (default 10). The tracker is the `Job Search Tracker` spreadsheet.
 3. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`).
 
 ## Step 2: Pick the jobs
 If the user named specific jobs (links or rows), use those. Otherwise, with the Google Sheets connector:
 1. Open the tracker tab and read all rows.
 2. Take rows from the most recent "Date found" (today's run, or the latest run if today has none), with Status `New`, a fit score, and no `Dealbreaker:` gap.
-3. Sort by fit score, highest first, and keep the top `top_n`.
+3. Sort by fit score, highest first, and keep the top `pipeline_n`.
 4. Tell the user the list (rank, score, title, company) in one short table and continue without waiting.
 
 If no rows qualify, say so and stop. Suggest running linkedin-daily-job-scan first.

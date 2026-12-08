@@ -1,6 +1,6 @@
 # Master CV handling
 
-Every skill that needs the master CV follows these rules. The CV and its link are private: never write either into the plugin folder or any repository. The CV is kept in the user's Google Drive so that cloud scheduled tasks, which cannot see the user's computer, can read it.
+Every skill that needs the master CV follows these rules. The CV and its link are private: never write either into the plugin folder or any repository. The CV is kept in the user's Google Drive so that scheduled Claude in Chrome shortcuts, which have only the browser, can open it.
 
 ## Where the CV comes from
 The user provides the master CV in the chat, in one of two ways:
