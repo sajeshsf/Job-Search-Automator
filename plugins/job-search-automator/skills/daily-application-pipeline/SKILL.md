@@ -1,45 +1,42 @@
 ---
 name: "daily-application-pipeline"
-description: "This skill should be used when the user wants today's top jobs taken through review and resume tailoring in one go, for example \"run the daily application pipeline\", \"prepare my top 10 jobs\", \"review and tailor my resume for today's shortlist\" or \"process today's top jobs\". For each of the day's top 10 jobs from the Job Search Tracker it runs the recruiter review and then the tailored resume, writes a one-page report per stage, and saves everything to Google Drive with a ranked summary. It never applies to jobs."
+description: "This skill should be used when the user wants tailored resumes for the day's top jobs, for example \"run the daily application pipeline\", \"make resumes for today's top jobs\", \"prepare my top 10 jobs\" or the scheduled resume run after the daily scan. For each of the day's top 10 jobs from the daily Tracker it runs the recruiter review, then writes a tailored resume as a Google Doc named with the job's Job Ref in that day's Drive folder, and links it in the Tracker. It runs as a Claude in Chrome scheduled shortcut or in a Claude Code session. It never applies to jobs."
 ---
 
 # Daily Application Pipeline
 
-Take the day's top jobs from the tracker through two stages each, **recruiter review → tailored resume**, and hand the user a ranked folder of ready-to-review applications. The user does everything after that (final edits, outreach, applying) manually.
+Turn the day's top jobs into ready-to-review resumes. For each one: **recruiter review, then tailored resume**, saved as a Google Doc in the day's folder (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) and linked in the day's Tracker. The user reviews each resume and job, and applies themselves.
+
+This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or Docs step whose tool isn't there. Never wait for answers in an unattended run.
 
 ## Hard rules
 - **Never submit an application**, never click Apply or Easy Apply, never message, connect with or follow anyone.
-- **LinkedIn is read-only** and follows every rule in the linkedin-daily-job-scan skill: human pace (3–6 seconds between page loads), one new tab, never touch the user's existing tabs, and stop the whole run at any sign-in, captcha or verification page.
-- **Never invent experience.** The tailored resumes follow every hard rule of the tailor-application skill: select and rephrase master-resume lines only, never combine or create roles or projects.
-- Never edit or delete tracker rows written by other skills, except the Status cell and the columns this skill owns (see `references/reports.md`).
+- **LinkedIn is read-only** and follows every rule in the linkedin-daily-job-scan skill: human pace, one new tab, never touch the user's other tabs, and stop the whole run at any sign-in, captcha or verification page.
+- **Never invent experience.** The resumes follow every hard rule of the tailor-application skill: select and rephrase master-resume lines only, never combine or create roles or projects.
+- In the Tracker and All Jobs, write only the columns this skill owns (see `references/reports.md`).
+
+## Step 0: Once a day, after the scan
+Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Success`, end: the scan hasn't finished yet, and a later scheduled run will try again. If today already has a `Resumes` row whose Result is `Success` or starts with `Stopped`, end at once. Skip these checks only when the user starts the run by hand.
 
 ## Step 1: Inputs
-1. **Master CV**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. Read it in full once and keep it in context for every job.
-2. **Settings**: read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `sheet_tab` (default "LinkedIn Daily") and `pipeline_n` (default 10). The tracker is the `Job Search Tracker` spreadsheet.
+1. **Settings:** read them as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `pipeline_n` (default 10).
+2. **Master CV:** get it as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes. Read it in full once.
 3. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`).
 
 ## Step 2: Pick the jobs
-If the user named specific jobs (links or rows), use those. Otherwise, with the Google Sheets connector:
-1. Open the tracker tab and read all rows.
-2. Take rows from the most recent "Date found" (today's run, or the latest run if today has none), with Status `New`, a fit score, and no `Dealbreaker:` gap.
-3. Sort by fit score, highest first, and keep the top `pipeline_n`.
-4. Tell the user the list (rank, score, title, company) in one short table and continue without waiting.
+If the user named specific jobs, use those. Otherwise open today's `<YYYY-MM-DD> Tracker` in today's folder (or the latest one, if the user runs this by hand and today has none). Take the first `pipeline_n` rows by rank with no Resume link yet and no `Dealbreaker:` gap. If there are none, say so and stop.
 
-If no rows qualify, say so and stop. Suggest running linkedin-daily-job-scan first.
+## Step 3: Each job, one at a time, in rank order
+1. **JD:** open the job link in this run's one LinkedIn tab, expand "See more" and read the full description. If it won't load after one retry, or the posting no longer accepts applications, set the Tracker's Status to `Skipped: <reason>` and move on.
+2. **Recruiter review:** run the resume-jd-alignment-review analysis on the master CV and this JD. Keep it in working memory only. Don't save a report.
+3. **Tailored resume:** run the tailor-application skill in **batch mode** with the master CV, this JD and the review. Save only the resume, as a Google Doc named `<Job Ref><Company> - <Role>` (for example `08122026080003_Acme - Head of Firmware`) in today's folder. No PDF and no report documents.
+4. **Record:** in the Tracker row, write the Doc link (Resume), the tailored resume's fit score (Score after) and Status `Resume ready`. Write the same link in the job's All Jobs row (column O, found by Job ID). See `references/reports.md`.
+5. **Keep context lean:** keep only one summary line per job (Job Ref, title, company, score before and after, Doc link), and drop the JD and drafts before the next job.
 
-## Step 3: Process each job, one at a time, in rank order
-Create the run folder `Job Search/<YYYY-MM-DD>/` in My Drive, then for each job:
-1. **Folder**: create `<rank>. <Company> - <Role>/` inside the run folder.
-2. **JD**: open the job URL in the run's one Chrome tab (load the Claude in Chrome tools in one ToolSearch call; call tabs-context first, then create one tab). Expand "See more" and copy the full job description. If it will not load after one retry, or the posting says it is no longer accepting applications, mark the job **Skipped** with the reason and move on.
-3. **Stage 1, recruiter review**: run the resume-jd-alignment-review skill's full analysis on the master CV and this JD. Save a **one-page review report** Google Doc in the job folder, named `1 - Recruiter review - <Company> - <Role>`, using the template in `references/reports.md`.
-4. **Stage 2, tailored resume**: run the tailor-application skill in **batch mode** with the master CV, this JD and the Stage 1 review, saving into the job folder. It creates the resume Google Doc and PDF and the one-page tailoring report; name the report `2 - Tailoring report - <Company> - <Role>`.
-5. **Tracker**: set the row's Status to `Resume ready` (or `Skipped`) and write the job folder link in the pipeline's column (see `references/reports.md`).
-6. **Keep context lean**: once a job's files are saved, keep only its summary line (rank, title, company, before and after score, top gap, folder link) and drop the JD and drafts from working memory before starting the next job.
+If the run stops early, finish the current resume if possible, then go to Step 4.
 
-If the run stops early (checkpoint, lost connector), finish saving the current job if possible, then go to Step 4 with what is done.
-
-## Step 4: Summary and notification
-1. Save a one-page **Daily summary** Google Doc in the run folder, named `0 - Daily summary - <YYYY-MM-DD>`, using the template in `references/reports.md`. It includes the top contacts the scan recorded for each job, if any.
-2. If a push notification tool is available, send one line under 200 characters, for example `Pipeline: 9 of 10 resumes ready. Top: 84→90 Head of FW @ Acme. Folder: <url>`.
-3. End with the summary table, the run folder link, any skipped jobs with reasons, and a reminder that nothing was submitted: the user reviews, reaches out and applies themselves.
-4. Close only the tab this run created.
+## Step 4: Finish
+1. Append a `Resumes` row to the Runs tab: date, time, `Success` or `Stopped: <reason>`, the number of resumes, and the skipped jobs.
+2. Notify in one line under 200 characters, for example `Resumes: 9 of 10 ready in 2026-12-08. Top: 84→90 Head of FW @ Acme. <folder url>`.
+3. End with a table (Job Ref, before → after score, title, company, top contact, resume link), the folder link, any skipped jobs with reasons, and a reminder that nothing was submitted: the user reviews each resume and job and applies.
+4. Close only the tabs this run opened.

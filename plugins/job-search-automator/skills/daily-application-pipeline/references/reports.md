@@ -1,51 +1,15 @@
-# Pipeline reports and tracker columns
+# What the pipeline writes
 
-Every report fits on one page: short phrases, compact tables, no repetition of the full review.
+The pipeline saves no report documents. Its only files are the tailored resumes, one Google Doc per job, named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`). The review's key points are already in the Tracker (Fit score, Strengths, Gaps), written by the scan.
 
-## Stage 1: Recruiter review report (one page)
-Condensed from the resume-jd-alignment-review skill's full analysis.
+## Columns this skill owns
+**Day's Tracker** (`<YYYY-MM-DD> Tracker`):
+- L, Resume: link to the resume Doc
+- M, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
+- N, Status: `Resume ready`, or `Skipped: <reason>`. Only set it if it still says `New`, because the user may have changed it.
 
-```
-RECRUITER REVIEW – <Role>, <Company> – <YYYY-MM-DD>     Rank <n> of <N>
-Link: <job URL>
-
-Fit score: <X>/100  (hard reqs /30 · depth /30 · evidence /20 · language /20)
-Seniority: <peer-level | slight reach | overqualified> – <one-line reason>
-Role in one line: <the strategic mandate>
-
-Section scores: Summary X · Experience X · Skills X · Education X  (one short reason each, only for scores under 70)
-
-Top strengths (resume proof → JD mandate)
-1. ...  2. ...  3. ...
-
-Critical gaps
-- Hard: ...
-- Perception: ...
-
-Missing keywords: <up to 8>
-Format and ATS: <Pass, or the failing checks>
-Highest-leverage change: <change> (~+N points)
-Questions for the user: <numbered, at most 5>
-```
-
-## Stage 2: Tailoring report (one page)
-Use the tailoring report template in the tailor-application skill's `references/copywriter-rules.md`.
-
-## Daily summary (one page)
-```
-DAILY APPLICATION PIPELINE – <YYYY-MM-DD>
-Jobs processed: <n> · Resumes ready: <n> · Skipped: <n>
-
-| # | Score before → after | Title | Company | Top contact (score) | Job link | Folder |
-
-Skipped: <title @ company – reason>, ...
-Next steps (manual): review each resume, reach out to the contacts listed, apply yourself.
-```
-"Top contact" comes from the tracker's Contacts column written by linkedin-daily-job-scan, the highest-scored entry. Leave it blank if there is none.
-
-## Tracker columns this skill owns
-The tracker tab's columns A–M belong to linkedin-daily-job-scan, and column N (Contacts) is also written by that skill. This skill:
-- may set column M (Status) to `Resume ready` or `Skipped`;
-- owns column O, header `Application folder`, with the job folder's Drive link. Write the header if it is missing.
+**Master sheet, All Jobs** (find the row by Job ID):
+- O, Resume: the same Doc link
+- M, Status: `Resume ready`, only if it still says `New`
 
 Never change any other cell.

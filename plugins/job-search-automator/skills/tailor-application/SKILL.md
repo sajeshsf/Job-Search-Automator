@@ -1,6 +1,6 @@
 ---
 name: "tailor-application"
-description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, produces an inclusion table and gap report, and saves a Google Doc and PDF to Drive. It never submits an application."
+description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, produces an inclusion table and gap report, and saves the resume as a Google Doc in Drive. It never submits an application."
 ---
 
 # Tailor Application
@@ -16,7 +16,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 
 ## Modes
 - **Interactive** (default): one JD, the user is present. Ask the gap questions in Step 2. Draft a cover letter only if the user asks for one.
-- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, list the gap questions in the tailoring report, skip the cover letter, and save into the folder the pipeline gives.
+- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the tailoring report (Step 7), and save only the resume Doc, with the name and folder the pipeline gives.
 
 ## Step 1: Gather inputs
 1. **Target JD**: full posting, plus company and role title. Ask if missing.
@@ -48,20 +48,18 @@ Act as a resume copywriter who follows the coach's brief and `references/copywri
 ## Step 6: Re-score
 Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
 
-## Step 7: Tailoring report
+## Step 7: Tailoring report (interactive mode only)
 Write a one-page report using the template in `references/copywriter-rules.md`: before/after scores, the inclusion justification table, the gap report (unmapped JD requirements; notable master-resume content left out, with reasons), and, in batch mode, the open questions.
 
 ## Step 8: Cover letter (only on request)
 If the user asks for one, draft it with `references/cover-letter-guide.md`. Never in batch mode.
 
 ## Step 9: Save to Google Drive
-Use the Google Drive connector. If it is unavailable, give the user everything in the chat and say so.
-1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search/<Company> - <Role>/` in My Drive.
-2. Create the resume as a Google Doc named `<Name> - Resume - <Company> - <Role>` (name from the resume header): upload it as HTML with plain headings, paragraphs and bullet lists and let Drive convert it.
-3. Export that Doc as PDF (download with export type `application/pdf`) and upload the PDF to the same folder with the same name, without conversion.
-4. Create the tailoring report as a Google Doc named `Tailoring report - <Company> - <Role>`.
-5. Cover letter, if drafted: Google Doc `<Name> - Cover Letter - <Company> - <Role>`.
-6. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
+Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Resumes are Google Docs only: no PDF.
+1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search Automator/Applications/` in My Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
+2. Create the resume as a Google Doc: in batch mode with the name the pipeline gives, otherwise `<Company> - <Role> - Resume`. With the connector, upload it as HTML with plain headings, paragraphs and bullet lists and let Drive convert it.
+3. Interactive mode only: create the tailoring report as a Google Doc named `<Company> - <Role> - Tailoring report`, and the cover letter, if drafted, as `<Company> - <Role> - Cover letter`.
+4. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
-In interactive mode, end with: links to the resume Doc, PDF and tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the links and the before/after scores to the pipeline.
+In interactive mode, end with: links to the resume Doc and tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the resume link and the before/after scores to the pipeline.
