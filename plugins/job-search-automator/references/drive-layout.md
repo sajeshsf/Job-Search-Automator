@@ -9,7 +9,8 @@ Job Search Automator/
   Weekly reviews/              ← one Google Doc per Friday review
   <YYYY-MM-DD>/                ← one folder per day
     <YYYY-MM-DD> Jobs          ← the day's ONE sheet: tabs "All jobs" and "Top 10"
-    <Job Ref><Company> - <Role>              ← tailored resume (Google Doc), Top 10 jobs only
+    <Job Ref><Company> - <Role>.pdf          ← tailored resume, formatted PDF, Top 10 jobs only
+    <Job Ref><Company> - <Role>              ← the same resume as an editable Google Doc
     <Job Ref><Company> - <Role> - Analysis   ← recruiter analysis of the CV against the job (Google Doc)
     <Job Ref><Company> - <Role> - JD         ← the job description as posted, for interview prep (Google Doc)
 ```

@@ -25,7 +25,7 @@
 4. Experience, reverse chronological.
 5. Education and certifications.
 
-Standard headings only: Summary, Skills, Experience, Education. Single column, one date format (for example "Mar 2021 – Present"), exactly 1 or 2 full pages.
+Standard headings only: Summary, Experience, Education, Skills, in order of importance to this employer. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), at most 2 pages: one full page, or a second page more than half full.
 
 ## Tailoring report template (one page)
 Keep it to one page: short phrases, compact tables.

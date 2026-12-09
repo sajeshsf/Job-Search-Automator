@@ -37,13 +37,13 @@ Act as a resume copywriter who follows the coach's brief and `references/copywri
 - Build each line from its one source label. Rephrase into the JD's terminology and reposition emphasis as the brief directs, without changing what is factually true.
 - Put the most JD-relevant line first in every section and every role.
 - No achievement, skill or keyword repeated across sections.
-- ATS-safe layout: single column, standard headings, no tables, text boxes, columns, graphics or icons holding key information, one date format.
-- Exactly 1 or 2 full pages, never a half-empty last page. Trim the least relevant lines to fit.
+- MIT CAPD format and ATS-safe layout, as `references/resume-layout.md` describes: standard headings, no text boxes, graphics or icons, one date format. Tables only for the organization, location, title and dates rows of that layout.
+- At most 2 pages. A second page must be more than half full (full is better); otherwise fit to one full page. Trim or add master-CV lines by relevance to fit, never invent (see `references/resume-layout.md`).
 
 ## Step 5: Check the draft
 1. **Trace check**: every resume line maps to one source label or one Confirmed answer, from the same role. Delete or fix any line that does not, or that blends two sources.
 2. **Bottom-up review**: read the resume from the last line to the first. For each line ask "does this help get the interview for this JD?" Revise or remove any line that does not.
-3. **Page check**: confirm 1 or 2 full pages.
+3. **Page check**: one full page, or two pages with the second more than half full. The final check is on the exported PDF (`references/resume-layout.md`).
 
 ## Step 6: Re-score
 Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
@@ -55,11 +55,11 @@ Write a one-page report using the template in `references/copywriter-rules.md`: 
 If the user asks for one, draft it with `references/cover-letter-guide.md`. Never in batch mode.
 
 ## Step 9: Save to Google Drive
-Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Resumes are Google Docs only: no PDF.
+Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Every resume is saved as a Google Doc (the editable source) and a presentable PDF, as `references/resume-layout.md` describes.
 1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search Automator/Applications/` in My Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
-2. Create the resume as a Google Doc: in batch mode with the name the pipeline gives, otherwise `<Company> - <Role> - Resume`. With the connector, upload it as HTML with plain headings, paragraphs and bullet lists and let Drive convert it.
+2. Create the resume Doc and PDF with the layout and steps in `references/resume-layout.md`: in batch mode with the name the pipeline gives, otherwise `<Company> - <Role> - Resume`.
 3. Interactive mode only: create the tailoring report as a Google Doc named `<Company> - <Role> - Tailoring report`, and the cover letter, if drafted, as `<Company> - <Role> - Cover letter`.
 4. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
-In interactive mode, end with: links to the resume Doc and tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the resume link and the before/after scores to the pipeline.
+In interactive mode, end with: links to the resume PDF, its Doc and the tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the PDF link, the Doc link and the before/after scores to the pipeline. If the user later asks to change a saved resume, follow section 4 of `references/resume-layout.md`.

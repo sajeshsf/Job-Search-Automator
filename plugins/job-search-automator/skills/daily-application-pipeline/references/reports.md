@@ -1,25 +1,27 @@
 # What the pipeline writes
 
-Three Google Docs per Top 10 job, all in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
+Per Top 10 job, all in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
 - `<Job Ref><Company> - <Role> - JD`: the full job description exactly as posted, with title, company, location, posted date and job link at the top, kept for interview prep.
-- `<Job Ref><Company> - <Role> - Analysis`: the JD Doc's link at the top, then the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. Plain headings and bullets, no tables wider than the page.
-- `<Job Ref><Company> - <Role>`: the tailored resume.
+- `<Job Ref><Company> - <Role> - Analysis`: the JD Doc's link at the top, then the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. About 2 pages, never more than 4. Plain headings and bullets, no tables wider than the page.
+- `<Job Ref><Company> - <Role>.pdf`: the tailored resume as a PDF in MIT CAPD format, one full page or up to two (a second page more than half full). This is what the user reviews and uploads.
+- `<Job Ref><Company> - <Role>`: the same resume as a Google Doc, the editable source for changes the user asks for in chat.
 
-No PDFs and no tailoring reports.
+No tailoring reports.
 
 ## Columns this skill owns
 All in the day's `<YYYY-MM-DD> Jobs` sheet. Nothing goes to the master sheet.
 
 **`All jobs` tab** (find the row by Job ID):
-- O, Resume: link to the resume Doc
+- O, Resume: link to the resume PDF
 - P, Analysis: link to the analysis Doc
 - Q, JD: link to the JD Doc
+- R, Resume Doc: link to the resume's Google Doc
 These keep the links for good, even if the job later drops out of the Top 10.
 
 **`Top 10` tab** (find the row by job link):
 - B, Status: `Resume ready`, or `Skipped: <reason>`. Only set it if it still says `New`, because the user may have changed it.
 - H, Analysis Link: the analysis Doc link
-- I, Resume Link: the resume Doc link
+- I, Resume Link: the resume PDF link
 - J, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
 
 Never change any other cell.
