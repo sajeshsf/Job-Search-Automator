@@ -19,7 +19,7 @@ Run a rigorous, critical gap-and-fit analysis of the provided CV or resume again
 2. **Target JD** (the full posting)
 3. **CV or resume** (a full master CV or an already-tailored resume both work)
 
-If any is missing, ask for it, one at a time, and do not start until you have all three. Read attached files in full. For a PDF resume, also look at the rendered page, not only the extracted text, so layout problems are caught.
+If any are missing, ask for all of them in one message, and do not start until you have all three. Read attached files in full. For a PDF resume, also look at the rendered page, not only the extracted text, so layout problems are caught.
 
 ## Hard rules
 - **Diagnosis only.** Do not rewrite the resume. The only exception is the 2–3 sample bullets in section 10, which are examples.

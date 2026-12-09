@@ -11,7 +11,7 @@ The newest CV attached always replaces the stored link. Never delete an older CV
 
 ## Interactive runs (the user is present)
 1. If the user attached a CV in this conversation, store it as above and use it.
-2. Otherwise, if `cv_drive_link` is set, ask: "Use your stored master CV (<file name>), or attach a new one?" Wait for the answer.
+2. Otherwise, if `cv_drive_link` is set, use the stored CV without asking, and say in one line which file it is and that attaching a new one replaces it.
 3. Otherwise, ask the user to upload the master CV or attach it from Google Drive, and wait.
 
 ## Unattended runs (scheduled tasks)

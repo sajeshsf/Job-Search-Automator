@@ -24,7 +24,7 @@ Use plain keywords without quotes or Boolean operators, because LinkedIn's keywo
 - Past week (`f_TPR=r604800`).
 Build the URLs as `search-urls.md` describes.
 
-## 4. Show and confirm
-Show the user each search as a name, the keywords, the location and filters, and one line on why it fits the CV. Ask them to confirm, edit or add their own. Keep their own pasted URLs exactly as written.
+## 4. Show
+Show the user each search as a name, the keywords, the location and filters, and one line on why it fits the CV. Don't wait for confirmation: use them, and tell the user they can edit the `Settings` tab any time. Keep their own pasted URLs exactly as written.
 
 The weekly review may suggest changes to these searches. Apply them only when the user agrees.

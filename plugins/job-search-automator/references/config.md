@@ -14,13 +14,12 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `cv_drive_link` | Drive link to the master CV. Written by the skills (see `master-cv.md`); never ask the user to type it. | | none |
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
-| `deep_score_n` | New jobs fully read and scored in pass 2 | | 75 |
-| `top_n` | Jobs ranked in each day's Tracker | | 25 |
-| `contacts_n` | Top jobs that get contacts looked up | | 10 |
-| `pipeline_n` | Top jobs that get a tailored resume each day | | 10 |
-| `sheet_tab` | Master tab that holds every scored job | | `All Jobs` |
+| `deep_score_n` | New jobs fully read and scored in pass 2, per run | | 75 |
+| `top_n` | Jobs in each day's `Top 10` tab | | 10 |
+| `contacts_n` | Top 10 jobs that get contacts looked up | | 10 |
+| `pipeline_n` | Top 10 jobs that get a tailored resume | | 10 |
 
-Ignore blank rows and rows whose Setting is not listed above.
+Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).
 
 ## Reading
 1. Find the spreadsheet and read the `Settings` tab. Apply the defaults for missing settings.

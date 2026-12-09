@@ -22,21 +22,27 @@ Or install in one step (Claude Code 2.1.275 or later):
 
 1. Install the plugin (above).
 2. Install the Claude in Chrome extension in the Chrome where you're signed in to LinkedIn and Google.
-3. Say "set up my daily job scan" and attach your CV (PDF or Google Drive). Claude builds LinkedIn searches from your CV, creates your `Job Search Automator` folder in Drive, runs a quick test, and gives you three Chrome shortcuts to schedule: the daily scan, the daily resumes, and a Friday review.
+3. Say "set up my daily job scan", attach your CV (PDF or Google Drive), and answer one short list of questions (where and how you want to work). That's the only time you're asked anything. Claude builds LinkedIn searches from your CV, creates your `Job Search Automator` folder in Drive, runs a quick test scan, makes sample tailored resumes, and schedules one daily autopilot run.
 
-Each morning in your own Chrome:
-- **8 AM:** the scan sweeps up to about 1,000 jobs per search, scores the most promising against your CV, and ranks the best 25 in a new dated folder in Drive. Each job gets a Job Ref such as `08122026080003_` (scan date, time and rank).
-- **10 AM:** tailored resumes for the top 10 land in the same folder as Google Docs, named with their Job Ref.
-- **You:** open the folder, review each resume and job, and apply yourself. Nothing is ever submitted for you.
+Every day, in your own Chrome, the autopilot runs on its own:
+- **Scan:** sweeps up to about 1,000 jobs per search, scores the most promising against your CV, and adds them to that day's one Jobs sheet in a dated folder in Drive. Every run that day adds to the same sheet and refreshes its Top 10. Each Top 10 job gets a Job Ref such as `08122026114303_` (run date, time and rank).
+- **Resumes and analysis:** each Top 10 job gets a recruiter analysis you can read, a tailored resume, and a saved copy of the job description for interview prep, as Google Docs in the same folder, named with its Job Ref. Jobs outside the Top 10 get neither.
+- **Fridays:** a review Doc on missing skills and search strategy.
+- **You:** open the folder, review each resume and job, and apply yourself. Set the job's Status to `Applied` and it's copied to the master sheet's Applied tab. Nothing is ever submitted for you.
 
 ```
 Job Search Automator/
-  Job Search Master        settings, every job ever scored, run log, weekly summary
+  Job Search Master        settings, run log, weekly summary, jobs you applied to
   Master CV/               your CV, if you uploaded it as a file
   Weekly reviews/          Friday reports on missing skills and search strategy
   2026-12-08/
-    2026-12-08 Tracker     that day's top 25: Job Ref, score, link, contacts, resume link, status
-    08122026080001_Acme - Head of Firmware        tailored resume (Google Doc)
+    2026-12-08 Jobs        the day's one sheet, added to by every run:
+                             All jobs: every job analysed that day
+                             Top 10:   the day's best 10: Job Ref, Status, Fit score, Title, Company, Location,
+                                       Job link, Analysis Link, Resume Link, Score after, PostedDate, Applied Date
+    08122026114301_Acme - Head of Firmware             tailored resume (Google Doc)
+    08122026114301_Acme - Head of Firmware - Analysis  recruiter analysis to read (Google Doc)
+    08122026114301_Acme - Head of Firmware - JD        the job description as posted, for interview prep
     ...
 ```
 
@@ -48,10 +54,11 @@ Job Search Automator/
 |---|---|
 | resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
 | tailor-application | Builds a 1 or 2 page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, a before and after score, and a one-page report showing why each line was included and what gaps remain. Cover letter on request. Never submits an application. |
-| linkedin-daily-job-scan | Sweeps your LinkedIn searches in your own Chrome (read-only, up to about 1,000 job cards per search), quick-scores every new card, reads and deep-scores the most promising 75 with the alignment review's rubric, and ranks the best 25, each with a Job Ref, in a dated Tracker sheet in your Drive. For the top 10 it lists up to 3 people to reach out to, without contacting anyone. Runs once a day as a scheduled Claude in Chrome shortcut. Stops if LinkedIn asks you to sign in or verify, and never applies. |
-| setup-daily-scan | Gets you from install to a daily ranked list: takes your CV, proposes LinkedIn searches built from it (your title, the next level up, adjacent titles, your domains and locations), creates your private tracker sheet, runs a test scan, and gives you the Chrome shortcuts and schedules for the daily scan and the Friday review. Run it again any time to change your searches. |
+| linkedin-daily-job-scan | Sweeps your LinkedIn searches in your own Chrome (read-only, up to about 1,000 job cards per search), quick-scores every new card, reads and deep-scores the most promising 75 with the alignment review's rubric, and adds them to the day's one Jobs sheet in your Drive: every job in an All jobs tab, and the best 10, each with a Job Ref, in a Top 10 tab that every run refreshes. Skips jobs already scored in the last 7 days. For the Top 10 it lists up to 3 people to reach out to, without contacting anyone. Usually run by the daily autopilot. Stops if LinkedIn asks you to sign in or verify, and never applies. |
+| setup-daily-scan | Gets you from install to a hands-free daily job search after one message: takes your CV and a few answers, builds LinkedIn searches from it (your title, the next level up, adjacent titles, your domains and locations), creates your private tracker sheet, runs a test scan, makes sample tailored resumes, and schedules the daily autopilot. Run it again any time to change your searches. |
+| daily-autopilot | The one scheduled run, as often as you like: scans for new jobs into the day's sheet, refreshes the Top 10, makes resumes for Top 10 jobs that don't have one, runs the Friday review once a week, and sends one notification. |
 | weekly-search-review | Every Friday, reads the week's scored jobs and writes a Google Doc on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, and 3 to 5 search changes to try. It never edits your CV or settings. |
-| daily-application-pipeline | Runs after the daily scan: for the day's top 10 jobs it does a recruiter review, then writes a tailored resume from your master CV only, saved as a Google Doc named with the job's Job Ref in that day's folder and linked in the day's Tracker. Runs as a scheduled Claude in Chrome shortcut. You review and apply yourself. |
+| daily-application-pipeline | Runs after each scan: for each job in the day's Top 10 without a resume, it saves a recruiter analysis as a Google Doc, then writes a tailored resume from your master CV only, saved as a Google Doc named with the job's Job Ref in that day's folder and linked in the day's sheet. You review and apply yourself. |
 
 ## How to use
 
@@ -61,7 +68,7 @@ Then ask "Tailor my resume for this job" with your master resume uploaded or att
 
 To set up the daily LinkedIn scan, say "set up my daily job scan" (see Quick start). To scan once by hand, ask "Run the linkedin-daily-job-scan skill". It needs Claude in Chrome, with you signed in to LinkedIn, and the Google Drive and Google Sheets connectors.
 
-To make the day's resumes by hand, ask "Run the daily application pipeline". It works from the latest dated Tracker.
+To make the day's resumes by hand, ask "Run the daily application pipeline". It works from the Top 10 tab of the latest day's Jobs sheet.
 
 Optional: fill in `plugins/job-search-automator/references/profile.md` with your target roles, preferences and dealbreakers so every skill can use them.
 
@@ -71,9 +78,9 @@ Optional: fill in `plugins/job-search-automator/references/profile.md` with your
 
 - To add or change a search, edit a `search` row (a short name in Value, the LinkedIn search URL in URL), or run setup again. Pasted URLs are used exactly as written. Delete a row to drop a search.
 - Your master CV isn't typed into the tab. Attach it in the chat (upload a PDF or attach it from Google Drive). An uploaded PDF is copied to `Master CV/`. A Drive link is stored as a link only and never copied. Either way, `cv_drive_link` points to it.
-- Optional settings: `top_n` (jobs ranked each day, default 25), `max_jobs_per_search` (cards swept per search, default 1000), `deep_score_n` (jobs read and fully scored, default 75), `contacts_n` (default 10) and `pipeline_n` (jobs the daily application pipeline tailors resumes for, default 10).
+- Optional settings: `top_n` (jobs in the Top 10 tab, default 10), `max_jobs_per_search` (cards swept per search, default 1000), `deep_score_n` (jobs read and fully scored per run, default 75), `contacts_n` (default 10) and `pipeline_n` (Top 10 jobs that get a tailored resume, default 10).
 
-**Schedule.** The scan, the daily resumes and the Friday review run as **Claude in Chrome shortcuts**, scheduled in the extension (the clock icon in the side panel), so everything runs in your own Chrome, with no desktop app or cloud task. Setup gives you the shortcut text. The scan is set for 8 AM daily, the resumes for 10 AM daily (they wait until that day's scan is done), and the review for Friday afternoon. Chrome has to be open at those times. If it's often closed at 8 AM, add a few more daily times: the scan runs only once a day, however often it's triggered. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
+**Schedule.** The scan, the daily resumes and the Friday review all run from one scheduled **daily autopilot**, in your own Chrome. Setup schedules it for you where it can (a scheduled task tied to the setup chat, when that chat can reach your Chrome). Otherwise it gives you one Claude in Chrome shortcut to paste and schedule with the clock icon in the side panel, which is the only step Claude can't do for you. By default it runs several times a day, or at a time you say your computer is on. Chrome has to be open then. Every run adds to the same day sheet; later runs only score jobs that are new, so they're quick. The Friday review runs once a week. If you set up three shortcuts in v0.7 or v0.8, they still work, but one autopilot shortcut replaces them. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
 
 ## Roadmap
 
@@ -114,3 +121,5 @@ MIT. See [LICENSE](LICENSE).
 0.7.0: runs entirely from your Chrome as scheduled Claude in Chrome shortcuts, sweeps up to 1,000 jobs per search and ranks the top 25 daily, builds searches from your CV, and adds a Friday weekly-search-review.
 
 0.8.0: one Job Search Automator folder in Drive with a master sheet and a dated folder per day holding that day's ranked Tracker and tailored resume Google Docs, each job tagged with a Job Ref.
+
+0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, a readable analysis Doc and a saved JD Doc per Top 10 job, and a master sheet kept to settings, run log, weekly summary and applied jobs.
