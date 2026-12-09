@@ -7,7 +7,7 @@ description: "This skill should be used when the user wants tailored resumes for
 
 Turn the day's top jobs into ready-to-review resumes. For each one: **recruiter review, then tailored resume**, saved as a Google Doc in the day's folder (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) and linked in the day's Tracker. The user reviews each resume and job, and applies themselves.
 
-This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or Docs step whose tool isn't there. Never wait for answers in an unattended run.
+This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or Docs step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run. Usually the `daily-autopilot` skill starts this skill right after the scan.
 
 ## Hard rules
 - **Never submit an application**, never click Apply or Easy Apply, never message, connect with or follow anyone.

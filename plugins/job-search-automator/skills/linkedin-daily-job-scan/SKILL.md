@@ -5,7 +5,7 @@ description: "This skill should be used when the user wants their LinkedIn job s
 
 # LinkedIn Daily Job Scan
 
-Sweep the user's LinkedIn searches, score the new jobs against their CV in two passes, and give them a ranked list for the day in a dated folder in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`). This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Never wait for answers in an unattended run: when something blocks the run, stop and notify.
+Sweep the user's LinkedIn searches, score the new jobs against their CV in two passes, and give them a ranked list for the day in a dated folder in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`). This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run, and when something blocks the run, stop and notify. Usually the `daily-autopilot` skill starts this skill and then the resumes.
 
 ## Hard rules
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages, scroll, page through results and read.
@@ -21,7 +21,7 @@ Open the master sheet's **Runs** tab (Step 1 says how to find it). If today alre
 ## Step 1: Load settings
 Read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the `Settings` tab of the `Job Search Master` sheet. In a Chrome shortcut, the prompt gives the master sheet's URL. Use the `search` rows, `max_jobs_per_search`, `deep_score_n`, `top_n`, `contacts_n` and `sheet_tab`.
 
-In a Claude Code session that drives Chrome through Claude in Chrome tools, also use `browser_device_id`: if it isn't set, call `list_connected_browsers`, ask the user to pick (list every browser by name and device ID), save it and call `select_browser`. A Chrome shortcut already runs in the user's browser and needs no browser ID.
+In a Claude Code session that drives Chrome through Claude in Chrome tools, also use `browser_device_id`: if it isn't set, call `list_connected_browsers`. If exactly one browser is connected, use it; if several are, ask the user to pick (list every browser by name and device ID). Save it and call `select_browser`. A Chrome shortcut already runs in the user's browser and needs no browser ID.
 
 ## Step 2: Read the CV once
 Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (in a shortcut, open `cv_drive_link` in a tab). Read it in full once. From it, note the user's **target profile**: current and recent titles, seniority, core domains and technologies, and locations. The quick score in Step 4 uses it. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`), for dealbreakers. If the CV can't be read, notify and stop.

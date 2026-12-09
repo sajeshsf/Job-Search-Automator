@@ -5,7 +5,7 @@ description: "This skill should be used when the user wants feedback on their jo
 
 # Weekly Search Review
 
-Turn a week of scored jobs into honest, specific advice on how the user can improve their search. This usually runs every Friday as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any sheet, Drive, Docs or notification step whose tool isn't there. In an unattended run, never wait for answers.
+Turn a week of scored jobs into honest, specific advice on how the user can improve their search. This usually runs every Friday as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any sheet, Drive, Docs or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: in an unattended run, never wait for answers. Usually the `daily-autopilot` skill starts it on Fridays.
 
 ## Hard rules
 - **Never invent experience.** Advice about the CV may only point to things the CV already shows (make them more visible) or say plainly that a skill is missing. If something might be true but isn't written, list it as a question for the user.
