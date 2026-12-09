@@ -1,16 +1,23 @@
 # What the pipeline writes
 
-The pipeline saves no report documents. Its only files are the tailored resumes, one Google Doc per job, named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`). The review's key points are already in the day's sheet (Fit score, Strengths, Gaps), written by the scan.
+Two Google Docs per job, both in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
+- `<Job Ref><Company> - <Role> - Analysis`: the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. Plain headings and bullets, no tables wider than the page.
+- `<Job Ref><Company> - <Role>`: the tailored resume.
+
+No PDFs and no tailoring reports.
 
 ## Columns this skill owns
 All in the day's `<YYYY-MM-DD> Jobs` sheet. Nothing goes to the master sheet.
 
 **`All jobs` tab** (find the row by Job ID):
-- O, Resume: link to the resume Doc. This is where the link lives for good, even if the job later drops out of the Top 10.
+- O, Resume: link to the resume Doc
+- P, Analysis: link to the analysis Doc
+These keep the links for good, even if the job later drops out of the Top 10.
 
 **`Top 10` tab** (find the row by job link):
-- L, Resume: the same Doc link
-- M, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
-- N, Status: `Resume ready`, or `Skipped: <reason>`. Only set it if it still says `New`, because the user may have changed it.
+- B, Status: `Resume ready`, or `Skipped: <reason>`. Only set it if it still says `New`, because the user may have changed it.
+- H, Analysis Link: the analysis Doc link
+- I, Resume Link: the resume Doc link
+- J, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
 
 Never change any other cell.

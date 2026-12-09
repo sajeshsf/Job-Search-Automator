@@ -43,7 +43,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` and `config.md`:
 Say in one line that a test is reading LinkedIn in a new tab of their Chrome for a few minutes. Run the `linkedin-daily-job-scan` skill on the first search only, with at most 2 result pages and 5 deep-scored jobs, skipping its once-a-day check. Don't write a Runs row for the test, so the real scan still runs today. It creates today's folder and its one `<YYYY-MM-DD> Jobs` sheet; later runs today add to the same sheet.
 
 ## Step 6: Sample resumes
-Straight after the test scan, run the `daily-application-pipeline` skill by hand for the top 3 jobs of today's `Top 10` tab, without a Runs row. The user now sees the finished product: the day's sheet and tailored resume Docs in today's folder.
+Straight after the test scan, run the `daily-application-pipeline` skill by hand for the top 3 jobs of today's `Top 10` tab, without a Runs row. The user now sees the finished product: the day's sheet, and an analysis Doc and a tailored resume Doc per job in today's folder.
 
 ## Step 7: Schedule the daily autopilot
 Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` describes. Use a scheduled task bound to this session if this environment offers one and has Claude in Chrome tools; otherwise give the one shortcut prompt and its schedule steps. Use the time the user gave in Step 1, or by default several times a day (8 AM, 10 AM, noon, 3 PM). Every run adds to the same day sheet, and later runs only score new jobs.
@@ -52,7 +52,7 @@ Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` de
 Tell the user, in a few lines:
 - links to the master sheet, today's folder and the sample resumes
 - when the autopilot runs, and that Chrome must be open and signed in to LinkedIn then
-- what each day brings: one sheet in a dated folder that every run adds to, with every job analysed in `All jobs` and the best 10 in `Top 10`, and a tailored resume Google Doc for each Top 10 job. Every Friday, a review Doc on missing skills and search strategy.
+- what each day brings: one sheet in a dated folder that every run adds to, with every job analysed in `All jobs` and the best 10 in `Top 10`, and an analysis Doc and a tailored resume Doc for each Top 10 job. Every Friday, a review Doc on missing skills and search strategy.
 - to log an application, set its Status in `Top 10` to `Applied`; the next run copies it to the master sheet's `Applied` tab
 - they review each resume and job and apply themselves; nothing is ever submitted
 - how to change searches: edit the `Settings` tab, or run this skill again

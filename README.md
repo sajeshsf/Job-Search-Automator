@@ -26,7 +26,7 @@ Or install in one step (Claude Code 2.1.275 or later):
 
 Every day, in your own Chrome, the autopilot runs on its own:
 - **Scan:** sweeps up to about 1,000 jobs per search, scores the most promising against your CV, and adds them to that day's one Jobs sheet in a dated folder in Drive. Every run that day adds to the same sheet and refreshes its Top 10. Each Top 10 job gets a Job Ref such as `08122026114303_` (run date, time and rank).
-- **Resumes:** each Top 10 job gets a tailored resume in the same folder as a Google Doc, named with its Job Ref. Jobs outside the Top 10 get none.
+- **Resumes and analysis:** each Top 10 job gets a recruiter analysis you can read and a tailored resume, as Google Docs in the same folder, named with its Job Ref. Jobs outside the Top 10 get neither.
 - **Fridays:** a review Doc on missing skills and search strategy.
 - **You:** open the folder, review each resume and job, and apply yourself. Set the job's Status to `Applied` and it's copied to the master sheet's Applied tab. Nothing is ever submitted for you.
 
@@ -38,8 +38,10 @@ Job Search Automator/
   2026-12-08/
     2026-12-08 Jobs        the day's one sheet, added to by every run:
                              All jobs: every job analysed that day
-                             Top 10:   the day's best 10, with Job Ref, score, contacts, resume link, status
-    08122026114301_Acme - Head of Firmware        tailored resume (Google Doc)
+                             Top 10:   the day's best 10: Job Ref, Status, Fit score, Title, Company, Location,
+                                       Job link, Analysis Link, Resume Link, Score after, PostedDate, Applied Date
+    08122026114301_Acme - Head of Firmware             tailored resume (Google Doc)
+    08122026114301_Acme - Head of Firmware - Analysis  recruiter analysis to read (Google Doc)
     ...
 ```
 
@@ -55,7 +57,7 @@ Job Search Automator/
 | setup-daily-scan | Gets you from install to a hands-free daily job search after one message: takes your CV and a few answers, builds LinkedIn searches from it (your title, the next level up, adjacent titles, your domains and locations), creates your private tracker sheet, runs a test scan, makes sample tailored resumes, and schedules the daily autopilot. Run it again any time to change your searches. |
 | daily-autopilot | The one scheduled run, as often as you like: scans for new jobs into the day's sheet, refreshes the Top 10, makes resumes for Top 10 jobs that don't have one, runs the Friday review once a week, and sends one notification. |
 | weekly-search-review | Every Friday, reads the week's scored jobs and writes a Google Doc on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, and 3 to 5 search changes to try. It never edits your CV or settings. |
-| daily-application-pipeline | Runs after each scan: for each job in the day's Top 10 without a resume, it does a recruiter review, then writes a tailored resume from your master CV only, saved as a Google Doc named with the job's Job Ref in that day's folder and linked in the day's sheet. You review and apply yourself. |
+| daily-application-pipeline | Runs after each scan: for each job in the day's Top 10 without a resume, it saves a recruiter analysis as a Google Doc, then writes a tailored resume from your master CV only, saved as a Google Doc named with the job's Job Ref in that day's folder and linked in the day's sheet. You review and apply yourself. |
 
 ## How to use
 
@@ -119,4 +121,4 @@ MIT. See [LICENSE](LICENSE).
 
 0.8.0: one Job Search Automator folder in Drive with a master sheet and a dated folder per day holding that day's ranked Tracker and tailored resume Google Docs, each job tagged with a Job Ref.
 
-0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, and a master sheet kept to settings, run log, weekly summary and applied jobs.
+0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, a readable analysis Doc per Top 10 job, and a master sheet kept to settings, run log, weekly summary and applied jobs.

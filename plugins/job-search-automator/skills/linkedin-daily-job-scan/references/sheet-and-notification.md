@@ -3,7 +3,7 @@
 The day's sheet is `<YYYY-MM-DD> Jobs` in the day's folder, with two tabs. Find it before creating it: every run of the day uses the same sheet (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
 
 ## All jobs tab (day's sheet)
-Every job deep-scored that day, appended by each run. Swept cards that were not deep-scored are not written. Write this header row when creating the tab (columns A to O):
+Every job deep-scored that day, appended by each run. Swept cards that were not deep-scored are not written. Write this header row when creating the tab (columns A to P):
 
 | Column | Header | Value |
 |---|---|---|
@@ -22,40 +22,41 @@ Every job deep-scored that day, appended by each run. Swept cards that were not 
 | M | Contacts | For jobs that reached the Top 10 only (see Contacts); blank for others |
 | N | Job Ref | Set when the job first enters the Top 10; blank for others. Never changed once set |
 | O | Resume | Link to the tailored resume Doc, written by the daily-application-pipeline skill |
+| P | Analysis | Link to the recruiter analysis Doc, written by the daily-application-pipeline skill |
 
 Rules:
 - Job ID is the unique key. Never write a second row for an ID already in this tab, or in the `All jobs` tab of any of the last 7 days' sheets.
 - Also skip reposts: never write a row whose repost key matches a row in those same tabs.
-- Only append rows, and only fill M, N and O in place. Never reorder or delete rows.
+- Only append rows, and only fill M, N, O and P in place. Never reorder or delete rows.
 
 ## Top 10 tab (day's sheet)
-The best `top_n` (default 10) of everything in today's `All jobs`, ranked by fit score (ties: more recent posting first). Rebuilt at the end of every run. Header:
+The best `top_n` (default 10) of everything in today's `All jobs`, ranked by fit score (ties: more recent posting first), best first. Rebuilt at the end of every run. Write the columns in exactly this order, with these headers:
 
 | Column | Header | Value |
 |---|---|---|
-| A | Job Ref | From All jobs column N |
-| B | Rank | 1 to `top_n` |
+| A | Job Ref | All jobs N |
+| B | Status | `New`. Then `Resume ready` or `Skipped: <reason>` (pipeline). The user may change it, for example to `Applied` |
 | C | Fit score | All jobs H |
 | D | Title | |
 | E | Company | |
 | F | Location | |
-| G | Posted | `YYYY-MM-DD` |
-| H | Job link | All jobs G |
-| I | Strengths | All jobs I |
-| J | Gaps | All jobs J |
-| K | Contacts | All jobs M |
-| L | Resume | All jobs O |
-| M | Score after | Written by the pipeline: the tailored resume's fit score |
-| N | Status | `New`. The user may change it, for example to `Applied` |
+| G | Job link | All jobs G |
+| H | Analysis Link | All jobs P: the recruiter analysis Doc, written by the pipeline |
+| I | Resume Link | All jobs O: the tailored resume Doc, written by the pipeline |
+| J | Score after | Written by the pipeline: the tailored resume's fit score |
+| K | PostedDate | `YYYY-MM-DD` |
+| L | Applied Date | Blank. The user fills it, or a run fills it with that day's date when it first sees Status `Applied` |
 
-**Rebuilding without losing anything:** before rewriting, read the current tab and keep, by job link, each row's Score after and Status. Then write the new ranking over rows 2 to `top_n`+1 and put those kept values back for jobs still in the list. A job that drops out keeps its Job Ref and Resume in `All jobs`. If a job the user marked (Status other than `New`) would drop out, add it to the master `Applied` tab first, as described below.
+Strengths, gaps, keywords and contacts stay in `All jobs` and in the analysis Doc.
+
+**Rebuilding without losing anything:** before rewriting, read the current tab and keep, by job link, each row's Status, Score after and Applied Date. Then write the new ranking over rows 2 to `top_n`+1 and put those kept values back for jobs still in the list. A job that drops out keeps its Job Ref, Analysis and Resume links in `All jobs`. If a job the user marked (Status other than `New`, `Resume ready` or `Skipped: …`) would drop out, add it to the master `Applied` tab first, as described below.
 
 If no job has been scored today yet, write one row: `No new jobs yet on <date>`.
 
 ## Applied tab (master sheet)
-The only job rows in the master sheet. Header: `Date applied | Job Ref | Title | Company | Job link | Resume | Status | Next follow-up | Notes`.
+The only job rows in the master sheet. Same columns as `Top 10`, in the same order, then two more: `Job Ref | Status | Fit score | Title | Company | Location | Job link | Analysis Link | Resume Link | Score after | PostedDate | Applied Date | Next follow-up | Notes`.
 
-At the start of every scan run, look at the `Top 10` tabs of the last 7 days' sheets. For each row whose Status the user set to `Applied` (or anything other than `New`, `Resume ready` or `Skipped: …`) and whose Job Ref isn't in `Applied` yet, append it with today's date, Status as the user wrote it, and Next follow-up 7 days later. Never edit rows the user changed in `Applied`.
+At the start of every scan run, look at the `Top 10` tabs of the last 7 days' sheets. For each row whose Status the user set to `Applied` (or anything other than `New`, `Resume ready` or `Skipped: …`): if Applied Date is blank, fill it with today's date in that `Top 10` row. If its Job Ref isn't in `Applied` yet, append it with Next follow-up 7 days after Applied Date. Never edit rows the user changed in `Applied`.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
@@ -74,7 +75,7 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 
 Two listings with the same key are the same role. The key is only compared with the last 7 days' sheets, the same window as the searches, so a role that reopens later is scored again.
 - Put the bare number first in Fit score so the column sorts sensibly.
-- The user may change Status in `Top 10`. Column O of `All jobs` and columns L and M of `Top 10` belong to the daily-application-pipeline skill. Leave columns after the last header to the user.
+- The user may change Status in `Top 10`. Columns O and P of `All jobs` and columns H, I and J of `Top 10` belong to the daily-application-pipeline skill. Leave columns after the last header to the user.
 
 ## Contacts
 For each job in the Top 10 (up to `contacts_n`) whose Contacts are still blank:
