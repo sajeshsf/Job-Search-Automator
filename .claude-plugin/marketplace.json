@@ -12,7 +12,7 @@
       "name": "job-search-automator",
       "source": "./plugins/job-search-automator",
       "description": "A more targeted job search with Claude. Recruiter-style resume vs. job description review, plus tailored resumes and cover letters saved to Google Drive, a daily LinkedIn shortlist scored against your CV, and a daily pipeline that reviews and tailors your resume for the top 10.",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "license": "MIT",
       "keywords": ["job search", "resume", "career"]
     }
