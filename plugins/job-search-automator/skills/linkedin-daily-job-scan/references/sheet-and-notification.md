@@ -1,52 +1,61 @@
 # Sheet layout and notification format
 
-## All Jobs tab (master sheet)
-Write this header row when creating the tab, in this order (columns A to P). If the tab exists without the later headers, add them. Only deep-scored jobs get a row; swept cards that were not deep-scored are not written.
+The day's sheet is `<YYYY-MM-DD> Jobs` in the day's folder, with two tabs. Find it before creating it: every run of the day uses the same sheet (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
+
+## All jobs tab (day's sheet)
+Every job deep-scored that day, appended by each run. Swept cards that were not deep-scored are not written. Write this header row when creating the tab (columns A to O):
 
 | Column | Header | Value |
 |---|---|---|
-| A | Date found | Run date, `YYYY-MM-DD`, in the user's local time zone |
+| A | Found | Run start, `YYYY-MM-DD HH:MM`, user's local time |
 | B | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded) |
 | C | Title | Job title as listed |
 | D | Company | Company name |
 | E | Location | Location as listed, including Remote / Hybrid if shown |
-| F | Posted | Actual posted date, `YYYY-MM-DD`, worked out from the run date (see below). Never relative text like `2 days ago` |
+| F | Posted | Actual posted date, `YYYY-MM-DD` (see Posted date). Never relative text like `2 days ago` |
 | G | URL | `https://www.linkedin.com/jobs/view/<jobId>/` |
 | H | Fit score | Overall score plus sub-scores, such as `72 (22/24/12/14)`; blank if JD unavailable |
 | I | Strengths | Top 3, separated by ` · ` |
 | J | Gaps | Top 3, separated by ` · `; or `JD unavailable` |
 | K | Missing keywords | Comma-separated, at most 8 |
 | L | Source search | The `name` of the search it came from |
-| M | Status | `New` |
-| N | Contacts | Up to 3 people to reach out to, for the top `contacts_n` jobs only (see Contacts): `Name (Title) – score – profile URL`, separated by ` · `; `None found` if none; blank for other jobs |
+| M | Contacts | For jobs that reached the Top 10 only (see Contacts); blank for others |
+| N | Job Ref | Set when the job first enters the Top 10; blank for others. Never changed once set |
 | O | Resume | Link to the tailored resume Doc, written by the daily-application-pipeline skill |
-| P | Job Ref | The day's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) for jobs in the day's top `top_n`; blank for others |
 
 Rules:
-- Treat Job ID (column B) as the unique key. Never write a second row for an ID already present.
-- Also skip reposts: never write a row whose repost key matches a row found in the last 60 days.
+- Job ID is the unique key. Never write a second row for an ID already in this tab, or in the `All jobs` tab of any of the last 7 days' sheets.
+- Also skip reposts: never write a row whose repost key matches a row in those same tabs.
+- Only append rows, and only fill M, N and O in place. Never reorder or delete rows.
 
-## Daily Tracker (one sheet per day)
-A Google Sheet named `<YYYY-MM-DD> Tracker` in that day's folder, holding the top `top_n` jobs, ranked. Header row:
+## Top 10 tab (day's sheet)
+The best `top_n` (default 10) of everything in today's `All jobs`, ranked by fit score (ties: more recent posting first). Rebuilt at the end of every run. Header:
 
 | Column | Header | Value |
 |---|---|---|
-| A | Job Ref | `DDMMYYYYHHMMxx_`, see `drive-layout.md` |
+| A | Job Ref | From All jobs column N |
 | B | Rank | 1 to `top_n` |
-| C | Fit score | Same as All Jobs column H |
+| C | Fit score | All jobs H |
 | D | Title | |
 | E | Company | |
 | F | Location | |
 | G | Posted | `YYYY-MM-DD` |
-| H | Job link | `https://www.linkedin.com/jobs/view/<jobId>/` |
-| I | Strengths | Same as All Jobs column I |
-| J | Gaps | Same as All Jobs column J |
-| K | Contacts | Same as All Jobs column N |
-| L | Resume | Written later by the daily-application-pipeline skill: link to the tailored resume Doc |
-| M | Score after | Written later by the pipeline: the tailored resume's fit score |
+| H | Job link | All jobs G |
+| I | Strengths | All jobs I |
+| J | Gaps | All jobs J |
+| K | Contacts | All jobs M |
+| L | Resume | All jobs O |
+| M | Score after | Written by the pipeline: the tailored resume's fit score |
 | N | Status | `New`. The user may change it, for example to `Applied` |
 
-If the scan finds no new scored jobs, still create the folder and the sheet, with one row: `No new jobs on <date>`.
+**Rebuilding without losing anything:** before rewriting, read the current tab and keep, by job link, each row's Score after and Status. Then write the new ranking over rows 2 to `top_n`+1 and put those kept values back for jobs still in the list. A job that drops out keeps its Job Ref and Resume in `All jobs`. If a job the user marked (Status other than `New`) would drop out, add it to the master `Applied` tab first, as described below.
+
+If no job has been scored today yet, write one row: `No new jobs yet on <date>`.
+
+## Applied tab (master sheet)
+The only job rows in the master sheet. Header: `Date applied | Job Ref | Title | Company | Job link | Resume | Status | Next follow-up | Notes`.
+
+At the start of every scan run, look at the `Top 10` tabs of the last 7 days' sheets. For each row whose Status the user set to `Applied` (or anything other than `New`, `Resume ready` or `Skipped: …`) and whose Job Ref isn't in `Applied` yet, append it with today's date, Status as the user wrote it, and Next follow-up 7 days later. Never edit rows the user changed in `Applied`.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
@@ -63,25 +72,25 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 - **Title**: lowercase; remove anything in parentheses or brackets; remove a trailing ` - <location or work type>` part (for example `- Remote`, `- Bay Area`); drop punctuation; collapse spaces.
 - Key = `<company>|<title>`. For example, `Acme, Inc.` + `Head of Firmware (Remote)` → `acme|head of firmware`.
 
-Two listings with the same key are the same role. The key is only compared with rows found in the last 60 days, so a role that genuinely reopens months later is scored again.
+Two listings with the same key are the same role. The key is only compared with the last 7 days' sheets, the same window as the searches, so a role that reopens later is scored again.
 - Put the bare number first in Fit score so the column sorts sensibly.
-- The user may change Status. Never overwrite or reorder columns A to P. Column O belongs to the daily-application-pipeline skill. Leave anything after P to the user.
+- The user may change Status in `Top 10`. Column O of `All jobs` and columns L and M of `Top 10` belong to the daily-application-pipeline skill. Leave columns after the last header to the user.
 
 ## Contacts
-For each of the top `contacts_n` jobs:
+For each job in the Top 10 (up to `contacts_n`) whose Contacts are still blank:
 1. On its job page, read the "Meet the hiring team" section (or "People you can reach out to") if present: name, title, profile URL.
 2. If that gives fewer than 3, open the company's LinkedIn People page with one keyword search for the role's function or for "recruiter" or "talent", and read the first results. One search per job at most.
 3. Score each person 1–5 for outreach value: 5 job poster or hiring manager for this role; 4 recruiter or talent partner for this function; 3 likely manager of the team; 2 other recruiter at the company; 1 peer in the same function. Keep the top 3, breaking ties by seniority.
-4. Write them in column N as `Name (Title) – score – profile URL`, separated by ` · `, or `None found`. Leave N blank for jobs outside the top `contacts_n`.
+4. Write them in All jobs column M as `Name (Title) – score – profile URL`, separated by ` · `, or `None found`.
 
 ## Notification
 One line, under 200 characters, no markdown:
 ```
-LinkedIn scan: 25 ranked today from 2,140 jobs. Top: 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. <tracker url>
+LinkedIn scan: 18 new jobs scored (61 today). Top: 84 Head of FW @ Acme; 79 Embedded Lead @ Beta; 71 FW Architect @ Gamma. <sheet url>
 ```
 No new jobs:
 ```
-LinkedIn scan: no new jobs today from 1,980 checked. <tracker url>
+LinkedIn scan: no new jobs this run from 1,980 checked. <sheet url>
 ```
 Stopped early:
 ```
@@ -92,4 +101,4 @@ LinkedIn scan stopped at "<search name>": LinkedIn asked for verification. Verif
 ```
 | Job Ref | Score | Title | Company | Location | Top contact | Link |
 ```
-Then: cards read, new cards, deep-scored, reposts skipped, JD unavailable, and links to the day's folder and Tracker.
+The table is the Top 10 after this run. Then: cards read, new cards, deep-scored, reposts skipped, JD unavailable, and links to the day's folder and sheet.

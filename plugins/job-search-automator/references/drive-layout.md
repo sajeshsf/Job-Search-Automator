@@ -4,31 +4,35 @@ Every skill keeps the user's files in one folder in their My Drive:
 
 ```
 Job Search Automator/
-  Job Search Master            ← master sheet: Settings, All Jobs, Runs, Weekly
+  Job Search Master            ← master sheet: Settings, Runs, Weekly, Applied (no scan rows)
   Master CV/                   ← only a CV the user uploaded as a file
   Weekly reviews/              ← one Google Doc per Friday review
-  <YYYY-MM-DD>/                ← one folder per daily scan
-    <YYYY-MM-DD> Tracker       ← that day's ranked list (Google Sheet)
-    <Job Ref>_<Company> - <Role>   ← tailored resume (Google Doc), top jobs only
+  <YYYY-MM-DD>/                ← one folder per day
+    <YYYY-MM-DD> Jobs          ← the day's ONE sheet: tabs "All jobs" and "Top 10"
+    <Job Ref><Company> - <Role>   ← tailored resume (Google Doc), Top 10 jobs only
 ```
 
-Create any folder or file that is missing. Never delete or overwrite the user's files. If a name already exists, add ` (v2)`, ` (v3)` and so on.
+**One sheet per day.** However many runs happen in a day, they all use the same `<YYYY-MM-DD> Jobs` sheet. Before creating it, look for it in the day's folder (and for the folder in `Job Search Automator/`); create it only if it isn't there. Never create a second sheet, a `(v2)` copy or another file for the same day.
+
+**The master sheet stays small.** It holds settings, the run log, the weekly summary and the jobs the user applied to. Never write scanned jobs to it. An older `All Jobs` tab from v0.8 or earlier is left as it is: never write to it, never delete it.
+
+Create any folder or file that is missing. Never delete or overwrite the user's files. Only a resume name that already exists gets ` (v2)`, ` (v3)` and so on.
 
 ## Job Ref
-Each job in a day's ranked list gets a **Job Ref** after ranking:
+A job gets a **Job Ref** the first time it enters the day's Top 10, and keeps it for good, even if it later drops out:
 
 `DDMMYYYYHHMMxx_`
 
-- `DDMMYYYYHHMM` is the date and time the scan started, in the user's time zone.
-- `xx` is the job's rank that day, two digits: `01` is the best match.
+- `DDMMYYYYHHMM` is the start time of the run in which the job entered the Top 10, in the user's time zone.
+- `xx` is its rank in the Top 10 at that moment, two digits: `01` is the best match.
 - The underscore is part of the ref, so it can lead a file name.
 
-Example: the 3rd-ranked job from a scan that started 8 December 2026 at 08:00 is `08122026080003_`, and its resume is `08122026080003_Acme - Head of Firmware`.
+Example: a job that entered at rank 3 in a run that started 8 December 2026 at 11:43 is `08122026114303_`, and its resume is `08122026114303_Acme - Head of Firmware`.
 
-Write the Job Ref in the master sheet's All Jobs row (column P), in the day's Tracker, and at the start of the resume's file name, so all three can be matched by searching for it.
+Write the Job Ref in the job's `All jobs` row, in the `Top 10` tab, and at the start of the resume's file name, so all three can be matched by searching for it.
 
 ## Master sheet tabs
 - **Settings:** see `config.md`.
-- **All Jobs:** every deep-scored job ever, one row each (columns in the scan skill's `references/sheet-and-notification.md`).
 - **Runs:** one row per scan and per resume run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
+- **Applied:** the jobs the user applied to (see the scan skill's `references/sheet-and-notification.md`).

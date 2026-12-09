@@ -4,7 +4,7 @@ The daily scan runs inside one scheduled job, the `daily-autopilot` skill, which
 
 ## Daily schedule
 - **Default:** several times a day in the user's time zone (8 AM, 10 AM, noon, 3 PM), or the time the user says their computer is usually on.
-- Each part runs once a day: the scan's Step 0 and the pipeline's Step 0 end at once if today's work is done, so extra times cost almost nothing, and a run the browser cuts short is finished by the next one.
+- Every run adds that run's new jobs to the same day sheet and rebuilds its Top 10, so later runs catch jobs posted during the day. Later runs are short, because jobs already scored are skipped, and a run the browser cuts short is finished by the next one.
 
 Setup schedules it. See the setup-daily-scan skill's `references/chrome-shortcuts.md`.
 
@@ -17,11 +17,13 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 | B | Time | `HH:MM`, user's local time |
 | C | Type | `Scan` or `Resumes` |
 | D | Result | `Success` or `Stopped: <reason>` |
-| E | Jobs | Scan: rows written to All Jobs. Resumes: resumes created |
+| E | Jobs | Scan: rows added to the day's `All jobs` tab. Resumes: resumes created |
 | F | Notes | Cards read, new cards, deep-scored, reposts skipped, JD unavailable, or what the user must do |
 
-## Today is done when
-For each Type, today is done when today has a row of that Type whose Result is `Success` or starts with `Stopped`. A stop (LinkedIn checkpoint, unreadable CV, missing settings) counts as done, so a blocked run isn't retried every hour. The user fixes the cause and runs the shortcut by hand.
+## Which runs repeat
+- **Scan:** runs every time it's triggered. Each run adds only jobs not yet in the last 7 days' sheets, and rebuilds today's `Top 10`. If today already has a `Scan` row starting with `Stopped` for a LinkedIn checkpoint, end at once: the user must clear it in Chrome first, and runs it by hand after that.
+- **Resumes:** runs after every successful scan, for Top 10 jobs that have no resume yet. With nothing to do, it ends without a Runs row.
+- **Review:** once a week, on Friday.
 
 ## Long runs
-A full sweep of 3 searches can read about 3,000 cards and 75 job pages, which takes a while at a human pace. If the extension ends a run early, the next scheduled run starts over. To shorten runs, lower `max_jobs_per_search` or `deep_score_n` in Settings.
+A full sweep of 3 searches can read about 3,000 cards and 75 job pages, which takes a while at a human pace. If the extension ends a run early, the rows already written stay, and the next scheduled run skips those jobs and carries on. To shorten runs, lower `max_jobs_per_search` or `deep_score_n` in Settings.
