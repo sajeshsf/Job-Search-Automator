@@ -1,6 +1,6 @@
 # Running inside Claude in Chrome
 
-The daily scan and the weekly review are built to run as **Claude in Chrome shortcuts**, scheduled in the extension. In that setting Claude has only the browser: no plugin folder on disk, no Google connectors. Use this file whenever a tool or file a skill mentions isn't available.
+The daily autopilot (scan, resumes, Friday review) is built to run as a **Claude in Chrome shortcut**, scheduled in the extension. In that setting Claude has only the browser: no plugin folder on disk, no Google connectors. Use this file whenever a tool or file a skill mentions isn't available.
 
 ## Reading the plugin's files
 When a skill points to a file under `${CLAUDE_PLUGIN_ROOT}/` and that path can't be read, open it in a background tab from GitHub instead:
