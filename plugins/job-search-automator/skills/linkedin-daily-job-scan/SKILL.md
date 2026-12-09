@@ -30,7 +30,7 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found column and new Job Refs.
 2. Find today's folder `Job Search Automator/<YYYY-MM-DD>/` and its `<YYYY-MM-DD> Jobs` sheet. Create them, with the `All jobs` and `Top 10` tabs and headers from `references/sheet-and-notification.md`, only if they don't exist. Never make a second sheet for the day.
 3. Read Job ID, Title and Company from the `All jobs` tab of today's sheet and of each day folder's sheet from the last 7 days. Build two sets of already-seen jobs: Job IDs, and **repost keys**.
-4. Update the master `Applied` tab from the last 7 days' `Top 10` tabs, as `references/sheet-and-notification.md` describes.
+4. Update the master `Applied` tab (create it with its header if missing) from the last 7 days' `Top 10` tabs, as `references/sheet-and-notification.md` describes.
 
 ## Step 4: Pass 1, the sweep
 Open one new tab. For each `search` row, in order:
