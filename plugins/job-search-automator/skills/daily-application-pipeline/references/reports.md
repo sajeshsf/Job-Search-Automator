@@ -2,8 +2,8 @@
 
 Per Top 10 job, all in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
 - `<Job Ref><Company> - <Role> - JD`: the full job description exactly as posted, with title, company, location, posted date and job link at the top, kept for interview prep.
-- `<Job Ref><Company> - <Role> - Analysis`: the JD Doc's link at the top, then the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. Plain headings and bullets, no tables wider than the page.
-- `<Job Ref><Company> - <Role>.pdf`: the tailored resume as a presentable PDF. This is what the user reviews and uploads.
+- `<Job Ref><Company> - <Role> - Analysis`: the JD Doc's link at the top, then the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. About 2 pages, never more than 4. Plain headings and bullets, no tables wider than the page.
+- `<Job Ref><Company> - <Role>.pdf`: the tailored resume as a PDF in MIT CAPD format, one full page or up to two (a second page more than half full). This is what the user reviews and uploads.
 - `<Job Ref><Company> - <Role>`: the same resume as a Google Doc, the editable source for changes the user asks for in chat.
 
 No tailoring reports.

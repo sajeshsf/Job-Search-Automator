@@ -26,7 +26,7 @@ Or install in one step (Claude Code 2.1.275 or later):
 
 Every day, in your own Chrome, the autopilot runs on its own:
 - **Scan:** sweeps up to about 1,000 jobs per search, scores the most promising against your CV, and adds them to that day's one Jobs sheet in a dated folder in Drive. Every run that day adds to the same sheet and refreshes its Top 10. Each Top 10 job gets a Job Ref such as `08122026114303_` (run date, time and rank).
-- **Resumes and analysis:** each Top 10 job gets a recruiter analysis you can read, a tailored resume as a formatted PDF (plus an editable Google Doc you can change by asking in chat), and a saved copy of the job description for interview prep, all in the same folder, named with its Job Ref. Jobs outside the Top 10 get neither.
+- **Resumes and analysis:** each Top 10 job gets a recruiter analysis you can read, a tailored resume as a PDF in the MIT CAPD resume format, one full page or up to two well-filled pages (plus an editable Google Doc you can change by asking in chat), and a saved copy of the job description for interview prep, all in the same folder, named with its Job Ref. Jobs outside the Top 10 get neither.
 - **Fridays:** a review Doc on missing skills and search strategy.
 - **You:** open the folder, review each resume and job, and apply yourself. Set the job's Status to `Applied` and it's copied to the master sheet's Applied tab. Nothing is ever submitted for you.
 
@@ -125,4 +125,4 @@ MIT. See [LICENSE](LICENSE).
 
 0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, a readable analysis Doc, a saved JD Doc and a formatted resume PDF per Top 10 job, and a master sheet kept to settings, run log, weekly summary and applied jobs.
 
-0.9.1: tailored resumes are saved as formatted PDFs (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and Sam's Top 10 columns.
+0.9.1: tailored resumes are saved as PDFs in the MIT CAPD format, at most 2 pages with a second page more than half full, analysis Docs kept to about 2 pages (4 at most) (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and Sam's Top 10 columns.
