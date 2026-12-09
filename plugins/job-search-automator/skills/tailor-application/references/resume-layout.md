@@ -8,12 +8,15 @@ The template below was checked through Google Docs' HTML import and PDF export.
 
 ## The format (MIT CAPD)
 - Name in bold capitals, centred at the top; one centred contact line under it (city and region, phone, email, LinkedIn), only details the master CV has.
-- Section headings in bold capitals with a thin rule under them. Sections in order of importance to this employer: for experienced candidates usually Summary, Experience, Education, Skills; put Education first only when it is the strongest qualification for this JD.
+- Under the contact line, with **no heading**: the bold target title line, then the 3–4 line summary paragraph. Never add a `Summary` heading; the opening lines are obviously the summary.
+- Section headings in bold capitals with a thin rule under them. Sections in order of importance to this employer: for experienced candidates usually Experience, Education, Skills; put Education first only when it is the strongest qualification for this JD.
 - Each role: **Organization** on the left with city and region on the right; *Title* in italics on the left with dates on the right. Then bullets that start with an action verb (present tense for the current role, past tense otherwise), quantified where the master CV gives numbers, no first-person pronouns.
 - Spell out institution names. One date format throughout, such as `Mar 2021 – Present`.
-- Times New Roman 11 pt (never below 10 pt), margins 0.6 to 0.7 inch, no underlining, no colours, no photos or icons.
+- **One block per employer, never an empty role.** Several titles held in a row at the same employer go in one block: the most senior title with the progression in brackets, such as `Engineer to Group Head – Embedded Systems` (keep it short enough to fit on one line beside the dates), and the summed timeline from the first start to the last end date. Every block has at least one bullet. Each bullet still comes from exactly one source line of that employer: never merge bullets, projects or different employers.
+- Times New Roman 10.5 pt (never below 10 pt), margins 0.6 to 0.7 inch, no underlining, no colours, no photos or icons.
 
 ## Length: one page, or two well-filled pages
+- **About 500 words per page** (450 to 550), counted on the exported PDF. Below that, add the next most relevant master-CV lines; above it, drop the least relevant.
 - **At most 2 pages.**
 - If the resume runs onto a second page, that page must be **more than half full**, and a full second page is better.
 - If the second page would be half full or less, cut it back to **one full page**: drop the lines the coach ranked least relevant to this JD.
@@ -25,12 +28,12 @@ Fill this template with the copywriter's lines. Write the headings and the name 
 
 ```html
 <html><head><meta charset="utf-8"><style>
-body{font-family:"Times New Roman",Times,serif;font-size:11pt;color:#000;line-height:1.1}
+body{font-family:"Times New Roman",Times,serif;font-size:10.5pt;color:#000;line-height:1.1}
 h1{font-family:"Times New Roman",Times,serif;font-size:16pt;text-align:center;margin:0;font-weight:bold}
 p.contact{text-align:center;font-size:10.5pt;margin:0 0 6pt 0}
-h2{font-family:"Times New Roman",Times,serif;font-size:11pt;font-weight:bold;color:#000;border-bottom:1px solid #000;margin:8pt 0 2pt 0;padding:0}
+h2{font-family:"Times New Roman",Times,serif;font-size:10.5pt;font-weight:bold;color:#000;border-bottom:1px solid #000;margin:8pt 0 2pt 0;padding:0}
 table{width:100%;border-collapse:collapse;margin:4pt 0 0 0}
-td{padding:0;border:none;font-size:11pt;vertical-align:top}
+td{padding:0;border:none;font-size:10.5pt;vertical-align:top}
 td.r{text-align:right}
 ul{margin:0;padding-left:16pt}
 li{margin:0}
@@ -39,8 +42,8 @@ p.gap{font-size:4pt;margin:0;line-height:1}
 </style></head><body>
 <h1>FULL NAME</h1>
 <p class="contact">City, ST &nbsp;•&nbsp; phone &nbsp;•&nbsp; email &nbsp;•&nbsp; linkedin.com/in/handle</p>
-<h2>SUMMARY</h2>
-<p>Two or three lines.</p>
+<p><b>Target Title Line | Two or Three Focus Areas</b></p>
+<p>Three or four summary lines. No heading above them.</p>
 <h2>EXPERIENCE</h2>
 <table><tr><td><b>Organization</b></td><td class="r">City, ST</td></tr><tr><td><i>Title</i></td><td class="r">Mon YYYY – Present</td></tr></table>
 <ul><li>Action verb, what, result.</li></ul>
@@ -58,7 +61,7 @@ p.gap{font-size:4pt;margin:0;line-height:1}
 1. Upload the HTML into the target folder as a new file with content type `text/html`, so Drive converts it to a Google Doc with the given name.
 2. Set the page margins with a Docs `updateDocumentStyle` request: top and bottom 43 pt, left and right 50 pt.
 3. Export the Doc as `application/pdf`. If the exported file can't be uploaded from where it was saved, copy it into the working folder first.
-4. **Length check** on the export: count the pages, and if there are two, how much of page 2 is used (for example lines of text on page 2 against page 1, or where the last line sits). Apply the length rule above. If it fails, change the selection of lines (add the next most relevant master-CV lines, or drop the least relevant), rebuild the HTML, replace the Doc's content or create it again, and re-export. At most 3 rounds; then keep the closest version that is 2 pages or fewer.
+4. **Length check** on the export (never on another renderer: Docs adds space after tables and headings, so other previews run short): count the pages, the words on each page, and if there are two, how much of page 2 is used (for example lines of text on page 2 against page 1, or where the last line sits). Apply the length rule above. If it fails, change the selection of lines (add the next most relevant master-CV lines, or drop the least relevant), rebuild the HTML, replace the Doc's content or create it again, and re-export. At most 3 rounds; then keep the closest version that is 2 pages or fewer.
 5. Upload the final PDF into the same folder named `<name>.pdf`, content type `application/pdf`, with conversion to a Google type turned off. Trash only the intermediate Docs this run created.
 
 ## 3. Only the browser (Claude in Chrome)

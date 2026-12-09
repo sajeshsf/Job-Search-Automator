@@ -38,12 +38,13 @@ Act as a resume copywriter who follows the coach's brief and `references/copywri
 - Put the most JD-relevant line first in every section and every role.
 - No achievement, skill or keyword repeated across sections.
 - MIT CAPD format and ATS-safe layout, as `references/resume-layout.md` describes: standard headings, no text boxes, graphics or icons, one date format. Tables only for the organization, location, title and dates rows of that layout.
-- At most 2 pages. A second page must be more than half full (full is better); otherwise fit to one full page. Trim or add master-CV lines by relevance to fit, never invent (see `references/resume-layout.md`).
+- No Summary heading: the title line and summary sit under the contact line. Consecutive titles at one employer form one block with a summed timeline; never an empty role.
+- About 500 words per page, at most 2 pages. A second page must be more than half full (full is better); otherwise fit to one full page. Trim or add master-CV lines by relevance to fit, never invent (see `references/resume-layout.md`).
 
 ## Step 5: Check the draft
 1. **Trace check**: every resume line maps to one source label or one Confirmed answer, from the same role. Delete or fix any line that does not, or that blends two sources.
 2. **Bottom-up review**: read the resume from the last line to the first. For each line ask "does this help get the interview for this JD?" Revise or remove any line that does not.
-3. **Page check**: one full page, or two pages with the second more than half full. The final check is on the exported PDF (`references/resume-layout.md`).
+3. **Page check**: about 500 words per page; one full page, or two pages with the second more than half full. The final check is on the exported PDF (`references/resume-layout.md`).
 
 ## Step 6: Re-score
 Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).

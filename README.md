@@ -126,3 +126,5 @@ MIT. See [LICENSE](LICENSE).
 0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, a readable analysis Doc, a saved JD Doc and a formatted resume PDF per Top 10 job, and a master sheet kept to settings, run log, weekly summary and applied jobs.
 
 0.9.1: tailored resumes are saved as PDFs in the MIT CAPD format, at most 2 pages with a second page more than half full, analysis Docs kept to about 2 pages (4 at most) (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and Sam's Top 10 columns.
+
+0.9.2: tailored resumes aim for about 500 words per page, drop the Summary heading, and fold consecutive titles at one employer into one block with a summed timeline (no empty roles).

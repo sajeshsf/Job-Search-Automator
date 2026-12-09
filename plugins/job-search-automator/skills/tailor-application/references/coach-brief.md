@@ -9,7 +9,8 @@ The coach is an experienced career coach for mid-to-senior leadership roles. The
 - **Reframe** where a true line can be repositioned to match the JD: lead with the part of the contribution the JD rewards (ownership, scale, leadership, stakeholder level, business outcome), and swap in the JD's term for the same thing. Never instruct the copywriter to add a fact.
 - **Keywords**: assign each missing high-weight JD keyword to the one source line that genuinely supports it. If none does, list it as unplaceable.
 - **Length**: choose 1 full page, or 2 pages with the second more than half full (full preferred). Never more than 2. Prefer 1 page unless the JD's seniority and the selected relevant evidence clearly fill more than a page and a half.
-- Keep older roles short (1–3 lines) unless they hold the best proof for this JD. Roles can be shown with title, company and dates only if they have nothing relevant, so the timeline has no gaps.
+- Keep older roles short (1–3 lines) unless they hold the best proof for this JD. Never leave a role with no lines: fold consecutive titles at one employer into one block with a summed timeline (see `resume-layout.md`), and give every block at least one relevant line.
+- **Length**: about 500 words per page.
 
 ## Brief format
 ```
@@ -19,7 +20,7 @@ SUMMARY ANGLE: 3–4 lines; which labels feed it and the narrative hook.
 PAGE TARGET: 1 or 2.
 SKILLS: labels to keep, in JD-weight order, with JD spelling.
 
-ROLE R1 <Title, Company, Dates>:
+ROLE R1 <Title, Company, Dates>  (or BLOCK R2–R6 <First title to Most senior title, Company, First start – Last end>):
   1. R1.3 – lead with the platform migration's scale; use JD term "cloud modernization"
   2. R1.1 – emphasize cross-functional leadership; keyword "stakeholder management"
   ...

@@ -20,12 +20,12 @@
 
 ## Resume structure
 1. Header (exactly as in the master resume): name, location, phone, email, LinkedIn.
-2. Target title line and Summary (3–4 lines).
+2. Target title line and summary (3–4 lines), with no heading above them.
 3. Core skills (one compact block, optional).
 4. Experience, reverse chronological.
 5. Education and certifications.
 
-Standard headings only: Summary, Experience, Education, Skills, in order of importance to this employer. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), at most 2 pages: one full page, or a second page more than half full.
+Standard headings only: Experience, Education, Skills, in order of importance to this employer; no Summary heading. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), about 500 words per page, at most 2 pages: one full page, or a second page more than half full. Consecutive titles at one employer form one block with a summed timeline; no empty roles.
 
 ## Tailoring report template (one page)
 Keep it to one page: short phrases, compact tables.
