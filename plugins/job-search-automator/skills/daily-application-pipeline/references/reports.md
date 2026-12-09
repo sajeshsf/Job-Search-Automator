@@ -1,7 +1,8 @@
 # What the pipeline writes
 
-Two Google Docs per job, both in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
-- `<Job Ref><Company> - <Role> - Analysis`: the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. Plain headings and bullets, no tables wider than the page.
+Three Google Docs per Top 10 job, all in the day's folder and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
+- `<Job Ref><Company> - <Role> - JD`: the full job description exactly as posted, with title, company, location, posted date and job link at the top, kept for interview prep.
+- `<Job Ref><Company> - <Role> - Analysis`: the JD Doc's link at the top, then the full resume-jd-alignment-review Review Report for the master CV against this JD, for the user to read. Plain headings and bullets, no tables wider than the page.
 - `<Job Ref><Company> - <Role>`: the tailored resume.
 
 No PDFs and no tailoring reports.
@@ -12,6 +13,7 @@ All in the day's `<YYYY-MM-DD> Jobs` sheet. Nothing goes to the master sheet.
 **`All jobs` tab** (find the row by Job ID):
 - O, Resume: link to the resume Doc
 - P, Analysis: link to the analysis Doc
+- Q, JD: link to the JD Doc
 These keep the links for good, even if the job later drops out of the Top 10.
 
 **`Top 10` tab** (find the row by job link):

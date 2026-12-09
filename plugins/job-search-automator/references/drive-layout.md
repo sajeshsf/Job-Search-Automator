@@ -11,6 +11,7 @@ Job Search Automator/
     <YYYY-MM-DD> Jobs          ← the day's ONE sheet: tabs "All jobs" and "Top 10"
     <Job Ref><Company> - <Role>              ← tailored resume (Google Doc), Top 10 jobs only
     <Job Ref><Company> - <Role> - Analysis   ← recruiter analysis of the CV against the job (Google Doc)
+    <Job Ref><Company> - <Role> - JD         ← the job description as posted, for interview prep (Google Doc)
 ```
 
 **One sheet per day.** However many runs happen in a day, they all use the same `<YYYY-MM-DD> Jobs` sheet. Before creating it, look for it in the day's folder (and for the folder in `Job Search Automator/`); create it only if it isn't there. Never create a second sheet, a `(v2)` copy or another file for the same day.
@@ -30,7 +31,7 @@ A job gets a **Job Ref** the first time it enters the day's Top 10, and keeps it
 
 Example: a job that entered at rank 3 in a run that started 8 December 2026 at 11:43 is `08122026114303_`, and its resume is `08122026114303_Acme - Head of Firmware`.
 
-Write the Job Ref in the job's `All jobs` row, in the `Top 10` tab, and at the start of the resume's and analysis's file names, so they can all be matched by searching for it.
+Write the Job Ref in the job's `All jobs` row, in the `Top 10` tab, and at the start of the resume, analysis and JD file names, so they can all be matched by searching for it.
 
 ## Master sheet tabs
 - **Settings:** see `config.md`.
