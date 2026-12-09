@@ -128,3 +128,5 @@ MIT. See [LICENSE](LICENSE).
 0.9.1: tailored resumes are saved as PDFs in the MIT CAPD format, at most 2 pages with a second page more than half full, analysis Docs kept to about 2 pages (4 at most) (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and Sam's Top 10 columns.
 
 0.9.2: tailored resumes aim for about 500 words per page, drop the Summary heading, and fold consecutive titles at one employer into one block with a summed timeline (no empty roles).
+
+0.9.3: tailored resumes get tighter line spacing (single-spaced, with each heading's rule directly under it), fixing the extra space Google Docs adds on import; a combined role's title starts from the earliest title, led by any promotion-speed line.
