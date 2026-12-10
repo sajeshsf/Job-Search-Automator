@@ -7,7 +7,7 @@ description: "This skill should be used when a user wants to set up, or change, 
 
 Take a user from install to a hands-free daily job search in **one conversation turn after their first answer**. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: ask everything you need once, then run every step below to the end without asking the user to confirm or prompt again. Work for any user: never assume a name, time zone, role, location or seniority. Keep the user's data private: it goes only into their own Google Drive and Sheets, never into the plugin folder or a repository.
 
-If the user already has a `Job Search Master` sheet with a filled-in `Settings` tab (or an older `Job Search Tracker`; rename it and its folder to match `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), show their current settings in a short list, apply whatever change they asked for, and skip to the first step that still needs doing.
+If the user already has a `Job Search Master` sheet with a filled-in `Settings` tab (or an older `Job Search Tracker`; rename it and its folder to match `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), show their current settings in a short list, apply whatever change they asked for, and skip to the first step that still needs doing. If it has no `locations` row, ask the location question from Step 1 in the same message, save the answer, and add searches (Step 3) for any preferred location or work mode their current `search` rows don't cover. Keep their existing rows.
 
 ## Hard rules
 - **Never submit an application,** and never message, connect, follow or save anything on LinkedIn.
@@ -19,8 +19,12 @@ Check quietly what's connected: Claude in Chrome tools (`list_connected_browsers
 
 Then send **one** message that asks, as a short numbered list, only for what you don't have:
 1. The CV: upload it or attach it from Google Drive (skip if attached already).
-2. Where they want to work and how: locations, and remote, hybrid or on-site.
-3. Whether they need visa sponsorship to work in the country of the jobs (saved as `work_authorization`; jobs that rule them out are flagged and kept out of the Top 10).
+2. **Location preference**, as its own question with three parts, each pre-filled from the CV when an attached CV shows it (for example "Your CV says Seattle, WA"), so the user can confirm or correct it in a word:
+   - **Where:** cities, regions or countries they want to work in (saved as `locations`).
+   - **How:** remote, hybrid, on-site, or any mix (saved as `work_mode`).
+   - **Relocation:** no, yes anywhere in those countries, or yes to named places (saved as `relocation`).
+   Say in one line that searches and scoring both use this answer, and that jobs needing them on-site somewhere they ruled out stay out of their daily list.
+3. Whether they need visa sponsorship to work in the country of the jobs (saved as `work_authorization`; jobs that rule them out are flagged and kept out of the top list).
 4. Their time zone, only if the CV and their locale don't make it clear.
 5. A time of day when their computer and Chrome are usually on (optional; the default is several times a day).
 6. Only if Claude in Chrome isn't reachable: install the extension in the Chrome where they're signed in to LinkedIn and Google, and sign in to Claude in it.
@@ -31,20 +35,20 @@ Say in the same message what happens next: "Once you answer, I'll set everything
 Store the CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes, so it ends up in Drive.
 
 ## Step 3: Searches from the CV
-Follow `references/search-from-cv.md`: read the target profile from the CV and the answers, build 3 to 6 searches and their URLs with `references/search-urls.md`. Add any LinkedIn search URLs the user pasted, exactly as written. Don't ask for confirmation: list them with one line each on why they fit, and say they can change them any time in the `Settings` tab.
+Follow `references/search-from-cv.md`: read the target profile from the CV and the answers, build 3 to 8 searches and their URLs with `references/search-urls.md`. Add any LinkedIn search URLs the user pasted, exactly as written. Don't ask for confirmation: list them with one line each on why they fit, and say they can change them any time in the `Settings` tab.
 
 ## Step 4: Drive folder and master sheet
 Follow `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` and `config.md`:
 1. Find or create the `Job Search Automator` folder in My Drive and the `Job Search Master` sheet inside it.
 2. Set the sheet's time zone to the user's. The Job Refs use it.
 3. Create the tabs `Settings`, `Runs`, `Weekly` and `Applied` if missing. Take the header rows from `config.md`, the scan skill's `references/sheet-and-notification.md` and `references/scheduled-runs.md`, and the weekly-search-review skill's `references/weekly-report.md`. Scanned jobs never go in the master sheet. Leave an older `All Jobs` tab as it is.
-4. Write the `search` rows, `cv_drive_link` and every default from `config.md` (a Top 10, with a resume for each), so the user can see and edit them. If an older `top_n` of 25 is set, change it to 10 and say so.
+4. Write the `search` rows, `cv_drive_link`, `work_authorization`, the location answer as `locations`, `work_mode` and `relocation`, and every default from `config.md` (a Top 25, with a resume for the first 10), so the user can see and edit them. Change only rows the user is setting now or that are missing.
 
 ## Step 5: Test scan
 Say in one line that a test is reading LinkedIn in a new tab of their Chrome for a few minutes. Run the `linkedin-daily-job-scan` skill on the first search only, with at most 2 result pages and 5 deep-scored jobs, skipping its once-a-day check. Don't write a Runs row for the test, so the real scan still runs today. It creates today's folder and its one `<YYYY-MM-DD> Jobs` sheet; later runs today add to the same sheet.
 
 ## Step 6: Sample resumes
-Straight after the test scan, run the `daily-application-pipeline` skill by hand for the top 3 jobs of today's `Top 10` tab, without a Runs row. The user now sees the finished product: the day's sheet, and an analysis Doc and a tailored resume Doc per job in today's folder.
+Straight after the test scan, run the `daily-application-pipeline` skill by hand for the top 3 jobs of today's `Top jobs` tab, without a Runs row. The user now sees the finished product: the day's sheet, and an analysis Doc and a tailored resume Doc per job in today's folder.
 
 ## Step 7: Schedule the daily autopilot
 Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` describes. Use a scheduled task bound to this session if this environment offers one and has Claude in Chrome tools; otherwise give the one shortcut prompt and its schedule steps. Use the time the user gave in Step 1, or by default several times a day (8 AM, 10 AM, noon, 3 PM). Every run adds to the same day sheet, and later runs only score new jobs.
@@ -53,8 +57,8 @@ Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` de
 Tell the user, in a few lines:
 - links to the master sheet, today's folder and the sample resumes
 - when the autopilot runs, and that Chrome must be open and signed in to LinkedIn then
-- what each day brings: one sheet in a dated folder that every run adds to, with every job analysed in `All jobs` and the best 10 in `Top 10`, and an analysis Doc and a tailored resume Doc for each Top 10 job. Every Friday, a review Doc on missing skills and search strategy.
-- to log an application, set its Status in `Top 10` to `Applied`; the next run copies it to the master sheet's `Applied` tab
+- what each day brings: one sheet in a dated folder that every run adds to, with every job analysed in `All jobs` and the best 25 in `Top jobs`, and an analysis Doc and a tailored resume for each of the first 10. Every Friday, a review Doc on missing skills and search strategy.
+- to log an application, set its Status in `Top jobs` to `Applied`; the next run copies it to the master sheet's `Applied` tab
 - they review each resume and job and apply themselves; nothing is ever submitted
 - how to change searches: edit the `Settings` tab, or run this skill again
 - automated browsing goes against LinkedIn's user agreement, so they use it at their own risk. The scan keeps a slow, read-only pace.
