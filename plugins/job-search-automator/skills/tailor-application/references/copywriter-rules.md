@@ -1,4 +1,4 @@
-# Copywriter rules and tailoring report
+# Copywriter rules
 
 ## What the copywriter may do to a source line
 - Reword it into the JD's terminology for the same thing.
@@ -27,25 +27,5 @@
 
 Standard headings only: Experience, Education, Skills, in order of importance to this employer; no Summary heading. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), about 500 words per page, at most 2 pages: one full page, or a second page more than half full. Consecutive titles at one employer form one block with a summed timeline; no empty roles.
 
-## Tailoring report template (one page)
-Keep it to one page: short phrases, compact tables.
-
-```
-TAILORING REPORT – <Role>, <Company> – <YYYY-MM-DD>
-
-Score: <before> → <after>   (hard reqs a→b /30 · depth a→b /30 · evidence a→b /20 · language a→b /20)
-Positioning: <coach's one-sentence positioning>
-Pages: <1 or 2>
-
-Inclusion justification
-| Resume point (short) | Source | Mapped JD requirement | Why included |
-
-Gap report
-Unmapped JD requirements: <JD points nothing on the resume addresses>
-Excluded CV content: <notable item – reason>, ...
-Unplaceable keywords: <list>
-
-Open questions (batch mode): <numbered questions that could raise the score if confirmed>
-```
-
-In the inclusion table, "Source" is the master-resume label (for example `R2.4`) so every line can be traced.
+## Resume Review
+The report on a tailored resume is the Resume Review, in the layout of `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md`. In its "Why each line is on the resume" table, keep each row traceable to its master-resume source label (for example `R2.4`) while drafting, even though the Doc shows only the short resume point.

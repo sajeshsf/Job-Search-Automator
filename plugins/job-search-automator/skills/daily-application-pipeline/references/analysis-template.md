@@ -2,7 +2,7 @@
 
 Every `<Job Ref><Company> - <Role> - Analysis` Doc follows this layout, in this order. It is written for the user to read before applying, in plain sentences, as an honest recruiter would. About 2 pages, never more than 4: keep every section and shorten the wording. Use only facts from the master CV and the JD; where the CV is silent, say so instead of guessing.
 
-Top line: `JD: <link to the JD Doc>   Job link: <LinkedIn URL>`.
+Top line: `JD: <link to the JD Doc>   Resume Review: <link to the Resume Review Doc>   Job link: <LinkedIn URL>`. Write the Analysis before the resume, then add the Resume Review link once that Doc exists.
 
 ## 1. Overall fit
 `Overall fit: NN / 100.` Then 2 to 3 sentences: how well the CV matches the JD's areas (name them), and the single biggest risk.
@@ -42,16 +42,13 @@ After importing the Doc, set the table's column widths (about 130 pt, 45 pt and 
 ## 8. Missing keywords
 One comma-separated line of JD terms absent from the CV.
 
-## 9. What the tailored resume changed
-3 to 5 bullets: what moved up, the new title line, the page count. End with "every line comes from your master CV".
+## 9. Tailored resume and interview prep
+One line: `What the tailored resume changed, why each line is on it, the keyword audit and interview questions with answers are in the Resume Review: <link>.` Don't repeat them here.
 
-## 10. Interview prep
-3 to 5 likely questions or topics, plus one or two questions for the user to ask.
-
-## 11. Risks before applying
+## 10. Risks before applying
 Bullets: location or on-site rules, relocation, and **work authorization**. Compare the JD's text with the `work_authorization` setting (see `${CLAUDE_PLUGIN_ROOT}/references/config.md`). Quote any line about sponsorship, citizenship, US-person status, ITAR or clearance. If the JD says nothing, write "the JD does not mention sponsorship; confirm early with the recruiter" when the user needs sponsorship.
 
-## 12. Contacts
+## 11. Contacts
 The job's `All jobs` Contacts. If none, suggest one LinkedIn search the user can run for a referral.
 
 Footer, in italics: `Prepared <YYYY-MM-DD> by the daily run. Nothing was submitted; you apply yourself.`

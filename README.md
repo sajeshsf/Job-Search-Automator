@@ -44,6 +44,8 @@ Job Search Automator/
     08122026114301_Acme - Head of Firmware             the same resume as an editable Google Doc
     08122026114301_Acme - Head of Firmware - Analysis  recruiter analysis to read (Google Doc)
     08122026114301_Acme - Head of Firmware - JD        the job description as posted, for interview prep
+    08122026114301_Acme - Head of Firmware - Resume Review  why each line is on the resume, keyword audit,
+                                                       interview questions with answers (Google Doc)
     ...
 ```
 
@@ -54,18 +56,18 @@ Job Search Automator/
 | Skill | What it does |
 |---|---|
 | resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
-| tailor-application | Builds a 1 or 2 page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, a before and after score, and a one-page report showing why each line was included and what gaps remain. Cover letter on request. Never submits an application. |
+| tailor-application | Builds a 1 or 2 page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, and a Resume Review: before and after scores, the gaps that remain, what was left out and why, why each line is on the resume, a keyword audit, and likely interview questions with how to answer them from your CV. Cover letter on request. Never submits an application. |
 | linkedin-daily-job-scan | Sweeps your LinkedIn searches in your own Chrome (read-only, up to about 1,000 job cards per search), quick-scores every new card, reads and deep-scores the most promising 75 with the alignment review's rubric, and adds them to the day's one Jobs sheet in your Drive: every job in an All jobs tab, and the best 10, each with a Job Ref, in a Top 10 tab that every run refreshes. Skips jobs already scored in the last 7 days. For the Top 10 it lists up to 3 people to reach out to, without contacting anyone. Usually run by the daily autopilot. Stops if LinkedIn asks you to sign in or verify, and never applies. |
 | setup-daily-scan | Gets you from install to a hands-free daily job search after one message: takes your CV and a few answers, builds LinkedIn searches from it (your title, the next level up, adjacent titles, your domains and locations), creates your private tracker sheet, runs a test scan, makes sample tailored resumes, and schedules the daily autopilot. Run it again any time to change your searches. |
 | daily-autopilot | The one scheduled run, as often as you like: scans for new jobs into the day's sheet, refreshes the Top 10, makes resumes for Top 10 jobs that don't have one, runs the Friday review once a week, and sends one notification. |
 | weekly-search-review | Every Friday, reads the week's scored jobs and writes a Google Doc on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, and 3 to 5 search changes to try. It never edits your CV or settings. |
-| daily-application-pipeline | Runs after each scan: for each job in the day's Top 10 without a resume, it saves a recruiter analysis as a Google Doc, then writes a tailored resume from your master CV only, saved as a formatted PDF and an editable Google Doc named with the job's Job Ref in that day's folder and linked in the day's sheet. You review and apply yourself. |
+| daily-application-pipeline | Runs after each scan: for each job in the day's Top 10 without a resume, it saves a recruiter analysis as a Google Doc, then writes a tailored resume from your master CV only, saved as a formatted PDF and an editable Google Doc named with the job's Job Ref in that day's folder and linked in the day's sheet, and a Resume Review Doc on that resume (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers). You review and apply yourself. |
 
 ## How to use
 
 Ask something like "Review my resume against this JD" and attach or paste the job description and your resume.
 
-Then ask "Tailor my resume for this job" with your master resume uploaded or attached from Google Drive. It asks you a few questions about gaps first, then saves the tailored resume as a formatted PDF and an editable Google Doc, and a one-page tailoring report, in `Job Search Automator/Applications/` in your Google Drive. Ask for a cover letter too if you want one.
+Then ask "Tailor my resume for this job" with your master resume uploaded or attached from Google Drive. It asks you a few questions about gaps first, then saves the tailored resume as a formatted PDF and an editable Google Doc, and a Resume Review, in `Job Search Automator/Applications/` in your Google Drive. Ask for a cover letter too if you want one.
 
 To set up the daily LinkedIn scan, say "set up my daily job scan" (see Quick start). To scan once by hand, ask "Run the linkedin-daily-job-scan skill". It needs Claude in Chrome, with you signed in to LinkedIn, and the Google Drive and Google Sheets connectors.
 
@@ -132,3 +134,5 @@ MIT. See [LICENSE](LICENSE).
 0.9.3: tailored resumes get tighter line spacing (single-spaced, with each heading's rule directly under it), fixing the extra space Google Docs adds on import; a combined role's title starts from the earliest title, led by any promotion-speed line.
 
 0.9.4: the Analysis Doc follows a fixed recruiter layout (overall fit, seniority calibration, 7-row section scores table, gap report, verdict, strengths, gaps, keywords, resume changes, interview prep, risks, contacts), and a new work_authorization setting flags and screens out jobs that rule the user out.
+
+0.11.0: each Top 10 job gets a Resume Review Doc on its tailored resume: revised fit and gap in the Analysis layout, CV content left out with reasons, why each line is on the resume, a keyword and terminology audit, and interview questions with evidence-based answers. The Analysis links to it instead of repeating resume changes and interview prep, and the hand-run tailoring report uses the same layout.
