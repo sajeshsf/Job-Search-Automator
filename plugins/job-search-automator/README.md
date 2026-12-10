@@ -132,3 +132,5 @@ MIT. See [LICENSE](LICENSE).
 0.9.3: tailored resumes get tighter line spacing (single-spaced, with each heading's rule directly under it), fixing the extra space Google Docs adds on import; a combined role's title starts from the earliest title, led by any promotion-speed line.
 
 0.9.4: the Analysis Doc follows a fixed recruiter layout (overall fit, seniority calibration, 7-row section scores table, gap report, verdict, strengths, gaps, keywords, resume changes, interview prep, risks, contacts), and a new work_authorization setting flags and screens out jobs that rule the user out.
+
+0.9.5: every run finishes the analysis and resume for all Top 10 jobs instead of leaving some for the next run, catches up on Top 10 jobs left without a resume in the previous 2 days, keeps each job's work in its own helper where possible, and checks the PDF font after the Docs import.
