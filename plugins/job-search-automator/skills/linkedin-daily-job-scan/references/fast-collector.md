@@ -10,13 +10,13 @@ It is read-only: it only loads result lists and job descriptions. It never click
 
 ## Steps
 1. **Load it.** Open one new tab at `https://www.linkedin.com/jobs/`. Check for a checkpoint. Read `collector.js` (in a shortcut, from raw GitHub) and run the whole file in one `javascript_tool` call on that tab. It answers `JSA ready`.
-2. **Build the profile** from the CV's target profile, as JavaScript regex strings (case-insensitive), following `two-pass-scoring.md`:
+2. **Build the profile** from the CV's target profile and the location settings, as JavaScript regex strings (case-insensitive), following `two-pass-scoring.md`:
    - `same`: title patterns for the CV's own role family and function (40 points). Each pattern must name the function or domain, not only the level: `firmware.*(manager|director|head)` is right, `software engineering manager` alone lets every generic manager title through.
    - `adjacent`: adjacent functions (25 points)
    - `domain`: core domain and technology words (10 points for a title with only these, plus 7 each, up to 20)
    - `level`: the user's level on the collector's scale: 1 junior, 2 engineer, 3 senior, 4 staff, principal, lead or manager, 5 senior manager, 6 head or director, 7 senior director, 8 VP
-   - `locations`: patterns for target locations, and `remote: true` if they accept remote
-   - `exclude`: profile dealbreakers visible on a card (location, contract type, internships)
+   - `locations`: patterns for the places in the `locations` setting, plus the relocation places (for `relocation` `yes`, every place in those countries). Cards often show only `City, ST`, so for a country use patterns for its name and its state or province names and codes (for example `, (WA|CA|TX)$|Washington|California|Texas` and so on for every state). `remote: true` if `work_mode` includes remote
+   - `exclude`: profile dealbreakers visible on a card (contract type, internships, a country the user can't work in)
 3. **Start the sweep** in one call:
    ```js
    JSA.start({ day: '<YYYY-MM-DD>', searches: [{name, url}, ...], max: <max_jobs_per_search>,
@@ -26,6 +26,7 @@ It is read-only: it only loads result lists and job descriptions. It never click
    It returns at once and keeps working in the background. Repost keys follow `sheet-and-notification.md`.
 4. **Wait** with `await JSA.wait(40)` repeatedly (each call returns within 40 seconds; one call can't run longer than 45). It returns the totals per search. A full sweep of 6 searches at 1,000 cards each takes about 15 to 25 minutes. If `stopped` is set, LinkedIn sent a sign-in, rate-limit or verification response: stop the run as the skill's hard rules say.
    `javascript_tool` returns only about 1,000 characters, so keep the calls above to short answers. To read anything longer, show it in the page and read it with `get_page_text`: run `JSA.show(<text>)`, then call `get_page_text` on the tab (up to about 45 KB per read).
+4b. **Reach the daily floor.** On the day's first run (`laterRun` false), if `cardsRead` in the final status is below `min_cards_per_day` (default 1000), start again with the same keyword searches, each with `f_TPR=r2592000` (past month) in place of `f_TPR=r604800`, named `<name> (past month)`. Cards the tab already holds are skipped. Wait as in step 4. If the total is still below the floor, go on with what there is and note `<n> cards read, below the floor` in the Runs row. When writing Source search, drop the ` (past month)` suffix.
 5. **Pick the jobs to read.** `JSA.show(JSA.top(150))`, then `get_page_text`, gives the best new cards by quick score, one per line: `quick score|job ID|title|company|location|posted date|search`. Look over them and choose `deep_score_n` to read in full. Drop any whose title clearly isn't a fit, even with a good quick score, and use the next ones instead.
 6. **Fetch the JDs:** `JSA.fetchJDs([ids])`, then `JSA.wait(40)` until it's done.
 7. **Read them** 8 at a time: `JSA.show(JSA.jd([ids]))`, then `get_page_text` (about 35 KB for 8). Each JD comes with LinkedIn's criteria, `flags` (every line about sponsorship, visas, citizenship, US person, ITAR or export control, clearance) and `years` (every line naming years of experience), then the JD text with benefits and equal-opportunity boilerplate removed, a long company introduction skipped, cut to 4,500 characters. Score from these. The flags are pulled from the full JD, boilerplate included, so they are the work-authorization check.

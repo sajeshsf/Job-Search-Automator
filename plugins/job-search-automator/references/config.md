@@ -13,13 +13,17 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `search` | Short name of the search | LinkedIn search URL. Use it exactly as written. | at least one required; one row each |
 | `cv_drive_link` | Drive link to the master CV. Written by the skills (see `master-cv.md`); never ask the user to type it. | | none |
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
-| `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the Top 10. | | blank: nothing is flagged |
+| `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the `Top jobs` tab. When the user needs sponsorship, a JD that says it sponsors visas gets a ranking bonus (see the scan skill's `references/two-pass-scoring.md`). | | blank: nothing is flagged |
+| `locations` | Where the user wants to work: cities, regions or countries, separated by `;`, for example `Seattle, WA; Remote (United States)` or `United States; Canada`. Asked once at setup. Searches are built from it, and every job's location is scored against it instead of guessing from the CV. | | blank: the CV's location, noted in the Runs row |
+| `work_mode` | Work arrangements the user accepts: any of `remote`, `hybrid`, `on-site`, comma-separated. Asked at setup. | | `remote, hybrid, on-site` |
+| `relocation` | `no`, `yes` (anywhere in the countries named in `locations`) or `yes: <places>`. Asked at setup. A hybrid or on-site job outside `locations` and the relocation places is a location dealbreaker, and a work mode the user doesn't accept is one too. | | `no` |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
+| `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. If the searches return fewer, the scan widens their time filter. | | 1000 |
 | `parallel_searches` | Keyword searches the scan's collector sweeps at the same time, each at a human pace. At most 3. | | 2 |
 | `deep_score_n` | New jobs fully read and scored in pass 2, per run | | 75 |
-| `top_n` | Jobs in each day's `Top 10` tab | | 10 |
-| `contacts_n` | Top 10 jobs that get contacts looked up | | 10 |
-| `pipeline_n` | Top 10 jobs that get a tailored resume | | 10 |
+| `top_n` | Jobs in each day's `Top jobs` tab | | 25 |
+| `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that get an analysis and a tailored resume | | 10 |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).
 
