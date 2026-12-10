@@ -20,9 +20,10 @@ Check quietly what's connected: Claude in Chrome tools (`list_connected_browsers
 Then send **one** message that asks, as a short numbered list, only for what you don't have:
 1. The CV: upload it or attach it from Google Drive (skip if attached already).
 2. Where they want to work and how: locations, and remote, hybrid or on-site.
-3. Their time zone, only if the CV and their locale don't make it clear.
-4. A time of day when their computer and Chrome are usually on (optional; the default is several times a day).
-5. Only if Claude in Chrome isn't reachable: install the extension in the Chrome where they're signed in to LinkedIn and Google, and sign in to Claude in it.
+3. Whether they need visa sponsorship to work in the country of the jobs (saved as `work_authorization`; jobs that rule them out are flagged and kept out of the Top 10).
+4. Their time zone, only if the CV and their locale don't make it clear.
+5. A time of day when their computer and Chrome are usually on (optional; the default is several times a day).
+6. Only if Claude in Chrome isn't reachable: install the extension in the Chrome where they're signed in to LinkedIn and Google, and sign in to Claude in it.
 
 Say in the same message what happens next: "Once you answer, I'll set everything up, run a short test scan in your Chrome and make sample resumes. You don't need to do anything else until it's done." Then wait for the answer. This is the only question of the setup.
 
