@@ -29,4 +29,4 @@ If no Google Sheets connector is available, use the spreadsheet in a tab. The sh
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.
 
 ## Pace and tabs
-Open one new tab for LinkedIn and at most one more for Google pages. Close them at the end. Never touch the user's other tabs.
+Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches) and at most one more for Google pages. Close them at the end. Never touch the user's other tabs.
