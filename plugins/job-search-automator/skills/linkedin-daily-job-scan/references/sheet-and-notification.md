@@ -3,7 +3,7 @@
 The day's sheet is `<YYYY-MM-DD> Jobs` in the day's folder, with two tabs. Find it before creating it: every run of the day uses the same sheet (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
 
 ## All jobs tab (day's sheet)
-Every job deep-scored that day, appended by each run. Swept cards that were not deep-scored are not written. Write this header row when creating the tab (columns A to R):
+Every job deep-scored that day, appended by each run. Swept cards that were not deep-scored are not written. Write this header row when creating the tab (columns A to S):
 
 | Column | Header | Value |
 |---|---|---|
@@ -25,11 +25,12 @@ Every job deep-scored that day, appended by each run. Swept cards that were not 
 | P | Analysis | Link to the recruiter analysis Doc, written by the daily-application-pipeline skill |
 | Q | JD | Link to the saved job description Doc, written by the daily-application-pipeline skill |
 | R | Resume Doc | Link to the tailored resume's editable Google Doc, written by the daily-application-pipeline skill |
+| S | Resume Review | Link to the Resume Review Doc (the tailored resume judged against the JD, with interview prep), written by the daily-application-pipeline skill |
 
 Rules:
 - Job ID is the unique key. Never write a second row for an ID already in this tab, or in the `All jobs` tab of any of the last 7 days' sheets.
 - Also skip reposts: never write a row whose repost key matches a row in those same tabs.
-- Only append rows, and only fill M to R in place. Never reorder or delete rows.
+- Only append rows, and only fill M to S in place. Never reorder or delete rows.
 
 ## Top 10 tab (day's sheet)
 The best `top_n` (default 10) of everything in today's `All jobs`, ranked by fit score (ties: more recent posting first), best first. Rebuilt at the end of every run. Write the columns in exactly this order, with these headers:
@@ -77,7 +78,7 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 
 Two listings with the same key are the same role. The key is only compared with the last 7 days' sheets, the same window as the searches, so a role that reopens later is scored again.
 - Put the bare number first in Fit score so the column sorts sensibly.
-- The user may change Status in `Top 10`. Columns O to R of `All jobs` and columns H, I and J of `Top 10` belong to the daily-application-pipeline skill. Leave columns after the last header to the user.
+- The user may change Status in `Top 10`. Columns O to S of `All jobs` and columns H, I and J of `Top 10` belong to the daily-application-pipeline skill. Leave columns after the last header to the user.
 
 ## Contacts
 For each job in the Top 10 (up to `contacts_n`) whose Contacts are still blank:
