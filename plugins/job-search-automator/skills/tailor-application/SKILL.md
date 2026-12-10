@@ -1,6 +1,6 @@
 ---
 name: "tailor-application"
-description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, produces an inclusion table and gap report, and saves the resume as a Google Doc in Drive. It never submits an application."
+description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, writes a Resume Review (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers), and saves the resume as a Google Doc in Drive. It never submits an application."
 ---
 
 # Tailor Application
@@ -16,7 +16,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 
 ## Modes
 - **Interactive** (default): one JD, the user is present. Ask the gap questions in Step 2. Draft a cover letter only if the user asks for one.
-- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the tailoring report (Step 7), and save only the resume Doc, with the name and folder the pipeline gives.
+- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the Resume Review (Step 7, which the pipeline writes), and save only the resume Doc, with the name and folder the pipeline gives.
 
 ## Step 1: Gather inputs
 1. **Target JD**: full posting, plus company and role title. Ask if missing.
@@ -27,7 +27,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 Number the master resume before using it: label each sentence or bullet `R<role>.<n>` (for example `R2.4` is the fourth line of the second role listed), plus `S.<n>` for summary lines, `K.<n>` for skills, `E.<n>` for education and certifications. These labels are for tracing only; never print them in the resume.
 
 ## Step 2: Close gaps (interactive mode only)
-From the review's missing items marked "Likely has, not written" and its questions, ask the user one short numbered list, once, and wait. After the answers, run every remaining step to the end without further questions (see `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`). Record each answer as **Confirmed** (usable, in the user's own terms, attached to the role they name) or **Not usable**. Treat "Genuinely lacks" items as off-limits. In batch mode, skip this step and carry the questions into the report.
+From the review's missing items marked "Likely has, not written" and its questions, ask the user one short numbered list, once, and wait. After the answers, run every remaining step to the end without further questions (see `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`). Record each answer as **Confirmed** (usable, in the user's own terms, attached to the role they name) or **Not usable**. Treat "Genuinely lacks" items as off-limits. In batch mode, skip this step and the pipeline's Resume Review carries the questions (its Revised gap and Watch out lines).
 
 ## Step 3: Coach writes the brief
 Act as an experienced career coach who places mid-to-senior leaders (Senior Manager, Head of, Director, VP track). Using the JD and the review, write the brief exactly as `references/coach-brief.md` specifies: positioning, summary angle, page target, and for each role the selected source labels in order, with a rephrase direction for each, plus what to cut and why. Show the brief to the user in interactive mode only if they ask.
@@ -49,8 +49,8 @@ Act as a resume copywriter who follows the coach's brief and `references/copywri
 ## Step 6: Re-score
 Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
 
-## Step 7: Tailoring report (interactive mode only)
-Write a one-page report using the template in `references/copywriter-rules.md`: before/after scores, the inclusion justification table, the gap report (unmapped JD requirements; notable master-resume content left out, with reasons), and, in batch mode, the open questions.
+## Step 7: Resume Review (interactive mode only)
+Write the Resume Review exactly as `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md` lays it out: revised fit (before → after), revised gap, CV content left out with reasons, why each line is on the resume, keyword and terminology audit, and interview readiness. Leave out the Analysis link if there is no Analysis Doc. In batch mode the pipeline writes it instead.
 
 ## Step 8: Cover letter (only on request)
 If the user asks for one, write it exactly to the template in `references/cover-letter-guide.md`: header from the CV, today's date, the hiring manager only if the posting or user names them (otherwise "Hiring Manager"), the four set paragraphs, and "Sincerely,". Never in batch mode. If the user asks for a cover letter alone for a job that already has a tailored resume (for example a Top 10 job), skip Steps 2 to 7 and write it from that resume, the master CV and the JD.
@@ -59,8 +59,8 @@ If the user asks for one, write it exactly to the template in `references/cover-
 Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Every resume is saved as a Google Doc (the editable source) and a presentable PDF, as `references/resume-layout.md` describes.
 1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search Automator/Applications/` in My Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
 2. Create the resume Doc and PDF with the layout and steps in `references/resume-layout.md`: in batch mode with the name the pipeline gives, otherwise `<Company> - <Role> - Resume`.
-3. Interactive mode only: create the tailoring report as a Google Doc named `<Company> - <Role> - Tailoring report`, and the cover letter, if drafted, as a Doc and PDF with the name and folder in `references/cover-letter-guide.md`.
+3. Interactive mode only: create the Resume Review as a Google Doc named `<Company> - <Role> - Resume Review`, and the cover letter, if drafted, as a Doc and PDF with the name and folder in `references/cover-letter-guide.md`.
 4. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
-In interactive mode, end with: links to the resume PDF, its Doc and the tailoring report; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the PDF link, the Doc link and the before/after scores to the pipeline. If the user later asks to change a saved resume, follow section 4 of `references/resume-layout.md`.
+In interactive mode, end with: links to the resume PDF, its Doc and the Resume Review; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the PDF link, the Doc link and the before/after scores to the pipeline. If the user later asks to change a saved resume, follow section 4 of `references/resume-layout.md`.
