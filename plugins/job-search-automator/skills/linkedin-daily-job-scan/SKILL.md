@@ -48,7 +48,7 @@ Take the `deep_score_n` new jobs with the highest quick scores (default 75). For
 Apply the `resume-jd-alignment-review` scoring rubric exactly as that skill defines it (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Do not write the full report. Record only:
 - **Fit score** with sub-scores, such as `72 (22/24/12/14)`
 - **Strengths:** the top 3 matching CV achievements, a few words each
-- **Gaps:** the top 3 critical gaps. If a JD hits a profile dealbreaker, add `Dealbreaker: <which>` first.
+- **Gaps:** the top 3 critical gaps. If a JD hits a profile dealbreaker, add `Dealbreaker: <which>` first. Read the whole JD, boilerplate at the end included, for work-authorization lines: if the `work_authorization` setting says the user needs sponsorship and the JD says no sponsorship, US citizens only, US person or ITAR, or a security clearance, add `Dealbreaker: work authorization (<quote>)`, cap the fit score at 40 and keep the job out of the Top 10.
 - **Missing keywords:** high-weight JD keywords absent from the CV, at most 8
 
 Score each job independently, as if seeing it for the first time.
