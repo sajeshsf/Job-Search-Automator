@@ -2,6 +2,7 @@ Setting,Value,URL
 search,Example: Engineering Manager,https://www.linkedin.com/jobs/search/?keywords=Engineering%20Manager&location=United%20States&f_TPR=r604800
 search,Example: Staff Firmware Engineer,https://www.linkedin.com/jobs/search/?keywords=Staff%20Firmware%20Engineer&location=Germany&f_TPR=r604800
 max_jobs_per_search,1000,
+parallel_searches,2,
 deep_score_n,75,
 top_n,10,
 contacts_n,10,

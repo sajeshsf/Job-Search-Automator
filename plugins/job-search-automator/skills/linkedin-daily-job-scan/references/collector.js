@@ -1,0 +1,174 @@
+// Job Search Automator: in-page LinkedIn collector (read-only).
+// Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
+// Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
+(() => {
+  const S = { cards: {}, order: [], searches: {}, jds: {}, stopped: null, running: 0, log: [] };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
+  const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const grab = (b, re) => txt((b.match(re) || [])[1]);
+  const DROP = ['currentJobId', 'origin', 'refId', 'trackingId', 'eBP', 'originToLandingJobPostings', 'showHowYouFit', 'start'];
+  const normCo = s => s.toLowerCase().replace(/[.,]/g, ' ').replace(/\b(inc|llc|ltd|limited|corp|corporation|co|gmbh|plc)\b\s*$/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const normTi = s => s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/\s[-–]\s[^-–]*$/, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const key = c => normCo(c.c) + '|' + normTi(c.t);
+  // Levels: higher is more senior. The first match wins, so longer phrases come first.
+  const LEVELS = [[/\b(svp|evp|vice president|vp)\b/i, 8], [/\bsenior director|sr\.? director\b/i, 7], [/\b(head of|director)\b/i, 6],
+    [/\b(senior|sr\.?) (engineering |software |firmware )?manager\b/i, 5], [/\b(principal|staff|lead|manager)\b/i, 4],
+    [/\b(senior|sr\.?)\b/i, 3], [/\b(junior|jr\.?|associate|entry)\b/i, 1], [/\bintern(ship)?\b/i, 0]];
+  const level = t => { for (const [re, n] of LEVELS) if (re.test(t)) return n; return 2; };
+  const anyRe = (list, s) => (list || []).some(p => new RegExp(p, 'i').test(s));
+
+  function quickScore(c, P, today) {
+    const t = c.t;
+    if (anyRe(P.exclude, t + ' ' + c.c + ' ' + c.l)) return 0;
+    let s = anyRe(P.same, t) ? 40 : anyRe(P.adjacent, t) ? 25 : anyRe(P.domain, t) ? 10 : 0;
+    const d = level(t) - P.level;
+    s += (d === 0 || d === 1) ? 25 : d === -1 ? 15 : 5;
+    s += Math.min(20, (P.domain || []).filter(p => new RegExp(p, 'i').test(t)).length * 7);
+    s += (!P.locations || !P.locations.length || anyRe(P.locations, c.l) || (P.remote && /remote/i.test(c.l))) ? 10 : 0;
+    const age = c.d ? (today - Date.parse(c.d)) / 864e5 : 99;
+    s += age <= 3 ? 5 : age <= 7 ? 3 : 0;
+    return s;
+  }
+
+  function parse(h) {
+    return h.split('<li>').slice(1).map(b => ({
+      id: (b.match(/jobPosting:(\d+)/) || [])[1],
+      t: grab(b, /base-search-card__title[^>]*>([\s\S]*?)<\/h3>/),
+      c: grab(b, /base-search-card__subtitle[^>]*>([\s\S]*?)<\/h4>/),
+      l: grab(b, /job-search-card__location[^>]*>([\s\S]*?)<\/span>/),
+      d: (b.match(/datetime="(\d{4}-\d{2}-\d{2})"/) || [])[1] || ''
+    })).filter(c => c.id && c.t);
+  }
+
+  async function get(path) {
+    const r = await fetch(path, { credentials: 'include' });
+    if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
+      S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (sign-in, rate limit or verification)`;
+      return null;
+    }
+    return r.ok ? r.text() : '';
+  }
+
+  async function sweep(s, C) {
+    const u = new URL(s.url, location.origin), q = new URLSearchParams();
+    for (const [k, v] of u.searchParams) if (!DROP.includes(k)) q.set(k, v);
+    if (C.laterRun) q.set('sortBy', 'DD'); // newest first, so a later run can stop once it reaches cards it already swept
+    const st = S.searches[s.name] = { read: 0, new: 0, requests: 0, empty: 0, done: false, why: '' };
+    let emptyRuns = 0, sameRuns = 0, prev = '';
+    for (let start = 0; start < C.max; start += 10) {
+      if (S.stopped) { st.why = 'stopped'; break; }
+      q.set('start', start);
+      const h = await get('/jobs-guest/jobs/api/seeMoreJobPostings/search?' + q);
+      st.requests++;
+      if (h === null) break;
+      const cards = parse(h);
+      if (!cards.length) { if (++st.empty >= 2) { st.why = 'results ended'; break; } start -= 10; await gap(C); continue; } // retry an empty page once
+      st.empty = 0;
+      const sig = cards.map(c => c.id).join();
+      if (sig === prev) { if (++sameRuns >= 2) { st.why = 'same page repeated'; break; } } else sameRuns = 0;
+      prev = sig;
+      let fresh = 0;
+      for (const c of cards) {
+        st.read++;
+        const k = key(c);
+        if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
+        if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
+        C.seenKeys.add(k);
+        c.s = s.name; c.q = quickScore(c, C.profile, C.today);
+        S.cards[c.id] = c; S.order.push(c.id); st.new++; fresh++;
+      }
+      emptyRuns = fresh ? 0 : emptyRuns + 1;
+      if (C.laterRun && emptyRuns >= 5) { st.why = '5 pages in a row with nothing new'; break; }
+      await gap(C);
+    }
+    st.done = true; st.why = st.why || 'max reached';
+  }
+
+  function trimJD(h, C) {
+    const m = h.match(/show-more-less-html__markup[^>]*>([\s\S]*?)<\/div>/);
+    const full = (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
+      .replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+    const crit = [...h.matchAll(/job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?job-criteria-text[^>]*>([\s\S]*?)<\/span>/g)].map(x => txt(x[1]) + ': ' + txt(x[2]));
+    const flags = full.match(/[^.\n]*\b(sponsor\w*|visa|citizen\w*|green card|permanent resident|ITAR|EAR|U\.?S\.? persons?|export control\w*|security clearance|clearance|TS\/SCI|top secret)\b[^.\n]*/gi) || [];
+    const years = full.match(/[^.\n]*\b\d{1,2}\s*\+?\s*(?:years|yrs)\b[^.\n]*/gi) || [];
+    const BOIL = /(equal opportunity|EEO|veteran|disabilit|accommodation|401\(k\)|benefits|paid time off|privacy notice|pay range|salary range|base pay|compensation)/i;
+    let body = full.split('\n').filter(l => !BOIL.test(l)).join('\n');
+    // Skip a long company introduction: keep the first lines, then jump to the role itself.
+    const role = body.search(/\n[^\n]*(about the role|role summary|the opportunity|responsibilit|what you.ll do|job description|role and responsibilit|requirements|qualifications)/i);
+    if (role > 600) body = body.slice(0, 300) + '\n[…company introduction skipped…]' + body.slice(role);
+    return { full, crit, flags: [...new Set(flags.map(f => f.trim()))].slice(0, 6), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
+  }
+
+  async function fetchJDs(ids, C) {
+    let i = 0;
+    const worker = async () => {
+      while (i < ids.length && !S.stopped) {
+        const id = ids[i++];
+        let h = await get('/jobs-guest/jobs/api/jobPosting/' + id);
+        if (h === '') { await gap(C); h = await get('/jobs-guest/jobs/api/jobPosting/' + id); }
+        S.jds[id] = h ? trimJD(h, C) : { unavailable: true };
+        await gap(C);
+      }
+    };
+    S.running++;
+    try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
+  }
+
+  let C = null;
+  window.JSA = {
+    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
+    start(cfg) {
+      C = Object.assign({ max: 1000, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false }, cfg);
+      C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(1500, C.gapMs[0]);
+      C.seenIds = new Set(cfg.seenIds || []);
+      C.seenKeys = new Set(cfg.seenKeys || []);
+      C.today = Date.now();
+      // Cards swept by earlier runs today (kept in this browser) count as seen, so later runs only read what's new.
+      try { const p = JSON.parse(localStorage.getItem('jsa_swept') || '{}'); if (p.day === C.day) { S.earlier = p.ids.length; p.ids.forEach(id => C.seenIds.add(id)); } } catch (e) {}
+      const queue = [...cfg.searches];
+      const worker = async () => { while (queue.length && !S.stopped) await sweep(queue.shift(), C); };
+      S.running++;
+      Promise.all(Array.from({ length: C.parallel }, worker)).finally(() => { S.running--; S.sweptAt = new Date().toISOString(); this.save(); });
+      return 'started ' + cfg.searches.length + ' searches';
+    },
+    status() {
+      return { running: S.running > 0, stopped: S.stopped, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length };
+    },
+    async wait(sec = 40) {
+      const end = Date.now() + Math.min(sec, 40) * 1000;
+      while (S.running > 0 && !S.stopped && Date.now() < end) await sleep(1000);
+      return this.status();
+    },
+    // Compact lines, best quick score first: q|id|title|company|location|posted|search
+    top(n = 150, from = 0) {
+      return S.order.map(id => S.cards[id]).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
+        .map(c => [c.q, c.id, c.t, c.c, c.l, c.d, c.s].join('|')).join('\n');
+    },
+    card(id) { return S.cards[id]; },
+    fetchJDs(ids) { fetchJDs(ids, C); return 'fetching ' + ids.length + ' JDs'; },
+    // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
+    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
+    // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
+    // with JSA.show(JSA.top(150)) or JSA.show(JSA.jd([...])), then read it with get_page_text (about 45 KB at most).
+    show(text) {
+      document.getElementById('jsa-out')?.remove();
+      const a = document.createElement('article'); a.id = 'jsa-out';
+      const p = document.createElement('pre'); p.style.cssText = 'white-space:pre-wrap;font:12px monospace'; p.textContent = text; a.appendChild(p);
+      const host = document.querySelector('main') || document.body;
+      [...host.children].forEach(e => { e.style.display = 'none'; }); host.prepend(a);
+      return 'shown ' + text.length + ' chars';
+    },
+    jdFull(id) { return (S.jds[id] || {}).full || ''; },
+    // Remember today's swept job IDs in this browser for the next run of the day. Nothing else is stored.
+    save() {
+      try {
+        const p = JSON.parse(localStorage.getItem('jsa_swept') || '{}');
+        const ids = new Set(p.day === C.day ? p.ids : []); S.order.forEach(id => ids.add(id));
+        localStorage.setItem('jsa_swept', JSON.stringify({ day: C.day, ids: [...ids] })); return 'saved ' + ids.size;
+      } catch (e) { return 'save failed: ' + e.message; }
+    },
+    stop() { S.stopped = S.stopped || 'stopped by the run'; return 'stopping'; }
+  };
+  return 'JSA ready';
+})();

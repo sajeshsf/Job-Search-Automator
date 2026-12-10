@@ -2,6 +2,8 @@
 
 Score each job card from 0 to 100 using only the card's title, company, location and posted date, against the target profile taken from the CV. Be consistent: the same card always gets the same score.
 
+The collector (`fast-collector.md`) computes this score as code from the profile patterns Claude gives it. Score by hand only for cards from page searches.
+
 | Part | Points | How |
 |---|---|---|
 | Title match | 0–40 | 40 if the title names the same role family and function as the CV's current or target titles (for example "Head of Firmware" against "Firmware Engineering Manager"). 25 for an adjacent function (for example "Embedded Systems Architect"). 10 if only the domain word matches. 0 if it's unrelated. |
