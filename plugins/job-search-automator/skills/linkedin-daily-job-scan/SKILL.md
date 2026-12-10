@@ -11,15 +11,15 @@ Sweep the user's LinkedIn searches, score the new jobs against their CV in two p
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages, scroll, page through results and read.
 - **Never submit an application** anywhere.
 - **Stop at any checkpoint.** If LinkedIn shows a sign-in page, captcha, "verify you're human", security check or unusual-activity warning, stop the whole run at once. Do not try to solve, bypass or retry it. Notify the user and end.
-- **Browse at a human pace.** Wait about 3–6 seconds between page loads, vary the delay, and load one page at a time.
-- **Use new tabs only.** Never read, reuse, navigate or close a tab the user already had open.
+- **Keep a human pace.** The collector (`references/fast-collector.md`) sweeps at most `parallel_searches` searches at once (default 2, never more than 3), with 2 to 3.5 seconds between requests in each. When reading pages in the tab, wait about 3–6 seconds between loads and load one page at a time. Never open extra tabs for speed.
+- **Use new tabs only.** Use one LinkedIn tab for the collector, plus a second only for page searches. Never read, reuse, navigate or close a tab the user already had open.
 - **Never invent scores or facts.** Score only from what was actually read and the CV.
 
 ## Step 0: Can this run go ahead?
 The scan runs every time it's triggered, and every run of a day adds to the same day sheet (see `references/scheduled-runs.md`). Open the master sheet's **Runs** tab (Step 1 says how to find it). If today has a `Scan` row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once without notifying: the user has to clear it in Chrome. Skip this check when the user starts the scan by hand.
 
 ## Step 1: Load settings
-Read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the `Settings` tab of the `Job Search Master` sheet. In a Chrome shortcut, the prompt gives the master sheet's URL. Use the `search` rows, `max_jobs_per_search`, `deep_score_n`, `top_n` and `contacts_n`.
+Read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the `Settings` tab of the `Job Search Master` sheet. In a Chrome shortcut, the prompt gives the master sheet's URL. Use the `search` rows, `max_jobs_per_search`, `parallel_searches`, `deep_score_n`, `top_n` and `contacts_n`.
 
 In a Claude Code session that drives Chrome through Claude in Chrome tools, also use `browser_device_id`: if it isn't set, call `list_connected_browsers`. If exactly one browser is connected, use it; if several are, ask the user to pick (list every browser by name and device ID). Save it and call `select_browser`. A Chrome shortcut already runs in the user's browser and needs no browser ID.
 
@@ -33,22 +33,22 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 4. Update the master `Applied` tab (create it with its header if missing) from the last 7 days' `Top 10` tabs, as `references/sheet-and-notification.md` describes.
 
 ## Step 4: Pass 1, the sweep
-Open one new tab. For each `search` row, in order:
-1. Load the search URL exactly as written. Check for a checkpoint.
-2. Read every job card on the page (scroll the results list so all 25 load). For each card, record title, company, location, posted date (as a calendar date, see `references/sheet-and-notification.md`), job ID and whether it says "Reposted". The job ID is the number in `currentJobId=` or `/jobs/view/<id>`.
-3. Go to the next page of results, at a human pace, until the results end or `max_jobs_per_search` cards are read (default 1000, which is about 40 pages and LinkedIn's own limit). If LinkedIn starts returning the same page again, move to the next search. If today's sheet already had rows when this run started (a later run of the day), also move on after 2 result pages in a row with no new cards.
-4. Drop cards whose job ID or repost key is already seen (Step 3) or earlier in this run. Keep the first search a job appeared in as its source. Count reposts skipped.
-5. Give every remaining card a **quick score** from 0 to 100 using `references/two-pass-scoring.md`. This uses the card only, with no job page opened.
+Use the fast collector exactly as `references/fast-collector.md` describes. In short:
+1. Open one new tab at LinkedIn Jobs, check for a checkpoint and load `references/collector.js` in it.
+2. Turn the target profile from Step 2 into the collector's profile (title patterns, level, domain words, locations, dealbreakers), using the rubric in `references/two-pass-scoring.md`.
+3. Start it with every keyword `search` row, `max_jobs_per_search` (default 1000), `parallel_searches` (default 2), the already-seen Job IDs and repost keys from Step 3, and `laterRun` set if today's sheet already had rows. It drops seen jobs and reposts, keeps the first search each job appeared in as its source, and quick-scores every new card.
+4. Wait for it, about 40 seconds per check. If it reports `stopped`, stop the run (hard rules).
+5. Read the first 2 result pages of each page search (Premium or AI search URLs the collector can't fetch) in a second LinkedIn tab, quick-score their new cards yourself, and close that tab.
 
-Keep only the cards' fields in memory, not page text. Record the totals: cards read and new cards per search.
+Record the totals: cards read and new cards per search, and reposts skipped.
 
 ## Step 5: Pass 2, the deep score
-Take the `deep_score_n` new jobs with the highest quick scores (default 75). For each one, open its job page in the same tab, expand "See more" (reading, not an action) and read the full job description. If it won't load after one retry, mark it **JD unavailable**.
+From the collector's best new cards (`JSA.top(150)`), choose the `deep_score_n` (default 75) to read: the highest quick scores, skipping any whose title is clearly not a fit. Fetch their JDs with the collector and read them 8 at a time. A JD that won't load after one retry is **JD unavailable**.
 
 Apply the `resume-jd-alignment-review` scoring rubric exactly as that skill defines it (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Do not write the full report. Record only:
 - **Fit score** with sub-scores, such as `72 (22/24/12/14)`
 - **Strengths:** the top 3 matching CV achievements, a few words each
-- **Gaps:** the top 3 critical gaps. If a JD hits a profile dealbreaker, add `Dealbreaker: <which>` first. Read the whole JD, boilerplate at the end included, for work-authorization lines: if the `work_authorization` setting says the user needs sponsorship and the JD says no sponsorship, US citizens only, US person or ITAR, or a security clearance, add `Dealbreaker: work authorization (<quote>)`, cap the fit score at 40 and keep the job out of the Top 10.
+- **Gaps:** the top 3 critical gaps. If a JD hits a profile dealbreaker, add `Dealbreaker: <which>` first. Check the JD's `flags` lines (the collector pulls every sponsorship, citizenship, US person, ITAR, export-control and clearance line from the full JD, boilerplate included) against the `work_authorization` setting: if the user needs sponsorship and a line says no sponsorship, US citizens only, US person or ITAR, or a security clearance, add `Dealbreaker: work authorization (<quote>)`, cap the fit score at 40 and keep the job out of the Top 10. Use the `years` lines for the experience check.
 - **Missing keywords:** high-weight JD keywords absent from the CV, at most 8
 
 Score each job independently, as if seeing it for the first time.

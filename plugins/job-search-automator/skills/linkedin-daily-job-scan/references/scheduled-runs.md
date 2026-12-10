@@ -26,4 +26,4 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 - **Review:** once a week, on Friday.
 
 ## Long runs
-A full sweep of 3 searches can read about 3,000 cards and 75 job pages, which takes a while at a human pace. If the extension ends a run early, the rows already written stay, and the next scheduled run skips those jobs and carries on. To shorten runs, lower `max_jobs_per_search` or `deep_score_n` in Settings.
+The collector sweeps `parallel_searches` searches at once (see `fast-collector.md`): 6 searches at 1,000 cards each take about 15 to 25 minutes, plus a few minutes for 75 JDs. Later runs of the day are much shorter, because they stop at cards already swept. If the extension ends a run early, the rows already written stay, and the next scheduled run skips those jobs and carries on. To shorten runs, lower `max_jobs_per_search` or `deep_score_n` in Settings.

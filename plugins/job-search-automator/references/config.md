@@ -15,6 +15,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
 | `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the Top 10. | | blank: nothing is flagged |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
+| `parallel_searches` | Keyword searches the scan's collector sweeps at the same time, each at a human pace. At most 3. | | 2 |
 | `deep_score_n` | New jobs fully read and scored in pass 2, per run | | 75 |
 | `top_n` | Jobs in each day's `Top 10` tab | | 10 |
 | `contacts_n` | Top 10 jobs that get contacts looked up | | 10 |
