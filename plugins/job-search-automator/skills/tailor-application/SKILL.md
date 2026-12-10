@@ -53,13 +53,13 @@ Score the tailored resume against the same JD with the resume-jd-alignment-revie
 Write the Resume Review exactly as `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md` lays it out: revised fit (before → after), revised gap, CV content left out with reasons, why each line is on the resume, keyword and terminology audit, and interview readiness. Leave out the Analysis link if there is no Analysis Doc. In batch mode the pipeline writes it instead.
 
 ## Step 8: Cover letter (only on request)
-If the user asks for one, draft it with `references/cover-letter-guide.md`. Never in batch mode.
+If the user asks for one, write it exactly to the template in `references/cover-letter-guide.md`: header from the CV, today's date, the hiring manager only if the posting or user names them (otherwise "Hiring Manager"), the four set paragraphs, and "Sincerely,". Never in batch mode. If the user asks for a cover letter alone for a job that already has a tailored resume (for example a Top 10 job), skip Steps 2 to 7 and write it from that resume, the master CV and the JD.
 
 ## Step 9: Save to Google Drive
 Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Every resume is saved as a Google Doc (the editable source) and a presentable PDF, as `references/resume-layout.md` describes.
 1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search Automator/Applications/` in My Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
 2. Create the resume Doc and PDF with the layout and steps in `references/resume-layout.md`: in batch mode with the name the pipeline gives, otherwise `<Company> - <Role> - Resume`.
-3. Interactive mode only: create the Resume Review as a Google Doc named `<Company> - <Role> - Resume Review`, and the cover letter, if drafted, as `<Company> - <Role> - Cover letter`.
+3. Interactive mode only: create the Resume Review as a Google Doc named `<Company> - <Role> - Resume Review`, and the cover letter, if drafted, as a Doc and PDF with the name and folder in `references/cover-letter-guide.md`.
 4. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
