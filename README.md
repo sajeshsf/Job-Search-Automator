@@ -87,6 +87,16 @@ Optional: fill in `plugins/job-search-automator/references/profile.md` with your
 
 **Schedule.** The scan, the daily resumes and the Friday review all run from one scheduled **daily autopilot**, in your own Chrome. Setup schedules it for you where it can (a scheduled task tied to the setup chat, when that chat can reach your Chrome). Otherwise it gives you one Claude in Chrome shortcut to paste and schedule with the clock icon in the side panel, which is the only step Claude can't do for you. By default it runs several times a day, or at a time you say your computer is on. Chrome has to be open then. Every run adds to the same day sheet; later runs only score jobs that are new, so they're quick. The Friday review runs once a week. If you set up three shortcuts in v0.7 or v0.8, they still work, but one autopilot shortcut replaces them. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
 
+## Repository guide
+
+Every folder has a README that lists what's in it and links to the level below:
+
+- [plugins/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/README.md): the plugins in this marketplace (one, Job Search Automator).
+- [plugins/job-search-automator/skills/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/skills/README.md): one folder per skill, each with its own README listing its `SKILL.md` and reference files.
+- [plugins/job-search-automator/references/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/README.md): shared rules every skill follows (autopilot, settings, Drive layout, master CV, running in Chrome, profile).
+- [plugins/job-search-automator/config/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/config/README.md): placeholder settings examples only.
+- `.claude-plugin/` (marketplace manifest) and `.github/` (validate and auto-release workflows) hold no user-facing docs.
+
 ## Roadmap
 
 - Application tracker in Google Sheets
