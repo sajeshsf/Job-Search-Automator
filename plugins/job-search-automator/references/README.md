@@ -8,7 +8,8 @@ Rules and templates that every skill follows. Skills point here instead of repea
 |---|---|
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, and when to stop. |
 | [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |
-| [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet, daily folders and Jobs sheets, Job Refs and file names. |
+| [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet and archive, week and day folders, Job Refs and file names. |
+| [migration-v0.17.md](migration-v0.17.md) | One-time move to the v0.17 All jobs columns and week folders. |
 | [master-cv.md](master-cv.md) | How the master CV is taken from the chat, stored as a Drive link and fetched fresh each run. |
 | [running-in-chrome.md](running-in-chrome.md) | How skills work inside a Claude in Chrome shortcut with only the browser: plugin files from raw GitHub, Sheets and Docs through the page. |
 | [profile.md](profile.md) | Optional candidate profile template (target roles, preferences, dealbreakers). Placeholders only. |

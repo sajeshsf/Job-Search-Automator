@@ -25,8 +25,8 @@ Or install in one step (Claude Code 2.1.275 or later):
 3. Say "set up my daily job scan", attach your CV (PDF or Google Drive), and answer one short list of questions (where and how you want to work). That's the only time you're asked anything. Claude builds LinkedIn searches from your CV, creates your `Job Search Automator` folder in Drive, runs a quick test scan, makes sample tailored resumes, and schedules one daily autopilot run.
 
 Every day, in your own Chrome, the autopilot runs on its own:
-- **Scan:** sweeps up to about 1,000 jobs per search, scores the most promising against your CV, and adds them to the Jobs tab of your one master sheet. Every run refreshes its Top jobs list of the best 25 open jobs, ranked by fit with a few bonus points for fresh postings (and, if you need a visa, for employers that say they sponsor). Jobs you haven't applied to yet stay in the list on later days, so you don't miss a good one. Each job in the list gets a Job Ref such as `08122026114303_` (run date, time and rank).
-- **Resumes and analysis:** each of the first 10 jobs in Top jobs gets a recruiter analysis you can read, a tailored resume as a PDF in the MIT CAPD resume format, one full page or up to two well-filled pages (plus an editable Google Doc you can change by asking in chat), and a saved copy of the job description for interview prep, all in the folder for the day it joined the list, named with its Job Ref. Jobs further down the list get neither.
+- **Scan:** sweeps up to about 1,000 jobs per search, saves every new job to the All jobs tab of your one master sheet, and reads the most promising in full to score them against your CV. Old card-only, closed and rejected rows move to a yearly archive sheet each week, so the sheet stays fast. Every run refreshes its Top jobs list of the best 25 open jobs, ranked by fit with a few bonus points for fresh postings (and, if you need a visa, for employers that say they sponsor). Jobs you haven't applied to yet stay in the list on later days, so you don't miss a good one. Each job in the list gets a Job Ref such as `08122026114303_` (run date, time and rank).
+- **Resumes and analysis:** each of the first 10 jobs in Top jobs gets a recruiter analysis you can read, a tailored resume as a PDF in the MIT CAPD resume format, one full page or two full pages (plus an editable Google Doc you can change by asking in chat), and a saved copy of the job description for interview prep, all in the folder for the day it joined the list (inside that week's folder), named with its Job Ref. Jobs further down the list get neither.
 - **Inbox:** checks Gmail for replies to jobs you applied to, moves each one's Status forward in the Applied tab (Received, Assessment, Interview, Offer, Rejected) with a one-line summary and the email link, and saves reply drafts for interview requests and recruiters. It never sends an email.
 - **Expired jobs:** every run checks whether the listed postings (and the ones you applied to) still accept applications. Closed ones move to the Expired tab and leave the list.
 - **Fridays:** a review Doc on missing skills, market trends for your role (demand, skills, sponsorship, remote work) and how to change your searches.
@@ -36,22 +36,27 @@ Every day, in your own Chrome, the autopilot runs on its own:
 Job Search Automator/
   Job Search Master        your one sheet, with these tabs:
                              Settings, Runs (run log), Weekly (Friday summaries)
-                             Jobs: every job analysed, one row each, with its State (Open, Applied, Expired)
+                             All jobs: every job seen, one row each: Job Ref, Status, Fit score, Title,
+                                       Job link, Final Resume link, Apply type, Company, Location,
+                                       Contacts, Posted, Strengths, Gaps, Missing keywords,
+                                       Source search, Found, Notes (run columns grouped after)
                              Top jobs: the best 25 open jobs from every day: Job Ref, Status, Fit score, Title,
                                        Company, Location, Job link, Analysis Link, Resume Link, Score after,
                                        PostedDate, Applied Date, Rank score, Found, Days listed
                              Applied: jobs you applied to, kept current from Gmail
                              Expired: postings that closed, and jobs you marked Not interested
+  Job Search Archive 2026  old rows moved out of All jobs
   Master CV/               your CV, if you uploaded it as a file
-  Weekly reviews/          Friday reports on missing skills and search strategy
-  2026-12-08/              files for the jobs that joined the list that day:
-    08122026114301_Acme - Head of Firmware.pdf         tailored resume, ready to upload
-    08122026114301_Acme - Head of Firmware             the same resume as an editable Google Doc
-    08122026114301_Acme - Head of Firmware - Analysis  recruiter analysis to read (Google Doc)
-    08122026114301_Acme - Head of Firmware - JD        the job description as posted, for interview prep
-    08122026114301_Acme - Head of Firmware - Resume Review  why each line is on the resume, keyword audit,
-                                                       interview questions with answers (Google Doc)
-    ...
+  2026-W50 (Dec 7-13)/     one folder per week:
+    Weekly job search review – 2026-12-11   the Friday report on skills, market and searches
+    2026-12-08/            files for the jobs that joined the list that day:
+      08122026114301_Acme - Head of Firmware.pdf         tailored resume, ready to upload
+      08122026114301_Acme - Head of Firmware             the same resume as an editable Google Doc
+      08122026114301_Acme - Head of Firmware - Analysis  recruiter analysis to read (Google Doc)
+      08122026114301_Acme - Head of Firmware - JD        the job description as posted, for interview prep
+      08122026114301_Acme - Head of Firmware - Resume Review  why each line is on the resume, keyword audit,
+                                                         interview questions with answers (Google Doc)
+      ...
 ```
 
 **Heads-up:** LinkedIn's user agreement doesn't allow automated access. The scan reads slowly and never clicks, messages or applies, but you use it at your own risk.
@@ -62,11 +67,11 @@ Job Search Automator/
 |---|---|
 | resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
 | tailor-application | Builds a one full page or two full page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, and a Resume Review: before and after scores, the gaps that remain, what was left out and why, why each line is on the resume, a keyword audit, and likely interview questions with how to answer them from your CV. Cover letter on request. Never submits an application. |
-| linkedin-daily-job-scan | Sweeps your LinkedIn searches in your own Chrome (read-only, up to about 1,000 job cards per search, 2 searches at a time through a fast in-page collector), quick-scores every new card, reads and deep-scores the most promising 75 with the alignment review's rubric, and adds them to your master sheet: every job in a Jobs tab, and the best 25 open jobs from any day (fit plus freshness and visa-sponsorship bonuses, with jobs outside your location preference kept out), each with a Job Ref, in a Top jobs tab that every run refreshes. Reads at least 1,000 cards a day and tops up a slim day from yesterday. Skips jobs already scored in the last 7 days. For the first 10 it lists up to 3 people to reach out to, without contacting anyone. Usually run by the daily autopilot. Stops if LinkedIn asks you to sign in or verify, and never applies. |
+| linkedin-daily-job-scan | Sweeps your LinkedIn searches in your own Chrome (read-only, up to about 1,000 job cards per search, 2 searches at a time through a fast in-page collector), quick-scores every new card, reads and deep-scores the most promising 75 with the alignment review's rubric, and adds them to your master sheet: every job it sees in an All jobs tab (card-only rows marked Quick, jobs read in full marked Deep, old rows archived weekly), and the best 25 open jobs from any day (fit plus freshness and visa-sponsorship bonuses, with jobs outside your location preference kept out), each with a Job Ref, in a Top jobs tab that every run refreshes. Reads at least 1,000 cards a day and tops up a slim day from yesterday. Skips jobs already scored in the last 7 days. For the first 10 it lists up to 3 people to reach out to, without contacting anyone. Usually run by the daily autopilot. Stops if LinkedIn asks you to sign in or verify, and never applies. |
 | setup-daily-scan | Gets you from install to a hands-free daily job search after one message: takes your CV and a few answers, asks where you want to work (places, remote, hybrid or on-site, relocation), builds LinkedIn searches from your CV and that answer (your title, the next level up, adjacent titles, your domains), creates your private tracker sheet, runs a test scan, makes sample tailored resumes, and schedules the daily autopilot. Run it again any time to change your searches. |
 | daily-autopilot | The one scheduled run, as often as you like: scans for new jobs into the master sheet, moves closed postings to Expired, refreshes the Top jobs list, makes resumes for the first 10 that don't have one, checks your inbox for application news, runs the Friday review once a week, and sends one notification. |
 | inbox-sweep | Checks Gmail (through the Gmail page in your Chrome, or the Gmail connector) for job mail since its last run: hiring systems such as Greenhouse, Lever and Workday, LinkedIn application notices, and the companies you applied to. It matches each email to a job in the master sheet's Applied tab, moves its Status forward (Received, Assessment, Interview, Offer, Rejected), records the date, a one-line summary and the email link, sets the next follow-up, adds applications it finds in the inbox that aren't tracked yet, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends, archives or deletes email. Runs in every autopilot run, or say "check my inbox for job updates". |
-| weekly-search-review | Every Friday, reads the week's scored jobs and writes a Google Doc on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, trends in your own results and in the job market (demand for your role, skills, the visa and sponsorship climate if you need one, remote work), with dated sources, and 3 to 5 search changes to try, each naming the setting to edit. It never edits your CV or settings. |
+| weekly-search-review | Every Friday, reads the week's jobs and writes a Google Doc in that week's folder on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, trends in your own results and in the job market (demand for your role, skills, the visa and sponsorship climate if you need one, remote work), with dated sources, and 3 to 5 search changes to try, each naming the setting to edit. It never edits your CV or settings. |
 | daily-application-pipeline | Runs after each scan: for each of the first 10 jobs in Top jobs without a resume, it saves a recruiter analysis as a Google Doc, then writes a tailored resume from your master CV only, saved as a formatted PDF and an editable Google Doc named with the job's Job Ref in the folder for the day it joined the list and linked in the master sheet, and a Resume Review Doc on that resume (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers). You review and apply yourself. |
 
 ## How to use
@@ -167,3 +172,5 @@ MIT. See [LICENSE](LICENSE).
 0.16.0: the Friday review adds market trends: this week against the 4 weeks before in your own results (postings per search, fit by domain, rising keywords, remote mix, jobs blocked by work authorization or sponsoring), plus a few web searches on demand for your role, in-demand skills, the immigration and sponsorship climate for your status and remote work, each with a dated source. Search changes now name the setting to edit. Queries use only generic terms from your CV and settings. The Weekly tab gets a Market note column.
 
 0.16.1: tailored resumes are exactly one full page or two full pages, never a page that stops part way. A second page is filled to the bottom with more of your own relevant CV lines, or the resume is cut back to one full page.
+
+0.17.0: the All jobs tab (renamed from Jobs) uses your column order (Job Ref, Status, Fit score, Title, Job link, Final Resume link, Apply type, Company, Location, Contacts, Posted, Strengths, Gaps, Missing keywords, Source search, Found, Notes) with one Status per job, and keeps every job the scan sees, not only the ones read in full. Apply type (Easy Apply or Company site) comes from the job page. Old card-only, closed and rejected rows move to a yearly archive sheet each week. Day folders and the Friday review now sit in a folder per week, such as 2026-W51 (Dec 14-20). A one-time migration moves existing sheets and folders.

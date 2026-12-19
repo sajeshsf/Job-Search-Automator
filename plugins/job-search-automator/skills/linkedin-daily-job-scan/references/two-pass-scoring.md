@@ -16,7 +16,7 @@ Profile dealbreakers visible on the card (for example a location or contract typ
 
 Ties: prefer the more recent posting, then the search listed first in Settings.
 
-The quick score is only for choosing which jobs to read in full. Never write it to the sheet as the fit score.
+The quick score chooses which jobs to read in full. It is written to `All jobs` only on Quick rows, as `<score> (card)` with Score type `Quick`, and never ranks a job in `Top jobs`.
 
 # Location check (pass 2)
 
@@ -35,4 +35,4 @@ The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **
 | Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
 | Sponsorship | +5 when `work_authorization` says the user needs sponsorship and a JD `flags` line says the employer sponsors visas or H-1B, or accepts candidates who need sponsorship (for example "H-1B sponsorship available", "we sponsor visas", "open to transfer"). Never for a line that says it doesn't. |
 
-Write the bonus in `Jobs` column T, and recount it on every run (freshness fades as a job ages in the list), such as `+10 (fresh +5, visa +5)`, or `0`. Ties: higher fit score, then more recent posting.
+Write the bonus in `All jobs` column Y, and recount it on every run (freshness fades as a job ages in the list), such as `+10 (fresh +5, visa +5)`, or `0`. Ties: higher fit score, then more recent posting.

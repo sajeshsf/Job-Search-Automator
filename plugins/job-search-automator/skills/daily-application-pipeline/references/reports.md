@@ -10,14 +10,16 @@ Per job in the first `pipeline_n` rows of `Top jobs`, all in the job's day folde
 No separate tailoring report: the Resume Review is it.
 
 ## Columns this skill owns
-All in the master sheet's `Jobs` and `Top jobs` tabs. Never add, move or delete rows.
+All in the master sheet's `All jobs` and `Top jobs` tabs. Never add, move or delete rows.
 
-**`Jobs` tab** (find the row by Job ID):
-- O, Resume: link to the resume PDF
-- P, Analysis: link to the analysis Doc
-- Q, JD: link to the JD Doc
-- R, Resume Doc: link to the resume's Google Doc
-- S, Resume Review: link to the Resume Review Doc. 
+**`All jobs` tab** (find the row by Job ID, column R):
+- B, Status: `Resume ready`, or `Skipped: <reason>`. Only set it if it still says `New`.
+- F, Final Resume link: link to the resume PDF
+- T, Analysis: link to the analysis Doc
+- U, JD: link to the JD Doc
+- V, Resume Doc: link to the resume's Google Doc
+- W, Resume Review: link to the Resume Review Doc
+- X, Score after: the tailored resume's fit score
 These keep the links for good, even if the job later drops out of the top list.
 
 **`Top jobs` tab** (find the row by job link):

@@ -30,9 +30,10 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 
 ## Step 3: Read the master sheet
 1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found column and new Job Refs.
-2. Open the master sheet's job tabs: `Jobs`, `Top jobs`, `Applied` and `Expired` (columns in `references/sheet-and-notification.md`). If there is no `Jobs` tab but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes. Create any tab still missing, with its header row.
-3. From `Jobs`, build two sets of already-seen jobs: every Job ID, and the **repost keys** of rows found in the last 30 days.
+2. Open the master sheet's job tabs: `All jobs`, `Top jobs`, `Applied` and `Expired` (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. Create any tab still missing, with its header row.
+3. From `All jobs`, build two sets of already-seen jobs: every Job ID (plus the Job IDs in this year's archive sheet, see Archive in `references/sheet-and-notification.md`), and the **repost keys** of rows found in the last 30 days. Keep the Job IDs of Quick rows separately: a Quick row can still be chosen for the deep score.
 4. Act on what the user changed in `Top jobs` and `Applied` since the last run (marked `Applied`, marked `Not interested`, rows added by hand), as `references/sheet-and-notification.md` describes under Top jobs and Applied.
+5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
 
 ## Step 4: Pass 1, the sweep
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
@@ -46,7 +47,7 @@ Use the fast collector exactly as `references/fast-collector.md` describes. In s
 Record the totals: cards read and new cards per search, and reposts skipped.
 
 ## Step 5: Pass 2, the deep score
-From the collector's best new cards (`JSA.top(150)`), choose the `deep_score_n` (default 75) to read: the highest quick scores, skipping any whose title is clearly not a fit. Fetch their JDs with the collector and read them 8 at a time. A JD that won't load after one retry is **JD unavailable**.
+From the collector's best new cards (`JSA.top(150)`), plus Quick rows from the last 7 days that score well but were never read, choose the `deep_score_n` (default 75) to read: the highest quick scores, skipping any whose title is clearly not a fit. Fetch their JDs with the collector and read them 8 at a time. A JD that won't load after one retry is **JD unavailable**.
 
 Apply the `resume-jd-alignment-review` scoring rubric exactly as that skill defines it (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Do not write the full report. Record only:
 - **Fit score** with sub-scores, such as `72 (22/24/12/14)`
@@ -58,15 +59,16 @@ Apply the `resume-jd-alignment-review` scoring rubric exactly as that skill defi
 Score each job independently, as if seeing it for the first time.
 
 ## Step 6: Write the new jobs
-Append one row per deep-scored job to the master `Jobs` tab, with the columns in `references/sheet-and-notification.md` (State `Open`, or `Dealbreaker` for a job with a `Dealbreaker:` gap; Source search from the card's own `search` field). Write them as soon as they are scored, in batches of about 10, so a run that is cut short keeps its work.
+1. **Quick rows:** right after the sweep, append every new card to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200, so every job the run saw is kept. Status `New`, Score type `Quick`, Source search from the card's own `search` field.
+2. **Deep rows:** as each batch of 8 is scored, fill in its row in place: Fit score, Apply type, Strengths, Gaps, Missing keywords, Score type `Deep`, Rank bonus, and Status `Dealbreaker` for a job with a `Dealbreaker:` gap. A Quick row from an earlier run that is read in full now is updated the same way. Write as you go, so a run that is cut short keeps its work.
 
 ## Step 7: Check postings, then rebuild Top jobs
-1. **Expiry check:** check whether the listed postings are still open with `JSA.checkOpen`, for the jobs and with the limits in `references/sheet-and-notification.md` under Expiry check, and update `Jobs`, `Applied` and `Expired` from the results. Closed jobs never enter the new list.
-2. **Rank** every `Jobs` row with State `Open` by rank score (fit score + bonus, freshness counted as of today, see `references/two-pass-scoring.md`). Take the top `top_n` (default 25). Jobs from earlier days compete with today's on the same terms, so a good job the user hasn't applied to yet stays in the list. (This replaces the slim-day top-up of v0.13.0.)
-3. Give each job in it that has no Job Ref yet its **Job Ref**, `DDMMYYYYHHMMxx_`, from this run's start time and its current rank, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes. Write it in `Jobs` column N. Never change an existing Job Ref.
+1. **Expiry check:** check whether the listed postings are still open with `JSA.checkOpen`, for the jobs and with the limits in `references/sheet-and-notification.md` under Expiry check, and update `All jobs`, `Applied` and `Expired` from the results. Closed jobs never enter the new list.
+2. **Rank** every open Deep row of `All jobs` by rank score (fit score + bonus, freshness counted as of today, see `references/two-pass-scoring.md`). Take the top `top_n` (default 25). Jobs from earlier days compete with today's on the same terms, so a good job the user hasn't applied to yet stays in the list. (This replaces the slim-day top-up of v0.13.0.)
+3. Give each job in it that has no Job Ref yet its **Job Ref**, `DDMMYYYYHHMMxx_`, from this run's start time and its current rank, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes. Write it in `All jobs` column A. Never change an existing Job Ref.
 4. For the first `contacts_n` jobs of `Top jobs` whose Contacts are blank, find up to 3 people to reach out to, as `references/sheet-and-notification.md` describes under Contacts. This is reading only: never connect, message, follow or view-request anyone.
-5. Rewrite the `Top jobs` tab, keeping the user's Status and the pipeline's Score after, as the reference describes.
-6. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (cards read, new cards, deep-scored, reposts skipped, JD unavailable, postings checked and found closed, jobs moved to Applied).
+5. Rewrite the `Top jobs` tab from `All jobs` (Status and Score after come from there), as the reference describes.
+6. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (cards read, new cards saved as Quick rows, deep-scored, rows archived, reposts skipped, JD unavailable, postings checked and found closed, jobs moved to Applied).
 
 If the run stops early, write any rows already scored, rebuild the list from them, then append a `Stopped: <reason>` row to Runs.
 
