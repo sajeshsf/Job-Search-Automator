@@ -3,7 +3,7 @@
 Per job in the first `pipeline_n` rows of `Top jobs`, all in the job's day folder (the date in its Job Ref) and named with the job's Job Ref (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`):
 - `<Job Ref><Company> - <Role> - JD`: the full job description exactly as posted, with title, company, location, posted date and job link at the top, kept for interview prep.
 - `<Job Ref><Company> - <Role> - Analysis`: the analysis for the user to read, in the layout of `analysis-template.md` (JD link at the top, overall fit, seniority calibration, a 7-row section scores table, gap report, verdict and the rest). About 2 pages, never more than 4. The section table's column widths are set after import so it fits the page. Sections 9 and 10 of earlier versions (resume changes, interview prep) now live in the Resume Review.
-- `<Job Ref><Company> - <Role>.pdf`: the tailored resume as a PDF in MIT CAPD format, one full page or up to two (a second page more than half full). This is what the user reviews and uploads.
+- `<Job Ref><Company> - <Role>.pdf`: the tailored resume as a PDF in MIT CAPD format, one full page or two full pages. This is what the user reviews and uploads.
 - `<Job Ref><Company> - <Role>`: the same resume as a Google Doc, the editable source for changes the user asks for in chat.
 - `<Job Ref><Company> - <Role> - Resume Review`: the tailored resume judged against the JD, in the layout of `resume-review-template.md` (revised fit and gap, CV content left out, why each line is on the resume, keyword audit, interview readiness). About 4 pages, never more than 6. Linked from the Analysis Doc.
 
