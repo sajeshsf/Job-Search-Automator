@@ -49,6 +49,6 @@ One line: `What the tailored resume changed, why each line is on it, the keyword
 Bullets: location or on-site rules, relocation, and **work authorization**. Compare the JD's text with the `work_authorization` setting (see `${CLAUDE_PLUGIN_ROOT}/references/config.md`). Quote any line about sponsorship, citizenship, US-person status, ITAR or clearance. If the JD says nothing, write "the JD does not mention sponsorship; confirm early with the recruiter" when the user needs sponsorship.
 
 ## 11. Contacts
-The job's `All jobs` Contacts. If none, suggest one LinkedIn search the user can run for a referral.
+The job's `Jobs` Contacts. If none, suggest one LinkedIn search the user can run for a referral.
 
 Footer, in italics: `Prepared <YYYY-MM-DD> by the daily run. Nothing was submitted; you apply yourself.`

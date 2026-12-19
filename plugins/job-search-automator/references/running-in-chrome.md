@@ -25,8 +25,15 @@ If no Google Sheets connector is available, use the spreadsheet in a tab. The sh
 - **Read the CV:** open `cv_drive_link`. For a Google Doc, read the page text. For a PDF, read the text from Drive's viewer. If the viewer shows no text, open the file's preview and read it page by page.
 - **Create a Google Doc in a folder:** open the folder in Drive and click New > Google Docs. Click the title (top left) and type the name, then type the body. Use Format > Paragraph styles for headings, and start bullet lines with "- ".
 
+## Gmail through the page
+Used by the inbox-sweep skill when no Gmail connector is available.
+- **Search:** open `https://mail.google.com/mail/u/0/#search/<url-encoded query>` and read the page text for the list of threads. Open a thread by clicking it, read the page text, then go back.
+- **Thread link:** the address bar while the thread is open.
+- **Draft a reply:** see the inbox-sweep skill's `references/email-rules.md`. Never click Send, never press Ctrl+Enter or Cmd+Enter.
+- Never archive, delete, label, star, mark read or unread, or move mail. Opening a thread marks it read in Gmail; that's expected.
+
 ## Notifications
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.
 
 ## Pace and tabs
-Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches) and at most one more for Google pages. Close them at the end. Never touch the user's other tabs.
+Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches), at most one more for Google pages, and one for Gmail during the inbox sweep. Close them at the end. Never touch the user's other tabs.
