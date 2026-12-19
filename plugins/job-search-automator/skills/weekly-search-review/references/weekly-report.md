@@ -12,14 +12,18 @@ Title: `Weekly job search review – <YYYY-MM-DD>`
 4. **Expertise to show more clearly:** up to 5 strengths the CV already shows that the JDs reward, each with the CV line and the JD wording to mirror. Only facts already in the CV.
 5. **What the scores say:** the weakest sub-score on average and what that usually means (for example, low language match means the CV's words don't match the postings). Also cover patterns by seniority, title and location.
 6. **Search performance:** a table with columns Search, Cards read, Deep-scored, Avg fit, and In daily top lists.
-7. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. For example: "Add a 'Director, Embedded Software' search: the 6 director-level jobs this week averaged 78 against 64 overall."
-8. **Questions for you:** anything marked Ask, plus any strategy change that needs the user's call.
+7. **Market trends** (about half a page; see `market-trends.md`):
+   - **In your data:** a short table, This week | 4 weeks before | Change, for postings per search, average fit, the 3 keywords rising most in the JDs, remote share, and the share blocked by work authorization or saying they sponsor.
+   - **In the market:** 3 to 5 bullets, one per topic (demand for the role, skills, immigration and sponsorship, remote and location), each with what it means for this user and a source with its date.
+8. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. Say which Settings row or scoring input changes. For example: "Add a 'Director, Embedded Software' search row: the 6 director-level jobs this week averaged 78 against 64 overall." or "Add 'edge AI' to the domain words: it appeared in 9 of 40 JDs, up from 2 of 35, and job-market reports name it a growing skill (source, date)."
+9. **Questions for you:** anything marked Ask, plus any strategy change that needs the user's call.
 
 ## Weekly tab
-Header: `Week ending | Jobs analysed | Avg fit | Top missing skill | Top suggested change | Report`
+Header: `Week ending | Jobs analysed | Avg fit | Top missing skill | Top suggested change | Report | Market note`
 
 ## Rules
 - Use counts and percentages from the week's rows. Never estimate without data.
 - Group near-duplicate keywords before counting.
 - Leave out any job marked JD unavailable from the skill counts.
 - Never suggest adding a skill, title or project to the CV that the CV doesn't support.
+- Keep own-data trends and outside market trends apart, and never pass a web claim off as a count from the user's data.
