@@ -20,6 +20,9 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `top_n` | Jobs in each day's `Top 10` tab | | 10 |
 | `contacts_n` | Top 10 jobs that get contacts looked up | | 10 |
 | `pipeline_n` | Top 10 jobs that get a tailored resume | | 10 |
+| `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
+| `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
+| `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).
 

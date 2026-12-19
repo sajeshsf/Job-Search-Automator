@@ -57,9 +57,9 @@ Strengths, gaps, keywords and contacts stay in `All jobs` and in the analysis Do
 If no job has been scored today yet, write one row: `No new jobs yet on <date>`.
 
 ## Applied tab (master sheet)
-The only job rows in the master sheet. Same columns as `Top 10`, in the same order, then two more: `Job Ref | Status | Fit score | Title | Company | Location | Job link | Analysis Link | Resume Link | Score after | PostedDate | Applied Date | Next follow-up | Notes`.
+The only job rows in the master sheet. Same columns as `Top 10`, in the same order, then four more: `Job Ref | Status | Fit score | Title | Company | Location | Job link | Analysis Link | Resume Link | Score after | PostedDate | Applied Date | Next follow-up | Notes | Last update | Email`. Last update (O) and Email (P) are written by the inbox-sweep skill; add them to the header if an older tab lacks them.
 
-At the start of every scan run, look at the `Top 10` tabs of the last 7 days' sheets. For each row whose Status the user set to `Applied` (or anything other than `New`, `Resume ready` or `Skipped: …`): if Applied Date is blank, fill it with today's date in that `Top 10` row. If its Job Ref isn't in `Applied` yet, append it with Next follow-up 7 days after Applied Date. Never edit rows the user changed in `Applied`.
+At the start of every scan run, look at the `Top 10` tabs of the last 7 days' sheets. For each row whose Status the user set to `Applied` (or anything other than `New`, `Resume ready` or `Skipped: …`): if Applied Date is blank, fill it with today's date in that `Top 10` row. If its Job Ref isn't in `Applied` yet, and no `Applied` row has the same job link or repost key (the inbox-sweep skill may have added it from an email, without a Job Ref), append it with Next follow-up 7 days after Applied Date. If such a row exists without a Job Ref, fill in its Job Ref, Fit score, Analysis Link and Resume Link instead. Never edit other cells of rows in `Applied`: after a row is added, only the user and the inbox-sweep skill (Status forward, Next follow-up, Last update, Email) change it.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:

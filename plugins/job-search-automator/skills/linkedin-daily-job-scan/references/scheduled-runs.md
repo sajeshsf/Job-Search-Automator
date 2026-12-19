@@ -1,6 +1,6 @@
 # Scheduled runs
 
-The daily scan runs inside one scheduled job, the `daily-autopilot` skill, which runs the scan, then the resumes, then the Friday review. It runs where Claude in Chrome reaches the user's own Chrome: a Claude in Chrome shortcut scheduled in the extension, or a scheduled task bound to a session that has Claude in Chrome tools. A fresh cloud session can't reach Chrome. Chrome has to be open at run time.
+The daily scan runs inside one scheduled job, the `daily-autopilot` skill, which runs the scan, then the resumes, then the inbox sweep, then the Friday review. It runs where Claude in Chrome reaches the user's own Chrome: a Claude in Chrome shortcut scheduled in the extension, or a scheduled task bound to a session that has Claude in Chrome tools. A fresh cloud session can't reach Chrome. Chrome has to be open at run time.
 
 ## Daily schedule
 - **Default:** several times a day in the user's time zone (8 AM, 10 AM, noon, 3 PM), or the time the user says their computer is usually on.
@@ -15,14 +15,15 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 |---|---|---|
 | A | Date | `YYYY-MM-DD`, user's local time |
 | B | Time | `HH:MM`, user's local time |
-| C | Type | `Scan` or `Resumes` |
+| C | Type | `Scan`, `Resumes` or `Inbox` |
 | D | Result | `Success` or `Stopped: <reason>` |
-| E | Jobs | Scan: rows added to the day's `All jobs` tab. Resumes: resumes created |
+| E | Jobs | Scan: rows added to the day's `All jobs` tab. Resumes: resumes created. Inbox: `Applied` rows updated or added |
 | F | Notes | Cards read, new cards, deep-scored, reposts skipped, JD unavailable, or what the user must do |
 
 ## Which runs repeat
 - **Scan:** runs every time it's triggered. Each run adds only jobs not yet in the last 7 days' sheets, and rebuilds today's `Top 10`. If today already has a `Scan` row starting with `Stopped` for a LinkedIn checkpoint, end at once: the user must clear it in Chrome first, and runs it by hand after that.
 - **Resumes:** runs after every successful scan, for Top 10 jobs that have no resume yet. With nothing to do, it ends without a Runs row.
+- **Inbox:** every run, after the resumes, unless `inbox_sweep` is `off`. It reads only mail since the last `Inbox` row, so repeat runs are quick.
 - **Review:** once a week, on Friday.
 
 ## Long runs

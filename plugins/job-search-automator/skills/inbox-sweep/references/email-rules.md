@@ -1,0 +1,91 @@
+# Email rules for the inbox sweep
+
+## Searches
+`<date>` is the window start as `YYYY/MM/DD`. Both searches leave out sent mail, chats, spam and trash.
+
+**1. Hiring systems and keywords**
+```
+after:<date> -in:sent -in:chats {from:greenhouse.io from:greenhouse-mail.io from:lever.co from:hire.lever.co from:myworkday.com from:myworkdayjobs.com from:ashbyhq.com from:icims.com from:smartrecruiters.com from:jobvite.com from:workablemail.com from:workable.com from:taleo.net from:successfactors.com from:oraclecloud.com from:bamboohr.com from:breezy.hr from:recruitee.com from:teamtailor.com from:rippling.com from:dover.com from:gem.com from:jobs-noreply@linkedin.com from:inmail-hit-reply@linkedin.com from:messages-noreply@linkedin.com subject:application subject:applying subject:applied subject:interview subject:candidacy subject:"next steps" subject:assessment subject:"coding challenge" subject:offer subject:"your application"}
+```
+
+**2. Companies applied to**
+From the `Applied` tab, the companies of rows with Applied Date in the last 90 days and Status not `Rejected`, in groups of at most 15:
+```
+after:<date> -in:sent -in:chats {"Acme" "Beta Robotics" ...}
+```
+Use each company's short name (drop `Inc`, `LLC` and the like). Skip names shorter than 4 letters and names that are everyday words (such as `Box` or `Square`): those match through search 1 only.
+
+## Ignore
+Job alerts and recommendations (`jobalerts-noreply@linkedin.com`, `jobs-listings@linkedin.com`, "jobs you may be interested in", "new jobs for you"), newsletters, webinars, marketing from hiring systems, account and password emails, and mail with no link to a specific application or role.
+
+## Types
+Read the subject and body. Pick the first that fits:
+
+| Type | Typical wording |
+|---|---|
+| `Offer` | "pleased to offer", "offer letter", "compensation package", "verbal offer" |
+| `Rejected` | "not moving forward", "decided to pursue other candidates", "position has been filled", "unfortunately", "will not be progressing", "keep your resume on file" with no next step |
+| `Interview` | "schedule", "interview", "phone screen", "speak with you", "availability", a calendar invite or scheduling link (Calendly, GoodTime, ModernLoop) |
+| `Assessment` | "assessment", "coding challenge", "take-home", "HackerRank", "CodeSignal", "Codility", "questionnaire" |
+| `Received` | "thank you for applying", "we received your application", "your application was sent to", "application confirmation" |
+| `Recruiter outreach` | a recruiter writing about a role the user didn't apply to (no matching row, no confirmation) |
+
+An email that mixes a rejection with "other roles that may fit" is `Rejected`. An interview email that is only a reminder of a time already set doesn't change Status; still record it in Last update.
+
+## Matching an email to an Applied row
+1. **Company:** normalize as the scan's repost key does (lowercase, drop `inc`, `llc`, `ltd`, `corp` and the like, drop punctuation). Compare with the sender's display name, the sender's domain (`acme.com`, or the subdomain in `acme.greenhouse.io`, `acme.wd5.myworkdayjobs.com`), the subject and the signature.
+2. **Role:** if several rows share the company, compare the role named in the email with each row's title (lowercase, words in common). Pick the clear best. A requisition ID that appears in the row's job link also decides it.
+3. **LinkedIn confirmations** ("Your application was sent to Acme") name the company and role in the subject and body; match them the same way.
+4. No row at that company: a new row for `Received` and later types (see the skill), nothing for `Recruiter outreach`.
+
+## Status ladder
+`Applied` → `Received` → `Assessment` → `Interview` → `Offer`
+
+- Move Status forward only, to the email's type, when the current Status is on the ladder (blank and `Resume ready` count as before `Applied`).
+- `Rejected` may replace any ladder status except `Offer`.
+- Never change a Status that is `Rejected`, `Offer`, or not on the ladder (anything the user typed, such as `Withdrawn` or `Declined`). Still update Last update and Email for that row.
+
+## Next follow-up (column M)
+| Type | Next follow-up |
+|---|---|
+| `Received` | Applied Date + 7 days, if blank |
+| `Assessment` | the deadline in the email, else email date + 3 days |
+| `Interview` | the interview date if given, else email date + 2 days |
+| `Offer` | the response deadline if given, else email date + 2 days |
+| `Rejected` | clear it |
+
+Leave a follow-up date the user typed in the future unless the new one is sooner.
+
+## Draft replies
+Short, polite, plain text, in the thread. Use the recruiter's first name if the email shows it. Never invent facts, availability, salary figures or experience.
+
+**Interview request:**
+```
+Hi <first name>,
+
+Thank you for reaching out about the <role> role at <company>. I'd be glad to speak with you.
+
+I'm available at the following times (<time zone>):
+[ADD 2-3 TIMES THAT WORK FOR YOU]
+
+Please let me know what suits you best, or feel free to send a scheduling link.
+
+Best regards,
+<user's name>
+```
+If the email gives a scheduling link instead of asking for times, don't draft: list the link for the user.
+
+**Recruiter outreach:**
+```
+Hi <first name>,
+
+Thank you for thinking of me for the <role> role. I'd be happy to learn more. Could you share the job description, the location and work arrangement, and the expected compensation range?
+
+[ADD A LINE ON YOUR WORK AUTHORIZATION OR AVAILABILITY IF YOU WISH]
+
+Best regards,
+<user's name>
+```
+
+## Drafting through the Gmail page
+Open the thread, click **Reply** under the last message, type the draft into the reply box, and wait until Gmail shows "Draft saved". Then leave the thread (go back to the inbox): Gmail keeps the draft. Never click **Send**, never press Ctrl+Enter or Cmd+Enter, and never click the trash icon in the reply box, which discards the draft. Afterwards, check that the thread shows "Draft".

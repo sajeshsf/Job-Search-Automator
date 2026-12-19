@@ -54,7 +54,7 @@ Tell the user, in a few lines:
 - links to the master sheet, today's folder and the sample resumes
 - when the autopilot runs, and that Chrome must be open and signed in to LinkedIn then
 - what each day brings: one sheet in a dated folder that every run adds to, with every job analysed in `All jobs` and the best 10 in `Top 10`, and an analysis Doc and a tailored resume Doc for each Top 10 job. Every Friday, a review Doc on missing skills and search strategy.
-- to log an application, set its Status in `Top 10` to `Applied`; the next run copies it to the master sheet's `Applied` tab
+- to log an application, set its Status in `Top 10` to `Applied`; the next run copies it to the master sheet's `Applied` tab. Each run also checks Gmail for replies to those applications (and confirmation emails for ones applied elsewhere), moves their Status forward and saves reply drafts in Gmail, never sending anything. Set `inbox_sweep` to `off` in Settings to turn this off
 - they review each resume and job and apply themselves; nothing is ever submitted
 - how to change searches: edit the `Settings` tab, or run this skill again
 - automated browsing goes against LinkedIn's user agreement, so they use it at their own risk. The scan keeps a slow, read-only pace.
