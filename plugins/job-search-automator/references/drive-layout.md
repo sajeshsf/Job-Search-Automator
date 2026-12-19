@@ -41,4 +41,4 @@ Write the Job Ref in the job's `All jobs` row, in the `Top jobs` tab, and at the
 - **Settings:** see `config.md`.
 - **Runs:** one row per scan and per resume run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
-- **Applied:** the jobs the user applied to (see the scan skill's `references/sheet-and-notification.md`).
+- **Applied:** the jobs the user applied to (see the scan skill's `references/sheet-and-notification.md`), kept current from Gmail by the inbox-sweep skill.
