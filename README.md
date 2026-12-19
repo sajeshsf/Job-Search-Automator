@@ -93,6 +93,16 @@ Optional: fill in `plugins/job-search-automator/references/profile.md` with your
 
 **Schedule.** The scan, the daily resumes and the Friday review all run from one scheduled **daily autopilot**, in your own Chrome. Setup schedules it for you where it can (a scheduled task tied to the setup chat, when that chat can reach your Chrome). Otherwise it gives you one Claude in Chrome shortcut to paste and schedule with the clock icon in the side panel, which is the only step Claude can't do for you. By default it runs several times a day, or at a time you say your computer is on. Chrome has to be open then. Every run adds to the same day sheet; later runs only score jobs that are new, so they're quick. The Friday review runs once a week. If you set up three shortcuts in v0.7 or v0.8, they still work, but one autopilot shortcut replaces them. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
 
+## Repository guide
+
+Every folder has a README that lists what's in it and links to the level below:
+
+- [plugins/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/README.md): the plugins in this marketplace (one, Job Search Automator).
+- [plugins/job-search-automator/skills/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/skills/README.md): one folder per skill, each with its own README listing its `SKILL.md` and reference files.
+- [plugins/job-search-automator/references/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/README.md): shared rules every skill follows (autopilot, settings, Drive layout, master CV, running in Chrome, profile).
+- [plugins/job-search-automator/config/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/config/README.md): placeholder settings examples only.
+- `.claude-plugin/` (marketplace manifest) and `.github/` (validate and auto-release workflows) hold no user-facing docs.
+
 ## Roadmap
 
 - Application tracker in Google Sheets
@@ -134,7 +144,7 @@ MIT. See [LICENSE](LICENSE).
 
 0.9.0: hands-free: setup asks one set of questions, then runs a test scan, makes sample resumes and schedules a single daily-autopilot run (scan, resumes, Friday review). Skills no longer stop to ask for confirmation between steps. One Jobs sheet per day that every run adds to (All jobs and Top 10 tabs), resumes only for the Top 10, a readable analysis Doc, a saved JD Doc and a formatted resume PDF per Top 10 job, and a master sheet kept to settings, run log, weekly summary and applied jobs.
 
-0.9.1: tailored resumes are saved as PDFs in the MIT CAPD format, at most 2 pages with a second page more than half full, analysis Docs kept to about 2 pages (4 at most) (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and Sam's Top 10 columns.
+0.9.1: tailored resumes are saved as PDFs in the MIT CAPD format, at most 2 pages with a second page more than half full, analysis Docs kept to about 2 pages (4 at most) (with the Google Doc kept as the editable copy), and this release's download includes the full v0.9.0 changes: one Jobs sheet per day, analysis and JD Docs, and the new Top 10 column order.
 
 0.9.2: tailored resumes aim for about 500 words per page, drop the Summary heading, and fold consecutive titles at one employer into one block with a summed timeline (no empty roles).
 
