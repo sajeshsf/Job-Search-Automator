@@ -1,6 +1,6 @@
 ---
 name: "weekly-search-review"
-description: "This skill should be used when the user wants feedback on their job search from the jobs analysed recently, for example \"run my weekly job search review\", \"what skills am I missing\", \"how can I improve my job search\", \"review this week's jobs\" or the Friday scheduled review. It reads the past week's scored jobs from the daily Jobs sheets and reports the most frequent missing skills and keywords, project and domain gaps, expertise to show more clearly, which searches work, and search strategy changes. It saves a Google Doc and never edits the CV."
+description: "This skill should be used when the user wants feedback on their job search from the jobs analysed recently, for example \"run my weekly job search review\", \"what skills am I missing\", \"how can I improve my job search\", \"review this week's jobs\" or the Friday scheduled review. It reads the past week's scored jobs from the master sheet's Jobs tab and reports the most frequent missing skills and keywords, project and domain gaps, expertise to show more clearly, which searches work, and search strategy changes. It saves a Google Doc and never edits the CV."
 ---
 
 # Weekly Search Review
@@ -14,7 +14,7 @@ Turn a week of scored jobs into honest, specific advice on how the user can impr
 
 ## Step 1: Load
 1. Read the settings and the master CV, as `${CLAUDE_PLUGIN_ROOT}/references/config.md` and `master-cv.md` describe.
-2. From the `All jobs` tab of each of the last 7 days' `<YYYY-MM-DD> Jobs` sheets (in the dated folders under `Job Search Automator/`), read every row: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search and Job Ref (set means it reached that day's top list). From each day's `Top jobs` tab, read Status.
+2. From the master sheet's `Jobs` tab, read every row whose Found date is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search, Job Ref (set means it reached `Top jobs`) and State. From `Top jobs`, `Applied` and `Expired`, read Status, applied and expired counts for the week. For days before the master `Jobs` tab existed (v0.14 or earlier), read the old `<YYYY-MM-DD> Jobs` day sheets instead.
 3. From the `Runs` tab, read the same 7 days: cards read, new cards and deep-scored per run.
 
 If fewer than 5 jobs were scored this week, write a short report that says so and gives only the search-strategy section, then stop.

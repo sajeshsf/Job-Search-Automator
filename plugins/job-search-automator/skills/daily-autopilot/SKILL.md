@@ -1,6 +1,6 @@
 ---
 name: "daily-autopilot"
-description: "This skill should be used for the single scheduled run that does the whole day's job search work, for example \"run my job search autopilot\", \"do today's job search\", \"run everything for today\" or a scheduled Claude in Chrome shortcut or scheduled task that names this skill. Each run scans LinkedIn for new jobs into the day's one Jobs sheet, refreshes its top list, makes resumes for top-list jobs that don't have one, checks Gmail for news on applied jobs, runs the Friday review once a week, and notifies the user. It never applies to jobs and never sends email."
+description: "This skill should be used for the single scheduled run that does the whole day's job search work, for example \"run my job search autopilot\", \"do today's job search\", \"run everything for today\" or a scheduled Claude in Chrome shortcut or scheduled task that names this skill. Each run scans LinkedIn for new jobs into the master sheet, drops closed postings, refreshes the Top jobs list (unapplied jobs carry over), makes resumes for top jobs that don't have one, checks Gmail for news on applied jobs, runs the Friday review once a week, and notifies the user. It never applies to jobs and never sends email."
 ---
 
 # Daily Autopilot
@@ -14,13 +14,13 @@ One run that does everything due (scan, resumes, inbox sweep, Friday review), so
 ## Step 1: See what's due
 Read the master sheet's `Runs` tab (the shortcut or task prompt gives its URL; otherwise find it as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes), in the user's time zone:
 - **Scan:** due on every run, unless today already stopped at a LinkedIn checkpoint (the user must clear it first).
-- **Resumes:** due after a successful scan, for every job in the first `pipeline_n` (default 10) rows of a `Top jobs` tab (today's and the 2 previous days') that has no resume yet.
+- **Resumes:** due after a successful scan, for every job in the first `pipeline_n` (default 10) rows of the master `Top jobs` tab that has no resume yet.
 - **Inbox:** on every run, unless `inbox_sweep` is `off` in Settings. It runs even if the scan stopped.
 - **Review:** on Fridays (or the first run after a Friday with no run that day), unless this week already has a row in the `Weekly` tab.
 
 ## Step 2: Run the due work in order
-1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It adds this run's new jobs to today's one `<YYYY-MM-DD> Jobs` sheet and rebuilds its `Top jobs` tab. If it stops, skip the resumes.
-2. **Resumes:** run the `daily-application-pipeline` skill. It finishes, in this run, every job in the first `pipeline_n` rows of `Top jobs` that doesn't have a resume yet: first any left over from the 2 previous days, then today's. A job that moves into those rows on a later run of the day gets its resume in that run. Never end a run with such jobs left "for the next run".
+1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It adds this run's new jobs to the master `Jobs` tab, moves applied and closed jobs out of the list, and rebuilds `Top jobs`. If it stops, skip the resumes.
+2. **Resumes:** run the `daily-application-pipeline` skill. It finishes, in this run, every job in the first `pipeline_n` rows of `Top jobs` that doesn't have a resume yet. A job that moves into those rows on a later run gets its resume in that run. Never end a run with such jobs left "for the next run".
 3. **Inbox:** run the `inbox-sweep` skill. It updates the master `Applied` tab from Gmail since its last run and saves any reply drafts. Never send an email.
 4. **Review:** if due, run the `weekly-search-review` skill.
 

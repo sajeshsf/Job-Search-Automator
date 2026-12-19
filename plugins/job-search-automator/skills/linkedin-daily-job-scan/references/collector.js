@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, stopped: null, running: 0, log: [] };
+  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, stopped: null, running: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -115,6 +115,33 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
+  // Is a posting still open? 'open', 'closed' (No longer accepting applications), 'removed' (404/410) or 'unknown'.
+  async function checkOpen(ids, C) {
+    let i = 0;
+    const worker = async () => {
+      while (i < ids.length && !S.stopped) {
+        const id = ids[i++];
+        let state = 'unknown';
+        try {
+          const r = await fetch('/jobs-guest/jobs/api/jobPosting/' + id, { credentials: 'include' });
+          if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
+            S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (sign-in, rate limit or verification)`;
+            break;
+          }
+          if (r.status === 404 || r.status === 410) state = 'removed';
+          else if (r.ok) {
+            const h = await r.text();
+            state = /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
+          }
+        } catch (e) { state = 'unknown'; }
+        S.open[id] = state;
+        await gap(C);
+      }
+    };
+    S.running++;
+    try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
+  }
+
   let C = null;
   window.JSA = {
     // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
@@ -136,7 +163,7 @@
     },
     status() {
       const cardsRead = Object.values(S.searches).reduce((n, x) => n + x.read, 0);
-      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length };
+      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length };
     },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;
@@ -150,6 +177,9 @@
     },
     card(id) { return S.cards[id]; },
     fetchJDs(ids) { fetchJDs(ids, C); return 'fetching ' + ids.length + ' JDs'; },
+    // Expiry check: start it, wait() until running is false, then read openStates() (id:state, one per line).
+    checkOpen(ids) { C = C || { parallel: 2, gapMs: [2000, 3500] }; checkOpen(ids, C); return 'checking ' + ids.length + ' postings'; },
+    openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
     jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
     // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
