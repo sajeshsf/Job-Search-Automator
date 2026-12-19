@@ -41,7 +41,7 @@ Follow `references/search-from-cv.md`: read the target profile from the CV and t
 Follow `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` and `config.md`:
 1. Find or create the `Job Search Automator` folder in My Drive and the `Job Search Master` sheet inside it.
 2. Set the sheet's time zone to the user's. The Job Refs use it.
-3. Create the tabs `Settings`, `Runs`, `Weekly`, `Jobs`, `Top jobs`, `Applied` and `Expired` if missing. Take the header rows from `config.md`, the scan skill's `references/sheet-and-notification.md` and `references/scheduled-runs.md`, and the weekly-search-review skill's `references/weekly-report.md`. Leave an older `All Jobs` tab as it is. If the user's Drive has day sheets from v0.14 or earlier, move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes.
+3. Create the tabs `Settings`, `Runs`, `Weekly`, `All jobs`, `Top jobs`, `Applied` and `Expired` if missing. Take the header rows from `config.md`, the scan skill's `references/sheet-and-notification.md` and `references/scheduled-runs.md`, and the weekly-search-review skill's `references/weekly-report.md`. Leave an older `All Jobs` tab as it is. If the user's Drive has day sheets from v0.14 or earlier, move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes.
 4. Write the `search` rows, `cv_drive_link`, `work_authorization`, the location answer as `locations`, `work_mode` and `relocation`, and every default from `config.md` (a Top 25, with a resume for the first 10), so the user can see and edit them. Change only rows the user is setting now or that are missing.
 
 ## Step 5: Test scan
@@ -57,7 +57,7 @@ Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` de
 Tell the user, in a few lines:
 - links to the master sheet, today's folder and the sample resumes
 - when the autopilot runs, and that Chrome must be open and signed in to LinkedIn then
-- what each day brings: every job analysed goes into the master sheet's `Jobs` tab, and `Top jobs` shows the best 25 open jobs, new or from earlier days, with an analysis Doc and a tailored resume (in that day's folder) for each of the first 10. Postings that close move to `Expired`. Every Friday, a review Doc on missing skills and search strategy.
+- what each day brings: every job the scan sees goes into the master sheet's `All jobs` tab, and `Top jobs` shows the best 25 open jobs, new or from earlier days, with an analysis Doc and a tailored resume (in that day's folder) for each of the first 10. Postings that close move to `Expired`. Every Friday, a review Doc on missing skills and search strategy.
 - to log an application, set its Status in `Top jobs` to `Applied`; the next run moves it to the `Applied` tab (or set `Not interested` to drop it for good). Each run also checks Gmail for replies to those applications (and confirmation emails for ones applied elsewhere), moves their Status forward and saves reply drafts in Gmail, never sending anything. Set `inbox_sweep` to `off` in Settings to turn this off
 - they review each resume and job and apply themselves; nothing is ever submitted
 - how to change searches: edit the `Settings` tab, or run this skill again

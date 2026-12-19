@@ -3,7 +3,7 @@
 The review covers two kinds of trend. Keep them apart in the report: trends in the user's own data are counts, and trends in the market are cited claims.
 
 ## 1. Trends in the user's own data
-Compare this week (the last 7 days) with the 4 weeks before it. Use the master `Jobs` tab (or the old day sheets for weeks before v0.15), `Runs` and earlier `Weekly` rows. With fewer than 2 earlier weeks of data, say so and show only this week's figures.
+Compare this week (the last 7 days) with the 4 weeks before it. Use the master `All jobs` tab and the archive sheet (or the old day sheets for weeks before v0.15), `Runs` and earlier `Weekly` rows. With fewer than 2 earlier weeks of data, say so and show only this week's figures.
 
 | Measure | How to count |
 |---|---|

@@ -8,7 +8,7 @@ The coach is an experienced career coach for mid-to-senior leadership roles. The
 - **Order** lines within each role by how strongly they prove the JD's highest-weight requirements.
 - **Reframe** where a true line can be repositioned to match the JD: lead with the part of the contribution the JD rewards (ownership, scale, leadership, stakeholder level, business outcome), and swap in the JD's term for the same thing. Never instruct the copywriter to add a fact.
 - **Keywords**: assign each missing high-weight JD keyword to the one source line that genuinely supports it. If none does, list it as unplaceable.
-- **Length**: choose 1 full page, or 2 pages with the second more than half full (full preferred). Never more than 2. Prefer 1 page unless the JD's seniority and the selected relevant evidence clearly fill more than a page and a half.
+- **Length**: choose 1 full page or 2 full pages, never a page that stops part way. Never more than 2. Prefer 1 page unless the JD's seniority and the selected relevant evidence clearly fill two full pages.
 - Keep older roles short (1–3 lines) unless they hold the best proof for this JD. Never leave a role with no lines: fold consecutive titles at one employer into one block with a summed timeline (see `resume-layout.md`), and give every block at least one relevant line.
 - **Length**: about 500 words per page.
 

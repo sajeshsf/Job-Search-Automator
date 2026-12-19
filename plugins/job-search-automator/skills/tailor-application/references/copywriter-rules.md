@@ -25,7 +25,7 @@
 4. Experience, reverse chronological.
 5. Education and certifications.
 
-Standard headings only: Experience, Education, Skills, in order of importance to this employer; no Summary heading. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), about 500 words per page, at most 2 pages: one full page, or a second page more than half full. Consecutive titles at one employer form one block with a summed timeline; no empty roles.
+Standard headings only: Experience, Education, Skills, in order of importance to this employer; no Summary heading. MIT CAPD format (see `resume-layout.md`), one date format (for example "Mar 2021 – Present"), about 500 words per page, at most 2 pages: one full page or two full pages. Consecutive titles at one employer form one block with a summed timeline; no empty roles.
 
 ## Resume Review
 The report on a tailored resume is the Resume Review, in the layout of `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md`. In its "Why each line is on the resume" table, keep each row traceable to its master-resume source label (for example `R2.4`) while drafting, even though the Doc shows only the short resume point.

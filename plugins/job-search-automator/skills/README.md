@@ -8,7 +8,7 @@ One folder per skill. Each holds a `SKILL.md` (the instructions Claude loads, wi
 |---|---|
 | [setup-daily-scan](setup-daily-scan/README.md) | One-time onboarding: CV, location preference, LinkedIn searches built from the CV, Drive folder and master sheet, test scan, sample resumes, and the daily schedule. |
 | [daily-autopilot](daily-autopilot/README.md) | The single scheduled run: scan, resumes for the top jobs, Friday review, one notification. |
-| [linkedin-daily-job-scan](linkedin-daily-job-scan/README.md) | Sweeps the user's LinkedIn searches read-only, scores the jobs against the CV, and keeps the day's Jobs sheet and its Top jobs list up to date. |
+| [linkedin-daily-job-scan](linkedin-daily-job-scan/README.md) | Sweeps the user's LinkedIn searches read-only, scores the jobs against the CV, and keeps the master All jobs tab and its Top jobs list up to date. |
 | [daily-application-pipeline](daily-application-pipeline/README.md) | For the first 10 Top jobs: analysis Doc, JD Doc, tailored resume PDF and Doc, and Resume Review Doc. |
 | [resume-jd-alignment-review](resume-jd-alignment-review/README.md) | Recruiter-style scoring of a resume against one job description. Diagnosis only. |
 | [tailor-application](tailor-application/README.md) | Tailored 1 or 2 page resume for one job from the master CV, plus a cover letter on request. |

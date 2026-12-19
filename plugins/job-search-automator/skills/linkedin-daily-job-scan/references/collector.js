@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, stopped: null, running: 0, log: [] };
+  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, stopped: null, running: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -85,6 +85,9 @@
     st.done = true; st.why = st.why || 'max reached';
   }
 
+  // Apply type from the guest job page: an offsite-apply icon means the company's site, a plain apply button Easy Apply (tested 2026-12-19).
+  function applyType(h) { return /offsite-apply/i.test(h) ? 'Company site' : /apply-button/i.test(h) ? 'Easy Apply' : ''; }
+
   function trimJD(h, C) {
     const m = h.match(/show-more-less-html__markup[^>]*>([\s\S]*?)<\/div>/);
     const full = (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
@@ -97,7 +100,7 @@
     // Skip a long company introduction: keep the first lines, then jump to the role itself.
     const role = body.search(/\n[^\n]*(about the role|role summary|the opportunity|responsibilit|what you.ll do|job description|role and responsibilit|requirements|qualifications)/i);
     if (role > 600) body = body.slice(0, 300) + '\n[…company introduction skipped…]' + body.slice(role);
-    return { full, crit, flags: [...new Set(flags.map(f => f.trim()))].slice(0, 6), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
+    return { full, crit, apply: applyType(h), flags: [...new Set(flags.map(f => f.trim()))].slice(0, 6), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
   }
 
   async function fetchJDs(ids, C) {
@@ -132,6 +135,7 @@
           else if (r.ok) {
             const h = await r.text();
             state = /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
+            if (state === 'open') S.apply[id] = applyType(h);
           }
         } catch (e) { state = 'unknown'; }
         S.open[id] = state;
@@ -163,7 +167,7 @@
     },
     status() {
       const cardsRead = Object.values(S.searches).reduce((n, x) => n + x.read, 0);
-      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length };
+      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
     },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;
@@ -179,9 +183,16 @@
     fetchJDs(ids) { fetchJDs(ids, C); return 'fetching ' + ids.length + ' JDs'; },
     // Expiry check: start it, wait() until running is false, then read openStates() (id:state, one per line).
     checkOpen(ids) { C = C || { parallel: 2, gapMs: [2000, 3500] }; checkOpen(ids, C); return 'checking ' + ids.length + ' postings'; },
+    applyTypes() { return Object.entries(S.apply).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join('\n'); },
+    // New cards as tab-separated All jobs rows, columns A to S (Job Ref .. Score type), best quick score first; quick score 0 is left out.
+    rows(found, from = 0, n = 200) {
+      const clean = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ').trim();
+      return S.order.map(id => S.cards[id]).filter(c => c.q > 0).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
+        .map(c => ['', 'New', c.q + ' (card)', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', '', c.c, c.l, '', c.d, '', '', '', c.s, found, '', c.id, 'Quick'].map(clean).join('\t')).join('\n');
+    },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
-    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
+    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
     // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
     // with JSA.show(JSA.top(150)) or JSA.show(JSA.jd([...])), then read it with get_page_text (about 45 KB at most).
     show(text) {

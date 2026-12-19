@@ -16,9 +16,9 @@ Turn a week of scored jobs into honest, specific advice on how the user can impr
 
 ## Step 1: Load
 1. Read the settings and the master CV, as `${CLAUDE_PLUGIN_ROOT}/references/config.md` and `master-cv.md` describe.
-2. From the master sheet's `Jobs` tab, read every row whose Found date is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search, Job Ref (set means it reached `Top jobs`) and State. From `Top jobs`, `Applied` and `Expired`, read Status, applied and expired counts for the week. For days before the master `Jobs` tab existed (v0.14 or earlier), read the old `<YYYY-MM-DD> Jobs` day sheets instead.
+2. From the master sheet's `All jobs` tab, read every row whose Found date is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search, Score type, Job Ref (set means it reached `Top jobs`) and Status. Analyse skills and gaps from Deep rows only; use Quick rows for posting volume per search and title trends. From `Top jobs`, `Applied` and `Expired`, read Status, applied and expired counts for the week. For days before the master tab existed (v0.14 or earlier), read the old `<YYYY-MM-DD> Jobs` day sheets instead.
 3. From the `Runs` tab, read the same 7 days: cards read, new cards and deep-scored per run.
-4. For the trend comparison, also read the 4 weeks before: `Jobs` rows (or old day sheets) found then, their `Runs` rows, and the earlier `Weekly` rows.
+4. For the trend comparison, also read the 4 weeks before: `All jobs` rows (and the archive sheet, or old day sheets) found then, their `Runs` rows, and the earlier `Weekly` rows.
 
 If fewer than 5 jobs were scored this week, write a short report that says so and gives only the search-strategy section, then stop.
 
@@ -34,7 +34,7 @@ Follow `references/weekly-report.md` for each section. In short:
 - **Search strategy:** 3 to 5 specific changes, drawing on the trends as well as this week's numbers, such as a title to add or drop, a seniority filter, a location, a domain keyword or a search to split. Base each one on the numbers above or a cited trend, and name the exact Settings row (a `search` row, `locations`, `work_mode`) or scoring input (the profile's domain words, the rank bonus for sponsorship or freshness) it changes.
 
 ## Step 3: Write the report
-Create a Google Doc named `Weekly job search review – <YYYY-MM-DD>` in the `Job Search Automator/Weekly reviews/` folder (create it if needed), using the layout in `references/weekly-report.md`. Keep it to about 3 pages. Then append a row to the `Weekly` tab: week ending, jobs analysed, average fit, top missing skill, top suggested change, the Doc link, and a one-line market note (add the `Market note` header if an older tab lacks it).
+Create a Google Doc named `Weekly job search review – <YYYY-MM-DD>` in the week folder of the week it covers, `Job Search Automator/<YYYY>-W<ww> (<Mon d>-<d>)/` (create it if needed, see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`; reviews before v0.17 are in `Weekly reviews/`), using the layout in `references/weekly-report.md`. Keep it to about 3 pages. Then append a row to the `Weekly` tab: week ending, jobs analysed, average fit, top missing skill, top suggested change, the Doc link, and a one-line market note (add the `Market note` header if an older tab lacks it).
 
 ## Step 4: Notify
 Notify once, in one line under 200 characters: `Weekly review: <N> jobs, avg fit <X>. Top gap: <skill>. Top change: <change>. <doc url>`. End with a short summary and the Doc link.

@@ -33,6 +33,7 @@ For each thread, read the newest message from the employer (not the user's own r
 ## Step 4: Update the Applied tab
 For each matched email, in its row:
 - **Status:** move it forward on the ladder in `references/email-rules.md`. Leave it if the user's Status is off the ladder (for example `Withdrawn`) or already further along.
+- **All jobs:** if the row's job link matches an `All jobs` row, set that row's Status (B) to the same value.
 - **Last update** (column O): `YYYY-MM-DD <Type>: <summary>`, the email's date.
 - **Email** (column P): the thread link. Connector: `https://mail.google.com/mail/u/0/#all/<threadId>`. Page: the address bar once the thread is open.
 - **Next follow-up** (column M): as `references/email-rules.md` sets it for the type.
