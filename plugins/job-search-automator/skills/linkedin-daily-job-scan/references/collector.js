@@ -119,10 +119,12 @@
   window.JSA = {
     // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
     start(cfg) {
+      // A second start in the same tab (the widened sweep) keeps the repost keys already collected.
+      const prevKeys = C ? C.seenKeys : new Set();
       C = Object.assign({ max: 1000, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false }, cfg);
       C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(1500, C.gapMs[0]);
       C.seenIds = new Set(cfg.seenIds || []);
-      C.seenKeys = new Set(cfg.seenKeys || []);
+      C.seenKeys = new Set([...prevKeys, ...(cfg.seenKeys || [])]);
       C.today = Date.now();
       // Cards swept by earlier runs today (kept in this browser) count as seen, so later runs only read what's new.
       try { const p = JSON.parse(localStorage.getItem('jsa_swept') || '{}'); if (p.day === C.day) { S.earlier = p.ids.length; p.ids.forEach(id => C.seenIds.add(id)); } } catch (e) {}
@@ -133,7 +135,8 @@
       return 'started ' + cfg.searches.length + ' searches';
     },
     status() {
-      return { running: S.running > 0, stopped: S.stopped, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length };
+      const cardsRead = Object.values(S.searches).reduce((n, x) => n + x.read, 0);
+      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length };
     },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;

@@ -96,6 +96,6 @@ p.body{margin:0 0 11pt 0;text-align:left}
 The last paragraph before each gap carries the `gap` class, so if a recipient line is dropped, move `gap` to the line now above the blank.
 
 Name and folder:
-- For a job in a day's Top 10 (it has a Job Ref): `<Job Ref><Company> - <Role> - Cover letter`, in that day's folder next to its resume.
+- For a job in a day's top list (it has a Job Ref): `<Job Ref><Company> - <Role> - Cover letter`, in that day's folder next to its resume.
 - Otherwise: `<Company> - <Role> - Cover letter`, in `Job Search Automator/Applications/`.
 - Never overwrite: if the name exists, append ` (v2)`, ` (v3)`, and so on.
