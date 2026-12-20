@@ -9,7 +9,7 @@ after:<date> -in:sent -in:chats {from:greenhouse.io from:greenhouse-mail.io from
 ```
 
 **2. Companies applied to**
-From the `Applied` tab, the companies of rows with Applied Date in the last 90 days and Status not `Rejected`, in groups of at most 15:
+From the applied rows of `All jobs`, the companies of rows with Applied Date (AA) in the last 90 days and Status not `Rejected`, in groups of at most 15:
 ```
 after:<date> -in:sent -in:chats {"Acme" "Beta Robotics" ...}
 ```
@@ -32,7 +32,7 @@ Read the subject and body. Pick the first that fits:
 
 An email that mixes a rejection with "other roles that may fit" is `Rejected`. An interview email that is only a reminder of a time already set doesn't change Status; still record it in Last update.
 
-## Matching an email to an Applied row
+## Matching an email to an applied row
 1. **Company:** normalize as the scan's repost key does (lowercase, drop `inc`, `llc`, `ltd`, `corp` and the like, drop punctuation). Compare with the sender's display name, the sender's domain (`acme.com`, or the subdomain in `acme.greenhouse.io`, `acme.wd5.myworkdayjobs.com`), the subject and the signature.
 2. **Role:** if several rows share the company, compare the role named in the email with each row's title (lowercase, words in common). Pick the clear best. A requisition ID that appears in the row's job link also decides it.
 3. **LinkedIn confirmations** ("Your application was sent to Acme") name the company and role in the subject and body; match them the same way.
@@ -45,7 +45,7 @@ An email that mixes a rejection with "other roles that may fit" is `Rejected`. A
 - `Rejected` may replace any ladder status except `Offer`.
 - Never change a Status that is `Rejected`, `Offer`, or not on the ladder (anything the user typed, such as `Withdrawn` or `Declined`). Still update Last update and Email for that row.
 
-## Next follow-up (column M)
+## Next follow-up (All jobs column AB)
 | Type | Next follow-up |
 |---|---|
 | `Received` | Applied Date + 7 days, if blank |

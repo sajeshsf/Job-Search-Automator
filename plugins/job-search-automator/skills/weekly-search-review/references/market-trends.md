@@ -13,7 +13,7 @@ Compare this week (the last 7 days) with the 4 weeks before it. Use the master `
 | Remote and location mix | % of jobs that are remote, hybrid and on-site, and the top 3 locations |
 | Work authorization | Only when `work_authorization` is set: % of jobs with a `Dealbreaker: work authorization` gap, and % whose JD says it sponsors (rank bonus `visa`) |
 | Seniority | % of jobs at, above and below the user's level, and their average fit |
-| Closed postings | Jobs that moved to `Expired` this week, and their median days listed |
+| Closed postings | Jobs whose Expired on (All jobs AF) is this week, and their median days listed |
 
 ## 2. Trends in the market
 Build the queries from the CV's target profile and the settings, using generic terms only (see the skill's hard rules). Run about one search per topic, and read the best 1 or 2 results for each. Prefer recent, primary or data-based sources: government and official immigration sites, job-market and labour-market reports, salary and hiring surveys, and major news. Prefer the last 3 months, and mark anything older than 6 months as dated.

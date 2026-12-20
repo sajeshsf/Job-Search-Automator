@@ -35,4 +35,4 @@ The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **
 | Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
 | Sponsorship | +5 when `work_authorization` says the user needs sponsorship and a JD `flags` line says the employer sponsors visas or H-1B, or accepts candidates who need sponsorship (for example "H-1B sponsorship available", "we sponsor visas", "open to transfer"). Never for a line that says it doesn't. |
 
-Write the bonus in `All jobs` column Y, and recount it on every run (freshness fades as a job ages in the list), such as `+10 (fresh +5, visa +5)`, or `0`. Ties: higher fit score, then more recent posting.
+Write the bonus in `All jobs` column Y as text, such as `fresh 5, visa 5`, `fresh 3` or blank. Never start it with `+` or `=`: Sheets reads that as a formula and shows `#ERROR!`. The rank score itself is column AI, a formula (see `sheet-views.md`) that recounts freshness from Posted every day and adds 5 when Y contains `visa`, so the run never has to recount it. Ties: higher fit score, then more recent posting.
