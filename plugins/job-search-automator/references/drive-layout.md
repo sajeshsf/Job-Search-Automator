@@ -19,9 +19,9 @@ Job Search Automator/
 
 **Week folders (since v0.17.0).** Day folders and the Friday review sit in a folder for their ISO week: `<YYYY>-W<ww> (<Mon d>-<d>)`, with the ISO year and two-digit week number, then the Monday and Sunday dates (`2026-W51 (Dec 14-20)`, `2026-W01 (Dec 28-Jan 3)` across a month). Find a week folder by its `<YYYY>-W<ww>` prefix; create it when missing; never make a second one. The day folder for a Job Ref date goes in that date's week folder. A review goes in the folder of the week it covers.
 
-**One master sheet for every job (since v0.15.0).** Every job the scan sees goes into the master sheet's `All jobs` tab, one row per job (Quick rows from the card, Deep rows read in full, since v0.17.0). `Top jobs` is rebuilt from it on every run, so a job the user hasn't applied to yet stays in the list on later days for as long as it ranks high enough and its posting is open. `Applied` and `Expired` hold the jobs that left the list for those reasons. Old rows move to the yearly archive sheet. Day folders hold only the per-job files; there is no day sheet any more. Use the sheet's own filter views or sorting to look at the tabs: never write a second copy of a tab.
+**One master sheet for every job (since v0.15.0).** Every job the scan sees goes into the master sheet's `All jobs` tab, one row per job (Quick rows from the card, Deep rows read in full, since v0.17.0). Since v0.18.0 `Top jobs`, `Applied` and `Expired` are live formula views of it (Sam's rule: no job stored twice), so a job the user hasn't applied to yet stays in `Top jobs` on later days for as long as it ranks high enough and its posting is open, and moves to `Applied` or `Expired` the moment its Status changes. The user edits Status only in `All jobs`. Old rows move to the yearly archive sheet. Day folders hold only the per-job files; there is no day sheet any more. Use the sheet's own filter views or sorting to look at the tabs: never write a second copy of a tab.
 
-**Older layouts.** Before v0.15.0 each day folder had a `<YYYY-MM-DD> Jobs` sheet; v0.15 and v0.16 had a `Jobs` tab with other columns; up to v0.16 day folders sat in the top folder and reviews in `Weekly reviews/`. `migration-v0.15.md` and `migration-v0.17.md` move them in once. After that, never write to the old day sheets and never delete them.
+**Older layouts.** Before v0.15.0 each day folder had a `<YYYY-MM-DD> Jobs` sheet; v0.15 and v0.16 had a `Jobs` tab with other columns; up to v0.16 day folders sat in the top folder and reviews in `Weekly reviews/`. `migration-v0.15.md` and `migration-v0.17.md` move them in once; `migration-v0.18.md` turns stored `Top jobs`, `Applied` and `Expired` rows into the views. After that, never write to the old day sheets and never delete them.
 
 **Day folders.** A job's files go in the folder for the date in its Job Ref, whichever later day its resume is made. Look for the folder before creating it (in its week folder, and for older days also in the top folder); never make a second folder for a date.
 
@@ -38,15 +38,15 @@ A job gets a **Job Ref** the first time it enters `Top jobs`, and keeps it for g
 
 Example: a job that entered at rank 3 in a run that started 8 December 2026 at 11:43 is `08122026114303_`, and its resume is `08122026114303_Acme - Head of Firmware`.
 
-Write the Job Ref in the job's `All jobs` row, in the `Top jobs` tab, and at the start of the resume, analysis, Resume Review and JD file names, so they can all be matched by searching for it.
+Write the Job Ref in the job's `All jobs` row (the views show it) and at the start of the resume, analysis, Resume Review and JD file names, so they can all be matched by searching for it.
 
 ## Master sheet tabs
 - **Settings:** see `config.md`.
 - **Runs:** one row per scan, resume, inbox, archive and migration run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
-- **All jobs:** every job the scan saw, one row each, in the user's column order, with one Status per job.
-- **Top jobs:** the best `top_n` open Deep jobs from `All jobs`, rebuilt every run. The user marks applications here.
-- **Applied:** the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
-- **Expired:** jobs whose posting closed or disappeared before the user applied, and closed postings of applied jobs.
+- **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
+- **Top jobs** (view): the best `top_n` open Deep jobs from `All jobs`.
+- **Applied** (view): the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
+- **Expired** (view): jobs whose posting closed or that the user marked `Not interested`, and closed postings of applied jobs.
 
-Columns and rules for all four job tabs: the scan skill's `references/sheet-and-notification.md`.
+Columns and rules for all four job tabs, and the view formulas: the scan skill's `references/sheet-and-notification.md` and `references/sheet-views.md`.

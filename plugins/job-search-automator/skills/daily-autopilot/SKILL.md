@@ -19,9 +19,9 @@ Read the master sheet's `Runs` tab (the shortcut or task prompt gives its URL; o
 - **Review:** on Fridays (or the first run after a Friday with no run that day), unless this week already has a row in the `Weekly` tab.
 
 ## Step 2: Run the due work in order
-1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It adds this run's new jobs to the master `All jobs` tab, moves applied and closed jobs out of the list, and rebuilds `Top jobs`. If it stops, skip the resumes.
+1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It adds this run's new jobs to the master `All jobs` tab, records new applications and closed postings there, and gives Job Refs to the jobs in the `Top jobs` view (`Top jobs`, `Applied` and `Expired` are live views of `All jobs`). If it stops, skip the resumes.
 2. **Resumes:** run the `daily-application-pipeline` skill. It finishes, in this run, every job in the first `pipeline_n` rows of `Top jobs` that doesn't have a resume yet. A job that moves into those rows on a later run gets its resume in that run. Never end a run with such jobs left "for the next run".
-3. **Inbox:** run the `inbox-sweep` skill. It updates the master `Applied` tab from Gmail since its last run and saves any reply drafts. Never send an email.
+3. **Inbox:** run the `inbox-sweep` skill. It updates the applied jobs in the master `All jobs` tab (the `Applied` view) from Gmail since its last run and saves any reply drafts. Never send an email.
 4. **Review:** if due, run the `weekly-search-review` skill.
 
 Between skills, keep only their one-line results. Drop page text and drafts before starting the next one.
