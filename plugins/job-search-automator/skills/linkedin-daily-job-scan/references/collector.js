@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), stopped: null, running: 0, log: [] };
+  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), boards: {}, stopped: null, running: 0, boarding: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -58,8 +58,9 @@
   }
   const coolUntil = () => load('jsa_limited', 0) + COOLDOWN * HOUR;
 
-  // Every LinkedIn request goes through here. Returns the response, null when the run must stop, undefined for a passing error.
+  // Every LinkedIn request goes through here (job boards: boardGet). Returns the response, null when the run must stop, undefined for a passing error.
   async function request(path) {
+    if (!/(^|\.)linkedin\.com$/.test(location.hostname)) { S.stopped = S.stopped || 'this tab is not on linkedin.com'; return null; }
     if (Date.now() < coolUntil()) { S.stopped = S.stopped || 'LinkedIn limited requests earlier (429). Wait until ' + new Date(coolUntil()).toLocaleString(); return null; }
     if (used() >= conf().maxRequests + EXTRA) { S.stopped = S.stopped || 'request budget used up for now (not a LinkedIn stop)'; return null; }
     count();
@@ -175,6 +176,11 @@
     try { localStorage.setItem('jsa_postings', JSON.stringify(Object.assign(pending(), { [id]: p }))); } catch (e) { S.log.push('posting ' + id + ' kept in this tab only: ' + e.message); }
   }
 
+  // HTML as text with its line breaks.
+  const NAMED = { quot: '"', apos: "'", nbsp: ' ', lt: '<', gt: '>', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bull: '•', hellip: '…', amp: '&' };
+  const decode = s => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] || m);
+  const plain = h => decode(h.replace(/<br\s*\/?>|<\/(p|li|ul|ol|div|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')).replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+
   // Everything worth keeping from a job page: the whole description and the facts around it.
   function readPosting(h, id) {
     const card = S.cards[id] || {}, poster = (h.match(/message-the-recruiter([\s\S]*?)<\/section>/) || [])[1] || '';
@@ -187,8 +193,7 @@
       l: grab(h, /topcard__flavor--bullet[^>]*>([\s\S]*?)<\/span>/) || card.l || '', d: card.d || agoDay(grab(h, /posted-time-ago__text[^>]*>([\s\S]*?)<\/span>/)),
       poster: [who, role && '(' + role + ')', link].filter(Boolean).join(' '),
       crit: [...h.matchAll(/job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?job-criteria-text[^>]*>([\s\S]*?)<\/span>/g)].map(x => txt(x[1]) + ': ' + txt(x[2])),
-      full: (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
-        .replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim()
+      full: plain(m ? m[1] : '')
     };
   }
 
@@ -225,6 +230,83 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
+  // Company job boards. Greenhouse, Lever and Ashby publish each company's open jobs through a public read-only API made for this,
+  // so a posting found there needs no LinkedIn request. Only a clear match is used: that company's board, the same title and the same place.
+  const BOARDS = {
+    greenhouse: { list: b => 'https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs', jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [(x.location || {}).name], url: x.absolute_url, d: x.first_published, more: x.id })),
+      full: async (b, x) => { const j = await boardGet('https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs/' + x.more); return j ? plain(decode(j.content || '')) : ''; } },
+    lever: { list: b => 'https://api.lever.co/v0/postings/' + b + '?mode=json', jobs: j => (Array.isArray(j) ? j : []).map(x => ({ t: x.text, l: [...((x.categories || {}).allLocations || [(x.categories || {}).location]), x.workplaceType], url: x.hostedUrl, d: x.createdAt,
+      full: [x.descriptionPlain, ...(x.lists || []).map(k => k.text + '\n' + plain(k.content || '')), x.additionalPlain].filter(Boolean).join('\n') })) },
+    ashby: { list: b => 'https://api.ashbyhq.com/posting-api/job-board/' + b, jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [x.location, ...(x.secondaryLocations || []).map(k => k.location), x.isRemote ? 'Remote' : ''], url: x.jobUrl, d: x.publishedAt, full: x.descriptionPlain || plain(x.descriptionHtml || '') })) }
+  };
+  // The JSON; null when there is no such board; undefined for a passing error.
+  async function boardGet(url) {
+    try {
+      const r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+      return r.ok ? await r.json() : r.status === 404 ? null : undefined;
+    } catch (e) { return undefined; } finally { await sleep(1000); }
+  }
+  // Board names to try for a company: its whole name, also without a last word like "Technologies" or "USA". Never its first word alone, which may be another company.
+  function boardNames(company) {
+    const w = company.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/&/g, ' and ').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
+    while (w.length > 1 && /^(inc|llc|ltd|limited|corp|corporation|co|company|gmbh|plc|pbc)$/.test(w[w.length - 1])) w.pop();
+    const short = w.length > 1 && /^(usa|us|technology|technologies|group|holdings|labs)$/.test(w[w.length - 1]) ? w.slice(0, -1) : w;
+    return [...new Set([w.join(''), w.join('-'), short.join(''), short.join('-')])].filter(Boolean);
+  }
+  // The company's jobs on its board, or null. The board found is remembered in this browser, and so is a company without one, for 30 days.
+  async function boardJobs(company, named) {
+    const k = normCo(company), known = load('jsa_boards', {})[k];
+    if (!named && known && !known.b && Date.now() - known.at < 30 * 24 * HOUR) return null;
+    const tries = named ? [named] : known && known.b ? [known.b] : boardNames(company).flatMap(n => Object.keys(BOARDS).map(b => b + '/' + n));
+    let failed = false;
+    for (const b of tries) {
+      const [site, name] = b.split('/');
+      if (!BOARDS[site] || !name) continue;
+      const j = await boardGet(BOARDS[site].list(encodeURIComponent(name)));
+      if (j === undefined) failed = true;
+      const jobs = j ? BOARDS[site].jobs(j) : [];
+      if (!jobs.length) continue;
+      remember(k, b);
+      return { site, name, jobs };
+    }
+    if (!failed && !named) remember(k, '');
+    return null;
+  }
+  function remember(k, b) { try { localStorage.setItem('jsa_boards', JSON.stringify(Object.assign(load('jsa_boards', {}), { [k]: { b, at: Date.now() } }))); } catch (e) {} }
+  const words = t => t.toLowerCase().replace(/\bsr\b/g, 'senior').replace(/\bjr\b/g, 'junior').replace(/\bmgr\b/g, 'manager').replace(/&/g, ' and ').replace(/[^a-z0-9+#]+/g, ' ').trim().split(' ').sort();
+  function likeness(a, b) { const x = new Set(words(a)), y = new Set(words(b)), both = [...x].filter(w => y.has(w)).length; return both / (x.size + y.size - both); }
+  function samePlace(card, places) {
+    const all = places.filter(Boolean).join(' | ').toLowerCase(), city = card.toLowerCase().split(',')[0].replace(/\(.*?\)|\bgreater\b|\b(metropolitan|metro|bay)? ?area\b/g, '').trim();
+    if (city && city !== 'remote' && all.includes(city)) return true;
+    return (/remote/i.test(card) || !/,|\barea\b/i.test(card)) && /remote|anywhere/.test(all); // a card with only a country, or marked remote
+  }
+  async function takeBoard(job, board, x) {
+    const full = x.full || (BOARDS[board.site].full ? await BOARDS[board.site].full(encodeURIComponent(board.name), x) : '');
+    if (!full || full.length < 300) return false; // no real description there
+    const id = String(job.id), day = x.d ? localDay(new Date(x.d).getTime()) : '';
+    const p = { saved: localDay(), state: 'open', apply: S.apply[id] || 'Company site', t: job.title, c: job.company, l: job.location || '', d: job.posted || day, poster: '', crit: ['Read from: ' + x.url], full };
+    keep(id, p); S.jds[id] = Object.assign({}, p, brief(full, conf())); S.open[id] = p.state; S.apply[id] = p.apply;
+    return true;
+  }
+  async function fetchBoards(list) {
+    S.running++; S.boarding++;
+    try {
+      const seen = {};
+      for (const job of list) {
+        const id = String(job.id), had = pending()[id];
+        if (had && !S.jds[id]) S.jds[id] = Object.assign({}, had, brief(had.full, conf()));
+        if (S.jds[id] && S.jds[id].full) { S.boards[id] = { how: 'already read' }; continue; }
+        const k = job.board || normCo(job.company);
+        const board = k in seen ? seen[k] : seen[k] = await boardJobs(job.company, job.board);
+        if (!board) { S.boards[id] = { how: 'no board' }; continue; }
+        const same = board.jobs.filter(x => words(x.t).join() === words(job.title).join() && samePlace(job.location || '', x.l));
+        if (same.length === 1 && await takeBoard(job, board, same[0])) { S.boards[id] = { how: 'found', url: same[0].url }; continue; }
+        const near = board.jobs.map(x => [likeness(x.t, job.title), x]).filter(([n]) => n >= 0.6).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, x]) => x);
+        S.boards[id] = near.length ? { how: 'unsure', job, board, near } : { how: 'not listed' };
+      }
+    } finally { S.running--; S.boarding--; }
+  }
+
   // Checks postings again, only when the user asks: 'open', 'closed', 'removed' (404/410) or 'unknown'.
   async function checkOpen(ids, C) {
     let i = 0;
@@ -248,7 +330,7 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
-  const DEFAULTS = { max: 1000, maxRequests: 250, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false };
+  const DEFAULTS = { max: 1000, maxRequests: 250, parallel: 1, gapMs: [2000, 2000], jdChars: 4500, laterRun: false };
   let C = null;
   const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
   window.JSA = {
@@ -258,7 +340,7 @@
       const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();
       C = Object.assign({}, DEFAULTS, cfg);
       C.gapMs = [...C.gapMs];
-      C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(1500, C.gapMs[0]);
+      C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(2000, C.gapMs[0]); C.gapMs[1] = Math.max(C.gapMs[0], C.gapMs[1]);
       C.seenIds = new Set([...prevIds, ...(cfg.seenIds || [])]);
       C.seenKeys = new Set([...prevKeys, ...(cfg.seenKeys || [])]);
       C.today = Date.now();
@@ -302,7 +384,7 @@
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;
-      while (S.running > 0 && !S.stopped && Date.now() < end) await sleep(1000);
+      while (S.running > 0 && (!S.stopped || S.boarding) && Date.now() < end) await sleep(1000);
       return this.status();
     },
     // Compact lines, best quick score first: q|id|title|company|location|posted|search
@@ -311,6 +393,20 @@
         .map(c => [c.q, c.id, c.t, c.c, c.l, c.d, c.s].join('|')).join('\n');
     },
     card(id) { return S.cards[id]; },
+    // Before fetchJDs: looks for the postings on the companies' own job boards, with no LinkedIn request.
+    // fetchBoards([{id, title, company, location, posted}]), then wait() until running is false. board: 'greenhouse/<name>' (or lever, ashby) names a board found another way.
+    fetchBoards(list) { fetchBoards(list); return 'looking for ' + list.length + ' postings'; },
+    // id|found, already read, no board, not listed or unsure. An unsure job lists up to 3 like it: take(id, n) uses one, only when it is clearly the same job.
+    boardReport() {
+      return Object.entries(S.boards).map(([id, b]) => id + '|' + b.how + (b.url ? '|' + b.url : '') + (b.near ? '|wanted: ' + b.job.title + ' @ ' + (b.job.location || '') + b.near.map((x, i) => '\n  ' + i + ': ' + x.t + ' @ ' + x.l.filter(Boolean).join('; ') + ' ' + x.url).join('') : '')).join('\n');
+    },
+    async take(id, n) {
+      const b = S.boards[id];
+      if (!b || !b.near || !b.near[n]) return 'no such choice';
+      if (!await takeBoard(b.job, b.board, b.near[n])) return 'no full description there';
+      S.boards[id] = { how: 'found', url: b.near[n].url };
+      return 'taken';
+    },
     fetchJDs(ids) { fetchJDs(ids, conf()); return 'fetching ' + ids.length + ' JDs'; },
     // Job Postings sheet rows for every posting not saved there yet, tab-separated: Job ID, Saved on, Title, Company, Location, Posted,
     // Apply type, State, Criteria, Work authorization lines, Experience lines, Hiring contact, Description. A line break inside a cell is ' ¶ '.
