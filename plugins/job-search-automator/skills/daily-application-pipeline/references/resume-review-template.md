@@ -14,7 +14,7 @@ The same layout as sections 1 to 3 of `analysis-template.md`, scored on the tail
 - `Seniority: <label>` (same four labels), and one sentence on whether the resume now reads at the JD's level.
 - The 7-row `Section | Score | Rationale` table with the same rows, the score written as `<before> → <after>`, and the rationale naming what the resume changed for that row. Set the column widths after import as the analysis template says.
 
-This after score is what the pipeline writes to `Score after` (each job's own score for a shared resume).
+This after score is what the pipeline writes to `CV fit after` (each job's own score for a shared resume).
 
 ## 2. Revised gap
 The same layout as section 4 of `analysis-template.md`: `Requirements the tailored resume still doesn't cover:` then one bullet per remaining requirement (requirement in bold, why, closest real experience, how to handle it, and a request to confirm any fact that might be true but isn't written). Then one line, `Closed by tailoring:`, listing the Analysis gaps the resume now answers, or `none`.

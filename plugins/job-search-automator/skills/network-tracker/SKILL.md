@@ -25,7 +25,7 @@ Find the spreadsheet `Network Tracker` in the user's `Job Search Automator` fold
 1. Read the master sheet's `Applied` view: every row counts, whatever its Status. If the user named companies, use those.
 2. Group the rows by company. Treat names that differ only in a suffix or spelling (`Eos Energy` and `Eos Energy Enterprises, Inc.`) as one company.
 3. Skip a company that already has a row in the tracker. If it has a new application, add that Job Ref to the Job Refs of its rows and change nothing else.
-4. Take the rest in this order: open applications before rejected ones, then the highest Fit score. Do at most `network_companies_per_run` (Settings, default 15) per run. The next run takes the others.
+4. Take the rest in this order: open applications before rejected ones, then the highest Total score. Do at most `network_companies_per_run` (Settings, default 15) per run. The next run takes the others.
 
 With no company to add, end without a Runs row.
 

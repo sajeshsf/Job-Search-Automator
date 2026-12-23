@@ -34,5 +34,5 @@ Re-read the group's rows just before writing links. If the user has applied to o
 ## Files and links
 - Name the resume `<lead Job Ref><Company> - <Role>`, where `<Role>` is a short title that fits every job in the group, such as `Embedded Software Manager`. Save it (PDF and Google Doc) and its one Resume Review in the lead job's day folder. If that name exists, add ` (v2)`, ` (v3)` and so on.
 - Each job keeps its own JD and Analysis Docs under its own Job Ref.
-- In `All jobs`, write the same Final Resume link (F), Resume Doc (V) and Resume Review (W) on every open job in the group, and each job's own Score after (X). Never change the links of a job already applied to: they record what was sent.
+- In `All jobs`, write the same Final Resume link (F), Resume Doc (V) and Resume Review (W) on every open job in the group, and each job's own CV fit after (X). Never change the links of a job already applied to: they record what was sent.
 - When the user asks to change a shared resume, update the links on every open job that uses it.

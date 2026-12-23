@@ -5,7 +5,7 @@ description: "This skill should be used when the user wants their LinkedIn job s
 
 # LinkedIn Daily Job Scan
 
-Run all the user's LinkedIn searches together and list every new job in the master sheet in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), with a quick score from its card. This skill only searches and lists. Reading the best jobs in full, scoring them and ranking them is a separate job, the `score-jobs` skill, which works from the sheet. This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run, and when something blocks the run, stop and notify. Usually the `daily-autopilot` skill starts this skill, then `score-jobs`, then the resumes.
+Run all the user's LinkedIn searches together and list every new job in the master sheet in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), with an estimate from its card. This skill only searches and lists. Reading the best jobs in full, scoring them and ranking them is a separate job, the `score-jobs` skill, which works from the sheet. This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run, and when something blocks the run, stop and notify. Usually the `daily-autopilot` skill starts this skill, then `score-jobs`, then the resumes.
 
 ## Hard rules
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages, scroll, page through results and read.
@@ -31,7 +31,12 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 
 ## Step 3: Read the master sheet
 1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found column and new Job Refs.
-2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If `All jobs` has no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2, run `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md` once. If `Top jobs` E1 is not `Job link`, run `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md` once. If the formula in `All jobs` AI1 doesn't contain `visa (\d+)`, run that file's Sponsorship points part once. If it doesn't contain `easy_apply_points`, run `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.22.md` once. If any Fit score (C) contains `(`, or `Top jobs` R1 is not `Total score`, run the matching part of `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.23.md` once. Create any view tab still missing, with the formula in `references/sheet-views.md`.
+2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If AI1 is `CV fit`, the sheet has the current layout: go on. If not, bring it up to date once, in this order:
+   - no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`
+   - `Top jobs` E1 is not `Job link`: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`; and if the formula in AI1 doesn't contain `visa (\d+)`, that file's Sponsorship points part
+   - always last: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
+
+   Create any view tab still missing, with the formula in `references/sheet-views.md`.
 3. From `All jobs`, build two sets of already-seen jobs: every Job ID (plus the Job IDs in this year's archive sheet, see Archive in `references/sheet-and-notification.md`), and the **repost keys** of rows found in the last 30 days.
 4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, and the Expired on date of `Not interested` jobs, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
 5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
@@ -49,13 +54,13 @@ Record the totals: cards read and new cards per search, and reposts skipped.
 
 ## Step 5: List the new jobs in the sheet
 Do this before any scoring, so nothing the searches found is lost if the run is cut short.
-1. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `New`, Score type `Quick`, Source search from the card's own `search` field.
+1. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `Unscored`, the quick score in Estimate (AJ), Total score (C) left empty, Score type `Quick`, Source search from the card's own `search` field.
 2. Read back the last row to check it landed, then run `JSA.commit()`. It remembers when each search was swept, so the next run asks only for newer jobs. Never run it before the rows are saved.
 3. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (searches run, cards read, reposts skipped, rows archived, new applications seen).
 
 If the run stops early, still save the cards already read, run `JSA.commit()` (it remembers the searches whose best results were read), and append a `Stopped: <reason>` row to Runs.
 
-The unread jobs now show in the `To score` tab, sorted with the best first.
+The new jobs now show in `All jobs` with Status `Unscored`. `score-jobs` reads the ones with the highest Estimate first.
 
 ## Step 6: Hand over to scoring
 - **Started by the autopilot:** return one line (new jobs, cards read, minutes taken) and leave the collector tab open. The autopilot starts `score-jobs`.

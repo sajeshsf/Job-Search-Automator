@@ -4,7 +4,7 @@ Every skill keeps the user's files in one folder in their My Drive:
 
 ```
 Job Search Automator/
-  Job Search Master            ← master sheet: Settings, Runs, Weekly, All jobs, Top jobs, Applied, Expired, To score
+  Job Search Master            ← master sheet: Settings, Runs, Weekly, All jobs, Top jobs, Applied, Expired
   Network Tracker              ← people to connect with at each company applied to (network-tracker skill)
   Job Search Archive <YYYY>    ← old Quick, closed and rejected rows moved out of All jobs (see the scan's Archive rule)
   Master CV/                   ← only a CV the user uploaded as a file
@@ -20,7 +20,7 @@ Job Search Automator/
 
 **Week folders (since v0.17.0).** Day folders and the Friday review sit in a folder for their ISO week: `<YYYY>-W<ww> (<Mon d>-<d>)`, with the ISO year and two-digit week number, then the Monday and Sunday dates (`2026-W51 (Dec 14-20)`, `2026-W01 (Dec 28-Jan 3)` across a month). Find a week folder by its `<YYYY>-W<ww>` prefix; create it when missing; never make a second one. The day folder for a Job Ref date goes in that date's week folder. A review goes in the folder of the week it covers.
 
-**One master sheet for every job (since v0.15.0).** Every job the scan sees goes into the master sheet's `All jobs` tab, one row per job (Quick rows from the card, Deep rows read in full, since v0.17.0). Since v0.18.0 `Top jobs`, `Applied` and `Expired` are live formula views of it (Sam's rule: no job stored twice), so a job the user hasn't applied to yet stays in `Top jobs` on later days for as long as it ranks high enough and its posting is open, and moves to `Applied` or `Expired` the moment its Status changes. The user edits Status only in `All jobs`. Old rows move to the yearly archive sheet. Day folders hold only the per-job files; there is no day sheet any more. Use the sheet's own filter views or sorting to look at the tabs: never write a second copy of a tab.
+**One master sheet for every job (since v0.15.0).** Every job the scan sees goes into the master sheet's `All jobs` tab, one row per job (`Unscored` until its full posting has been read). Since v0.18.0 `Top jobs`, `Applied` and `Expired` are live formula views of it (Sam's rule: no job stored twice), so a job the user hasn't applied to yet stays in `Top jobs` on later days for as long as it ranks high enough and its posting is open, and moves to `Applied` or `Expired` the moment its Status changes. The user edits Status only in `All jobs`. Old rows move to the yearly archive sheet. Day folders hold only the per-job files; there is no day sheet any more. Use the sheet's own filter views or sorting to look at the tabs: never write a second copy of a tab.
 
 **Older layouts.** Before v0.15.0 each day folder had a `<YYYY-MM-DD> Jobs` sheet; v0.15 and v0.16 had a `Jobs` tab with other columns; up to v0.16 day folders sat in the top folder and reviews in `Weekly reviews/`. `migration-v0.15.md` and `migration-v0.17.md` move them in once; `migration-v0.18.md` turns stored `Top jobs`, `Applied` and `Expired` rows into the views. After that, never write to the old day sheets and never delete them.
 
@@ -51,6 +51,5 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 - **Top jobs** (view): the best `top_n` open jobs from `All jobs`, plus every other `Resume ready` job, sorted by total score.
 - **Applied** (view): the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
 - **Expired** (view): jobs whose posting closed or that the user marked `Not interested`, and closed postings of applied jobs.
-- **To score** (view): unread jobs from the last 7 days, best first: the `score-jobs` skill's work list.
 
 Columns and rules for all the job tabs, and the view formulas: the scan skill's `references/sheet-and-notification.md` and `references/sheet-views.md`.
