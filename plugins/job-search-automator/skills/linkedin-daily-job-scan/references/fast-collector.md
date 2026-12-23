@@ -11,10 +11,10 @@ It is read-only: it only loads result lists and job descriptions. It never click
 ## Steps
 1. **Load it.** Open one new tab at `https://www.linkedin.com/jobs/`. Check for a checkpoint. Read `collector.js` (in a shortcut, from raw GitHub) and run the whole file in one `javascript_tool` call on that tab. It answers `JSA ready`.
 2. **Build the profile** from the CV's target profile and the location settings, as JavaScript regex strings (case-insensitive), following `two-pass-scoring.md`:
-   - `same`: title patterns for the CV's own role family and function (40 points). Each pattern must name the function or domain, not only the level: `firmware.*(manager|director|head)` is right, `software engineering manager` alone lets every generic manager title through.
+   - `same`: title patterns for the CV's own role family and function, and for the roles named in the Settings `search` rows that the CV supports (40 points). Each pattern must name the function or domain, not only the level: `firmware.*(manager|director|head)` is right, `software engineering manager` alone lets every generic manager title through.
    - `adjacent`: adjacent functions (25 points)
    - `domain`: core domain and technology words (10 points for a title with only these, plus 7 each, up to 20)
-   - `level`: the user's level on the collector's scale: 1 junior, 2 engineer, 3 senior, 4 staff, principal, lead or manager, 5 senior manager, 6 head or director, 7 senior director, 8 VP
+   - `levels`: `[lowest, highest]` level the user is looking for, from the CV's own level and the titles in the `search` rows, such as `[3, 6]` for searches from senior engineer to director. A search title with no level word, such as `Founding Engineer`, counts as 2. Every level in the range scores the same. If the searches name no level, use the CV's level and one step up. The scale: 1 junior, 2 engineer, 3 senior, 4 staff, principal, lead or manager, 5 senior manager, 6 head or director, 7 senior director, 8 VP
    - `locations`: patterns for the places in the `locations` setting, plus the relocation places (for `relocation` `yes`, every place in those countries). Cards often show only `City, ST`, so for a country use patterns for its name and its state or province names and codes (for example `, (WA|CA|TX)$|Washington|California|Texas` and so on for every state). `remote: true` if `work_mode` includes remote
    - `exclude`: profile dealbreakers visible on a card (contract type, internships, a country the user can't work in)
 3. **Start all the searches** in one call:

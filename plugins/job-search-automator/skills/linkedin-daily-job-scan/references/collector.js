@@ -22,8 +22,9 @@
     const t = c.t;
     if (anyRe(P.exclude, t + ' ' + c.c + ' ' + c.l)) return 0;
     let s = anyRe(P.same, t) ? 40 : anyRe(P.adjacent, t) ? 25 : anyRe(P.domain, t) ? 10 : 0;
-    const d = level(t) - P.level;
-    s += (d === 0 || d === 1) ? 25 : d === -1 ? 15 : 5;
+    // levels: [lowest, highest] the user is looking for, all worth the same. An older profile with one level means that level or one step up.
+    const [lo, hi] = P.levels || [P.level, P.level + 1], n = level(t);
+    s += (n >= lo && n <= hi) ? 25 : n === lo - 1 ? 15 : 5;
     s += Math.min(20, (P.domain || []).filter(p => new RegExp(p, 'i').test(t)).length * 7);
     s += (!P.locations || !P.locations.length || anyRe(P.locations, c.l) || (P.remote && /remote/i.test(c.l))) ? 10 : 0;
     const age = c.d ? (today - Date.parse(c.d)) / 864e5 : 99;
@@ -194,7 +195,7 @@
   let C = null;
   const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
   window.JSA = {
-    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
+    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
     start(cfg) {
       // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
       const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();

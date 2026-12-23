@@ -11,7 +11,7 @@ Apply the `resume-jd-alignment-review` rubric exactly as that skill defines it (
 - **Missing keywords:** high-weight keywords absent from the CV, at most 8.
 - **Rank bonus:** freshness and sponsorship points, as `two-pass-scoring.md` describes under Rank score.
 
-Use the `years` lines for the experience check. Score each job independently, as if seeing it for the first time: never compare it with the others in its batch.
+Use the `years` lines for the experience check. Score on how well the CV meets the description, not on the job's level: a role below the user's current title is not a gap by itself when their `search` rows look for that level. Score each job independently, as if seeing it for the first time: never compare it with the others in its batch.
 
 If the user needs H-1B sponsorship, the main run looks up the companies of all the jobs together, once, as the scan skill's `references/sponsor-lookup.md` describes, and adds the points itself.
 

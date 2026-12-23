@@ -38,7 +38,7 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 ## Step 4: Run all the searches
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
 1. Open one new tab at LinkedIn Jobs, check for a checkpoint and load `references/collector.js` in it.
-2. Turn the target profile from Step 2 into the collector's profile (title patterns, level, domain words, locations, dealbreakers), using the rubric in `references/two-pass-scoring.md`.
+2. Turn the target profile from Step 2 into the collector's profile (title patterns, levels, domain words, locations, dealbreakers), using the rubric in `references/two-pass-scoring.md`.
 3. Start it once with **every** keyword `search` row, in Settings order, `max_jobs_per_search` (default 1000), `parallel_searches` (default 3), the already-seen Job IDs and repost keys from Step 3, and `laterRun` set if today already has a `Scan` row in Runs. It drops seen jobs and reposts, keeps the first search each job appeared in as its source, and quick-scores every new card. A search swept before asks LinkedIn only for jobs posted since then, plus some overlap; a new or edited search gets its whole time filter.
 4. Wait for it, about 40 seconds per check. If it reports `stopped`, stop the run (hard rules).
 5. **Daily floor:** on the day's first run, if fewer than `min_cards_per_day` (default 1000) cards were read across all searches, read further back as `references/fast-collector.md` describes (step 4b).
