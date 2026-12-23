@@ -29,6 +29,6 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 - **Review:** once a week, on Friday.
 
 ## Long runs
-The collector moves all the searches forward together, with at most `parallel_searches` requests open at once (see `fast-collector.md`): about 1.5 seconds per 10 cards, so a full budget of 250 requests (2,500 cards) takes about 7 minutes. Only the first run of a new search reads its whole period; after that a run asks for jobs posted since the last one.
+The collector moves all the searches forward together, one request at a time with 2 seconds after each (see `fast-collector.md`): about 3 seconds per 10 cards, so a full budget of 250 requests (2,500 cards) takes 12 to 15 minutes. Only the first run of a new search reads its whole period; after that a run asks for jobs posted since the last one.
 
 Each part saves its work before the next one starts: the search lists every new job in the sheet, and the scoring works from that list. If a run is cut short, the next one carries on from the sheet. To shorten runs, lower `max_linkedin_requests`, `min_cards_per_day` or `deep_score_n` in Settings.

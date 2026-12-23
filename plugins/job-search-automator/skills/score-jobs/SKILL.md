@@ -15,7 +15,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers i
 - **Never invent scores or facts.** Score only from the job description that was read and the CV.
 
 ## Step 1: Load
-1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand. After a rate limit less than 8 hours ago, use no LinkedIn: score only jobs that already have a saved copy (Step 4), and the rest stay `Unscored` for the next run.
+1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand. After a rate limit less than 8 hours ago, use no LinkedIn: score only jobs that have a saved copy or whose posting is found on the company's site or job board (Step 4), and the rest stay `Unscored` for the next run.
 2. Note the time now, in the user's time zone: it is this run's start time, for new Job Refs. After a search in the same run, use the search's start time.
 3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `deep_score_n`, `parallel_scoring`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
 4. If `All jobs` AI1 isn't `CV fit`, the sheet has an older layout: bring it up to date first, as the scan skill's Step 3 describes for `All jobs`.
@@ -33,7 +33,7 @@ List the unscored jobs as `scan/sheet-views.md` describes under The unscored lis
 If the list is empty, go to Step 6.
 
 ## Step 4: Get the descriptions
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`: use the saved copy of any job that has one, and fetch only the others. Use the collector tab from the search if it is still open. Otherwise open one new tab and load `scan/collector.js` as `scan/fast-collector.md` describes (step 1 only: no search needed). Run `JSA.fetchJDs([ids])`, then `JSA.wait(40)` until it's done, and save the new copies to the `Job Postings` sheet before scoring.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`: use the saved copy of any job that has one, look for the others on the companies' job boards and sites, and read only what is left from LinkedIn. Use the collector tab from the search if it is still open. Otherwise open one new tab and load `scan/collector.js` as `scan/fast-collector.md` describes (step 1 only: no search needed). Run `JSA.fetchBoards([...])` for the jobs without a copy, then the web search for those it didn't find, then `JSA.fetchJDs([ids])` for the rest, with `JSA.wait(40)` after each until it's done. Save the new copies to the `Job Postings` sheet before scoring.
 
 A posting whose `state` is `closed`: don't score it. Mark it as `scan/sheet-and-notification.md` describes under Closed postings, and take the next job on the list instead.
 
