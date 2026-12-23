@@ -8,7 +8,7 @@ Compare this week (the last 7 days) with the 4 weeks before it. Use the master `
 | Measure | How to count |
 |---|---|
 | Postings per search | New cards per search per week, from the Runs notes |
-| Average fit by domain | Group jobs by the CV domain words that appear in the title or Strengths, then take the average fit score per group |
+| Average fit by domain | Group jobs by the CV domain words that appear in the title or Strengths, then take the average CV fit per group |
 | Keywords rising or falling | Missing-keyword and Gaps counts as a % of the week's JDs, this week against the 4-week average. List the 3 biggest rises and falls (needing at least 3 jobs) |
 | Remote and location mix | % of jobs that are remote, hybrid and on-site, and the top 3 locations |
 | Work authorization | Only when `work_authorization` is set: % of jobs with a `Dealbreaker: work authorization` gap, % whose JD says it sponsors (Y has `visa … (posting)`), % at a company with H-1B approvals (Y has `visa … (<n> approvals …)`), and the same three for the current `Top jobs` |

@@ -16,7 +16,7 @@ Profile dealbreakers visible on the card (for example a location or contract typ
 
 Ties: prefer the more recent posting, then the search listed first in Settings.
 
-The quick score chooses which jobs to read in full. It is written to `All jobs` only on Quick rows, as a plain number with Score type `Quick` (shown in grey italics, see `sheet-and-notification.md`), and never ranks a job in `Top jobs`.
+The quick score chooses which jobs to read in full. It is written only to the Estimate column (AJ) of `All jobs`, never to a score column, and never ranks a job in `Top jobs`.
 
 # Location check (pass 2)
 
@@ -24,19 +24,20 @@ After reading the JD, take the job's real place and work mode from the JD and Li
 - it is hybrid or on-site, and its place is neither in `locations` nor a relocation place (with `relocation` `yes`, any place in the countries named in `locations`), or
 - its work mode isn't in `work_mode` (for example on-site only, for a user who accepts only remote), or
 - it is remote but only from a country the user can't work from.
-Add `Dealbreaker: location (<place>, <mode>)` first in Gaps, cap the fit score at 40 and keep the job out of `Top jobs`, the same as a work-authorization dealbreaker. If the place or mode isn't clear, it's not a dealbreaker.
+Add `Dealbreaker: location (<place>, <mode>)` first in Gaps, cap the CV fit at 40 and keep the job out of `Top jobs`, the same as a work-authorization dealbreaker. If the place or mode isn't clear, it's not a dealbreaker.
 
-# Rank score (Top jobs order)
+# Total score (Top jobs order)
 
-The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **rank score** = fit score + bonus, where the bonus is:
+Every scored job has one **Total score** from 0 to 100 (Sam, 2026-12-23), and `Top jobs` is ordered by it. Its parts:
 
-| Bonus | Points |
+| Part | Points |
 |---|---|
-| Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
+| CV match | The CV fit (0 to 100, the pure CV-to-JD match) scaled to the `cv_points` setting, default 80. A CV fit of 74 gives 59 points |
+| Freshness, from Posted, counted today, or on the Applied Date for a job applied to | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
 | Sponsorship | Only when `work_authorization` says the user needs sponsorship, from the `visa_points` setting (default `10; 6; 3`; `config.md` says how to read an older value or a date). The highest one that applies, never added together: **+10** the posting says it sponsors or accepts candidates who need it; **+6** the posting is silent and the company had 10 or more H-1B approvals in the latest fiscal year; **+3** the same with 1 to 9 approvals |
 | Easy Apply | `easy_apply_points` setting (default 5, `0` for off) when Apply type (G) is `Easy Apply`, so jobs that are quick to apply to come sooner (Sam, 2026-12-23). A blank Apply type gets none, so fill it for every job read |
 
-Nothing else changes the order. A role type, a job level or a search's place in Settings never adds or removes points: beyond these bonuses, jobs compete only on how well the CV matches (Sam, 2026-12-23).
+With the defaults the parts add up to exactly 100. Nothing else changes the order. A role type, a job level or a search's place in Settings never adds or removes points: beyond these bonuses, jobs compete only on how well the CV matches (Sam, 2026-12-23).
 
 How to choose the sponsorship level:
 - **Posting:** a JD `flags` line that clearly says yes, such as "H-1B sponsorship available", "we sponsor visas" or "H-1B transfers welcome". A line that asks "will you need sponsorship?", or says it depends, is neither yes nor no: use the company's record. A line that says no is a `Dealbreaker: work authorization`, whatever the company's record.
@@ -44,4 +45,4 @@ How to choose the sponsorship level:
 - **No record found** means unknown, not "doesn't sponsor": no points and no penalty.
 - These are signs that a company sponsors, not a promise that it will for this job. Say so if you describe them to the user.
 
-Write the bonus in `All jobs` column Y as text, such as `fresh 5, visa 10 (posting)`, `visa 6 (57 approvals FY2026)`, `fresh 3` or blank. Easy Apply points are not written there. Always write `visa`, one space, then the points. Never start it with `+` or `=`: Sheets reads that as a formula and shows `#ERROR!`. The rank score itself is column AI, a formula (see `sheet-views.md`) that recounts freshness from Posted every day and adds the number after `visa` in Y and the Easy Apply points from G, so the run never has to recount it. Ties: higher fit score, then more recent posting.
+Write the bonus in `All jobs` column Y as text, such as `fresh 5, visa 10 (posting)`, `visa 6 (57 approvals FY2026)`, `fresh 3` or blank. Easy Apply points are not written there. Always write `visa`, one space, then the points. Never start it with `+` or `=`: Sheets reads that as a formula and shows `#ERROR!`. The Total score itself is column C, a formula (see `sheet-views.md`) that scales the CV fit in AI, recounts freshness from Posted every day, and adds the number after `visa` in Y and the Easy Apply points from G, so the run never writes or recounts it. Ties: higher CV fit, then more recent posting.

@@ -4,7 +4,7 @@
 Title: `Weekly job search review – <YYYY-MM-DD>`
 
 1. **Strategy check** (first, up to 6 lines; see `strategy-check.md`): the verdict in bold, the signals that led to it with their figures, and the one or two changes to make first.
-2. **The week in numbers** (3 or 4 lines): cards swept, jobs deep-scored, average fit, the best match (title, company, score) and how many jobs scored 70 or more.
+2. **The week in numbers** (3 or 4 lines): cards swept, jobs deep-scored, average CV fit, and the best match (title, company, Total score).
 3. **Top missing skills and keywords:** a table of the top 10, with columns Skill or keyword, Jobs that asked for it (count and %), Typical wording from the JDs, and Type. Type is one of:
    - **Not in CV:** the CV shows no sign of it. Suggest how to close the gap (a course, certification, side project or stretch assignment), only for the top 3.
    - **In CV, too faint:** the CV describes related work but not in the JD's words. Point to the CV line and the wording the JDs use.
