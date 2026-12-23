@@ -33,7 +33,7 @@ The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **
 | Bonus | Points |
 |---|---|
 | Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
-| Sponsorship | Only when `work_authorization` says the user needs sponsorship, from the `visa_points` setting (default `10/6/3`). The highest one that applies, never added together: **+10** the posting says it sponsors or accepts candidates who need it; **+6** the posting is silent and the company had 10 or more H-1B approvals in the latest fiscal year; **+3** the same with 1 to 9 approvals |
+| Sponsorship | Only when `work_authorization` says the user needs sponsorship, from the `visa_points` setting (default `10; 6; 3`; `config.md` says how to read an older value or a date). The highest one that applies, never added together: **+10** the posting says it sponsors or accepts candidates who need it; **+6** the posting is silent and the company had 10 or more H-1B approvals in the latest fiscal year; **+3** the same with 1 to 9 approvals |
 | Easy Apply | `easy_apply_points` setting (default 5, `0` for off) when Apply type (G) is `Easy Apply`, so jobs that are quick to apply to come sooner (Sam, 2026-12-23). A blank Apply type gets none, so fill it for every job read |
 
 Nothing else changes the order. A role type, a job level or a search's place in Settings never adds or removes points: beyond these bonuses, jobs compete only on how well the CV matches (Sam, 2026-12-23).

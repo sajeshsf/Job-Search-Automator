@@ -16,7 +16,7 @@ Run this once, unattended, the first time a run finds that `Top jobs` E1 is not 
 Run this once too, the first time a run finds that the formula in `All jobs` AI1 doesn't contain `visa (\d+)`, even if the view columns were already moved:
 1. **Rank score.** Write the AI1 formula again from `sheet-views.md`, with the formula-update call. Read AI back: every Deep row shows a number.
 2. **Old bonus text.** In column Y, `visa 5` was given only when the posting said it sponsors: rewrite it as `visa <first number of visa_points> (posting)`, keeping any `fresh` part. Write cells one by one with the values API.
-3. **Settings.** Add the row `visa_points` with `10/6/3` if it's missing.
+3. **Settings.** Add the row `visa_points` with `10; 6; 3` if it's missing (with semicolons, because Sheets turns `10/6/3` into a date). If the row holds a date or the old form, rewrite it as `config.md` describes.
 4. **Sponsors tab.** Only when `work_authorization` names H-1B: create it, look up the companies of every open Deep row in `All jobs` as the scan skill's `references/sponsor-lookup.md` describes, and write their Y.
 5. **Weekly tab.** Add the header `Strategy` after `Market note`.
 6. **Runs row:** Type `Migration`, Result `Success`, Jobs 0, Notes `v0.19 sponsorship points` and the number of companies found.
