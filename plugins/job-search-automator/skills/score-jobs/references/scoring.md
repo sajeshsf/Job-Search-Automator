@@ -9,7 +9,7 @@ Apply the `resume-jd-alignment-review` rubric exactly as that skill defines it (
   - **Work authorization:** check the description's `flags` lines (the collector pulls every sponsorship, citizenship, US person, ITAR, export-control and clearance line from the full text, boilerplate included) against the `work_authorization` setting. If the user needs sponsorship and a line says no sponsorship, US citizens only, US person or ITAR, or a security clearance, write `Dealbreaker: work authorization (<quote>)` and cap the fit score at 40. A line that only asks for authorization to work in the country is not a dealbreaker by itself.
   - **Location:** run the location check in the scan skill's `references/two-pass-scoring.md`. A job that needs the user on-site or hybrid somewhere they ruled out gets `Dealbreaker: location (<place>, <mode>)` and a fit score capped at 40.
 - **Missing keywords:** high-weight keywords absent from the CV, at most 8.
-- **Rank bonus:** freshness and sponsorship points, as `two-pass-scoring.md` describes under Rank score.
+- **Rank bonus:** freshness and sponsorship points, as `two-pass-scoring.md` describes under Rank score. The Easy Apply points come from Apply type, so never leave that blank when the job's `apply` line has it.
 
 Use the `years` lines for the experience check. Score on how well the CV meets the description, not on the job's level: a role below the user's current title is not a gap by itself when their `search` rows look for that level. Score each job independently, as if seeing it for the first time: never compare it with the others in its batch.
 

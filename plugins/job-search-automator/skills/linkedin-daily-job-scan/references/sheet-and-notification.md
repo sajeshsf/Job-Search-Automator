@@ -74,7 +74,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
+The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus + Easy Apply points, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
 
 The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 
@@ -94,9 +94,10 @@ Only when `work_authorization` names H-1B: one row per company looked up, so lat
 
 ## Expiry check
 Every scoring run (`score-jobs`) checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
-- every row of `Top jobs`, and the next 25 open Deep rows of `All jobs` by rank score (so a closed job doesn't move up into the list), and
+- every row of `Top jobs`, and the next 25 open Deep rows of `All jobs` by rank score (so a closed job doesn't move up into the list),
+- open Deep rows with a blank Apply type (G), best rank score first, because they miss the Easy Apply points until it is filled, and
 - every applied row (Status `Applied` to `Interview`) whose Posting (AE) isn't already `Closed`,
-skipping any whose Checked date (Z) is today. At most 150 checks a run, oldest Checked date first.
+skipping any whose Checked date (Z) is today. At most 150 checks a run, oldest Checked date first, with the blank Apply type rows last.
 
 For each result, write to `All jobs` only:
 - **open:** set Z to today (and AE to `Open` for an applied job). Fill a blank Apply type (G) from `JSA.applyTypes()`.
