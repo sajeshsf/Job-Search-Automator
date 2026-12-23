@@ -19,11 +19,11 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 | C | Type | `Scan`, `Score`, `Contacts`, `Resumes`, `Inbox`, `Network`, `Archive` or `Migration`. Before v0.21.0 a `Scan` row covered the scoring too |
 | D | Result | `Success` or `Stopped: <reason>` |
 | E | Jobs | Scan: rows added to the master `All jobs` tab. Score: jobs read and scored. Resumes: resumes created. Inbox: applied rows updated or added |
-| F | Notes | Scan: searches run, cards read, reposts skipped. Score: jobs ready, or `analysis not needed`, jobs left to score, dealbreakers, JD unavailable, postings closed. Or what the user must do |
+| F | Notes | Scan: searches run, cards read, reposts skipped. Score: jobs ready, or `analysis not needed`, jobs left to score, dealbreakers, JD unavailable, postings saved. Or what the user must do |
 
 ## Which runs repeat
 - **Scan:** runs every time it's triggered. Each run adds only jobs not yet in the master `All jobs` tab. If today already has a `Scan` row starting with `Stopped` for a LinkedIn checkpoint, end at once: the user must clear it in Chrome first, and runs it by hand after that.
-- **Score:** starts after every scan and in every refill. It scores the most promising unscored jobs, from any run in the last 7 days, only when fewer than `pipeline_n` jobs are ready. It also checks which listed postings closed and gives Job Refs to new jobs in `Top jobs`.
+- **Score:** starts after every scan and in every refill. It scores the most promising unscored jobs, from any run in the last 7 days, only when fewer than `pipeline_n` jobs are ready. It saves each posting it reads, and gives Job Refs to new jobs in `Top jobs`.
 - **Resumes:** runs after every successful scoring, for jobs in the first `pipeline_n` rows of `Top jobs` whose resume or documents are missing. With nothing to do, it ends without a Runs row.
 - **Inbox:** every run, after the resumes, unless `inbox_sweep` is `off`. It reads only mail since the last `Inbox` row, so repeat runs are quick.
 - **Review:** once a week, on Friday.

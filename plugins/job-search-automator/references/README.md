@@ -9,6 +9,7 @@ Rules and templates that every skill follows. Skills point here instead of repea
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, and when to stop. |
 | [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
 | [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |
+| [job-postings.md](job-postings.md) | The `Job Postings` sheet: each posting is read from LinkedIn once, saved, and reused by scoring, contacts and resumes. How closed postings are handled. |
 | [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet and archive, week and day folders, Job Refs and file names. |
 | [migration-v0.17.md](migration-v0.17.md) | One-time move to the v0.17 All jobs columns and week folders. |
 | [migration-v0.18.md](migration-v0.18.md) | One-time move to views: Top jobs, Applied and Expired become live views of All jobs, so no job is stored twice. |

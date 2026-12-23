@@ -1,6 +1,6 @@
 ---
 name: "score-jobs"
-description: "This skill should be used when the user wants the jobs already collected in their master sheet read in full, scored against their CV and ranked, for example \"score my new jobs\", \"score the jobs in my sheet\", \"rank the jobs from today's scan\", \"finish scoring\" or \"refresh my Top jobs\". It also runs after the search step of every daily-autopilot run and after each application the user reports; then it scores more jobs only when fewer than 10 are ready to apply to. It takes the best unscored jobs from the sheet, reads their descriptions on LinkedIn (read-only), scores several at once with the resume-jd-alignment-review rubric, checks which listed postings have closed, looks for other openings at the top companies and gives Job Refs to the jobs in Top jobs. It doesn't run the LinkedIn searches (linkedin-daily-job-scan does), and it never applies to jobs."
+description: "This skill should be used when the user wants the jobs already collected in their master sheet read in full, scored against their CV and ranked, for example \"score my new jobs\", \"score the jobs in my sheet\", \"rank the jobs from today's scan\", \"finish scoring\" or \"refresh my Top jobs\". It also runs after the search step of every daily-autopilot run and after each application the user reports; then it scores more jobs only when fewer than 10 are ready to apply to. It takes the best unscored jobs from the sheet, reads their descriptions once on LinkedIn (read-only) and saves them, scores several at once with the resume-jd-alignment-review rubric, looks for other openings at the top companies and gives Job Refs to the jobs in Top jobs. It doesn't run the LinkedIn searches (linkedin-daily-job-scan does), and it never applies to jobs."
 ---
 
 # Score Jobs
@@ -15,15 +15,14 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers i
 - **Never invent scores or facts.** Score only from the job description that was read and the CV.
 
 ## Step 1: Load
-1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand. After a rate limit less than 8 hours ago, end too: the jobs stay `Unscored` for the next run.
+1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand. After a rate limit less than 8 hours ago, use no LinkedIn: score only jobs that already have a saved copy (Step 4), and the rest stay `Unscored` for the next run.
 2. Note the time now, in the user's time zone: it is this run's start time, for new Job Refs. After a search in the same run, use the search's start time.
 3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `deep_score_n`, `parallel_scoring`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
 4. If `All jobs` AI1 isn't `CV fit`, the sheet has an older layout: bring it up to date first, as the scan skill's Step 3 describes for `All jobs`.
 
 ## Step 2: Is analysis needed?
-1. **Expiry check first:** run `JSA.checkOpen` (open a collector tab if there is none, as Step 4 describes) for the jobs and with the limits in `scan/sheet-and-notification.md` under Expiry check, and write the results to `All jobs`. A closed job drops out of `Top jobs` by itself, so the count below is true. In a refill after an application, check only the first `pipeline_n` rows of `Top jobs` that weren't checked today.
-2. **Count the ready jobs:** the rows of the `Top jobs` view with Status `Resume ready`, whatever their rank.
-3. **Decide,** with `pipeline_n` (default 10) as the number to keep ready:
+1. **Count the ready jobs:** the rows of the `Top jobs` view with Status `Resume ready`, whatever their rank. Closed jobs aren't looked for: the user reports them.
+2. **Decide,** with `pipeline_n` (default 10) as the number to keep ready:
    - **Enough are ready** (`pipeline_n` or more): score nothing. Go to Step 6, item 3. The new jobs stay `Unscored` until they are needed.
    - **Fewer are ready:** score 5 jobs for each one missing, at least 10 and at most `deep_score_n`. If `Top jobs` has fewer than `top_n` rows, score up to `deep_score_n`.
    - **The user asked for scoring by hand** ("score my new jobs"): score up to `deep_score_n`, or the number they gave, whatever the count.
@@ -33,8 +32,10 @@ List the unscored jobs as `scan/sheet-views.md` describes under The unscored lis
 
 If the list is empty, go to Step 6.
 
-## Step 4: Fetch the descriptions
-Use the collector tab from the search if it is still open. Otherwise open one new tab and load `scan/collector.js` as `scan/fast-collector.md` describes (step 1 only: no search needed). Run `JSA.fetchJDs([ids])`, then `JSA.wait(40)` until it's done.
+## Step 4: Get the descriptions
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`: use the saved copy of any job that has one, and fetch only the others. Use the collector tab from the search if it is still open. Otherwise open one new tab and load `scan/collector.js` as `scan/fast-collector.md` describes (step 1 only: no search needed). Run `JSA.fetchJDs([ids])`, then `JSA.wait(40)` until it's done, and save the new copies to the `Job Postings` sheet before scoring.
+
+A posting whose `state` is `closed`: don't score it. Mark it as `scan/sheet-and-notification.md` describes under Closed postings, and take the next job on the list instead.
 
 A description that is missing after the collector's own retry: write `JD unavailable <YYYY-MM-DD>` in the job's Gaps (M). That takes it off the list. `not fetched` is different: the run stopped before that job, so leave its row alone.
 
@@ -54,10 +55,10 @@ If a helper fails or returns fewer jobs than it was given, score the missing one
 1. **Read the `Top jobs` view.** Its formula ranks every scored open job by Total score (see `scan/two-pass-scoring.md`) and shows the best `top_n` (default 25), plus every other `Resume ready` job. Jobs from earlier days compete with today's on the same terms. Never write to the view.
 2. **Other openings at the same companies.** Only when this run scored jobs. For the companies in the first 10 rows of `Top jobs`, look for other openings, so very similar jobs can share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`). Skip staffing agencies, and companies already looked up today (named in today's `Score` Runs notes). This needs the collector tab from today's search: if it is gone, skip the lookup and note `company lookup skipped`.
    - Run the company lookup (`scan/fast-collector.md`, step 9) and save the new cards as Quick rows.
-   - From those cards and the company's `Unscored` rows found in the last 30 days, choose at most 3 per company and 20 in all whose title is a similar role with a good Estimate. Check first that the older ones are still open. Score them as in Steps 4 and 5. Never raise a score because the company is already in the list.
+   - From those cards and the company's `Unscored` rows found in the last 30 days, choose at most 3 per company and 20 in all whose title is a similar role with a good Estimate. Score them as in Steps 4 and 5. Never raise a score because the company is already in the list.
    - Read `Top jobs` again.
 3. **Job Refs:** give each job in `Top jobs` without one its Job Ref, `DDMMYYYYHHMMxx_`, from the start time and its current rank, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes. Write it in `All jobs` column A (find the row by its link). Never change an existing Job Ref.
-4. Append a `Runs` row with Type `Score`: date, time, `Success`, jobs scored, and notes (jobs ready, or `analysis not needed: <n> ready`; unscored jobs left, dealbreakers, JD unavailable, postings checked and found closed, `companies looked up: <names>`). If the run stopped early, the Result is `Stopped: <reason>`. In a refill that scored nothing, write no row if today already has a `Score` row with `Success`.
+4. Append a `Runs` row with Type `Score`: date, time, `Success`, jobs scored, and notes (jobs ready, or `analysis not needed: <n> ready`; unscored jobs left, dealbreakers, JD unavailable, postings saved and postings found closed, `companies looked up: <names>`). If the run stopped early, the Result is `Stopped: <reason>`. In a refill that scored nothing, write no row if today already has a `Score` row with `Success`.
 
 ## Step 7: Report
 When the autopilot started this run, return one line: jobs ready, jobs scored (or that none were needed), postings closed, the top 3 (title, company, score). Otherwise notify once and end with the final message, both as `scan/sheet-and-notification.md` describes. Close only the tabs this run opened, and the search's tab.

@@ -12,6 +12,6 @@ Sweeps the user's saved LinkedIn searches in their own Chrome (read-only), all s
 | [references/two-pass-scoring.md](references/two-pass-scoring.md) | Pass 1 quick score from the card alone, the pass 2 location check, and the total score (CV match plus freshness, visa and Easy Apply bonuses) that orders Top jobs. |
 | [references/sponsor-lookup.md](references/sponsor-lookup.md) | How to look up a company's H-1B approvals in the public USCIS data, and the `Sponsors` tab that keeps the results. |
 | [references/sponsors.js](references/sponsors.js) | Read-only script for that lookup, pasted into a tab open on the USCIS data page. |
-| [references/sheet-and-notification.md](references/sheet-and-notification.md) | Columns of the `All jobs` tab and the `Top jobs`, `Applied` and `Expired` views, safe writing, the expiry check, posted dates, repost matching, contacts, and the end-of-run notification. |
+| [references/sheet-and-notification.md](references/sheet-and-notification.md) | Columns of the `All jobs` tab and the `Top jobs`, `Applied` and `Expired` views, safe writing, closed postings, posted dates, repost matching, contacts, and the end-of-run notification. |
 | [references/sheet-views.md](references/sheet-views.md) | The formulas behind the Total score column and the views, and how to install and check them. |
 | [references/scheduled-runs.md](references/scheduled-runs.md) | How the scan runs inside the scheduled autopilot: daily schedule, the `Runs` tab, which runs repeat, and long runs. |

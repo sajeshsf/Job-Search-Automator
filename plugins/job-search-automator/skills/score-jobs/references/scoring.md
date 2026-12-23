@@ -16,7 +16,7 @@ Use the `years` lines for the experience check. Score on how well the CV meets t
 If the user needs H-1B sponsorship, the main run looks up the companies of all the jobs together, once, as the scan skill's `references/sponsor-lookup.md` describes, and adds the points itself.
 
 ## Scoring in parallel with helper agents
-1. **Get the descriptions into files without reading them here.** Show about 40 jobs at a time with `JSA.show(JSA.jd([ids]), 60000)` and read the page with `get_page_text` and a high character limit (240000). A result that long is saved to a file, and the session shows only its path. If it comes back in the conversation instead, use it as it is and score 8 at a time without helpers.
+1. **Get the descriptions into files without reading them here.** For jobs just fetched, show about 40 at a time with `JSA.show(JSA.jd([ids]), 60000)` and read the page with `get_page_text` and a high character limit (240000). A result that long is saved to a file, and the session shows only its path. If it comes back in the conversation instead, use it as it is and score 8 at a time without helpers.
 2. **Split** the saved text on its `### <job ID>` lines with a short script, into one file per batch of about 12 jobs. Check that every job ID is in exactly one batch.
 3. **Save the CV text** and the settings the scoring needs (`locations`, `work_mode`, `relocation`, `work_authorization`, profile dealbreakers) in one more file, in the session's own temporary folder. Never in the plugin folder or a repository.
 4. **Start the helpers**, up to `parallel_scoring` at a time, each with one batch file, the CV file, and the paths of this file, `two-pass-scoring.md` and the `resume-jd-alignment-review` skill. Tell each one:

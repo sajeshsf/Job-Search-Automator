@@ -14,7 +14,7 @@ Find the people the user could reach out to about each top job: the person who w
 - **No guessing.** Write only people a page names, with the title the page gives. Never guess an email address, phone number or a title. If a page might be out of date (an old news item), say so.
 - **No personal details** beyond name, work title, company and a public profile or page link. Skip home addresses, personal phones and personal emails even when a site shows them.
 - Stop at any LinkedIn sign-in, captcha or verification page and report it.
-- In the master sheet, write only `All jobs` column J (Contacts) and the Runs row. Top jobs is a read-only view of `All jobs`.
+- In the master sheet, write only `All jobs` column J (Contacts) and the Runs row; in `Job Postings`, only the Hiring contact. Top jobs is a read-only view of `All jobs`.
 
 ## Step 1: Choose the jobs
 If the user named jobs, use those, and refresh their Contacts even if J is filled. Otherwise read the master `Top jobs` view and take, from its first `contacts_n` rows (Settings, default 10), the jobs whose Contacts (J) are blank. With none, end without a Runs row.
@@ -23,7 +23,7 @@ Group the jobs by company: one company's people are looked up once and used for 
 
 ## Step 2: Search, in this order
 Work through the sources in `references/sources.md`, stopping for a job once it has 3 good people (score 4 or 5) or the source list ends. At most 6 page loads per company, one page at a time, a few seconds apart.
-1. The LinkedIn job page: "Meet the hiring team" or the job poster.
+1. The job poster in the job's `Job Postings` row (Hiring contact, see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). Only when that is blank, open the LinkedIn job page once for "Meet the hiring team" or the job poster, and write what it shows, or `None shown <YYYY-MM-DD>`, in that cell, so the page is never opened again for this.
 2. LinkedIn people search at the company, for the team's manager and for the recruiter.
 3. Web search (the search engine's results page only), for the team's leader and the company's recruiters.
 4. The company's own pages: team, leadership, about, press releases, engineering blog.
