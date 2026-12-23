@@ -24,7 +24,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
 | `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Job descriptions and posting checks may use 200 more. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
 | `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 2 |
-| `deep_score_n` | Jobs the `score-jobs` skill reads in full and scores, per run | | 75 |
+| `deep_score_n` | The most jobs the `score-jobs` skill reads in full and scores in one run. A run scores only as many as it takes to keep `pipeline_n` jobs ready to apply to | | 75 |
 | `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
 | `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Every other job with a resume ready and not applied to yet is listed too | | 25 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
@@ -32,7 +32,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `network_people` | People listed per company in the `Network Tracker` | | 3 |
 | `network_companies_per_run` | New companies added to the `Network Tracker` per run | | 15 |
 | `network_note_limit` | Longest connection note, in characters. Use 200 for a free LinkedIn account. | | 300 |
-| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review. More jobs are analyzed only when fewer than this many are ready | | 10 |
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |

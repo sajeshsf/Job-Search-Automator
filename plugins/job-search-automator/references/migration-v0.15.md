@@ -11,7 +11,7 @@ Up to v0.14, each day folder had its own `<YYYY-MM-DD> Jobs` sheet, with tabs `A
    - Remember, by job link, each top-tab row's Status, Score after and Applied Date.
    - Write in batches of about 50 rows.
 4. **Applied jobs.** For each job the user marked in a day's top tab that isn't in `Applied` yet, add it as the scan skill's `references/sheet-and-notification.md` describes under Applied.
-5. **Build Top jobs** from `Jobs` as the score-jobs skill's Step 5 does: State `Open`, ranked by rank score with freshness counted as of today. Put the remembered Status and Score after back on each job. Don't give new Job Refs here: a job without one gets it from the next scan.
+5. **Build Top jobs** from `Jobs` as the score-jobs skill's Step 6 does: State `Open`, ranked by rank score with freshness counted as of today. Put the remembered Status and Score after back on each job. Don't give new Job Refs here: a job without one gets it from the next scan.
 6. **Log it.** Append a Runs row with Type `Migration`: date, time, `Success`, rows copied, and notes (day sheets read, duplicates skipped, jobs marked Applied).
 
 The next scan runs the expiry check on the new list, so postings that closed in the meantime drop out then.

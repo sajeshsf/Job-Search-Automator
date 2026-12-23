@@ -64,6 +64,6 @@ The new jobs now show in `All jobs` with Status `Unscored`. `score-jobs` reads t
 
 ## Step 6: Hand over to scoring
 - **Started by the autopilot:** return one line (new jobs, cards read, minutes taken) and leave the collector tab open. The autopilot starts `score-jobs`.
-- **Started on its own:** run the `score-jobs` skill now, in the same run (in a shortcut, read `skills/score-jobs/SKILL.md`). It ranks the jobs, notifies and reports. Stop after listing only if the user asked just for the search.
+- **Started on its own:** run the `score-jobs` skill now, in the same run (in a shortcut, read `skills/score-jobs/SKILL.md`), as the autopilot would: it scores more jobs only if fewer than `pipeline_n` are ready. It ranks the jobs, notifies and reports. Stop after listing only if the user asked just for the search.
 
 If the run stopped at a LinkedIn checkpoint, don't start the scoring: notify the user, using the format in `references/sheet-and-notification.md`, close the tabs this run opened, and end.

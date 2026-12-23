@@ -93,7 +93,7 @@ Every `All jobs` row with Status `Expired` or `Not interested`, plus applied job
 Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked`. How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
 ## Expiry check
-Every scoring run (`score-jobs`) checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
+Every `score-jobs` run, even one that finds no analysis is needed, checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
 - every row of `Top jobs`, and the next 25 open Deep rows of `All jobs` by Total score (so a closed job doesn't move up into the list),
 - open Deep rows with a blank Apply type (G), best Total score first, because they miss the Easy Apply points until it is filled, and
 - every applied row (Status `Applied` to `Interview`) whose Posting (AE) isn't already `Closed`,

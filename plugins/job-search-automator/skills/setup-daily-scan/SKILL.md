@@ -26,7 +26,7 @@ Then send **one** message that asks, as a short numbered list, only for what you
    Say in one line that searches and scoring both use this answer, and that jobs needing them on-site somewhere they ruled out stay out of their daily list.
 3. Whether they need visa sponsorship to work in the country of the jobs and, if so, which visa and whether they already hold it and need a transfer (saved as `work_authorization`; jobs that rule them out are kept out of the top list, and jobs and companies that sponsor rank higher).
 4. Their time zone, only if the CV and their locale don't make it clear.
-5. A time of day when their computer and Chrome are usually on (optional; the default is several times a day).
+5. The time each day for the search, when their computer and Chrome are usually on (optional; the default is noon).
 6. Only if Claude in Chrome isn't reachable: install the extension in the Chrome where they're signed in to LinkedIn and Google, and sign in to Claude in it.
 
 Say in the same message what happens next: "Once you answer, I'll set everything up, run a short test scan in your Chrome and make sample resumes. You don't need to do anything else until it's done." Then wait for the answer. This is the only question of the setup.
@@ -45,20 +45,21 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` and `config.md`:
 4. Write the `search` rows, `cv_drive_link`, `work_authorization`, the location answer as `locations`, `work_mode` and `relocation`, and every default from `config.md` (a Top 25, with a resume for the first 10), so the user can see and edit them. Change only rows the user is setting now or that are missing.
 
 ## Step 5: Test scan
-Say in one line that a test is reading LinkedIn in a new tab of their Chrome for a few minutes. Run the `linkedin-daily-job-scan` skill on the first search only, with `max` 20 cards and no daily floor, then the `score-jobs` skill for at most 5 jobs. Never run `JSA.commit()` in the test: it would make the first real scan skip older postings. Don't write Runs rows for the test, so the real scan still runs today. It fills the master sheet's `All jobs` tab, and the `Top jobs` view shows the best of it; later runs add to it.
+Say in one line that a test is reading LinkedIn in a new tab of their Chrome for a few minutes. Run the `linkedin-daily-job-scan` skill on the first search only, with `max` 20 cards and no daily floor, then the `score-jobs` skill by hand for at most 5 jobs. Never run `JSA.commit()` in the test: it would make the first real scan skip older postings. Don't write Runs rows for the test, so the real scan still runs today. It fills the master sheet's `All jobs` tab, and the `Top jobs` view shows the best of it; later runs add to it.
 
 ## Step 6: Sample resumes
 Straight after the test scan, run the `daily-application-pipeline` skill by hand for the top 3 jobs of the master `Top jobs` tab, without a Runs row. The user now sees the finished product: the `Top jobs` list, and an analysis Doc and a tailored resume per job in today's folder.
 
 ## Step 7: Schedule the daily autopilot
-Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` describes. Use a scheduled task bound to this session if this environment offers one and has Claude in Chrome tools; otherwise give the one shortcut prompt and its schedule steps. Use the time the user gave in Step 1, or by default several times a day (8 AM, 10 AM, noon, 3 PM). Every run adds to the same master sheet, and later runs only score new jobs.
+Schedule the single `daily-autopilot` run as `references/chrome-shortcuts.md` describes. Use a scheduled task bound to this session if this environment offers one and has Claude in Chrome tools; otherwise give the one shortcut prompt and its schedule steps. Use the time the user gave in Step 1, or noon by default. Every run adds to the same master sheet. In the shortcut case, also give the refill shortcut from the same file.
 
 ## Step 8: Wrap up
 Tell the user, in a few lines:
 - links to the master sheet, today's folder and the sample resumes
 - when the autopilot runs, and that Chrome must be open and signed in to LinkedIn then
 - what each day brings: every job the scan sees goes into the master sheet's `All jobs` tab, and `Top jobs` shows the best 25 open jobs, new or from earlier days, with an analysis Doc and a tailored resume (in that day's folder) for each of the first 10. Postings that close show in `Expired`. Every Friday, a review Doc on missing skills and search strategy.
-- to log an application, set its Status to `Applied` in the `All jobs` tab (`Top jobs`, `Applied` and `Expired` are live views of it, so a job is never in two places); it moves to the `Applied` view at once (or set `Not interested` to drop it for good). Applications made elsewhere can be added as an `All jobs` row with Status `Applied`. Each run also checks Gmail for replies to those applications (and confirmation emails for ones applied elsewhere), moves their Status forward, labels application confirmations `Applied` and rejection emails `Rejection` in Gmail and saves reply drafts there, never sending anything. Set `inbox_sweep` to `off` in Settings to turn this off
+- after applying, say "I applied to <company>" here (or use the refill shortcut): it is recorded, and more jobs are analyzed and get resumes when fewer than 10 are ready
+- or log an application yourself: set its Status to `Applied` in the `All jobs` tab (`Top jobs`, `Applied` and `Expired` are live views of it, so a job is never in two places); it moves to the `Applied` view at once (or set `Not interested` to drop it for good). Applications made elsewhere can be added as an `All jobs` row with Status `Applied`. Each run also checks Gmail for replies to those applications (and confirmation emails for ones applied elsewhere), moves their Status forward, labels application confirmations `Applied` and rejection emails `Rejection` in Gmail and saves reply drafts there, never sending anything. Set `inbox_sweep` to `off` in Settings to turn this off
 - they review each resume and job and apply themselves; nothing is ever submitted
 - how to change searches: edit the `Settings` tab, or run this skill again
 - automated browsing goes against LinkedIn's user agreement, so they use it at their own risk. The scan keeps a slow, read-only pace.
