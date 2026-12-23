@@ -16,7 +16,7 @@ Profile dealbreakers visible on the card (for example a location or contract typ
 
 Ties: prefer the more recent posting, then the search listed first in Settings.
 
-The quick score chooses which jobs to read in full. It is written to `All jobs` only on Quick rows, as `<score> (card)` with Score type `Quick`, and never ranks a job in `Top jobs`.
+The quick score chooses which jobs to read in full. It is written to `All jobs` only on Quick rows, as a plain number with Score type `Quick` (shown in grey italics, see `sheet-and-notification.md`), and never ranks a job in `Top jobs`.
 
 # Location check (pass 2)
 

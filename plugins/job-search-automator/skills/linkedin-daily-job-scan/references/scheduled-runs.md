@@ -15,7 +15,7 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 |---|---|---|
 | A | Date | `YYYY-MM-DD`, user's local time |
 | B | Time | `HH:MM`, user's local time |
-| C | Type | `Scan`, `Score`, `Contacts`, `Resumes`, `Inbox`, `Archive` or `Migration`. Before v0.21.0 a `Scan` row covered the scoring too |
+| C | Type | `Scan`, `Score`, `Contacts`, `Resumes`, `Inbox`, `Network`, `Archive` or `Migration`. Before v0.21.0 a `Scan` row covered the scoring too |
 | D | Result | `Success` or `Stopped: <reason>` |
 | E | Jobs | Scan: rows added to the master `All jobs` tab. Score: jobs read and scored. Resumes: resumes created. Inbox: applied rows updated or added |
 | F | Notes | Scan: searches run, cards read, reposts skipped. Score: jobs left to score, dealbreakers, JD unavailable, postings closed. Or what the user must do |

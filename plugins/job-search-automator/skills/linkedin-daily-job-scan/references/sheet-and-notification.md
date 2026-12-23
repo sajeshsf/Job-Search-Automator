@@ -9,7 +9,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 |---|---|---|
 | A | Job Ref | Set when the job first shows in `Top jobs`, or when an untracked application is added; blank for others. Never changed once set |
 | B | Status | One value per job, see Status below. The only column the user changes day to day |
-| C | Fit score | Deep: overall score plus sub-scores, such as `72 (22/24/12/14)`; blank if JD unavailable. Quick: the card score and `(card)`, such as `58 (card)` |
+| C | Fit score | Always a plain number from 0 to 100, with no sub-scores and no other text (since v0.23.0, Sam 2026-12-23). Deep: the overall score; blank if JD unavailable. Quick: the estimate from the card. A conditional format shows Quick rows' scores in grey italics |
 | D | Title | Job title as listed |
 | E | Job link | `https://www.linkedin.com/jobs/view/<jobId>/`, or the company page for a Manual row |
 | F | Final Resume link | Link to the tailored resume PDF, written by the daily-application-pipeline skill |
@@ -25,12 +25,12 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded); blank for a non-LinkedIn job |
-| S | Score type | `Quick`, `Deep` or `Manual`. A Quick row becomes `Deep` when it is read in full later |
+| S | Score type | `Quick` (Fit score is an estimate from the search card), `Deep` (the whole description was scored) or `Manual`. This is what tells an estimate from a full score: leave Quick rows out of every score average or count, such as jobs at 80 or more. A Quick row becomes `Deep` when it is read in full later |
 | T | Analysis | Link to the recruiter analysis Doc (pipeline) |
 | U | JD | Link to the saved job description Doc (pipeline) |
 | V | Resume Doc | Link to the tailored resume's editable Google Doc (pipeline) |
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
-| X | Score after | The tailored resume's fit score (pipeline) |
+| X | Score after | The tailored resume's fit score, a plain number (pipeline) |
 | Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
 | Z | Checked | Date its posting was last checked as still open, `YYYY-MM-DD` (see Expiry check) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
@@ -53,14 +53,14 @@ Group columns R to AI and collapse the group when creating the tab, so the user 
 - `Expired`: the posting closed or was removed (see Expiry check).
 - `Dealbreaker`: a Deep row with a `Dealbreaker:` gap (work authorization, location and so on).
 
-A job is **open** while its Status is `New`, `Resume ready` or `Skipped: …`. Only open Deep rows show in `Top jobs`.
+A job is **open** while its Status is `New`, `Resume ready` or `Skipped: …`. Only open Deep and Manual rows show in `Top jobs`.
 
 Rules:
 - Job ID is the unique key, and the job link for a row without one. Never write a second row for a job already in this tab or in the archive's (see Archive).
 - Also skip reposts: never write a row whose repost key matches a row whose Found date is in the last 30 days. Older matches are saved again as new jobs.
 - Write Quick rows for every new card the sweep read, as `fast-collector.md` describes (`JSA.rows`), except cards with quick score 0 (dealbreakers seen on the card). When the run reads a Quick row's JD, fill in its Deep values in place (C, G, L to N, S, Y) instead of adding a row.
 - Only append rows and fill cells in place. Never reorder rows; only the Archive step removes rows. The user may sort or filter the tab in the Sheets UI; always find a row by its Job ID or link, never by its position.
-- **Writing safely** (the user often keeps a filter on this tab): write with the values API (`update_values`, `batch_clear_values`) or `updateCells`, never with `copyPaste`, `cutPaste` or `repeatCell`, which skip rows a filter hides and so land on the wrong job. Never set a filter or sort with `sortSpecs`: it sorts at once. Find the next free row by reading column E for the last filled row; don't use the values append call, because the AI formula makes it write after the last grid row. Write dates as `YYYY-MM-DD` text.
+- **Writing safely** (the user often keeps a filter on this tab): write with the values API (`update_values`, `batch_clear_values`) or `updateCells`, never with `copyPaste`, `cutPaste` or `repeatCell`, which skip rows a filter hides and so land on the wrong job. Never set a filter or sort with `sortSpecs`: it sorts at once. **Keep the filter over every row:** after adding rows, if the tab has a basic filter that ends above the last filled row, set it again (`setBasicFilter`) with the same `criteria`, the same columns and no `endRowIndex`, and leave `sortSpecs` out. Otherwise the user's sorting and filtering miss the newest jobs. Without a connector, leave the filter and note it in the Runs row. Don't add a filter where there is none. Find the next free row by reading column E for the last filled row; don't use the values append call, because the AI formula makes it write after the last grid row. Write dates as `YYYY-MM-DD` text.
 
 **Applied, every run:** for each row whose Status is `Applied` or later and whose Applied Date (AA) is blank, set AA to today and AB to today + 7. If its Job Ref (A) is blank, give it one (see Job Ref in `SKILL.md`).
 
@@ -74,7 +74,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus + Easy Apply points, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
+The best `top_n` (Settings, default 25) open jobs of `All jobs` read in full (Deep or Manual), plus every other `Resume ready` job not applied to yet, in one list ranked by AI Rank score (fit score + freshness counted as of today + visa bonus + Easy Apply points, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked, and a `Resume ready` job stays even when outranked, so the list can be longer than `top_n`. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Total score | Analysis Link | Score after | Days listed` (R to U, from All jobs AI, T, X). Total score is the rank score as a plain number.
 
 The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 
@@ -122,7 +122,7 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 - Key = `<company>|<title>`. For example, `Acme, Inc.` + `Head of Firmware (Remote)` → `acme|head of firmware`.
 
 Two listings with the same key are the same role. The key is only compared with `All jobs` rows found in the last 30 days, so a role that reopens later is scored again.
-- Put the bare number first in Fit score so the column sorts sensibly.
+- Fit score holds only the number, so the column sorts and counts properly. **Estimates in grey:** when the tab is created, add a conditional format on C2 and down of `All jobs` with the custom formula `=$S2="Quick"`, grey italic text, and a note on C1: `Grey italic = estimate from the search result card only`.
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AI to the user.
 
 ## Contacts

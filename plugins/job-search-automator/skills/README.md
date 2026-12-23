@@ -12,6 +12,7 @@ One folder per skill. Each holds a `SKILL.md` (the instructions Claude loads, wi
 | [score-jobs](score-jobs/README.md) | Reads the best unread jobs from the sheet, scores several at once against the CV, checks for closed postings and refreshes the Top jobs list. |
 | [daily-application-pipeline](daily-application-pipeline/README.md) | For the first 10 Top jobs: tailored resume PDF and Doc and the JD Doc first, then the analysis and Resume Review Docs. |
 | [find-contacts](find-contacts/README.md) | Finds the hiring manager and recruiter for each top job on LinkedIn and public web pages, read-only, into the Contacts column. |
+| [network-tracker](network-tracker/README.md) | Lists 3 people at each company the user applied to, leaders first, with connection notes, in a separate Network Tracker sheet. |
 | [resume-jd-alignment-review](resume-jd-alignment-review/README.md) | Recruiter-style scoring of a resume against one job description. Diagnosis only. |
 | [tailor-application](tailor-application/README.md) | Tailored 1 or 2 page resume for one job from the master CV, plus a cover letter on request. |
 | [weekly-search-review](weekly-search-review/README.md) | Friday Google Doc on missing skills, gaps and search strategy from the week's scored jobs. |
