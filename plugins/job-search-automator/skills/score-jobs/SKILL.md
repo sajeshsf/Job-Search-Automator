@@ -34,7 +34,7 @@ If the list is empty, go to Step 6.
 
 ## Step 4: Get the descriptions
 Use the saved copy of every job that has one, and start scoring those (Step 5) right away. For the others follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`:
-- **Jobs at sponsoring companies** without a copy: the web search, before the rest of the list, so they are read first.
+- **Jobs at companies of interest** without a copy that the evening's web search didn't try: search now, before the rest of the list.
 - **All others** without a copy: LinkedIn if this run can use it, with the collector (`scan/fast-collector.md` step 1, then steps 6 and 7). The web search comes last: only when the other jobs are scored, and LinkedIn has had its turn tonight (a `Postings` row in `Runs` later than the evening's) or it is past 5:00 AM.
 
 Save the new copies to the `Job Postings` sheet before scoring. A posting whose State is `closed` isn't scored: mark it as `scan/sheet-and-notification.md` describes under Closed postings. `not fetched` or `request budget used up` means nothing was tried: leave the row alone.

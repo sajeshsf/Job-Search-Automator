@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), boards: {}, stopped: null, running: 0, boarding: 0, log: [] };
+  const S = { knownIds: new Set(), cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), saved: new Set(), known: [], openings: {}, boards: {}, stopped: null, running: 0, boarding: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -136,6 +136,7 @@
       const had = S.cards[c.id];
       if (had && !s.company && C.searches.findIndex(x => x.name === s.name) < C.searches.findIndex(x => x.name === had.s)) had.s = s.name; // the user's first-ranked search that lists it
       if (C.seenIds.has(c.id) || had) continue;
+      if (alreadyListed(c.t, c.c, c.l)) { S.reposts = (S.reposts || 0) + 1; continue; } // the company's own board listed it first
       if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
       C.seenKeys.add(k);
       c.s = s.name; c.q = quickScore(c, C.profile, C.today);
@@ -240,11 +241,11 @@
   // Company job boards. Greenhouse, Lever and Ashby publish each company's open jobs through a public read-only API made for this,
   // so a posting found there needs no LinkedIn request. Only a clear match is used: that company's board, the same title and the same place.
   const BOARDS = {
-    greenhouse: { list: b => 'https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs', jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [(x.location || {}).name], url: x.absolute_url, d: x.first_published, more: x.id })),
+    greenhouse: { list: b => 'https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs', jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [(x.location || {}).name], url: x.absolute_url, d: x.first_published, id: x.id, more: x.id })),
       full: async (b, x) => { const j = await boardGet('https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs/' + x.more); return j ? plain(decode(j.content || '')) : ''; } },
-    lever: { list: b => 'https://api.lever.co/v0/postings/' + b + '?mode=json', jobs: j => (Array.isArray(j) ? j : []).map(x => ({ t: x.text, l: [...((x.categories || {}).allLocations || [(x.categories || {}).location]), x.workplaceType], url: x.hostedUrl, d: x.createdAt,
+    lever: { list: b => 'https://api.lever.co/v0/postings/' + b + '?mode=json', jobs: j => (Array.isArray(j) ? j : []).map(x => ({ t: x.text, l: [...((x.categories || {}).allLocations || [(x.categories || {}).location]), x.workplaceType], url: x.hostedUrl, d: x.createdAt, id: x.id,
       full: [x.descriptionPlain, ...(x.lists || []).map(k => k.text + '\n' + plain(k.content || '')), x.additionalPlain].filter(Boolean).join('\n') })) },
-    ashby: { list: b => 'https://api.ashbyhq.com/posting-api/job-board/' + b, jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [x.location, ...(x.secondaryLocations || []).map(k => k.location), x.isRemote ? 'Remote' : ''], url: x.jobUrl, d: x.publishedAt, full: x.descriptionPlain || plain(x.descriptionHtml || '') })) }
+    ashby: { list: b => 'https://api.ashbyhq.com/posting-api/job-board/' + b, jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [x.location, ...(x.secondaryLocations || []).map(k => k.location), x.isRemote ? 'Remote' : ''], url: x.jobUrl, d: x.publishedAt, id: x.id, full: x.descriptionPlain || plain(x.descriptionHtml || '') })) }
   };
   // The JSON; null when there is no such board; undefined for a passing error.
   async function boardGet(url) {
@@ -314,6 +315,33 @@
     } finally { S.running--; S.boarding--; }
   }
 
+  // Is this job already in the list under another ID? known: jobs at the companies of interest that are in the sheet or were just found.
+  const alreadyListed = (t, c, l) => S.known.some(k => normCo(k.c) === normCo(c) && words(k.t).join() === words(t).join() && (samePlace(k.l || '', [l]) || samePlace(l || '', [k.l])));
+  const placeFits = (places, P) => !P.locations || !P.locations.length || !places.filter(Boolean).length || places.filter(Boolean).some(l => anyRe(P.locations, l) || (P.remote && /remote/i.test(l)));
+
+  // Openings on the companies' own job boards whose title and place fit, with their full postings. No LinkedIn request.
+  async function openings(list) {
+    S.running++; S.boarding++;
+    try {
+      for (const { name, board } of list) {
+        const found = S.openings[name] = { board: '', open: 0, fit: 0, new: 0 };
+        const b = await boardJobs(name, /^(greenhouse|lever|ashby)\//.test(board || '') ? board : '');
+        if (!b) continue;
+        found.board = b.site + '/' + b.name; found.open = b.jobs.length;
+        for (const x of b.jobs) {
+          const l = x.l.filter(Boolean).join('; '), id = found.board + '/' + x.id;
+          const c = { id, t: String(x.t || '').trim(), c: name, l, d: x.d ? localDay(new Date(x.d).getTime()) : '', url: x.url, s: 'Companies of Interest' };
+          if (!x.id || !c.t || !fits(c, C.profile) || anyRe(C.profile.exclude, c.t) || !placeFits(x.l, C.profile)) continue;
+          found.fit++;
+          if (S.cards[id] || S.knownIds.has(id) || alreadyListed(c.t, name, l)) continue;
+          c.q = quickScore(c, C.profile, C.today);
+          S.cards[id] = c; S.order.push(id); S.known.push({ t: c.t, c: name, l }); found.new++;
+          if (!await takeBoard({ id, title: c.t, company: name, location: l, posted: c.d }, b, x)) S.log.push('no full description for ' + id);
+        }
+      }
+    } finally { S.running--; S.boarding--; }
+  }
+
   // Checks postings again, only when the user asks: 'open', 'closed', 'removed' (404/410) or 'unknown'.
   async function checkOpen(ids, C) {
     let i = 0;
@@ -344,7 +372,7 @@
     // cfg: {day:'YYYY-MM-DD', searches:[{name,url,last}], max, maxRequests, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
     start(cfg) {
       // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
-      const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();
+      const prevKeys = (C && C.seenKeys) || new Set(), prevIds = (C && C.seenIds) || new Set();
       C = Object.assign({}, DEFAULTS, cfg);
       C.gapMs = [...C.gapMs];
       C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(2000, C.gapMs[0]); C.gapMs[1] = Math.max(C.gapMs[0], C.gapMs[1]);
@@ -356,6 +384,18 @@
       sweepAll(cfg.searches, C, 'new');
       return 'started ' + cfg.searches.length + ' searches';
     },
+    // Before the LinkedIn sweep: openings at the companies of interest, from their own job boards.
+    // cfg: {day, profile, companies:[{name, board}], known:[{id,t,c,l}]}: known holds the All jobs rows at those companies. Then wait() until running is false.
+    openings(cfg) {
+      C = Object.assign({}, DEFAULTS, C || {}, { day: cfg.day, profile: cfg.profile, today: Date.now() });
+      (cfg.known || []).forEach(k => { S.known.push(k); if (k.id) S.knownIds.add(String(k.id)); });
+      openings(cfg.companies);
+      return 'looking at ' + cfg.companies.length + ' companies';
+    },
+    // company|board found (blank: none, use a web search)|open jobs|title and place fit|new
+    openingsReport() { return Object.entries(S.openings).map(([n, x]) => [n, x.board, x.open, x.fit, x.new].join('|')).join('\n'); },
+    // Call after rows() are in the sheet: rows() won't give them again. commit() does this too.
+    rowsSaved() { S.order.forEach(id => S.saved.add(id)); return S.saved.size + ' rows saved'; },
     // Daily floor: read further back until `goal` cards are read. widen('own', 1000) uses each search's own time filter, widen('month', 1000) the past month.
     widen(stage, goal) {
       if (!C || !C.searches) return 'run start() first';
@@ -385,7 +425,7 @@
     // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
       const all = Object.values(S.searches);
-      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length, titleMatches: C && C.profile ? S.order.filter(id => S.cards[id].q > 0 && fits(S.cards[id], C.profile)).length : 0 };
+      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0 && !S.saved.has(id)).length, titleMatches: C && C.profile ? S.order.filter(id => S.cards[id].q > 0 && fits(S.cards[id], C.profile)).length : 0 };
     },
     // name|cards read|new cards|requests|time filter used|why it ended
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
@@ -450,8 +490,8 @@
     // Column C (Total score) stays empty: a formula fills it. The quick score goes to AJ (Estimate).
     rows(found, from = 0, n = 200) {
       const clean = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ').trim();
-      return S.order.map(id => S.cards[id]).filter(c => c.q > 0).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
-        .map(c => ['', 'Unscored', '', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', fits(c, C.profile) ? '' : 'Title not a match', '', c.s, found, '', c.id, 'Quick', ...Array(16).fill(''), c.q].map(clean).join('\t')).join('\n');
+      return S.order.map(id => S.cards[id]).filter(c => c.q > 0 && !S.saved.has(c.id)).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
+        .map(c => ['', 'Unscored', '', c.t, c.url || 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', fits(c, C.profile) ? '' : 'Title not a match', '', c.s, found, '', c.id, 'Quick', ...Array(16).fill(''), c.q].map(clean).join('\t')).join('\n');
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
@@ -477,6 +517,7 @@
         const ids = new Set(p.day === C.day ? p.ids : []); S.order.forEach(id => ids.add(id));
         localStorage.setItem('jsa_swept', JSON.stringify({ day: C.day, ids: [...ids] }));
         localStorage.setItem('jsa_last_sweep', JSON.stringify(Object.assign(lastSweeps(), S.swept)));
+        this.rowsSaved();
         return 'saved ' + ids.size + ' job IDs, ' + Object.keys(S.swept).length + ' searches';
       } catch (e) { return 'commit failed: ' + e.message; }
     },

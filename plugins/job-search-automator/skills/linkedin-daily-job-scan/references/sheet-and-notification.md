@@ -21,10 +21,10 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep: top 3, separated by ` · `. On an `Unscored` row: `Title not a match` or `JD unavailable <date>`, which keep it from being read; blank means it is waiting. Clear the cell to have the job read |
 | N | Missing keywords | Deep only: comma-separated, at most 8 |
-| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Email` or `Manual` for a Manual row |
+| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Companies of Interest` for an opening found on such a company's own board or site; `Email` or `Manual` for a Manual row |
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
-| R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded); blank for a non-LinkedIn job |
+| R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded), or `<site>/<board>/<posting id>` for an opening found on a company's own board or site (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`); blank for other non-LinkedIn jobs |
 | S | Score type | `Quick` (not scored yet: only the card was read), `Deep` (the whole description was scored) or `Manual`. A Quick row becomes `Deep` when it is read in full later |
 | T | Analysis | Link to the recruiter analysis Doc (pipeline) |
 | U | JD | Link to the saved job description Doc (pipeline) |

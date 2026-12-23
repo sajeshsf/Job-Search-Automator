@@ -12,17 +12,15 @@ The spreadsheet `Job Postings` in the `Job Search Automator` folder, with one ta
 - **State** is `open` or `closed` on the day it was saved. It isn't kept up to date.
 - **Hiring contact** is the job poster, when the LinkedIn page shows one: `Name (Title) link`. Empty for a posting read elsewhere. `None shown <date>` means the signed-in job page was read and had none.
 
-Job ID is the key: never write a second row for a job. Never delete or sort rows.
+Job ID is the key: never write a second row for a job. A job found outside LinkedIn has an ID such as `greenhouse/acme/12345` (`companies-of-interest.md`). Never delete or sort rows.
 
 ## Which jobs are read, and in what order
 **Every** `Unscored` job in `All jobs` with a blank Gaps (M) is read, however many there are. There is no count to stop at. Only two kinds are left out: a title that is clearly another field (the scan marks those `Title not a match` in M; clearing that cell puts the job back) and an exact repost (same company, title and place). A company, a place or missing sponsorship is never a reason to skip reading.
 
-**Reading order.** It decides only which job is read first. It never changes a score:
-1. Jobs the last nights left unread: found in the last 3 days but before the latest scan, with a saved copy.
-2. When `work_authorization` says the user needs sponsorship for the US: jobs in the US at **sponsoring companies**, those whose `Sponsors` row has H-1B approvals and also green card filings (the scan skill's `references/sponsor-lookup.md`).
-3. All others.
-
-Inside each group: the order of the `search` rows in Settings, matched to Source search (O); an unknown source comes last. Then the highest Estimate (AJ), then the newer posting.
+**Reading order** (Sam, 2026-12-23). It decides only which job is read first. It never changes a score:
+1. New jobs (found in the last 3 days) before older ones that are still waiting.
+2. Within each: jobs at the companies in `Companies of Interest` first (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`), then all others.
+3. Within those: the order of the `search` rows in Settings, matched to Source search (O); an unknown source comes last. Then the highest Estimate (AJ), then the newer posting.
 
 ## Before opening any posting
 1. Look for the job in `Postings` by its Job ID (`All jobs` column R, or the number in its job link). If it is there, use that row and don't open LinkedIn.
@@ -38,10 +36,10 @@ Sam, 2026-12-23. The sources, in order:
 
 | Jobs | First | Then | Last |
 |---|---|---|---|
-| At sponsoring companies (group 2 above) | Job boards | Web search | LinkedIn |
+| At companies of interest | Job boards | Web search | LinkedIn |
 | All others | Job boards | LinkedIn | Web search |
 
-Job boards are read by a script and cost almost no Claude usage. A web search costs some for every job, so searches belong in the night run. LinkedIn is limited by the request budget: when it says `request budget used up`, the jobs left wait for the next LinkedIn read, 6 hours later, and only then for the web search.
+Job boards are read by a script and cost almost no Claude usage. A web search costs some for every job, so the last-resort searches wait for the night run. LinkedIn is limited by the request budget: when it says `request budget used up`, the jobs left wait for the next LinkedIn read, 6 hours later, and only then for the web search.
 
 1. **Job boards, for all the jobs together.** Many companies publish their open jobs through Greenhouse, Lever or Ashby, whose public read-only APIs give the full text. In the collector's tab run `JSA.fetchBoards([{id, title, company, location, posted}, ...])` with the values from `All jobs`, then `JSA.wait(40)` until `running` is false. It tries the company's full name on each board, and takes a job only when the title is the same and the place fits. It remembers which companies have a board, so later runs are faster. (First 100 jobs tried, 2026-12-23: 12 found, 3 unsure, about 380 requests to the boards: allow 10 minutes for 100 jobs, 1 minute for 10.)
 2. **Read `JSA.show(JSA.boardReport())`.** For an `unsure` job it lists up to 3 postings like it. Use one with `await JSA.take('<id>', <number>)` only when it is clearly the same job: the same title and role, and a place that fits the one on LinkedIn (a nearby city, or remote in the same country). A different country, level or team is a different job. When in doubt, don't use it.

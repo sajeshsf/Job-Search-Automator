@@ -43,6 +43,9 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, and the Expired on date of `Not interested` jobs, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
 5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
 
+## Step 4a: Companies of interest first
+Before any LinkedIn search, look for new openings at the companies in the user's `Companies of Interest` file, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes: company job boards by script, then web searches, new jobs and their full postings saved to the sheets. Load the collector and build its profile as `references/fast-collector.md` steps 1 and 2 describe; the same tab and profile serve Step 4. Append a `Runs` row with Type `Companies`: companies searched, new jobs, and boards found. When the autopilot started this skill, it now does the inbox and the network, then comes back for Step 4. With no such file or no rows, and no need for sponsorship, skip this step.
+
 ## Step 4: Run all the searches
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
 1. Open one new tab at LinkedIn Jobs, check for a checkpoint and load `references/collector.js` in it.
@@ -68,13 +71,14 @@ The new jobs now show in `All jobs` with Status `Unscored`.
 ## Step 6: Save the full postings
 Every job whose title matches is read in full, so save the postings now, while Chrome is open. Nothing is scored here. Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`:
 1. **Other openings at the top companies**, so very similar jobs can share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`): run the company lookup (`references/fast-collector.md`, step 9) for the companies in the first 10 rows of `Top jobs`, except staffing agencies and companies already looked up today, and save its new cards as Quick rows. Skip it if the request budget is used up.
-2. **Company records:** if `work_authorization` says the user needs sponsorship for the US, look up the companies of the matching new jobs that have no current `Sponsors` row, all at once, as `references/sponsor-lookup.md` describes. This decides which jobs are read first and where their postings are looked for.
+2. **Company records:** keep the `Companies of Interest` file filled, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes. It decides which jobs are read first and where their postings are looked for.
 3. **Queue:** list every job that has no saved copy, in the reading order.
 4. **Job boards** for all of them (`JSA.fetchBoards`), then save the copies.
-5. **LinkedIn** (`JSA.fetchJDs`) for what is left, except jobs at sponsoring companies, which get their web search first. Go down the list until the request budget ends, then save the copies. That is normal: the night run and the next LinkedIn read do the rest. A posting whose `state` is `closed` is marked as `references/sheet-and-notification.md` describes under Closed postings.
-6. Append a `Runs` row with Type `Postings`: date, time, `Success` or `Stopped: <reason>`, postings saved, and notes (`boards <n>, LinkedIn <n>, web <n>, still to find <n>`, `companies looked up: <names>`).
+5. **Web search** for the jobs at companies of interest that are still missing.
+6. **LinkedIn** (`JSA.fetchJDs`) for everything still missing. Go down the list until the request budget ends, then save the copies. That is normal: the late read and the night run's web search do the rest. A posting whose `state` is `closed` is marked as `references/sheet-and-notification.md` describes under Closed postings.
+7. Append a `Runs` row with Type `Postings`: date, time, `Success` or `Stopped: <reason>`, postings saved, and notes (`boards <n>, LinkedIn <n>, web <n>, still to find <n>`, `companies looked up: <names>`).
 
-**A postings run without a search** (the autopilot's late read) starts here: load the collector as `references/fast-collector.md` step 1 describes and do items 3 to 6. Once the web search has been tried for a sponsoring company's job, it is included in item 5. Don't start less than 6 hours after the last search: the budget would still be used up.
+**A postings run without a search** (the autopilot's late read) starts here: load the collector as `references/fast-collector.md` step 1 describes and do items 3, 4, 6 and 7. Don't start less than 6 hours after the last search: the budget would still be used up.
 
 ## Step 7: Finish
 - **Started by the autopilot:** return one line (new jobs, titles that match, postings saved and still to find, minutes taken).

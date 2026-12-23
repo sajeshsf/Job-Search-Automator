@@ -38,7 +38,7 @@ Columns A to Q are `All jobs` A to Q, then R Expired on (AF), S Reason (AG), T W
 
 ## The unscored list
 There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows with Status `Unscored`. The `score-jobs` skill reads **every** one with a blank Gaps (M), from any day, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`.
-- **With the Sheets connector:** read `All jobs` A to AJ, the `search` rows of Settings, `Sponsors` and column A of `Postings` once, and filter and sort the result with a short script. Don't read it into the conversation.
+- **With the Sheets connector:** read `All jobs` A to AJ, the `search` rows of Settings, `Companies of Interest` and column A of `Postings` once, and filter and sort the result with a short script. Don't read it into the conversation.
 - **Through the page:** run this in the tab that has the sheet open, with the sheet's id and the gid of `All jobs`:
   ```js
   const text = await (await fetch('/spreadsheets/d/<id>/export?format=csv&gid=<gid>')).text();
@@ -54,11 +54,10 @@ There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows 
   if (cell || row.length) { row.push(cell); rows.push(row); }
   const at = name => rows[0].indexOf(name), get = (r, name) => r[at(name)] || '';
   const searches = [/* the Value of each `search` row in Settings, in order */];
-  const saved = new Set([/* Job IDs in column A of Postings */]), sponsors = new Set([/* sponsoring companies, as listed */]);
+  const saved = new Set([/* Job IDs in column A of Postings */]), interest = new Set([/* companies of interest, as listed */]);
   const recent = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
-  const lastScan = ''; // 'YYYY-MM-DD HH:MM' of the latest Scan row in Runs
   const rank = r => { const i = searches.indexOf(get(r, 'Source search')); return i < 0 ? 999 : i; };
-  const group = r => get(r, 'Found') < lastScan && get(r, 'Found') >= recent && saved.has(get(r, 'Job ID')) ? 0 : sponsors.has(get(r, 'Company')) ? 1 : 2;
+  const group = r => (get(r, 'Found') >= recent ? 0 : 2) + (interest.has(get(r, 'Company')) ? 0 : 1);
   window.unscored = rows.slice(1)
     .filter(r => get(r, 'Status') === 'Unscored' && !get(r, 'Gaps'))
     .sort((a, b) => group(a) - group(b) || rank(a) - rank(b) || get(b, 'Estimate') - get(a, 'Estimate') || get(b, 'Posted').localeCompare(get(a, 'Posted')))

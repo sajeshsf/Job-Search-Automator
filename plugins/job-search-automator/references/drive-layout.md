@@ -6,6 +6,7 @@ Every skill keeps the user's files in one folder in their My Drive:
 Job Search Automator/
   Job Search Master            ← master sheet: Settings, Runs, Weekly, All jobs, Top jobs, Applied, Expired
   Job Postings                 ← the full text of every posting read, one row per job (see `job-postings.md`)
+  Companies of Interest        ← employers whose openings are looked up first, edited by the user (see `companies-of-interest.md`)
   Network Tracker              ← people to connect with at each company applied to (network-tracker skill)
   Job Search Archive <YYYY>    ← old Quick, closed and rejected rows moved out of All jobs (see the scan's Archive rule)
   Master CV/                   ← only a CV the user uploaded as a file

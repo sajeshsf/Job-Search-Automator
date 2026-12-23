@@ -5,12 +5,12 @@ The search runs inside the `daily-autopilot` skill's evening run, with the posti
 ## Daily schedule (user's time zone)
 | Time | Run | Needs Chrome |
 |---|---|---|
-| 20:00, or a fixed time the user picks | Evening run: search, record, save the full postings, inbox, network, Friday review | yes |
+| 20:00, or a fixed time the user picks | Evening run: openings at companies of interest, inbox, network, LinkedIn searches, save the full postings, Friday review | yes |
 | 02:30, at least 6 hours after the search | Late read: postings the request budget left over | yes, and it can be skipped when the computer is off at night |
 | every hour from 00:00 to 07:00 | Night run: score every job whose title matches, then contacts and the first `pipeline_n` resumes. Ends at once when nothing waits | no |
 
 - **Search and record come first**, and every job whose title matches is read in full, whatever the number.
-- Bulk scoring happens only at night, so the user's Claude usage is free during the day. Whatever isn't done by `night_end` is first in line the next night.
+- Bulk scoring happens only at night, so the user's Claude usage is free during the day. Whatever isn't done by `night_end` goes on the next night.
 - Between runs, each application the user reports starts a refill: contacts and a resume for the job that moves into the first `pipeline_n` rows.
 
 Setup schedules them. See the setup-daily-scan skill's `references/chrome-shortcuts.md`.
@@ -22,7 +22,7 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 |---|---|---|
 | A | Date | `YYYY-MM-DD`, user's local time |
 | B | Time | `HH:MM`, user's local time |
-| C | Type | `Scan`, `Postings`, `Score`, `Contacts`, `Resumes`, `Inbox`, `Network`, `Archive` or `Migration`. Before v0.21.0 a `Scan` row covered the scoring too |
+| C | Type | `Companies`, `Scan`, `Postings`, `Score`, `Contacts`, `Resumes`, `Inbox`, `Network`, `Archive` or `Migration`. Before v0.21.0 a `Scan` row covered the scoring too |
 | D | Result | `Success` or `Stopped: <reason>`; `Running` while a `Score` run works |
 | E | Jobs | Scan: rows added to the master `All jobs` tab. Postings: postings saved. Score: jobs read and scored. Resumes: resumes created. Inbox: applied rows updated or added |
 | F | Notes | Scan: searches run, cards read, titles that match, reposts skipped. Postings: how many from each source, still to find. Score: `updated <HH:MM>` while running, then jobs still waiting, dealbreakers, JD unavailable. Or what the user must do |
@@ -32,7 +32,8 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 - **Postings:** after every scan, and once more in the late read.
 - **Score:** every hour of the night, until no job whose title matches is waiting. A run ends at once when another one is still working. It gives Job Refs to new jobs in `Top jobs`.
 - **Resumes:** in the night run and in every refill, for jobs in the first `pipeline_n` rows of `Top jobs` whose resume or documents are missing. With nothing to do, it ends without a Runs row.
-- **Inbox:** every evening run, after the postings, unless `inbox_sweep` is `off`. It reads only mail since the last `Inbox` row, so repeat runs are quick.
+- **Companies:** first in every evening run.
+- **Inbox:** every evening run, before the LinkedIn searches, unless `inbox_sweep` is `off`. It reads only mail since the last `Inbox` row, so repeat runs are quick.
 - **Review:** once a week, on Friday.
 
 ## Long runs

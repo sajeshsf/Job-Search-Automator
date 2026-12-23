@@ -22,7 +22,7 @@ Do this for companies with H-1B approvals and a blank or older `PERM filings` ce
 
 (Tested on a file made to the published FY2026 record layout, 2026-12-23, not yet on the live page.) If it fails after one retry, leave the cells blank and note `PERM lookup failed` in the Runs row.
 
-**Sponsoring companies** are those with H-1B approvals and PERM filings both above 0. With the PERM cell blank (never looked up), 10 or more H-1B approvals count. Their jobs are read first, and their postings are looked for on the web before LinkedIn (`${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). PERM filings give no points: the sponsorship points stay as `two-pass-scoring.md` has them.
+Companies with H-1B approvals and PERM filings both above 0 go into the `Companies of Interest` file (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`), whose openings and jobs come first. PERM filings give no points: the sponsorship points stay as `two-pass-scoring.md` has them.
 
 ## Choose the match
 - Take the exact match. Add "starts with" employers only when they are clearly the same employer (`OpenAI` and `OPENAI OPCO LLC`, `Amazon` and `AMAZON WEB SERVICES INC`), and add up their counts.
