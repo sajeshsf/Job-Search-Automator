@@ -14,13 +14,15 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `cv_drive_link` | Drive link to the master CV. Written by the skills (see `master-cv.md`); never ask the user to type it. | | none |
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
 | `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the `Top jobs` tab. When the user needs sponsorship, a JD that says it sponsors visas gets a ranking bonus (see the scan skill's `references/two-pass-scoring.md`), and for H-1B so does a company with recent approvals in the public USCIS data. Say whether the user already holds the visa (`Holds H-1B, needs a transfer`) or needs a new one: the weekly review reads rule changes differently for each. | | blank: nothing is flagged |
-| `visa_points` | Ranking points for sponsorship, three numbers: the posting says it sponsors / the company had 10 or more H-1B approvals last fiscal year / it had 1 to 9. Used only when `work_authorization` says the user needs sponsorship. | | `10/6/3` |
+| `visa_points` | Ranking points for sponsorship, three numbers: the posting says it sponsors / the company had 10 or more H-1B approvals last fiscal year / it had 1 to 9. Used only when `work_authorization` says the user needs sponsorship. Write it with semicolons: Google Sheets turns `10/6/3` into a date. If the cell holds the old form, read it the same way. If it already shows a date such as `10/6/2003`, read month, day and the last digits of the year (10, 6, 3), then rewrite the cell as `10; 6; 3`. If the three numbers can't be told, use the default. | | `10; 6; 3` |
+| `easy_apply_points` | Ranking points for a job with LinkedIn Easy Apply, which takes less time to apply to. `0` turns it off. The Rank score formula reads it, so a change shows at once. | | `5` |
 | `locations` | Where the user wants to work: cities, regions or countries, separated by `;`, for example `Seattle, WA; Remote (United States)` or `Berlin, Germany; Remote (Europe)`. Asked once at setup. Searches are built from it, and every job's location is scored against it instead of guessing from the CV. | | blank: the CV's location, noted in the Runs row |
 | `work_mode` | Work arrangements the user accepts: any of `remote`, `hybrid`, `on-site`, comma-separated. Asked at setup. | | `remote, hybrid, on-site` |
 | `relocation` | `no`, `yes` (anywhere in the countries named in `locations`) or `yes: <places>`. Asked at setup. A hybrid or on-site job outside `locations` and the relocation places is a location dealbreaker, and a work mode the user doesn't accept is one too. | | `no` |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
 | `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
-| `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 3 |
+| `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Job descriptions and posting checks may use 200 more. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
+| `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 2 |
 | `deep_score_n` | Jobs the `score-jobs` skill reads in full and scores, per run | | 75 |
 | `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
 | `top_n` | Jobs in the master sheet's `Top jobs` tab (open jobs from every day, best first) | | 25 |
@@ -29,6 +31,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |
+| `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Applied |
 | `inbox_rejection_label` | Gmail label the inbox sweep adds to rejection emails, or `off` for none | | Rejection |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).

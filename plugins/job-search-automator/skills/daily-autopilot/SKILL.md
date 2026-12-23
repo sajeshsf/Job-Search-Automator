@@ -21,11 +21,13 @@ Read the master sheet's `Runs` tab (the shortcut or task prompt gives its URL; o
 - **Review:** on Fridays (or the first run after a Friday with no run that day), unless this week already has a row in the `Weekly` tab.
 
 ## Step 2: Run the due work in order
+**After a rate limit:** if the last `Scan` row says `Stopped` for a rate limit (429), run the score, contacts and resumes first and the scan last, with 3 to 5 seconds between requests. The waiting jobs are then ready even if LinkedIn stops the search again.
+
 1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It runs all the searches together, lists the new jobs in the master `All jobs` tab, and records new applications there. If it stops at a LinkedIn checkpoint, skip to the inbox.
 2. **Score:** run the `score-jobs` skill (in a shortcut, read `skills/score-jobs/SKILL.md`). It reads and scores the best jobs in the `To score` tab several at a time, marks closed postings, and gives Job Refs to the jobs in the `Top jobs` view. If it stops, skip the contacts and resumes.
 3. **Contacts:** run the `find-contacts` skill (in a shortcut, read `skills/find-contacts/SKILL.md`). It writes up to 3 people per job to `All jobs` column J. Reading only: never message, connect or follow anyone. If it stops at a LinkedIn checkpoint, go on to the resumes.
 4. **Resumes:** run the `daily-application-pipeline` skill. It finishes, in this run, every job in the first `pipeline_n` rows of `Top jobs`: first the missing resumes, so those jobs are ready to apply to, then their other documents. A job that moves into those rows on a later run gets its resume in that run. Never end a run with such jobs left "for the next run".
-5. **Inbox:** run the `inbox-sweep` skill. It updates the applied jobs in the master `All jobs` tab (the `Applied` view) from Gmail since its last run, labels rejection emails in Gmail and saves any reply drafts. Never send an email.
+5. **Inbox:** run the `inbox-sweep` skill. It updates the applied jobs in the master `All jobs` tab (the `Applied` view) from Gmail since its last run, labels application confirmations and rejections in Gmail and saves any reply drafts. Never send an email.
 6. **Review:** if due, run the `weekly-search-review` skill.
 
 Between skills, keep only their one-line results. Drop page text and drafts before starting the next one.

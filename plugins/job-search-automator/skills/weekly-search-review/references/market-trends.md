@@ -33,7 +33,7 @@ Each strategy change in the report draws on the numbers, the trends or both, and
 - **`search` rows:** add a title or keyword that demand or the user's data favours, drop or split one with low yield or falling postings, and widen or narrow the seniority or time filter.
 - **`locations` and `work_mode`:** add a place where demand is growing and the user's fit is high, or point out that a remote-only setting is shrinking the pool.
 - **Scoring profile:** domain words and title patterns the collector uses (the linkedin-daily-job-scan skill's `references/fast-collector.md`, step 2), for example adding a domain that keeps showing up in high-fit JDs.
-- **Ranking:** new values for the `visa_points` Settings row, or whether the freshness bonus (that skill's `references/two-pass-scoring.md`) should count for more or less, for example more sponsorship points when few of the `Top jobs` are at companies that sponsor.
+- **Ranking:** new values for the `visa_points` or `easy_apply_points` Settings rows, or whether the freshness bonus (that skill's `references/two-pass-scoring.md`) should count for more or less, for example more sponsorship points when few of the `Top jobs` are at companies that sponsor.
 - **CV wording:** only for skills the CV already shows, using the wording the market uses (never invent).
 
 Tie every suggestion to a figure or a cited source. Leave the decision to the user, and never change the settings yourself.
