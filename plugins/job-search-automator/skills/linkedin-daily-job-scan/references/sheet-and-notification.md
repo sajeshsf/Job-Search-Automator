@@ -74,11 +74,14 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
+The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
 
-The run never writes this tab. At the end of each run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
+The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 
 If the view is empty, it shows nothing; say `No open jobs yet` in the final message.
+
+## To score tab (view)
+The `score-jobs` skill's work list since v0.21.0: unread Quick rows found in the last 7 days, sorted best first. Columns and formula in `sheet-views.md`. Nothing is written here.
 
 ## Applied tab (view)
 Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`, newest Applied Date first. Columns: A to Q = `All jobs` A to Q in the same order, then `Analysis Link | Score after | Applied Date | Next follow-up | Last update | Email | Posting` (R to X, from All jobs T, X, AA, AB, AC, AD, AE). Nothing is written here: the inbox-sweep skill and the expiry check write those columns in `All jobs`.
@@ -90,7 +93,7 @@ Every `All jobs` row with Status `Expired` or `Not interested`, plus applied job
 Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked`. How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
 ## Expiry check
-Every scan run checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
+Every scoring run (`score-jobs`) checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
 - every row of `Top jobs`, and the next 25 open Deep rows of `All jobs` by rank score (so a closed job doesn't move up into the list), and
 - every applied row (Status `Applied` to `Interview`) whose Posting (AE) isn't already `Closed`,
 skipping any whose Checked date (Z) is today. At most 150 checks a run, oldest Checked date first.
@@ -122,7 +125,7 @@ Two listings with the same key are the same role. The key is only compared with 
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AI to the user.
 
 ## Contacts
-Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scan and before the resumes in each autopilot run. The scan never writes it.
+Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scoring and before the resumes in each autopilot run. The scan never writes it.
 
 ## Notification
 One line, under 200 characters, no markdown:

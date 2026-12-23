@@ -4,7 +4,7 @@ Every skill keeps the user's files in one folder in their My Drive:
 
 ```
 Job Search Automator/
-  Job Search Master            ← master sheet: Settings, Runs, Weekly, All jobs, Top jobs, Applied, Expired
+  Job Search Master            ← master sheet: Settings, Runs, Weekly, All jobs, Top jobs, Applied, Expired, To score
   Job Search Archive <YYYY>    ← old Quick, closed and rejected rows moved out of All jobs (see the scan's Archive rule)
   Master CV/                   ← only a CV the user uploaded as a file
   <YYYY>-W<ww> (<Mon d>-<d>)/  ← one folder per ISO week (Monday to Sunday), such as `2026-W51 (Dec 14-20)`
@@ -44,11 +44,12 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 
 ## Master sheet tabs
 - **Settings:** see `config.md`.
-- **Runs:** one row per scan, resume, inbox, archive and migration run (see the scan skill's `references/scheduled-runs.md`).
+- **Runs:** one row per scan, score, contacts, resume, inbox, archive and migration run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
 - **Top jobs** (view): the best `top_n` open Deep jobs from `All jobs`.
 - **Applied** (view): the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
 - **Expired** (view): jobs whose posting closed or that the user marked `Not interested`, and closed postings of applied jobs.
+- **To score** (view): unread jobs from the last 7 days, best first: the `score-jobs` skill's work list.
 
-Columns and rules for all four job tabs, and the view formulas: the scan skill's `references/sheet-and-notification.md` and `references/sheet-views.md`.
+Columns and rules for all the job tabs, and the view formulas: the scan skill's `references/sheet-and-notification.md` and `references/sheet-views.md`.

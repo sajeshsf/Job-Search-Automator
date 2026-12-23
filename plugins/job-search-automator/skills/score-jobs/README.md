@@ -1,0 +1,10 @@
+# score-jobs
+
+Up: [skills](../README.md)
+
+Runs after the search step. It takes the best unread jobs from the master sheet's `To score` list, reads their descriptions on LinkedIn (read-only), scores several at once against the CV, checks for closed postings, looks for other openings at the top companies, and gives Job Refs to the jobs in `Top jobs`. Because it works from the sheet, it can also run alone, and picks up where a cut-off run stopped.
+
+| File | What it holds |
+|---|---|
+| [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
+| [references/scoring.md](references/scoring.md) | What to record per job, the dealbreaker checks, and how to score batches in parallel with helper agents. |
