@@ -15,7 +15,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers i
 - **Never invent scores or facts.** Score only from the job description that was read and the CV.
 
 ## Step 1: Load
-1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand.
+1. If today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once, unless the user started this by hand. After a rate limit less than 8 hours ago, end too: the jobs stay in `To score` for the next run.
 2. Note the time now, in the user's time zone: it is this run's start time, for new Job Refs. After a search in the same run, use the search's start time.
 3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `deep_score_n`, `parallel_scoring`, `top_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
 4. If the `To score` tab is missing, create it as `scan/sheet-views.md` describes.
@@ -28,7 +28,9 @@ If the list is empty, go to Step 5.
 ## Step 3: Fetch the descriptions
 Use the collector tab from the search if it is still open. Otherwise open one new tab and load `scan/collector.js` as `scan/fast-collector.md` describes (step 1 only: no search needed). Run `JSA.fetchJDs([ids])`, then `JSA.wait(40)` until it's done.
 
-A description that is missing after the collector's own retry: write `JD unavailable <YYYY-MM-DD>` in the job's Gaps (M). That takes it out of `To score`.
+A description that is missing after the collector's own retry: write `JD unavailable <YYYY-MM-DD>` in the job's Gaps (M). That takes it out of `To score`. `not fetched` is different: the run stopped before that job, so leave its row alone.
+
+If the collector stops with `request budget used up`, score what was fetched, skip the remaining LinkedIn steps, and finish the rest of this skill.
 
 ## Step 4: Score several jobs at once
 Score every job as `references/scoring.md` describes.

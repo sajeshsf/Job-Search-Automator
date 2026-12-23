@@ -42,15 +42,41 @@
     })).filter(c => c.id && c.t);
   }
 
-  // Text of the page; '' when LinkedIn has none (400 is how a list ends); null when the run must stop; undefined for a passing error.
-  async function get(path) {
+  // Request budget. LinkedIn limits an account by its requests over time, across runs, so they are counted in this browser over
+  // the last 6 hours. Sweeps stop at maxRequests; job descriptions and posting checks may use EXTRA more. After a 429, nothing
+  // is requested for COOLDOWN hours. (Runs of about 690 requests were fine; about 1,000 in little over an hour got a 429, 2026-12-23.)
+  const HOUR = 36e5, SPAN = 6, COOLDOWN = 8, EXTRA = 200;
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  let tally = load('jsa_requests', []);
+  const used = () => tally.reduce((n, [t, k]) => n + (Date.now() - t < SPAN * HOUR ? k : 0), 0);
+  function count() {
+    const now = Date.now(), saved = load('jsa_requests', tally); // another tab may have added some
+    tally = saved.filter(([t]) => now - t < SPAN * HOUR);
+    const last = tally[tally.length - 1];
+    if (last && now - last[0] < HOUR / 6) last[1]++; else tally.push([now, 1]);
+    try { localStorage.setItem('jsa_requests', JSON.stringify(tally)); } catch (e) {}
+  }
+  const coolUntil = () => load('jsa_limited', 0) + COOLDOWN * HOUR;
+
+  // Every LinkedIn request goes through here. Returns the response, null when the run must stop, undefined for a passing error.
+  async function request(path) {
+    if (Date.now() < coolUntil()) { S.stopped = S.stopped || 'LinkedIn limited requests earlier (429). Wait until ' + new Date(coolUntil()).toLocaleString(); return null; }
+    if (used() >= conf().maxRequests + EXTRA) { S.stopped = S.stopped || 'request budget used up for now (not a LinkedIn stop)'; return null; }
+    count();
     let r;
     try { r = await fetch(path, { credentials: 'include' }); } catch (e) { return undefined; }
     if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
-      S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (sign-in, rate limit or verification)`;
+      if (r.status === 429) try { localStorage.setItem('jsa_limited', Date.now()); } catch (e) {}
+      S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (${r.status === 429 ? 'rate limit' : 'sign-in or verification'})`;
       return null;
     }
-    return r.ok ? r.text() : r.status === 400 ? '' : undefined;
+    return r;
+  }
+
+  // Text of the page; '' when LinkedIn has none (400 is how a list ends); null when the run must stop; undefined for a passing error.
+  async function get(path) {
+    const r = await request(path);
+    return !r ? r : r.ok ? r.text() : r.status === 400 ? '' : undefined;
   }
 
   // When each search was last swept and saved, kept in this browser. The key is the search's own filters, so an edited search starts over.
@@ -62,7 +88,7 @@
     const u = new URL(s.url, location.origin), q = new URLSearchParams();
     for (const [k, v] of u.searchParams) if (!DROP.includes(k)) q.set(k, v);
     const id = [...q].map(x => x.join('=')).sort().join('&'), own = Number((q.get('f_TPR') || '').replace(/^r/, '')) || Infinity;
-    const last = s.company || stage !== 'new' ? 0 : Date.parse(lastSweeps()[id]) || 0;
+    const last = s.company || stage !== 'new' ? 0 : Date.parse(lastSweeps()[id] || s.last) || 0;
     if (stage === 'month') q.set('f_TPR', 'r' + MONTH);
     else if (last) {
       const since = Math.max(DAY, Math.ceil((Date.now() - last) / 1000) + OVERLAP);
@@ -71,22 +97,22 @@
     if (C.laterRun) q.set('sortBy', 'DD'); // newest first, so a later run can stop once it reaches cards it already swept
     const st = S.searches[s.name] = S.searches[s.name] || { ids: new Set(), new: 0, requests: 0 };
     Object.assign(st, { why: '', window: q.get('f_TPR') || 'any time' });
-    return { s, q, st, id, stage, at: new Date().toISOString(), start: 0, empty: 0, errors: 0, emptyRuns: 0, sameRuns: 0, prev: '' };
+    return { s, q, st, id, stage, enough: Math.min(s.max || C.max, last ? 50 : 100), at: new Date().toISOString(), start: 0, empty: 0, errors: 0, emptyRuns: 0, sameRuns: 0, prev: '' };
   }
+
+  // Remembered only by commit(), after the rows are in the sheet. A search the run had to leave early counts as swept once its
+  // best results were read (`enough` cards), so one late stop doesn't make the next run read every search again.
+  const swept = w => { if (w.stage === 'new' && !w.s.company) S.swept[w.id] = w.at; };
+  const leave = (w, why) => { w.st.why = why; if (w.start >= w.enough) swept(w); };
 
   // Reads the next result page of one search. Returns true while the search has more to read.
   async function page(w, C) {
     const { s, q, st } = w;
-    const end = (why, whole) => {
-      st.why = why;
-      // Remembered only by commit(), after the rows are in the sheet, and only if the search was read to its end.
-      if (whole && w.stage === 'new' && !s.company) S.swept[w.id] = w.at;
-      return false;
-    };
+    const end = (why, whole) => { st.why = why; if (whole) swept(w); return false; };
     q.set('start', w.start);
     const h = await get('/jobs-guest/jobs/api/seeMoreJobPostings/search?' + q);
     st.requests++;
-    if (h === null) return end('stopped');
+    if (h === null) { leave(w, 'stopped'); return false; }
     if (h === undefined) return ++w.errors >= 3 ? end('page errors') : true; // try the same page again on this search's next turn
     w.errors = 0;
     const cards = parse(h);
@@ -119,6 +145,7 @@
     const lane = async () => {
       while (queue.length && !S.stopped) {
         if (goal && cardsRead() >= goal) { queue.splice(0).forEach(w => { w.st.why = 'enough cards'; }); return; }
+        if (used() >= C.maxRequests) { queue.splice(0).forEach(w => leave(w, 'request budget')); return; }
         const w = queue.shift();
         if (await page(w, C)) queue.push(w);
         await gap(C);
@@ -126,7 +153,7 @@
     };
     S.running++;
     try { await Promise.all(Array.from({ length: C.parallel }, lane)); }
-    finally { queue.forEach(w => { w.st.why = w.st.why || 'stopped'; }); S.running--; }
+    finally { queue.forEach(w => leave(w, 'stopped')); S.running--; }
   }
   const cardsRead = () => Object.values(S.searches).reduce((n, x) => n + x.ids.size, 0);
 
@@ -171,19 +198,14 @@
       while (i < ids.length && !S.stopped) {
         const id = ids[i++];
         let state = 'unknown';
-        try {
-          const r = await fetch('/jobs-guest/jobs/api/jobPosting/' + id, { credentials: 'include' });
-          if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
-            S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (sign-in, rate limit or verification)`;
-            break;
-          }
-          if (r.status === 404 || r.status === 410) state = 'removed';
-          else if (r.ok) {
-            const h = await r.text();
-            state = /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
-            if (state === 'open') S.apply[id] = applyType(h);
-          }
-        } catch (e) { state = 'unknown'; }
+        const r = await request('/jobs-guest/jobs/api/jobPosting/' + id);
+        if (r === null) break; // stopped: this posting wasn't checked
+        if (r && (r.status === 404 || r.status === 410)) state = 'removed';
+        else if (r && r.ok) {
+          const h = await r.text();
+          state = /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
+          if (state === 'open') S.apply[id] = applyType(h);
+        }
         S.open[id] = state;
         await gap(C);
       }
@@ -192,11 +214,11 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
-  const DEFAULTS = { max: 1000, parallel: 3, gapMs: [2000, 3500], jdChars: 4500, laterRun: false };
+  const DEFAULTS = { max: 1000, maxRequests: 250, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false };
   let C = null;
   const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
   window.JSA = {
-    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
+    // cfg: {day:'YYYY-MM-DD', searches:[{name,url,last}], max, maxRequests, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
     start(cfg) {
       // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
       const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();
@@ -240,7 +262,7 @@
     // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
       const all = Object.values(S.searches);
-      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
+      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
     },
     // name|cards read|new cards|requests|time filter used|why it ended
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
@@ -267,7 +289,7 @@
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
-    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
+    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (!S.jds[id] ? 'not fetched' : j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
     // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
     // with JSA.show(JSA.top(150)) or JSA.show(JSA.jd([...])), then read it with get_page_text (about 45 KB at most).
     // JSA.show(text, 60000) pads a shorter text, for a session that saves long page reads to a file instead of showing them.

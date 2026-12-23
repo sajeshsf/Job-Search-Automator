@@ -11,15 +11,16 @@ Run all the user's LinkedIn searches together and list every new job in the mast
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages, scroll, page through results and read.
 - **Never submit an application** anywhere.
 - **Stop at any checkpoint.** If LinkedIn shows a sign-in page, captcha, "verify you're human", security check or unusual-activity warning, stop the whole run at once. Do not try to solve, bypass or retry it. Notify the user and end.
-- **Keep a human pace.** The collector (`references/fast-collector.md`) moves all the searches forward together, but has at most `parallel_searches` requests open at once (default 3, never more), each followed by a pause of 2 to 3.5 seconds. When reading pages in the tab, wait about 3–6 seconds between loads and load one page at a time. Never open extra tabs for speed.
+- **Keep a human pace.** The collector (`references/fast-collector.md`) moves all the searches forward together, but has at most `parallel_searches` requests open at once (default 2, never more than 3), each followed by a pause of 2 to 3.5 seconds. When reading pages in the tab, wait about 3–6 seconds between loads and load one page at a time. Never open extra tabs for speed.
+- **Stay inside the request budget** the collector keeps (`references/fast-collector.md`, Pace). A rate limit (429) stops all LinkedIn work for this run, with no retry.
 - **Use new tabs only.** Use one LinkedIn tab for the collector, plus a second only for page searches. Never read, reuse, navigate or close a tab the user already had open.
 - **Never invent scores or facts.** Score only from what was actually read and the CV.
 
 ## Step 0: Can this run go ahead?
-The scan runs every time it's triggered, and every run adds to the same master sheet (see `references/scheduled-runs.md`). Open the master sheet's **Runs** tab (Step 1 says how to find it). If today has a `Scan` row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once without notifying: the user has to clear it in Chrome. Skip this check when the user starts the scan by hand.
+The scan runs every time it's triggered, and every run adds to the same master sheet (see `references/scheduled-runs.md`). Open the master sheet's **Runs** tab (Step 1 says how to find it). If today has a `Scan` row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, end at once without notifying: the user has to clear it in Chrome. A `Stopped` row for a rate limit is different: it clears by itself. If the last scan stopped that way less than 8 hours ago, don't search; otherwise go on. Skip this check when the user starts the scan by hand.
 
 ## Step 1: Load settings
-Read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the `Settings` tab of the `Job Search Master` sheet. In a Chrome shortcut, the prompt gives the master sheet's URL. Use the `search` rows, `locations`, `work_mode`, `relocation`, `max_jobs_per_search`, `min_cards_per_day` and `parallel_searches`.
+Read the user settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes: the `Settings` tab of the `Job Search Master` sheet. In a Chrome shortcut, the prompt gives the master sheet's URL. Use the `search` rows, `locations`, `work_mode`, `relocation`, `max_jobs_per_search`, `max_linkedin_requests`, `min_cards_per_day` and `parallel_searches`.
 
 If `locations` is blank (a setup from before v0.13.0): in an interactive session, ask the user once for their location preference (places, remote/hybrid/on-site, relocation), save it to `Settings` and go on. In an unattended run, use the CV's location for this run and add `locations not set` to the Runs row notes.
 
@@ -39,7 +40,7 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
 1. Open one new tab at LinkedIn Jobs, check for a checkpoint and load `references/collector.js` in it.
 2. Turn the target profile from Step 2 into the collector's profile (title patterns, levels, domain words, locations, dealbreakers), using the rubric in `references/two-pass-scoring.md`.
-3. Start it once with **every** keyword `search` row, in Settings order, `max_jobs_per_search` (default 1000), `parallel_searches` (default 3), the already-seen Job IDs and repost keys from Step 3, and `laterRun` set if today already has a `Scan` row in Runs. It drops seen jobs and reposts, keeps the first search each job appeared in as its source, and quick-scores every new card. A search swept before asks LinkedIn only for jobs posted since then, plus some overlap; a new or edited search gets its whole time filter.
+3. Start it once with **every** keyword `search` row, in Settings order, `max_jobs_per_search` (default 1000), `max_linkedin_requests` (default 250), `parallel_searches` (default 2), the already-seen Job IDs and repost keys from Step 3, and `laterRun` set if today already has a `Scan` row in Runs. It drops seen jobs and reposts, keeps the first search each job appeared in as its source, and quick-scores every new card. A search swept before asks LinkedIn only for jobs posted since then, plus some overlap; a new or edited search gets its whole time filter.
 4. Wait for it, about 40 seconds per check. If it reports `stopped`, stop the run (hard rules).
 5. **Daily floor:** on the day's first run, if fewer than `min_cards_per_day` (default 1000) cards were read across all searches, read further back as `references/fast-collector.md` describes (step 4b).
 6. Read the first 2 result pages of each page search (Premium or AI search URLs the collector can't fetch) in a second LinkedIn tab, quick-score their new cards yourself, and close that tab.
@@ -52,7 +53,7 @@ Do this before any scoring, so nothing the searches found is lost if the run is 
 2. Read back the last row to check it landed, then run `JSA.commit()`. It remembers when each search was swept, so the next run asks only for newer jobs. Never run it before the rows are saved.
 3. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (searches run, cards read, reposts skipped, rows archived, new applications seen).
 
-If the run stops early, still save the cards already read, run `JSA.commit()` (it remembers only the searches that finished), and append a `Stopped: <reason>` row to Runs.
+If the run stops early, still save the cards already read, run `JSA.commit()` (it remembers the searches whose best results were read), and append a `Stopped: <reason>` row to Runs.
 
 The unread jobs now show in the `To score` tab, sorted with the best first.
 

@@ -7,7 +7,7 @@ Sweeps the user's saved LinkedIn searches in their own Chrome (read-only), all s
 | File | What it holds |
 |---|---|
 | [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
-| [references/collector.js](references/collector.js) | Read-only in-page collector pasted into a LinkedIn tab: fetches result lists and job descriptions, all searches moving forward together with at most 3 requests at once. |
+| [references/collector.js](references/collector.js) | Read-only in-page collector pasted into a LinkedIn tab: fetches result lists and job descriptions, all searches moving forward together with 2 requests at once and a request budget. |
 | [references/fast-collector.md](references/fast-collector.md) | Which searches use `collector.js`, the steps to run it, its pace, and what to do if it fails. |
 | [references/two-pass-scoring.md](references/two-pass-scoring.md) | Pass 1 quick score from the card alone, the pass 2 location check, and the rank score (fit plus freshness, visa and Easy Apply bonuses) that orders Top jobs. |
 | [references/sponsor-lookup.md](references/sponsor-lookup.md) | How to look up a company's H-1B approvals in the public USCIS data, and the `Sponsors` tab that keeps the results. |
