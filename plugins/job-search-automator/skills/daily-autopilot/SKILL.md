@@ -23,7 +23,7 @@ Read the master sheet's `Runs` tab (the shortcut or task prompt gives its URL; o
 1. **Scan:** run the `linkedin-daily-job-scan` skill (in a shortcut, read `skills/linkedin-daily-job-scan/SKILL.md`). It adds this run's new jobs to the master `All jobs` tab, records new applications and closed postings there, and gives Job Refs to the jobs in the `Top jobs` view (`Top jobs`, `Applied` and `Expired` are live views of `All jobs`). If it stops, skip the contacts and resumes.
 2. **Contacts:** run the `find-contacts` skill (in a shortcut, read `skills/find-contacts/SKILL.md`). It writes up to 3 people per job to `All jobs` column J. Reading only: never message, connect or follow anyone. If it stops at a LinkedIn checkpoint, go on to the resumes.
 3. **Resumes:** run the `daily-application-pipeline` skill. It finishes, in this run, every job in the first `pipeline_n` rows of `Top jobs` that doesn't have a resume yet. A job that moves into those rows on a later run gets its resume in that run. Never end a run with such jobs left "for the next run".
-4. **Inbox:** run the `inbox-sweep` skill. It updates the applied jobs in the master `All jobs` tab (the `Applied` view) from Gmail since its last run and saves any reply drafts. Never send an email.
+4. **Inbox:** run the `inbox-sweep` skill. It updates the applied jobs in the master `All jobs` tab (the `Applied` view) from Gmail since its last run, labels rejection emails in Gmail and saves any reply drafts. Never send an email.
 5. **Review:** if due, run the `weekly-search-review` skill.
 
 Between skills, keep only their one-line results. Drop page text and drafts before starting the next one.
