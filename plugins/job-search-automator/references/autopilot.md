@@ -21,5 +21,11 @@ The plugin's promise is that, after a one-time setup, the user only reviews resu
 
 When you stop, say exactly what the user must do in one or two lines, and what will happen automatically after that.
 
+## Which model does what
+Sam, 2026-12-23: a lighter model for the analysis, the top model for anything written in the user's name.
+- **Reading and scoring jobs** runs on helpers with the `scoring_model` setting (default `sonnet`).
+- **Everything written for the user or in their name** is made by the most capable model available: tailored resumes, cover letters, connection notes, pitches, reply drafts, and the analysis and Resume Review Docs. Do it in the main run, or in a helper with `model` set to `opus` (or the most capable model on offer). Never hand it to a lighter helper, not even for a first draft.
+- If the main run itself is on a lighter model and can't start helpers (a Chrome shortcut), write it anyway and say so in the Runs notes. In Claude in Chrome the user picks the model in the side panel: suggest the most capable one for the run that makes the resumes.
+
 ## Unattended runs
 In a scheduled run nobody is watching. Never wait for an answer: if a stop condition hits, record it in the `Runs` tab, notify, and end.

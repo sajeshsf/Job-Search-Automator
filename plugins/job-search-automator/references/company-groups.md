@@ -1,6 +1,6 @@
 # One resume per company, for very similar roles
 
-An employer that receives two different resumes from the same person for nearly the same job gets a mixed message. So jobs at one company share **one common resume** only when the roles are very similar. Any other role at the same company keeps its own resume. The score-jobs skill finds the company's other openings; the daily-application-pipeline and tailor-application skills make and reuse the shared resume.
+An employer that receives two different resumes from the same person for nearly the same job gets a mixed message. So jobs at one company share **one common resume** only when the roles are very similar. Any other role at the same company keeps its own resume. The linkedin-daily-job-scan skill finds the company's other openings; the daily-application-pipeline and tailor-application skills make and reuse the shared resume.
 
 ## Which jobs belong together
 1. **Same company:** compare names with the company part of the repost key (the scan skill's `references/sheet-and-notification.md`). Count a clear division or brand of the same employer (`Acme Robotics` and `Acme`) as the same company only if the JD says it is part of it.

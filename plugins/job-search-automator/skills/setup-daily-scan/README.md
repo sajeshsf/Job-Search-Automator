@@ -9,4 +9,4 @@ Onboarding for any user. From the CV and one set of answers (including where and
 | [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
 | [references/search-from-cv.md](references/search-from-cv.md) | How to read the target profile from the CV and propose 3 to 8 searches (title, next level up, adjacent titles, domains). |
 | [references/search-urls.md](references/search-urls.md) | How to build and encode LinkedIn search URLs from titles, locations and work mode. |
-| [references/chrome-shortcuts.md](references/chrome-shortcuts.md) | How to schedule the single daily autopilot run where Claude in Chrome can reach the user's Chrome. |
+| [references/chrome-shortcuts.md](references/chrome-shortcuts.md) | How to schedule the evening run, the late read and the night run where Claude in Chrome can reach the user's Chrome. |

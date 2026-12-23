@@ -12,11 +12,11 @@ The collector (`fast-collector.md`) computes this score as code from the profile
 | Location fit | 0–10 | From the `locations`, `work_mode` and `relocation` settings (the CV's location only when `locations` is blank). 10 if it's in a target or relocation place, or remote where they accept remote. 0 if it's clearly outside all of them. |
 | Freshness | 0–5 | 5 if posted within 3 days, 3 within 7 days, otherwise 0. |
 
-Profile dealbreakers visible on the card (for example a location or contract type the user rules out) set the quick score to 0.
+Only a title that is clearly not wanted (an internship, another field) sets the quick score to 0. A company, a place or sponsorship never does: those are judged from the full posting.
 
 Ties: prefer the more recent posting, then the search listed first in Settings.
 
-The quick score chooses which jobs to read in full. It is written only to the Estimate column (AJ) of `All jobs`, never to a score column, and never ranks a job in `Top jobs`.
+The quick score only helps set the reading order: every job whose title matches is read in full, whatever its quick score (`${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). It is written only to the Estimate column (AJ) of `All jobs`, never to a score column, and never ranks a job in `Top jobs`.
 
 # Location check (pass 2)
 

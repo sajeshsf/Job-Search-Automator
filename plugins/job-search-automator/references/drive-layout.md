@@ -49,7 +49,7 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 - **Runs:** one row per scan, score, contacts, resume, inbox, network, archive and migration run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
-- **Top jobs** (view): the best `top_n` open jobs from `All jobs`, plus every other `Resume ready` job, sorted by total score.
+- **Top jobs** (view): the best `top_n` (25) open jobs from `All jobs`, sorted by total score. The first `pipeline_n` (10) have a tailored resume.
 - **Applied** (view): the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
 - **Expired** (view): jobs whose posting closed or that the user marked `Not interested`, and closed postings of applied jobs.
 

@@ -33,7 +33,7 @@ With no company to add, end without a Runs row.
 For each company, use the sources in `references/finding-leaders.md` and stop once there are enough good people. If the job's Contacts (J) or the job description names a poster or hiring manager, check that person first.
 
 ## Step 4: Write the notes
-Write one note per person as `references/connection-notes.md` describes. Count the characters: a note over `network_note_limit` (Settings, default 300) can't be sent.
+Write one note per person as `references/connection-notes.md` describes, on the most capable model available, never on a lighter helper (`${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, Which model does what). Count the characters: a note over `network_note_limit` (Settings, default 300) can't be sent.
 
 ## Step 5: Add the rows
 Append the rows below the last filled row, in the columns of `references/tracker-sheet.md`: the best person at every new company first, then every second person, then every third. Continue the Send order numbers. Read the new rows back and fix any that landed in the wrong cells.

@@ -13,7 +13,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `search` | Short name of the search | LinkedIn search URL. Use it exactly as written. | at least one required; one row each |
 | `cv_drive_link` | Drive link to the master CV. Written by the skills (see `master-cv.md`); never ask the user to type it. | | none |
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
-| `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the `Top jobs` tab. When the user needs sponsorship, a JD that says it sponsors visas gets a ranking bonus (see the scan skill's `references/two-pass-scoring.md`), and for H-1B so does a company with recent approvals in the public USCIS data. Say whether the user already holds the visa (`Holds H-1B, needs a transfer`) or needs a new one: the weekly review reads rule changes differently for each. | | blank: nothing is flagged |
+| `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the `Top jobs` tab. When the user needs sponsorship for the US, jobs at companies that sponsor H-1B and file for green cards are read first, and a JD that says it sponsors visas gets a ranking bonus (see the scan skill's `references/two-pass-scoring.md`), and for H-1B so does a company with recent approvals in the public USCIS data. Say whether the user already holds the visa (`Holds H-1B, needs a transfer`) or needs a new one: the weekly review reads rule changes differently for each. | | blank: nothing is flagged |
 | `visa_points` | Ranking points for sponsorship, three numbers: the posting says it sponsors / the company had 10 or more H-1B approvals last fiscal year / it had 1 to 9. Used only when `work_authorization` says the user needs sponsorship. Write it with semicolons: Google Sheets turns `10/6/3` into a date. If the cell holds the old form, read it the same way. If it already shows a date such as `10/6/2003`, read month, day and the last digits of the year (10, 6, 3), then rewrite the cell as `10; 6; 3`. If the three numbers can't be told, use the default. | | `10; 6; 3` |
 | `easy_apply_points` | Points in the Total score for a job with LinkedIn Easy Apply, which takes less time to apply to. `0` turns it off. The formula reads it, so a change shows at once. | | `5` |
 | `cv_points` | How many of the 100 points in the Total score come from the CV match. The rest are the most a job can get for sponsorship (10), Easy Apply (5) and a new posting (5). Use `90` when the user needs no sponsorship. | | `80` |
@@ -24,22 +24,23 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
 | `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Reading postings may use 200 more; each posting is read once and saved. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
 | `parallel_searches` | LinkedIn requests the collector has open at the same time, each followed by a 2-second wait. All searches move forward together whatever the number. At most 3; 1 is the gentlest on the account. | | 1 |
-| `deep_score_n` | The most jobs the `score-jobs` skill reads in full and scores in one run. A run scores only as many as it takes to keep `pipeline_n` jobs ready to apply to | | 75 |
-| `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
-| `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Every other job with a resume ready and not applied to yet is listed too | | 25 |
+| `night_start`, `night_end` | Two rows. The hours, in the user's time zone, in which the night run scores jobs in bulk and makes resumes, while the user doesn't need their Claude usage | | `00:00`, `08:00` |
+| `scoring_model` | The model of the helper agents that read and score jobs. `sonnet` agreed with the top model in a 40-job test; `haiku` didn't. Resumes, cover letters, notes and drafts always use the top model, whatever this says | | `sonnet` |
+| `parallel_scoring` | Batches of about 25 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
+| `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Exactly this many, no others | | 25 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
 | `network_tracker` | `on` or `off`: whether each autopilot run adds people at newly applied companies to the `Network Tracker` sheet (network-tracker skill) | | on |
 | `network_people` | People listed per company in the `Network Tracker` | | 3 |
 | `network_companies_per_run` | New companies added to the `Network Tracker` per run | | 15 |
 | `network_note_limit` | Longest connection note, in characters. Use 200 for a free LinkedIn account. | | 300 |
-| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review. More jobs are analyzed only when fewer than this many are ready | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review | | 10 |
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |
 | `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Applied |
 | `inbox_rejection_label` | Gmail label the inbox sweep adds to rejection emails, or `off` for none | | Rejection |
 
-Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).
+Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` or `deep_score_n` from older versions).
 
 ## Reading
 1. Find the spreadsheet and read the `Settings` tab. Apply the defaults for missing settings.

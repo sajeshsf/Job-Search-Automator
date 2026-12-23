@@ -9,8 +9,10 @@
   const grab = (b, re) => txt((b.match(re) || [])[1]);
   const DROP = ['currentJobId', 'origin', 'refId', 'trackingId', 'eBP', 'originToLandingJobPostings', 'showHowYouFit', 'start'];
   const normCo = s => s.toLowerCase().replace(/[.,]/g, ' ').replace(/\b(inc|llc|ltd|limited|corp|corporation|co|gmbh|plc)\b\s*$/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
-  const normTi = s => s.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/\s[-–]\s[^-–]*$/, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
-  const key = c => normCo(c.c) + '|' + normTi(c.t);
+  const flat = s => (s || '').toLowerCase().replace(/[^a-z0-9+#]+/g, ' ').trim();
+  const normTi = s => flat(s).replace(/\b(remote|hybrid|on ?site)\b/g, '').replace(/\s+/g, ' ').trim();
+  // Only the same company, title and place is a repost. "Manager - Firmware" and "Manager - Web", or two cities, are different jobs.
+  const key = c => normCo(c.c) + '|' + normTi(c.t) + '|' + flat(c.l);
   // Levels: higher is more senior. The first match wins, so longer phrases come first.
   const LEVELS = [[/\b(svp|evp|vice president|vp)\b/i, 8], [/\bsenior director|sr\.? director\b/i, 7], [/\b(head of|director)\b/i, 6],
     [/\b(senior|sr\.?) (engineering |software |firmware )?manager\b/i, 5], [/\b(principal|staff|lead|manager)\b/i, 4],
@@ -20,7 +22,7 @@
 
   function quickScore(c, P, today) {
     const t = c.t;
-    if (anyRe(P.exclude, t + ' ' + c.c + ' ' + c.l)) return 0;
+    if (anyRe(P.exclude, t)) return 0; // the title only: a company, a place or sponsorship never drops a job before it is read
     let s = anyRe(P.same, t) ? 40 : anyRe(P.adjacent, t) ? 25 : anyRe(P.domain, t) ? 10 : 0;
     // levels: [lowest, highest] the user is looking for, all worth the same. An older profile with one level means that level or one step up.
     const [lo, hi] = P.levels || [P.level, P.level + 1], n = level(t);
@@ -31,6 +33,9 @@
     s += age <= 3 ? 5 : age <= 7 ? 3 : 0;
     return s;
   }
+
+  // Does the title fit? Every job whose title matches is read in full, so any one pattern is enough. `also` holds patterns added by match().
+  const fits = (c, P) => [P.same, P.adjacent, P.domain, P.also].some(l => anyRe(l, c.t));
 
   function parse(h) {
     return h.split('<li>').slice(1).map(b => ({
@@ -128,7 +133,9 @@
       if (q.get('f_AL') === 'true') S.apply[c.id] = S.apply[c.id] || 'Easy Apply'; // the search's own filter says so (tested 2026-12-23)
       if (s.company && normCo(c.c) !== normCo(s.company)) continue; // company lookup: only that company's own jobs
       const k = key(c);
-      if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
+      const had = S.cards[c.id];
+      if (had && !s.company && C.searches.findIndex(x => x.name === s.name) < C.searches.findIndex(x => x.name === had.s)) had.s = s.name; // the user's first-ranked search that lists it
+      if (C.seenIds.has(c.id) || had) continue;
       if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
       C.seenKeys.add(k);
       c.s = s.name; c.q = quickScore(c, C.profile, C.today);
@@ -378,7 +385,7 @@
     // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
       const all = Object.values(S.searches);
-      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
+      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length, titleMatches: C && C.profile ? S.order.filter(id => S.cards[id].q > 0 && fits(S.cards[id], C.profile)).length : 0 };
     },
     // name|cards read|new cards|requests|time filter used|why it ended
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
@@ -393,6 +400,17 @@
         .map(c => [c.q, c.id, c.t, c.c, c.l, c.d, c.s].join('|')).join('\n');
     },
     card(id) { return S.cards[id]; },
+    // New jobs whose title matched no profile pattern, as distinct titles: 'number of jobs|title'. Read them once per run, then add
+    // patterns for any that do fit with match(['<pattern>', ...]). rows() marks the rest `Title not a match`, and they aren't read.
+    unmatched() {
+      const n = {};
+      S.order.map(id => S.cards[id]).filter(c => c.q > 0 && !fits(c, C.profile)).forEach(c => { n[c.t] = (n[c.t] || 0) + 1; });
+      return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([t, k]) => k + '|' + t).join('\n');
+    },
+    match(patterns) {
+      C.profile.also = [...(C.profile.also || []), ...patterns];
+      return this.status().titleMatches + ' jobs match by title';
+    },
     // Before fetchJDs: looks for the postings on the companies' own job boards, with no LinkedIn request.
     // fetchBoards([{id, title, company, location, posted}]), then wait() until running is false. board: 'greenhouse/<name>' (or lever, ashby) names a board found another way.
     fetchBoards(list) { fetchBoards(list); return 'looking for ' + list.length + ' postings'; },
@@ -428,11 +446,12 @@
     checkOpen(ids) { checkOpen(ids, conf()); return 'checking ' + ids.length + ' postings'; },
     applyTypes() { return Object.entries(S.apply).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join('\n'); },
     // New cards as tab-separated All jobs rows, columns A to AJ (Job Ref .. Estimate), best quick score first; quick score 0 is left out.
+    // A job whose title doesn't fit gets `Title not a match` in Gaps (M), which keeps it off the list of jobs to read.
     // Column C (Total score) stays empty: a formula fills it. The quick score goes to AJ (Estimate).
     rows(found, from = 0, n = 200) {
       const clean = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ').trim();
       return S.order.map(id => S.cards[id]).filter(c => c.q > 0).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
-        .map(c => ['', 'Unscored', '', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', '', '', c.s, found, '', c.id, 'Quick', ...Array(16).fill(''), c.q].map(clean).join('\t')).join('\n');
+        .map(c => ['', 'Unscored', '', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', fits(c, C.profile) ? '' : 'Title not a match', '', c.s, found, '', c.id, 'Quick', ...Array(16).fill(''), c.q].map(clean).join('\t')).join('\n');
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
