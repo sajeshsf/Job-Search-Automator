@@ -21,7 +21,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep only: top 3, separated by ` · `; or `JD unavailable` |
 | N | Missing keywords | Deep only: comma-separated, at most 8 |
-| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Email` or `Manual` for a Manual row |
+| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Email` or `Manual` for a Manual row |
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded); blank for a non-LinkedIn job |

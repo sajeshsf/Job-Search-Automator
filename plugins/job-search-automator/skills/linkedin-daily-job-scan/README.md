@@ -2,7 +2,7 @@
 
 Up: [skills](../README.md)
 
-Sweeps the user's saved LinkedIn searches in their own Chrome (read-only), quick-scores every card, saves every new card to the master sheet's `All jobs` tab, deep-scores the most promising 75 with the alignment-review rubric, gives Job Refs to the jobs in the `Top jobs` view (a live view of `All jobs`), checks for closed postings and archives old rows. It never applies, clicks Apply or messages anyone.
+Sweeps the user's saved LinkedIn searches in their own Chrome (read-only), quick-scores every card, saves every new card to the master sheet's `All jobs` tab, deep-scores the most promising 75 with the alignment-review rubric, gives Job Refs to the jobs in the `Top jobs` view (a live view of `All jobs`), checks for closed postings, looks for other openings at the top companies, and archives old rows. It never applies, clicks Apply or messages anyone.
 
 | File | What it holds |
 |---|---|

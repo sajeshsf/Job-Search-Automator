@@ -19,7 +19,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 - **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the Resume Review (Step 7, which the pipeline writes), and save only the resume Doc, with the name and folder the pipeline gives.
 
 ## Step 1: Gather inputs
-1. **Target JD**: full posting, plus company and role title. Ask if missing.
+1. **Target JD**: full posting, plus company and role title. Ask if missing. For **several similar jobs at one company**, take all their JDs and make one shared resume as `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md` describes. If the user gives one JD and their master sheet shows a resume already sent to that company for a similar role, say so once and suggest reusing it; make a new one only if they still want it.
 2. **Master resume**: get it exactly as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (attached in the chat, stored for scheduled runs). Read it in full.
 3. **Recruiter review** of this resume against this JD from the resume-jd-alignment-review skill. Use one already in the conversation; otherwise run that skill's full review first (in interactive mode, show it).
 4. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`), for target level and dealbreakers. Flag any dealbreaker the JD hits.
@@ -47,7 +47,7 @@ Act as a resume copywriter who follows the coach's brief and `references/copywri
 3. **Page check**: about 500 words per page; one full page or two full pages. The final check is on the exported PDF (`references/resume-layout.md`).
 
 ## Step 6: Re-score
-Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
+Score the tailored resume against the same JD with the resume-jd-alignment-review rubric (hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Score a shared resume against each JD separately and apply the fit check in `company-groups.md`. Record before and after scores with sub-scores and what moved each one. If the score barely moved, say why (usually a genuine gap).
 
 ## Step 7: Resume Review (interactive mode only)
 Write the Resume Review exactly as `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md` lays it out: revised fit (before → after), revised gap, CV content left out with reasons, why each line is on the resume, keyword and terminology audit, and interview readiness. Leave out the Analysis link if there is no Analysis Doc. In batch mode the pipeline writes it instead.

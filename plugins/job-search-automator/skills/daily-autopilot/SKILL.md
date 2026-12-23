@@ -14,7 +14,7 @@ One run that does everything due (scan, resumes, inbox sweep, Friday review), so
 ## Step 1: See what's due
 Read the master sheet's `Runs` tab (the shortcut or task prompt gives its URL; otherwise find it as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes), in the user's time zone:
 - **Scan:** due on every run, unless today already stopped at a LinkedIn checkpoint (the user must clear it first).
-- **Resumes:** due after a successful scan, for every job in the first `pipeline_n` (default 10) rows of the master `Top jobs` tab that has no resume yet.
+- **Resumes:** due after a successful scan, for every job in the first `pipeline_n` (default 10) rows of the master `Top jobs` tab that has no resume yet, or whose similar jobs at the same company link different resumes (see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`).
 - **Inbox:** on every run, unless `inbox_sweep` is `off` in Settings. It runs even if the scan stopped.
 - **Review:** on Fridays (or the first run after a Friday with no run that day), unless this week already has a row in the `Weekly` tab.
 

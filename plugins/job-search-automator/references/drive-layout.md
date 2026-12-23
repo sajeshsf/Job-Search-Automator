@@ -25,6 +25,8 @@ Job Search Automator/
 
 **Day folders.** A job's files go in the folder for the date in its Job Ref, whichever later day its resume is made. Look for the folder before creating it (in its week folder, and for older days also in the top folder); never make a second folder for a date.
 
+**Shared resumes.** Similar jobs at one company share one resume and one Resume Review, saved under the lead job's Job Ref in its day folder and linked from every one of those jobs. Each job keeps its own JD and Analysis. See `company-groups.md`.
+
 Create any folder or file that is missing. Never delete or overwrite the user's files. Only a resume name that already exists gets ` (v2)`, ` (v3)` and so on.
 
 ## Job Ref
@@ -38,7 +40,7 @@ A job gets a **Job Ref** the first time it enters `Top jobs`, and keeps it for g
 
 Example: a job that entered at rank 3 in a run that started 8 December 2026 at 11:43 is `08122026114303_`, and its resume is `08122026114303_Acme - Head of Firmware`.
 
-Write the Job Ref in the job's `All jobs` row (the views show it) and at the start of the resume, analysis, Resume Review and JD file names, so they can all be matched by searching for it.
+Write the Job Ref in the job's `All jobs` row (the views show it) and at the start of the resume, analysis, Resume Review and JD file names, so they can all be matched by searching for it. For a shared resume, the other jobs' `All jobs` rows link to the lead job's file.
 
 ## Master sheet tabs
 - **Settings:** see `config.md`.

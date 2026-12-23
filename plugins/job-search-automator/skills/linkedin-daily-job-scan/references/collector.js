@@ -56,7 +56,7 @@
     if (C.laterRun) q.set('sortBy', 'DD'); // newest first, so a later run can stop once it reaches cards it already swept
     const st = S.searches[s.name] = { read: 0, new: 0, requests: 0, empty: 0, done: false, why: '' };
     let emptyRuns = 0, sameRuns = 0, prev = '';
-    for (let start = 0; start < C.max; start += 10) {
+    for (let start = 0; start < (s.max || C.max); start += 10) {
       if (S.stopped) { st.why = 'stopped'; break; }
       q.set('start', start);
       const h = await get('/jobs-guest/jobs/api/seeMoreJobPostings/search?' + q);
@@ -71,6 +71,7 @@
       let fresh = 0;
       for (const c of cards) {
         st.read++;
+        if (s.company && normCo(c.c) !== normCo(s.company)) continue; // company lookup: only that company's own jobs
         const k = key(c);
         if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
         if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
@@ -150,11 +151,11 @@
   window.JSA = {
     // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
     start(cfg) {
-      // A second start in the same tab (the widened sweep) keeps the repost keys already collected.
-      const prevKeys = C ? C.seenKeys : new Set();
+      // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
+      const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();
       C = Object.assign({ max: 1000, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false }, cfg);
       C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(1500, C.gapMs[0]);
-      C.seenIds = new Set(cfg.seenIds || []);
+      C.seenIds = new Set([...prevIds, ...(cfg.seenIds || [])]);
       C.seenKeys = new Set([...prevKeys, ...(cfg.seenKeys || [])]);
       C.today = Date.now();
       // Cards swept by earlier runs today (kept in this browser) count as seen, so later runs only read what's new.
@@ -164,6 +165,24 @@
       S.running++;
       Promise.all(Array.from({ length: C.parallel }, worker)).finally(() => { S.running--; S.sweptAt = new Date().toISOString(); this.save(); });
       return 'started ' + cfg.searches.length + ' searches';
+    },
+    // Other openings at the companies in the list: companies([{name, words}]), after the sweep has finished.
+    // Reuses the sweep's profile and seen jobs, and its first 2 places. Reads at most 30 cards per company and place.
+    companies(list) {
+      if (!C || !C.searches) return 'run start() first';
+      if (S.running > 0) return 'still running';
+      const places = [...new Set(C.searches.map(s => {
+        const u = new URL(s.url, location.origin).searchParams, q = new URLSearchParams();
+        for (const k of ['geoId', 'location']) if (u.get(k)) q.set(k, u.get(k));
+        return q.toString();
+      }))].slice(0, 2);
+      const base = C.searches, searches = [];
+      for (const { name, words } of list) places.forEach((p, i) => searches.push({
+        name: 'Company: ' + name + (i ? ' (2)' : ''), company: name, max: 30,
+        url: '/jobs/search/?' + new URLSearchParams({ keywords: (name + ' ' + (words || '')).trim(), f_TPR: 'r2592000' }) + (p ? '&' + p : '') }));
+      const r = this.start(Object.assign({}, C, { searches, laterRun: false, seenIds: [], seenKeys: [] }));
+      C.searches = base; // so a second call still finds the sweep's places
+      return r;
     },
     status() {
       const cardsRead = Object.values(S.searches).reduce((n, x) => n + x.read, 0);
