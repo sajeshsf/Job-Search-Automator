@@ -29,6 +29,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |
+| `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Applied |
 | `inbox_rejection_label` | Gmail label the inbox sweep adds to rejection emails, or `off` for none | | Rejection |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` from older versions).
