@@ -23,6 +23,6 @@ All in the master sheet's `All jobs` tab, the only tab it writes (`Top jobs` is 
 - W, Resume Review: link to the Resume Review Doc
 - X, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
 Jobs that share a resume have the same F, V and W, and their own T, U and X.
-These keep the links for good, even if the job later drops out of the top list. `Top jobs` shows F, T and X as its Resume Link, Analysis Link and Score after by itself.
+These keep the links for good, even if the job later drops out of the top list. `Top jobs` shows F as its Final Resume link, and T and X as its Analysis Link and Score after (R and S), by itself.
 
 Write with the values API or `updateCells` only, never `copyPaste` or `repeatCell` (they skip rows the user's filter hides). Never change any other cell.

@@ -42,11 +42,14 @@ Job Search Automator/
                                        Contacts, Posted, Strengths, Gaps, Missing keywords,
                                        Source search, Found, Notes (run, application and expiry
                                        columns grouped after). The only job tab you edit
-                             Top jobs (view): the best 25 open jobs from every day: Job Ref, Status, Fit score, Title,
-                                       Company, Location, Job link, Analysis Link, Resume Link, Score after,
-                                       PostedDate, Applied Date, Rank score, Found, Days listed
-                             Applied (view): jobs you applied to, kept current from Gmail
-                             Expired (view): postings that closed, and jobs you marked Not interested
+                             Top jobs (view): the best 25 open jobs from every day: the same
+                                       columns as All jobs, then Analysis Link, Score after,
+                                       Rank score, Days listed
+                             Applied (view): jobs you applied to, kept current from Gmail: the
+                                       same columns, then the analysis, score after and
+                                       application dates, last update, email and posting
+                             Expired (view): postings that closed, and jobs you marked Not
+                                       interested: the same columns, then Expired on, Reason, Was
   Job Search Archive 2026  old rows moved out of All jobs
   Master CV/               your CV, if you uploaded it as a file
   2026-W50 (Dec 7-13)/     one folder per week:
@@ -179,4 +182,4 @@ MIT. See [LICENSE](LICENSE).
 
 0.18.0: no job is stored twice: Top jobs, Applied and Expired are now live, read-only views of All jobs, so you change a job's Status in one place (All jobs) and it moves between the views at once. All jobs gains columns for the application (Applied Date, Next follow-up, Last update, Email, Posting) and for expiry (Expired on, Reason, Was), and a Rank score formula. The inbox sweep and the expiry check write there. Applications you made elsewhere become All jobs rows. Runs no longer use copy-paste or sorting in the sheet, which went wrong when you had a filter on. A one-time migration moves existing sheets.
 
-0.19.0: one resume per company for very similar roles: the scan looks up other openings at the companies at the top of your list, and very similar jobs at one company now share one common resume, written from all their job descriptions and scored against each. Any other role keeps its own resume, a company you already applied to gets the same resume you sent, and staffing agencies are not grouped.
+0.19.0: one resume per company for very similar roles: the scan looks up other openings at the companies at the top of your list, and very similar jobs at one company now share one common resume, written from all their job descriptions and scored against each. Any other role keeps its own resume, a company you already applied to gets the same resume you sent, and staffing agencies are not grouped. Top jobs, Applied and Expired now start with the same columns as All jobs, in the same order, with each view's own columns after them (a one-time update moves your sheet).

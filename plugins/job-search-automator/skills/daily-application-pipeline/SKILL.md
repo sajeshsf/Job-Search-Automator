@@ -17,7 +17,7 @@ This usually runs unattended as a scheduled Claude in Chrome shortcut, with only
 - **Finish every job.** Make the analysis and resume for every job Step 2 picks, in this run. Run length, context size, "enough for now" or "the next run can do it" are never reasons to stop: the next run is often tomorrow, and the job may have dropped down the list by then. Leave a job undone only for a stop condition of `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` or a reason Step 3 gives, and then name the job and the reason.
 
 ## Step 0: Anything to do?
-Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Success`, end: there is no top list yet. Open the master `Top jobs` tab. If every one of its first `pipeline_n` rows already has a Resume Link, a `Skipped:` status or a status the user set (such as `Applied`), and no two very similar open jobs at one company link different resumes, end at once without a Runs row or notification. Skip these checks only when the user starts the run by hand.
+Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Success`, end: there is no top list yet. Open the master `Top jobs` tab. If every one of its first `pipeline_n` rows already has a Final Resume link, a `Skipped:` status or a status the user set (such as `Applied`), and no two very similar open jobs at one company link different resumes, end at once without a Runs row or notification. Skip these checks only when the user starts the run by hand.
 
 ## Step 1: Inputs
 1. **Settings:** read them as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `pipeline_n` (default 10).
@@ -25,7 +25,7 @@ Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Su
 3. Read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`).
 
 ## Step 2: Pick the jobs
-If the user named specific jobs, use those. Otherwise take the first `pipeline_n` rows of the master `Top jobs` tab with no Resume Link yet and Status `New`. A job carried over from an earlier day usually has its resume already; one that moved up into those rows today gets it now. If another `All jobs` row already links a resume for the same job (a repost, found by repost key), copy those links into this job's `All jobs` row instead of making a new one.
+If the user named specific jobs, use those. Otherwise take the first `pipeline_n` rows of the master `Top jobs` tab with no Final Resume link (F) yet and Status `New`. A job carried over from an earlier day usually has its resume already; one that moved up into those rows today gets it now. If another `All jobs` row already links a resume for the same job (a repost, found by repost key), copy those links into this job's `All jobs` row instead of making a new one.
 
 **Group them by company.** Read `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md` and apply it to the first `pipeline_n` rows of `Top jobs`, including rows that already have a resume:
 1. For each company, add its very similar jobs from the rest of `Top jobs` (Status `New` or `Resume ready`) and find any very similar job already applied to there. Titles suggest a group; confirm it from the JDs in Step 3.
@@ -54,7 +54,7 @@ For a group, do items 1 and 2 for each of its jobs, then items 3 to 5 once for t
 
 If a stop condition hits, finish the current resume if possible, then go to Step 4.
 
-**Check before finishing:** re-read the `Top jobs` view rows of the list from Step 2. If any still has no Resume Link and no `Skipped:` status, or very similar open jobs at one company still link different resumes, and no stop condition has hit, go back to Step 3 for it. Go to Step 4 only when every job is done, skipped with a reason, or blocked by a stop condition.
+**Check before finishing:** re-read the `Top jobs` view rows of the list from Step 2. If any still has no Final Resume link and no `Skipped:` status, or very similar open jobs at one company still link different resumes, and no stop condition has hit, go back to Step 3 for it. Go to Step 4 only when every job is done, skipped with a reason, or blocked by a stop condition.
 
 ## Step 4: Finish
 1. Append a `Resumes` row to the Runs tab: date, time, `Success` (every job in the list done or skipped with a reason) or `Stopped: <reason>` (with the jobs left undone), the number of jobs with a resume as `N of M`, any shared resumes (`Acme: 2 jobs, 1 resume`), and the skipped jobs. Never write `Partial` or leave jobs "for the next run".
