@@ -6,7 +6,7 @@ Run this once, unattended, the first time a run finds that `All jobs` AI1 isn't 
 
 ## Steps
 1. **Keep a copy.** Copy the master sheet in the `Job Search Automator/` folder as `Job Search Master - before v0.24 (<YYYY-MM-DD>)`.
-2. **Settings.** Add the rows that are missing: `easy_apply_points` `5`, `cv_points` `80` (`90` when the user needs no sponsorship) and `goal_score` `65`. If `visa_points` holds `10/6/3` or a date, rewrite it as `config.md` describes.
+2. **Settings.** Add the rows that are missing: `easy_apply_points` `5` and `cv_points` `80` (`90` when the user needs no sponsorship). If `visa_points` holds `10/6/3` or a date, rewrite it as `config.md` describes.
 3. **Filter.** If `All jobs` has a filter, note its range and criteria, then clear it (`clearBasicFilter`): a paste skips the rows a filter hides.
 4. **Helper columns.** Make sure the grid has 40 columns (A to AN). In one request, write these formulas in AL1, AM1 and AN1, with `<n>` the last grid row:
    - AL1: `=ARRAYFORMULA(IF((S1:S<n>="Quick")*(B1:B<n>="New"),"Unscored",IF(B1:B<n>="",,B1:B<n>)))`
