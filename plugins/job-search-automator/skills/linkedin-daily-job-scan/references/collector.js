@@ -323,15 +323,15 @@
   async function openings(list) {
     S.running++; S.boarding++;
     try {
-      for (const { name, board } of list) {
+      for (const { name, board, source, places } of list) {
         const found = S.openings[name] = { board: '', open: 0, fit: 0, new: 0 };
         const b = await boardJobs(name, /^(greenhouse|lever|ashby)\//.test(board || '') ? board : '');
         if (!b) continue;
         found.board = b.site + '/' + b.name; found.open = b.jobs.length;
         for (const x of b.jobs) {
           const l = x.l.filter(Boolean).join('; '), id = found.board + '/' + x.id;
-          const c = { id, t: String(x.t || '').trim(), c: name, l, d: x.d ? localDay(new Date(x.d).getTime()) : '', url: x.url, s: 'Companies of Interest' };
-          if (!x.id || !c.t || !fits(c, C.profile) || anyRe(C.profile.exclude, c.t) || !placeFits(x.l, C.profile)) continue;
+          const c = { id, t: String(x.t || '').trim(), c: name, l, d: x.d ? localDay(new Date(x.d).getTime()) : '', url: x.url, s: source || 'Companies of Interest' };
+          if (!x.id || !c.t || !fits(c, C.profile) || anyRe(C.profile.exclude, c.t) || !placeFits(x.l, C.profile) || (places && !x.l.some(p => anyRe([places], p || '')))) continue;
           found.fit++;
           if (S.cards[id] || S.knownIds.has(id) || alreadyListed(c.t, name, l)) continue;
           c.q = quickScore(c, C.profile, C.today);
@@ -385,7 +385,7 @@
       return 'started ' + cfg.searches.length + ' searches';
     },
     // Before the LinkedIn sweep: openings at the companies of interest, from their own job boards.
-    // cfg: {day, profile, companies:[{name, board}], known:[{id,t,c,l}]}: known holds the All jobs rows at those companies. Then wait() until running is false.
+    // cfg: {day, profile, companies:[{name, board, source, places}], known:[{id,t,c,l}]}: source is the Source search text, places a pattern the opening's place must match (both optional), known holds the All jobs rows at those companies. Then wait() until running is false.
     openings(cfg) {
       C = Object.assign({}, DEFAULTS, C || {}, { day: cfg.day, profile: cfg.profile, today: Date.now() });
       (cfg.known || []).forEach(k => { S.known.push(k); if (k.id) S.knownIds.add(String(k.id)); });

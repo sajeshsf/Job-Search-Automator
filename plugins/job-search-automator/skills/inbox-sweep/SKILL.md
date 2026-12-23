@@ -1,6 +1,6 @@
 ---
 name: "inbox-sweep"
-description: "This skill should be used when the user wants their inbox checked for news about jobs they applied to, for example \"check my inbox for job updates\", \"any replies from recruiters?\", \"sweep my Gmail for application emails\", \"update my applications from email\" or \"did anyone reply to my applications?\". It also runs as a step of every daily-autopilot run. It reads only job-related Gmail since the last check, matches each email to an applied job in the master sheet's All jobs tab (shown in the Applied view), moves its Status forward (Received, Assessment, Interview, Offer, Rejected), records the date, a one-line summary and the email link, puts an Applied label on application confirmations and a Rejection label on rejection emails in Gmail, adds applications found in the inbox that aren't tracked yet, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends an email and never applies to jobs."
+description: "This skill should be used when the user wants their inbox checked for news about jobs they applied to, for example \"check my inbox for job updates\", \"any replies from recruiters?\", \"sweep my Gmail for application emails\", \"update my applications from email\" or \"did anyone reply to my applications?\". It also runs in the daily-autopilot's housekeeping run every day. It reads only job-related Gmail since the last check, matches each email to an applied job in the master sheet's All jobs tab (shown in the Applied view), moves its Status forward (Received, Assessment, Interview, Offer, Rejected), records the date, a one-line summary and the email link, puts an Applied label on application confirmations and a Rejection label on rejection emails in Gmail, adds applications found in the inbox that aren't tracked yet, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends an email and never applies to jobs."
 ---
 
 # Inbox Sweep
@@ -28,7 +28,7 @@ Run the searches in `references/email-rules.md`: the hiring-system and keyword s
 For each thread, read the newest message from the employer (not the user's own reply). Then:
 1. **Type:** sort it with the rules in `references/email-rules.md`: `Received`, `Assessment`, `Interview`, `Offer`, `Rejected`, `Recruiter outreach`, or `Ignore` (job alerts, newsletters, marketing, unrelated mail).
 2. **Match:** find its applied row as `references/email-rules.md` describes (company first, then title). If two rows at the company fit equally, update neither and list the email under "Couldn't match" in the final message.
-3. **Summary:** one line, under 120 characters, of what the email says and asks, for example `Recruiter asks for 3 time slots next week for a 30-min phone screen`. Note any deadline in it.
+3. **Summary:** one line, under 120 characters, of what the email says and asks, for example `Recruiter asks for 3 time slots next week for a 30-min phone screen`. Note any deadline in it. For `Rejected`, end the summary with `Reason: <the email's own words, shortened>` when the employer gives a real reason (position filled, a missing skill, work authorization, location), and with `Reason: none given` for a standard refusal. Never work a reason out yourself: the Friday review uses this line.
 
 ## Step 4: Update All jobs
 For each matched email, in its `All jobs` row (re-read the row first; find it by job link):
@@ -65,6 +65,6 @@ LinkedIn message notifications can't be answered from Gmail: list them for the u
    - Then: follow-ups due today or overdue (Next follow-up on or before today, Status `Applied` or `Received`).
    - If any emails were labeled, one line: `<n> confirmations labeled "<label>" and <n> rejections labeled "<label>" in Gmail`.
    - End with a reminder that no email was sent and drafts wait in Gmail.
-3. Inside the daily autopilot, return one line for its notification instead, for example `Inbox: 1 interview (Acme), 2 rejections, 1 draft.` With no news: `Inbox: no updates.`
+3. Inside the daily autopilot, return one line for its message instead, for example `Inbox: 1 interview (Acme), 2 rejections, 1 draft.` With no news: `Inbox: no updates.`
 
 Close the Gmail tab you opened.

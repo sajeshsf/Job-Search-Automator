@@ -19,7 +19,7 @@ Job ID is the key: never write a second row for a job. A job found outside Linke
 
 **Reading order** (Sam, 2026-12-23). It decides only which job is read first. It never changes a score:
 1. New jobs (found in the last 3 days) before older ones that are still waiting.
-2. Within each: jobs at the companies in `Companies of Interest` first (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`), then all others.
+2. Within each, the same order as the searches: jobs at group 1 of `Companies of Interest` (H-1B and green card sponsors, and companies the user added), then jobs in Canada at group 2 (Canadian employers with LMIAs), then all others (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`).
 3. Within those: the order of the `search` rows in Settings, matched to Source search (O); an unknown source comes last. Then the highest Estimate (AJ), then the newer posting.
 
 ## Before opening any posting
@@ -39,7 +39,7 @@ Sam, 2026-12-23. The sources, in order:
 | At companies of interest | Job boards | Web search | LinkedIn |
 | All others | Job boards | LinkedIn | Web search |
 
-Job boards are read by a script and cost almost no Claude usage. A web search costs some for every job, so the last-resort searches wait for the night run. LinkedIn is limited by the request budget: when it says `request budget used up`, the jobs left wait for the next LinkedIn read, 6 hours later, and only then for the web search.
+Job boards are read by a script and cost almost no Claude usage. A web search costs some for every job, so the last-resort searches wait for the analysis runs. LinkedIn is limited by the request budget: when it says `request budget used up`, the jobs left wait for the next LinkedIn read, 6 hours later, and only then for the web search.
 
 1. **Job boards, for all the jobs together.** Many companies publish their open jobs through Greenhouse, Lever or Ashby, whose public read-only APIs give the full text. In the collector's tab run `JSA.fetchBoards([{id, title, company, location, posted}, ...])` with the values from `All jobs`, then `JSA.wait(40)` until `running` is false. It tries the company's full name on each board, and takes a job only when the title is the same and the place fits. It remembers which companies have a board, so later runs are faster. (First 100 jobs tried, 2026-12-23: 12 found, 3 unsure, about 380 requests to the boards: allow 10 minutes for 100 jobs, 1 minute for 10.)
 2. **Read `JSA.show(JSA.boardReport())`.** For an `unsure` job it lists up to 3 postings like it. Use one with `await JSA.take('<id>', <number>)` only when it is clearly the same job: the same title and role, and a place that fits the one on LinkedIn (a nearby city, or remote in the same country). A different country, level or team is a different job. When in doubt, don't use it.
@@ -59,7 +59,7 @@ A job found on the company's own board or site gets the Apply type `Company site
 **After a LinkedIn rate limit** this section still works. Don't open any linkedin.com page: load `collector.js` in a tab at `https://api.lever.co/v0/postings/lever?mode=json` instead, use only `fetchBoards`, `take`, `jd` and the saving steps there, and save the copies before closing the tab. `fetchJDs` refuses to run in that tab.
 
 ## Saving a copy
-The collector keeps each posting it reads in the browser until it is saved, so a run that is cut short loses nothing. `JSA.status()` shows how many are waiting as `postingsToSave`. Save them right after each `fetchBoards` or `fetchJDs`, before scoring:
+The collector keeps each posting it reads in the browser until it is saved, so a run that is cut short loses nothing. `JSA.status()` shows how many are waiting as `postingsToSave`. Every job is saved to the user's Drive as it is found (Sam, 2026-12-23), so save them right after each `fetchBoards`, and during a long `fetchJDs` whenever 25 or more are waiting, never only at the end of the run:
 
 1. Leave out any Job ID already in column A. Run `JSA.postingRows(0, 25)` for the next 25 as tab-separated rows and put them in the sheet by the clipboard, as `running-in-chrome.md` describes under Paste rows, also in a session with a Sheets connector: retyping full descriptions through a connector is slow and costs a lot of usage. Copy and paste straight after each other, because the user shares the clipboard.
 2. Read back columns A, B and G of the pasted rows, and check there are as many rows as postings and that each Job ID is in A.

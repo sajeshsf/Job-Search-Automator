@@ -24,7 +24,7 @@ With no scored rows yet (a first run), use the last rule alone. (Tested on 40 jo
 
 ## Sponsorship points
 
-If the user needs H-1B sponsorship, the main run looks up the companies of all the jobs together, once, as the scan skill's `references/sponsor-lookup.md` describes, and adds the points itself. The scan normally did this in the evening, because the lookup needs Chrome. A night run without Chrome uses the rows in `Sponsors`, and gives posting points only to a company with no row.
+If the user needs H-1B sponsorship, the main run looks up the companies of all the jobs together, once, as the scan skill's `references/sponsor-lookup.md` describes, and adds the points itself. The scan normally did this in the evening, because the lookup needs Chrome. An analysis run without Chrome uses the rows in `Sponsors`, and gives posting points only to a company with no row.
 
 ## Scoring in parallel with helper agents
 1. **Get the descriptions into files without reading them here.** Saved postings: with the Sheets connector, read the rows and save them with a script (a large result is saved to a file by itself). For jobs just fetched, show about 40 at a time with `JSA.show(JSA.jd([ids]), 60000)` and read the page with `get_page_text` and a high character limit (240000). A result that long is saved to a file, and the session shows only its path. If it comes back in the conversation instead, use it as it is and score 8 at a time without helpers.

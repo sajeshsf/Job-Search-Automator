@@ -2,7 +2,7 @@
 
 Up: [skills](../README.md)
 
-For each company the user applied to, finds 3 people worth knowing, leaders first, writes a connection note for each and logs them in the separate `Network Tracker` sheet. The user sends the notes. Runs in every autopilot run.
+For each company the user applied to, finds 3 people worth knowing, leaders first, writes a connection note for each and logs them in the separate `Network Tracker` sheet. The user sends the notes. Runs in the daily housekeeping run and after each application the user reports.
 
 | File | What it holds |
 |---|---|

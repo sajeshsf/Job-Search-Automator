@@ -36,15 +36,13 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
    - `Top jobs` E1 is not `Job link`: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`; and if the formula in AI1 doesn't contain `visa (\d+)`, that file's Sponsorship points part
    - then: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
 
-   Whatever the layout, if the formula in `Top jobs` A2 contains `SEQUENCE(`, it is from before v0.28.0 and also lists every `Resume ready` job: write the current one from `references/sheet-views.md` into A2. Resumes of jobs that leave the view stay linked in `All jobs`.
-
    Create any view tab still missing, with the formula in `references/sheet-views.md`.
 3. From `All jobs`, build two sets of already-seen jobs: every Job ID (plus the Job IDs in this year's archive sheet, see Archive in `references/sheet-and-notification.md`), and the **repost keys** of rows found in the last 30 days.
 4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, and the Expired on date of `Not interested` jobs, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
 5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
 
 ## Step 4a: Companies of interest first
-Before any LinkedIn search, look for new openings at the companies in the user's `Companies of Interest` file, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes: company job boards by script, then web searches, new jobs and their full postings saved to the sheets. Load the collector and build its profile as `references/fast-collector.md` steps 1 and 2 describe; the same tab and profile serve Step 4. Append a `Runs` row with Type `Companies`: companies searched, new jobs, and boards found. When the autopilot started this skill, it now does the inbox and the network, then comes back for Step 4. With no such file or no rows, and no need for sponsorship, skip this step.
+Before any LinkedIn search, look for new openings at the companies in the user's `Companies of Interest` file, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes: first group 1 (H-1B and green card sponsors, and companies the user added), then group 2 (Canadian employers with LMIAs). For each: company job boards by script, then web searches, with every new job and its full posting saved as it is found. Load the collector and build its profile as `references/fast-collector.md` steps 1 and 2 describe; the same tab and profile serve Step 4. Append a `Runs` row with Type `Companies`: companies searched, new jobs per group, and boards found. With no such file or no rows, and no need for sponsorship, skip this step.
 
 ## Step 4: Run all the searches
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
@@ -74,14 +72,14 @@ Every job whose title matches is read in full, so save the postings now, while C
 2. **Company records:** keep the `Companies of Interest` file filled, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes. It decides which jobs are read first and where their postings are looked for.
 3. **Queue:** list every job that has no saved copy, in the reading order.
 4. **Job boards** for all of them (`JSA.fetchBoards`), then save the copies.
-5. **Web search** for the jobs at companies of interest that are still missing.
-6. **LinkedIn** (`JSA.fetchJDs`) for everything still missing. Go down the list until the request budget ends, then save the copies. That is normal: the late read and the night run's web search do the rest. A posting whose `state` is `closed` is marked as `references/sheet-and-notification.md` describes under Closed postings.
+5. **Web search** for the jobs at companies of interest that are still missing, group 1 first.
+6. **LinkedIn** (`JSA.fetchJDs`) for everything still missing. Go down the list until the request budget ends, then save the copies. That is normal: save every 25 as you go, and the late read and the analysis runs' web search do the rest. A posting whose `state` is `closed` is marked as `references/sheet-and-notification.md` describes under Closed postings.
 7. Append a `Runs` row with Type `Postings`: date, time, `Success` or `Stopped: <reason>`, postings saved, and notes (`boards <n>, LinkedIn <n>, web <n>, still to find <n>`, `companies looked up: <names>`).
 
 **A postings run without a search** (the autopilot's late read) starts here: load the collector as `references/fast-collector.md` step 1 describes and do items 3, 4, 6 and 7. Don't start less than 6 hours after the last search: the budget would still be used up.
 
 ## Step 7: Finish
 - **Started by the autopilot:** return one line (new jobs, titles that match, postings saved and still to find, minutes taken).
-- **Started on its own:** ask nothing, and run the `score-jobs` skill now (in a shortcut, read `skills/score-jobs/SKILL.md`), unless the user asked just for the search or a night run is scheduled.
+- **Started on its own:** ask nothing, and run the `score-jobs` skill now (in a shortcut, read `skills/score-jobs/SKILL.md`), unless the user asked just for the search or an analysis run is scheduled.
 
 If the run stopped at a LinkedIn checkpoint, skip Step 6 and don't start the scoring: notify the user, using the format in `references/sheet-and-notification.md`, close the tabs this run opened, and end.

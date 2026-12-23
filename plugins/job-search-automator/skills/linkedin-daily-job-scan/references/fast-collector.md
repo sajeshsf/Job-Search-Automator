@@ -19,7 +19,7 @@ It is read-only: it only loads result lists and job descriptions. It never click
    - `exclude`: title patterns for jobs that are clearly not wanted (internships, another field). It is checked against the title only. Never use it for a company, a place, a contract type that depends on the posting, or sponsorship: those jobs are read first
 
    Any one `same`, `adjacent` or `domain` pattern makes the title a match, and every match is read in full. Make the patterns wide enough for each role in the `search` rows.
-2b. **Openings at companies of interest** (the scan's Step 4a): `JSA.openings({day, profile, companies, known})`, before the searches, in the same tab. See `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`. Call `JSA.rowsSaved()` once its rows are in the sheet. `start()` then drops the same jobs when LinkedIn lists them.
+2b. **Openings at companies of interest** (the scan's Step 4a): `JSA.openings({day, profile, companies, known})`, before the searches, in the same tab. Once per group. See `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`. Call `JSA.rowsSaved()` once its rows are in the sheet. `start()` then drops the same jobs when LinkedIn lists them.
 3. **Start all the searches** in one call:
    ```js
    JSA.start({ day: '<YYYY-MM-DD>', searches: [{name, url}, ...], max: <max_jobs_per_search>,

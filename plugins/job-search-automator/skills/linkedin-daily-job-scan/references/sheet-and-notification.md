@@ -21,7 +21,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep: top 3, separated by ` · `. On an `Unscored` row: `Title not a match` or `JD unavailable <date>`, which keep it from being read; blank means it is waiting. Clear the cell to have the job read |
 | N | Missing keywords | Deep only: comma-separated, at most 8 |
-| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Companies of Interest` for an opening found on such a company's own board or site; `Email` or `Manual` for a Manual row |
+| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Companies of Interest`, or `Companies of Interest (Canada)` for group 2, for an opening found on such a company's own board or site; `Email` or `Manual` for a Manual row |
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded), or `<site>/<board>/<posting id>` for an opening found on a company's own board or site (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`); blank for other non-LinkedIn jobs |
@@ -77,7 +77,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) scored open jobs of `All jobs`, and no others (Sam, 2026-12-23), in one list with the highest Total score first (see `two-pass-scoring.md`), then by CV fit, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. An outranked `Resume ready` job keeps its resume link and Status in `All jobs`. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Total score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | CV fit after | Days listed` (R to T, from All jobs T and X).
+The best `top_n` (Settings, default 25) scored open jobs of `All jobs`, plus every `Resume ready` job further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `two-pass-scoring.md`), then by CV fit, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Total score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | CV fit after | Days listed` (R to T, from All jobs T and X).
 
 The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 
@@ -90,7 +90,7 @@ Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview
 Every `All jobs` row with Status `Expired` or `Not interested`, plus applied jobs whose posting closed (AF set), newest first. Columns: A to Q = `All jobs` A to Q in the same order, then `Expired on | Reason | Was` (R to T, from All jobs AF, AG, AH).
 
 ## Sponsors tab
-Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked | PERM filings | PERM year` (H and I since v0.28.0; add the headers when missing). How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
+Only when the user needs a work permit for the US or Canada: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked | PERM filings | PERM year | Canada LMIAs | Global Talent Stream | Canada latest quarter` (H to L since v0.28.0; add the headers when missing). How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
 ## Closed postings
 No run checks routinely whether postings are still open (Sam, 2026-12-23; see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). A job is marked closed when its State is `closed` the one time its posting is read, when the user reports it, or when the user asks for a check of certain jobs with `JSA.checkOpen` (`fast-collector.md`, step 8). Write to `All jobs` only:
@@ -121,12 +121,12 @@ Two listings with the same key are the same role. The key is only compared with 
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AK to the user.
 
 ## Contacts
-Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scoring and before the resumes in each night run and refill. The scan never writes it.
+Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scoring and before the resumes in each analysis run and refill. The scan never writes it.
 
 ## Notification
 One line, under 200 characters, no markdown:
 ```
-LinkedIn scan: 214 new jobs, 120 match by title, 96 postings saved. Scored tonight from 00:00. <Top jobs url>
+LinkedIn scan: 214 new jobs, 120 match by title, 96 postings saved. Scored tonight from 23:00. <Top jobs url>
 ```
 No new jobs:
 ```

@@ -1,6 +1,6 @@
 ---
 name: "score-jobs"
-description: "This skill should be used when the user wants the jobs already collected in their master sheet read in full, scored against their CV and ranked, for example \"score my new jobs\", \"score the jobs in my sheet\", \"rank the jobs from today's scan\", \"finish scoring\" or \"refresh my Top jobs\". It is the main part of the night run: from midnight it works through every unscored job whose title matches, until none is left or morning comes. It reads each job from its saved posting, scores batches at the same time on a lighter model with the resume-jd-alignment-review rubric, and gives Job Refs to the jobs in Top jobs. It doesn't run the LinkedIn searches (linkedin-daily-job-scan does), and it never applies to jobs."
+description: "This skill should be used when the user wants the jobs already collected in their master sheet read in full, scored against their CV and ranked, for example \"score my new jobs\", \"score the jobs in my sheet\", \"rank the jobs from today's scan\", \"finish scoring\" or \"refresh my Top jobs\". It is the main part of the analysis runs: overnight it works through every unscored job whose title matches, until none is left or morning comes, and small daytime batches do what the night missed. It reads each job from its saved posting, scores batches at the same time on a lighter model with the resume-jd-alignment-review rubric, and gives Job Refs to the jobs in Top jobs. It doesn't run the LinkedIn searches (linkedin-daily-job-scan does), and it never applies to jobs."
 ---
 
 # Score Jobs
@@ -17,7 +17,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers i
 ## Step 1: Load
 1. **LinkedIn or not:** if Chrome can't be reached, today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, or a rate limit (429) was less than 8 hours ago, use no LinkedIn. Jobs with a saved posting are scored all the same.
 2. Note the time now, in the user's time zone: it is this run's start time, for new Job Refs. After a search in the same run, use the search's start time.
-3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `search` rows, `scoring_model`, `parallel_scoring`, `night_end`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
+3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `search` rows, `scoring_model`, `parallel_scoring`, `night_start`, `night_end`, `day_batch`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
 4. If `All jobs` AI1 isn't `CV fit`, the sheet has an older layout: bring it up to date first, as the scan skill's Step 3 describes for `All jobs`.
 
 ## Step 2: One run at a time
@@ -28,14 +28,14 @@ List **every** job that is waiting, in the reading order of `${CLAUDE_PLUGIN_ROO
 
 Rows from before v0.28.0 have no title check: for a job whose title is clearly another field, write `Title not a match` in Gaps instead of reading it. When in doubt, read it. Never skip a job for its company, its place, missing sponsorship or a low Estimate.
 
-There is no number to stop at. Go on until the list is empty, a night run reaches `night_end` (default 08:00) in the user's time zone, or the usage limit stops the run. What is left is first in line the next night. When the user asks for a number by hand ("score 20 jobs"), do that many.
+At night there is no number to stop at. Go on until the list is empty, the time reaches `night_end` (default 08:00) in the user's time zone, or the usage limit stops the run. **During the day** (a scheduled run outside `night_start` to `night_end`), take only the first `day_batch` (default 25) of the list, in the same order, one helper at a time, because the user needs their Claude usage then. What is left stays in line for the next run. When the user asks for a number by hand ("score 20 jobs"), do that many.
 
 If the list is empty, go to Step 6.
 
 ## Step 4: Get the descriptions
 Use the saved copy of every job that has one, and start scoring those (Step 5) right away. For the others follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`:
 - **Jobs at companies of interest** without a copy that the evening's web search didn't try: search now, before the rest of the list.
-- **All others** without a copy: LinkedIn if this run can use it, with the collector (`scan/fast-collector.md` step 1, then steps 6 and 7). The web search comes last: only when the other jobs are scored, and LinkedIn has had its turn tonight (a `Postings` row in `Runs` later than the evening's) or it is past 5:00 AM.
+- **All others** without a copy: LinkedIn if this run can use it, with the collector (`scan/fast-collector.md` step 1, then steps 6 and 7). The web search comes last: only when the other jobs are scored, and LinkedIn has had its turn since the evening (a later `Postings` row in `Runs`) or it is 5:00 or later the next morning.
 
 Save the new copies to the `Job Postings` sheet before scoring. A posting whose State is `closed` isn't scored: mark it as `scan/sheet-and-notification.md` describes under Closed postings. `not fetched` or `request budget used up` means nothing was tried: leave the row alone.
 
@@ -50,7 +50,7 @@ Score every job as `references/scoring.md` describes, about 25 in a batch.
 If a helper fails or returns fewer jobs than it was given, score the missing ones in one more batch. If the usage limit stops the run, what is written stays, and the next hourly run carries on after the limit resets.
 
 ## Step 6: Finish Top jobs
-1. **Read the `Top jobs` view.** Its formula ranks every scored open job by Total score (see `scan/two-pass-scoring.md`) and shows the best `top_n` (default 25) and no others. A job with a resume that drops out of the list keeps it in `All jobs`, and comes back if it ranks high enough again. Jobs from earlier days compete with today's on the same terms. Never write to the view.
+1. **Read the `Top jobs` view.** Its formula ranks every scored open job by Total score (see `scan/two-pass-scoring.md`) and shows the best `top_n` (default 25), plus every `Resume ready` job further down until the user applies to it. Jobs from earlier days compete with today's on the same terms. Never write to the view.
 2. **Job Refs:** give each job in `Top jobs` without one its Job Ref, `DDMMYYYYHHMMxx_`, from the start time and its current rank, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes. Write it in `All jobs` column A (find the row by its link). Never change an existing Job Ref.
 3. Finish this run's `Score` row: Result `Success`, or `Stopped: <reason>`; jobs scored; and notes (jobs still waiting, with and without a saved posting, dealbreakers, JD unavailable, postings found closed). Delete nothing. A run that had nothing to do sets `Success` with `nothing waiting`.
 
