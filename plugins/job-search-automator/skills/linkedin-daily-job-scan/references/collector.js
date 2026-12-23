@@ -98,6 +98,7 @@
     let fresh = 0;
     for (const c of cards) {
       st.ids.add(c.id);
+      if (q.get('f_AL') === 'true') S.apply[c.id] = S.apply[c.id] || 'Easy Apply'; // the search's own filter says so (tested 2026-12-23)
       if (s.company && normCo(c.c) !== normCo(s.company)) continue; // company lookup: only that company's own jobs
       const k = key(c);
       if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
@@ -262,7 +263,7 @@
     rows(found, from = 0, n = 200) {
       const clean = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ').trim();
       return S.order.map(id => S.cards[id]).filter(c => c.q > 0).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
-        .map(c => ['', 'New', c.q + ' (card)', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', '', c.c, c.l, '', c.d, '', '', '', c.s, found, '', c.id, 'Quick'].map(clean).join('\t')).join('\n');
+        .map(c => ['', 'New', c.q + ' (card)', c.t, 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', '', '', c.s, found, '', c.id, 'Quick'].map(clean).join('\t')).join('\n');
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
