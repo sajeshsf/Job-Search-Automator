@@ -31,7 +31,8 @@ Used by the inbox-sweep skill when no Gmail connector is available.
 - **Search:** open `https://mail.google.com/mail/u/0/#search/<url-encoded query>` and read the page text for the list of threads. Open a thread by clicking it, read the page text, then go back.
 - **Thread link:** the address bar while the thread is open.
 - **Draft a reply:** see the inbox-sweep skill's `references/email-rules.md`. Never click Send, never press Ctrl+Enter or Cmd+Enter.
-- Never archive, delete, label, star, mark read or unread, or move mail. Opening a thread marks it read in Gmail; that's expected.
+- **Label a rejection:** the one change allowed, as the inbox-sweep skill's `references/email-rules.md` describes.
+- Never archive, delete, star, add any other label, mark read or unread, or move mail. Opening a thread marks it read in Gmail; that's expected.
 
 ## Notifications
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.

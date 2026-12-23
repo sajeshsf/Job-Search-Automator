@@ -5,7 +5,7 @@
 
 **1. Hiring systems and keywords**
 ```
-after:<date> -in:sent -in:chats {from:greenhouse.io from:greenhouse-mail.io from:lever.co from:hire.lever.co from:myworkday.com from:myworkdayjobs.com from:ashbyhq.com from:icims.com from:smartrecruiters.com from:jobvite.com from:workablemail.com from:workable.com from:taleo.net from:successfactors.com from:oraclecloud.com from:bamboohr.com from:breezy.hr from:recruitee.com from:teamtailor.com from:rippling.com from:dover.com from:gem.com from:jobs-noreply@linkedin.com from:inmail-hit-reply@linkedin.com from:messages-noreply@linkedin.com subject:application subject:applying subject:applied subject:interview subject:candidacy subject:"next steps" subject:assessment subject:"coding challenge" subject:offer subject:"your application"}
+after:<date> -in:sent -in:chats {from:greenhouse.io from:greenhouse-mail.io from:lever.co from:hire.lever.co from:myworkday.com from:myworkdayjobs.com from:ashbyhq.com from:icims.com from:smartrecruiters.com from:jobvite.com from:workablemail.com from:workable.com from:taleo.net from:successfactors.com from:oraclecloud.com from:bamboohr.com from:breezy.hr from:recruitee.com from:teamtailor.com from:rippling.com from:dover.com from:gem.com from:jobs-noreply@linkedin.com from:inmail-hit-reply@linkedin.com from:hit-reply@linkedin.com from:messages-noreply@linkedin.com subject:application subject:applying subject:applied subject:interview subject:candidacy subject:"next steps" subject:assessment subject:"coding challenge" subject:offer subject:"your application" subject:"your interest"}
 ```
 
 **2. Companies applied to**
@@ -29,6 +29,10 @@ Read the subject and body. Pick the first that fits:
 | `Assessment` | "assessment", "coding challenge", "take-home", "HackerRank", "CodeSignal", "Codility", "questionnaire" |
 | `Received` | "thank you for applying", "we received your application", "your application was sent to", "application confirmation" |
 | `Recruiter outreach` | a recruiter writing about a role the user didn't apply to (no matching row, no confirmation) |
+
+**LinkedIn rejections:** an email from `jobs-noreply@linkedin.com` with the subject "Your application to <role> at <company>" may show no rejection wording in its plain text, only "Your update from <company>". It is `Rejected` if its links contain `email_jobs_application_rejected`, or if the opened email says the company isn't moving forward. The subject alone isn't enough: "don't forget to complete your application to ..." is a reminder, so `Ignore` it.
+
+"Unfortunately" alone doesn't make an email `Rejected`: a recruiter who asks a question or offers a call first is `Interview` or `Recruiter outreach`. A role that was paused, cancelled or filled is `Rejected`.
 
 An email that mixes a rejection with "other roles that may fit" is `Rejected`. An interview email that is only a reminder of a time already set doesn't change Status; still record it in Last update.
 
@@ -55,6 +59,12 @@ An email that mixes a rejection with "other roles that may fit" is `Rejected`. A
 | `Rejected` | clear it |
 
 Leave a follow-up date the user typed in the future unless the new one is sooner.
+
+## Labeling rejections
+Label only emails sorted as `Rejected` after reading them, never straight from search results.
+- **Gmail connector:** list the labels, create the label if it's missing, then add it to the rejection **message**, not its thread. Some employers put several applications in one thread, and a thread label would also mark the others.
+- **Gmail page:** open the email, click the **Labels** icon in the toolbar above it, tick the label (or type its name and choose **Create new**), and click **Apply**. Check that the label shows next to the subject. The page labels the whole conversation, which is fine. Never click **Move to**, **Archive** or **Delete**, next to it.
+- Leave the email where it is, in the inbox, with its other labels. Skip one that already has the label.
 
 ## Draft replies
 Short, polite, plain text, in the thread. Use the recruiter's first name if the email shows it. Never invent facts, availability, salary figures or experience.
