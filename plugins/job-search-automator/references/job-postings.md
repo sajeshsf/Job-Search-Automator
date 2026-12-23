@@ -47,7 +47,13 @@ The collector keeps each posting it reads in the browser until it is saved, so a
 2. Read back columns A, B and G of the pasted rows, and check there are as many rows as postings and that each Job ID is in A.
 3. Then run `JSA.postingsSaved()`, which clears the ones just given, and repeat until `postingsToSave` is 0.
 
-If the clipboard doesn't work, write the rows with the connector if there is one. Otherwise leave them waiting in the browser and say so in the Runs notes: the next run saves them.
+**Without the clipboard** (a Claude Code session with the Drive and Sheets connectors; done with 104 postings on 2026-12-23):
+1. Show the rows in the page: `JSA.show(JSA.postingRows(0, 35).replace(/\t/g, '~|'), 60000)`, then `get_page_text` with a limit of 240000 characters, so the result is saved to a file instead of the conversation. Go on with `postingRows(35, 35)` and so on. Use fewer rows if a page comes back cut off.
+2. With a script, split the files on line breaks and `~|`, check for 13 columns in every row and no repeated Job ID, leave out Job IDs already in column A, and write a CSV with the header row.
+3. Upload the CSV with the Drive connector, which turns it into a spreadsheet. If there is no `Job Postings` sheet yet, this is it: put it in the folder, name the tab `Postings` and freeze row 1. Otherwise copy its tab into the `Job Postings` sheet, add rows there if it is short of them, copy the new rows with `copyPaste` (`PASTE_VALUES`) to the first empty row of `Postings`, then delete the copied tab and move the upload to the trash. Never replace the sheet with the upload: other runs add rows to it.
+4. Read back columns A, B and G, and compare the description lengths with the CSV. Then run `JSA.postingsSaved()`.
+
+If neither way works, leave them waiting in the browser and say so in the Runs notes: the next run saves them.
 
 A posting read some other way (a page the user opened, or a job from outside LinkedIn) is saved as a row too when its full text was read.
 
