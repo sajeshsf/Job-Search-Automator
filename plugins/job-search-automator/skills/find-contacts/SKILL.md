@@ -17,7 +17,7 @@ Find the people the user could reach out to about each top job: the person who w
 - In the master sheet, write only `All jobs` column J (Contacts) and the Runs row. Top jobs is a read-only view of `All jobs`.
 
 ## Step 1: Choose the jobs
-If the user named jobs, use those, and refresh their Contacts even if J is filled. Otherwise read the master `Top jobs` view and take the first `contacts_n` (Settings, default 10) jobs whose Contacts (J) are blank. With none, end without a Runs row.
+If the user named jobs, use those, and refresh their Contacts even if J is filled. Otherwise read the master `Top jobs` view and take, from its first `contacts_n` rows (Settings, default 10), the jobs whose Contacts (J) are blank. With none, end without a Runs row.
 
 Group the jobs by company: one company's people are looked up once and used for each of its jobs (a staffing agency's jobs are not grouped, see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`). From each job, note the title, team or function (embedded, firmware, platform, hardware...), location, and whether the poster is a staffing agency.
 

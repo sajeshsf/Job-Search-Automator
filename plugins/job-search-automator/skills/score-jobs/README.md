@@ -2,7 +2,7 @@
 
 Up: [skills](../README.md)
 
-Runs after the search step. It takes the best `Unscored` jobs from the master sheet's `All jobs` tab, reads their descriptions on LinkedIn (read-only), scores several at once against the CV, checks for closed postings, looks for other openings at the top companies, and gives Job Refs to the jobs in `Top jobs`. Because it works from the sheet, it can also run alone, and picks up where a cut-off run stopped.
+Runs after the search step and after each reported application. It checks for closed postings and counts the jobs ready to apply to; when fewer than 10 are, it takes the best `Unscored` jobs from the master sheet's `All jobs` tab, reads their descriptions on LinkedIn (read-only), scores several at once against the CV, looks for other openings at the top companies, and gives Job Refs to the jobs in `Top jobs`. Because it works from the sheet, it can also run alone, and picks up where a cut-off run stopped.
 
 | File | What it holds |
 |---|---|
