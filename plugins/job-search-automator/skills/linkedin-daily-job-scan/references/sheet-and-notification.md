@@ -32,12 +32,12 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
 | X | CV fit after | The tailored resume's CV fit, a plain number from 0 to 100 (pipeline). Compare it with AI, not with the Total score |
 | Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
-| Z | Checked | Date its posting was last checked as still open, `YYYY-MM-DD` (see Expiry check) |
+| Z | Checked | Date its posting was last seen open, `YYYY-MM-DD` (see Closed postings) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
 | AB | Next follow-up | 7 days after Applied Date; moved by the inbox-sweep skill |
 | AC | Last update | Date of the latest application email (inbox-sweep skill) |
 | AD | Email | Link to that email (inbox-sweep skill) |
-| AE | Posting | `Open` or `Closed <date>`, for applied jobs (expiry check) |
+| AE | Posting | `Open` or `Closed <date>`, for applied jobs, when known (see Closed postings) |
 | AF | Expired on | Date the posting was found closed, or the user chose `Not interested` |
 | AG | Reason | `No longer accepting applications`, `Posting removed`, `Posting closed` (an applied job) or `Not interested` |
 | AH | Was | The Status it had before (`New`, `Resume ready`, `Applied` …) |
@@ -53,7 +53,7 @@ Group columns R to AK and collapse the group when creating the tab, so the user 
 - `Resume ready` or `Skipped: <reason>`: written by the pipeline.
 - `Applied`, then `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`: the user sets `Applied` here; the inbox-sweep skill moves it forward.
 - `Not interested`: set by the user. The job never comes back.
-- `Expired`: the posting closed or was removed (see Expiry check).
+- `Expired`: the posting closed or was removed (see Closed postings).
 - `Dealbreaker`: a Deep row with a `Dealbreaker:` gap (work authorization, location and so on).
 
 A job is **open** while its Status is `Unscored`, `New`, `Resume ready` or `Skipped: …`. Only open jobs with a Total score show in `Top jobs`.
@@ -84,7 +84,7 @@ The run never writes this tab. At the end of each scoring run, read it back and,
 If the view is empty, it shows nothing; say `No open jobs yet` in the final message.
 
 ## Applied tab (view)
-Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`, newest Applied Date first. Columns: A to Q = `All jobs` A to Q in the same order, then `Analysis Link | CV fit after | Applied Date | Next follow-up | Last update | Email | Posting` (R to X, from All jobs T, X, AA, AB, AC, AD, AE). Nothing is written here: the inbox-sweep skill and the expiry check write those columns in `All jobs`.
+Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`, newest Applied Date first. Columns: A to Q = `All jobs` A to Q in the same order, then `Analysis Link | CV fit after | Applied Date | Next follow-up | Last update | Email | Posting` (R to X, from All jobs T, X, AA, AB, AC, AD, AE). Nothing is written here: the inbox-sweep skill and the Closed postings rules write those columns in `All jobs`.
 
 ## Expired tab (view)
 Every `All jobs` row with Status `Expired` or `Not interested`, plus applied jobs whose posting closed (AF set), newest first. Columns: A to Q = `All jobs` A to Q in the same order, then `Expired on | Reason | Was` (R to T, from All jobs AF, AG, AH).
@@ -92,19 +92,13 @@ Every `All jobs` row with Status `Expired` or `Not interested`, plus applied job
 ## Sponsors tab
 Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked`. How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
-## Expiry check
-Every `score-jobs` run, even one that finds no analysis is needed, checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
-- every row of `Top jobs`, and the next 25 open Deep rows of `All jobs` by Total score (so a closed job doesn't move up into the list),
-- open Deep rows with a blank Apply type (G), best Total score first, because they miss the Easy Apply points until it is filled, and
-- every applied row (Status `Applied` to `Interview`) whose Posting (AE) isn't already `Closed`,
-skipping any whose Checked date (Z) is today. At most 150 checks a run, oldest Checked date first, with the blank Apply type rows last.
+## Closed postings
+No run checks routinely whether postings are still open (Sam, 2026-12-23; see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). A job is marked closed when its State is `closed` the one time its posting is read, when the user reports it, or when the user asks for a check of certain jobs with `JSA.checkOpen` (`fast-collector.md`, step 8). Write to `All jobs` only:
+- **An open job:** re-read its row, then set AH to its Status, Status to `Expired`, AF to today and AG to the reason (`No longer accepting applications`, or `Posting removed` when it is gone). It drops out of `Top jobs` by itself.
+- **An applied job:** keep its Status (a closed posting is not a rejection) and set AE to `Closed <date>`, AF to today, AG to `Posting closed` and AH to `Applied`.
+- **A check that gives `unknown`:** change nothing.
 
-For each result, write to `All jobs` only:
-- **open:** set Z to today (and AE to `Open` for an applied job). Fill a blank Apply type (G) from `JSA.applyTypes()`.
-- **closed** (`No longer accepting applications`) or **removed** (the posting is gone): for an open job, set AH to its Status, then Status to `Expired`, AF to today and AG to the reason; it drops out of `Top jobs` by itself. For an applied job, keep its Status (a closed posting is not a rejection) and set AE to `Closed <date>`, AF to today, AG to `Posting closed` and AH to `Applied`.
-- **unknown** (an error, or a page that is neither): change nothing; it is checked again next run.
-
-Count the closed ones for the Runs notes and the final message.
+When a posting is read or checked and is open, set Z to today and fill a blank Apply type (G).
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:

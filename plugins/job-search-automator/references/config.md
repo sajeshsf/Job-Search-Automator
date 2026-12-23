@@ -22,7 +22,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `relocation` | `no`, `yes` (anywhere in the countries named in `locations`) or `yes: <places>`. Asked at setup. A hybrid or on-site job outside `locations` and the relocation places is a location dealbreaker, and a work mode the user doesn't accept is one too. | | `no` |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
 | `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
-| `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Job descriptions and posting checks may use 200 more. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
+| `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Reading postings may use 200 more; each posting is read once and saved. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
 | `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 2 |
 | `deep_score_n` | The most jobs the `score-jobs` skill reads in full and scores in one run. A run scores only as many as it takes to keep `pipeline_n` jobs ready to apply to | | 75 |
 | `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |

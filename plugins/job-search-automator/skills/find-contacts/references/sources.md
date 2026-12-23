@@ -3,7 +3,7 @@
 Read each source as far as it shows without signing in to anything new. Use the LinkedIn tab the run already has (the user's own session). Load pages one at a time, a few seconds apart, and at most 6 per company.
 
 ## 1. LinkedIn job page
-Open the job link. Read "Meet the hiring team" (or "People you can reach out to") and the job poster: name, title, profile link. A poster whose title is a manager or leader in the role's function is usually the hiring manager (score 5). A poster who is a recruiter scores 4 when the role is in their function, else 2.
+Use the Hiring contact saved in the `Job Postings` sheet. Open the job link only when that cell is blank, and save what you find there. Read "Meet the hiring team" (or "People you can reach out to") and the job poster: name, title, profile link. A poster whose title is a manager or leader in the role's function is usually the hiring manager (score 5). A poster who is a recruiter scores 4 when the role is in their function, else 2.
 
 ## 2. LinkedIn people search
 Use the people search results page, not profiles:

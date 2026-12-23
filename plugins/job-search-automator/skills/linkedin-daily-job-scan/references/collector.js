@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, stopped: null, running: 0, log: [] };
+  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), stopped: null, running: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -43,7 +43,7 @@
   }
 
   // Request budget. LinkedIn limits an account by its requests over time, across runs, so they are counted in this browser over
-  // the last 6 hours. Sweeps stop at maxRequests; job descriptions and posting checks may use EXTRA more. After a 429, nothing
+  // the last 6 hours. Sweeps stop at maxRequests; reading postings may use EXTRA more. After a 429, nothing
   // is requested for COOLDOWN hours. (Runs of about 690 requests were fine; about 1,000 in little over an hour got a 429, 2026-12-23.)
   const HOUR = 36e5, SPAN = 6, COOLDOWN = 8, EXTRA = 200;
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -160,11 +160,40 @@
   // Apply type from the guest job page: an offsite-apply icon means the company's site, a plain apply button Easy Apply (tested 2026-12-19).
   function applyType(h) { return /offsite-apply/i.test(h) ? 'Company site' : /apply-button/i.test(h) ? 'Easy Apply' : ''; }
 
-  function trimJD(h, C) {
+  // Is the posting on this page still open? 'open', 'closed' (No longer accepting applications) or 'unknown'.
+  const stateOf = h => /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
+  const localDay = (t = Date.now()) => new Date(t).toLocaleDateString('en-CA'); // YYYY-MM-DD
+  // '3 days ago' as a date. Weeks and months are only as exact as LinkedIn shows them.
+  function agoDay(s) {
+    const m = s.match(/(\d+)\s*(minute|hour|day|week|month|year)/i);
+    return m ? localDay(Date.now() - m[1] * { minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6, year: 31536e6 }[m[2].toLowerCase()]) : '';
+  }
+
+  // Postings read in full but not yet in the user's Job Postings sheet. Kept in this browser, so a run cut short doesn't lose them.
+  const pending = () => load('jsa_postings', {});
+  function keep(id, p) {
+    try { localStorage.setItem('jsa_postings', JSON.stringify(Object.assign(pending(), { [id]: p }))); } catch (e) { S.log.push('posting ' + id + ' kept in this tab only: ' + e.message); }
+  }
+
+  // Everything worth keeping from a job page: the whole description and the facts around it.
+  function readPosting(h, id) {
+    const card = S.cards[id] || {}, poster = (h.match(/message-the-recruiter([\s\S]*?)<\/section>/) || [])[1] || '';
+    const who = grab(poster, /base-main-card__title[^>]*>([\s\S]*?)<\/h3>/), role = grab(poster, /base-main-card__subtitle[^>]*>([\s\S]*?)<\/h4>/);
+    const link = (poster.match(/href="(https:\/\/[^"?]*linkedin\.com\/in\/[^"?]*)/) || [])[1];
     const m = h.match(/show-more-less-html__markup[^>]*>([\s\S]*?)<\/div>/);
-    const full = (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
-      .replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
-    const crit = [...h.matchAll(/job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?job-criteria-text[^>]*>([\s\S]*?)<\/span>/g)].map(x => txt(x[1]) + ': ' + txt(x[2]));
+    return {
+      saved: localDay(), state: stateOf(h), apply: applyType(h) || S.apply[id] || '',
+      t: grab(h, /topcard__title[^>]*>([\s\S]*?)<\/h[1-3]>/) || card.t || '', c: grab(h, /topcard__org-name-link[^>]*>([\s\S]*?)<\/a>/) || card.c || '',
+      l: grab(h, /topcard__flavor--bullet[^>]*>([\s\S]*?)<\/span>/) || card.l || '', d: card.d || agoDay(grab(h, /posted-time-ago__text[^>]*>([\s\S]*?)<\/span>/)),
+      poster: [who, role && '(' + role + ')', link].filter(Boolean).join(' '),
+      crit: [...h.matchAll(/job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?job-criteria-text[^>]*>([\s\S]*?)<\/span>/g)].map(x => txt(x[1]) + ': ' + txt(x[2])),
+      full: (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim()
+    };
+  }
+
+  // The short version used for scoring: work-authorization and years lines from the full text, then the text without boilerplate.
+  function brief(full, C) {
     const flags = full.match(/[^.\n]*\b(sponsor\w*|visas?|H-?1-?Bs?|work authori[sz]ation|authori[sz]ed to work|citizen\w*|green card|permanent resident|ITAR|EAR|U\.?S\.? persons?|export control\w*|security clearance|clearance|TS\/SCI|top secret)\b[^.\n]*/gi) || [];
     const years = full.match(/[^.\n]*\b\d{1,2}\s*\+?\s*(?:years|yrs)\b[^.\n]*/gi) || [];
     const BOIL = /(equal opportunity|EEO|veteran|disabilit|accommodation|401\(k\)|benefits|paid time off|privacy notice|pay range|salary range|base pay|compensation)/i;
@@ -172,7 +201,7 @@
     // Skip a long company introduction: keep the first lines, then jump to the role itself.
     const role = body.search(/\n[^\n]*(about the role|role summary|the opportunity|responsibilit|what you.ll do|job description|role and responsibilit|requirements|qualifications)/i);
     if (role > 600) body = body.slice(0, 300) + '\n[…company introduction skipped…]' + body.slice(role);
-    return { full, crit, apply: applyType(h), flags: [...new Set(flags.map(f => f.trim()))].slice(0, 8), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
+    return { flags: [...new Set(flags.map(f => f.trim()))].slice(0, 8), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
   }
 
   async function fetchJDs(ids, C) {
@@ -180,10 +209,15 @@
     const worker = async () => {
       while (i < ids.length && !S.stopped) {
         const id = ids[i++];
+        if (S.jds[id] && S.jds[id].full) continue;
+        const had = pending()[id]; // read by an earlier run and not in the sheet yet: no second request
+        if (had) { S.jds[id] = Object.assign({}, had, brief(had.full, C)); S.open[id] = had.state; S.apply[id] = had.apply; continue; }
         let h = await get('/jobs-guest/jobs/api/jobPosting/' + id);
         if (!h && h !== null) { await gap(C); h = await get('/jobs-guest/jobs/api/jobPosting/' + id); }
         if (h === null) break; // stopped: not this posting's fault
-        S.jds[id] = h ? trimJD(h, C) : { unavailable: true };
+        const p = h && readPosting(h, id);
+        if (p && p.full) { keep(id, p); S.jds[id] = Object.assign({}, p, brief(p.full, C)); S.open[id] = p.state; S.apply[id] = p.apply; }
+        else S.jds[id] = { unavailable: true };
         await gap(C);
       }
     };
@@ -191,7 +225,7 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
-  // Is a posting still open? 'open', 'closed' (No longer accepting applications), 'removed' (404/410) or 'unknown'.
+  // Checks postings again, only when the user asks: 'open', 'closed', 'removed' (404/410) or 'unknown'.
   async function checkOpen(ids, C) {
     let i = 0;
     const worker = async () => {
@@ -203,7 +237,7 @@
         if (r && (r.status === 404 || r.status === 410)) state = 'removed';
         else if (r && r.ok) {
           const h = await r.text();
-          state = /closed-job__flavor--closed|No longer accepting applications/i.test(h) ? 'closed' : /show-more-less-html__markup|topcard__title/.test(h) ? 'open' : 'unknown';
+          state = stateOf(h);
           if (state === 'open') S.apply[id] = applyType(h);
         }
         S.open[id] = state;
@@ -262,7 +296,7 @@
     // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
       const all = Object.values(S.searches);
-      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
+      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
     },
     // name|cards read|new cards|requests|time filter used|why it ended
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
@@ -278,7 +312,23 @@
     },
     card(id) { return S.cards[id]; },
     fetchJDs(ids) { fetchJDs(ids, conf()); return 'fetching ' + ids.length + ' JDs'; },
-    // Expiry check: start it, wait() until running is false, then read openStates() (id:state, one per line).
+    // Job Postings sheet rows for every posting not saved there yet, tab-separated: Job ID, Saved on, Title, Company, Location, Posted,
+    // Apply type, State, Criteria, Work authorization lines, Experience lines, Hiring contact, Description. A line break inside a cell is ' ¶ '.
+    // Once the rows are in the sheet and read back, postingsSaved() forgets the ones postingRows() gave.
+    postingRows(from = 0, n = 25) {
+      const cell = v => { const s = String(v || '').replace(/\s*\n\s*/g, ' ¶ ').replace(/[\t\r]+/g, ' ').trim(); return (/^[=+\-@']/.test(s) ? '¶ ' + s : s).slice(0, 45000); };
+      const some = Object.entries(pending()).slice(from, from + n);
+      some.forEach(([id]) => S.given.add(id));
+      return some.map(([id, p]) => { const b = brief(p.full, conf());
+        return [id, p.saved, p.t, p.c, p.l, p.d, p.apply, p.state, p.crit.join('; '), b.flags.join(' || '), b.years.join(' || '), p.poster, p.full].map(cell).join('\t'); }).join('\n');
+    },
+    postingsSaved() {
+      const left = pending(), n = S.given.size;
+      S.given.forEach(id => delete left[id]); S.given.clear();
+      try { localStorage.setItem('jsa_postings', JSON.stringify(left)); } catch (e) { return 'failed: ' + e.message; }
+      return n + ' postings saved, ' + Object.keys(left).length + ' left';
+    },
+    // Asked by the user only: start it, wait() until running is false, then read openStates() (id:state, one per line).
     checkOpen(ids) { checkOpen(ids, conf()); return 'checking ' + ids.length + ' postings'; },
     applyTypes() { return Object.entries(S.apply).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join('\n'); },
     // New cards as tab-separated All jobs rows, columns A to AJ (Job Ref .. Estimate), best quick score first; quick score 0 is left out.
@@ -290,7 +340,7 @@
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.
-    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (!S.jds[id] ? 'not fetched' : j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
+    jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (!S.jds[id] ? 'not fetched' : j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\nstate: ${j.state}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
     // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
     // with JSA.show(JSA.top(150)) or JSA.show(JSA.jd([...])), then read it with get_page_text (about 45 KB at most).
     // JSA.show(text, 60000) pads a shorter text, for a session that saves long page reads to a file instead of showing them.
