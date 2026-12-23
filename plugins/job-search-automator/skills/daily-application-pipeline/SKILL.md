@@ -1,11 +1,11 @@
 ---
 name: "daily-application-pipeline"
-description: "This skill should be used when the user wants tailored resumes for their top jobs, for example \"run the daily application pipeline\", \"make resumes for today's top jobs\", \"prepare my top 10 jobs\" or the scheduled resume run after the daily scan. For each of the first jobs in the master sheet's Top jobs tab that has no resume yet, it runs the recruiter review, saves the analysis as a Google Doc, writes a tailored resume as a formatted PDF (with an editable Google Doc) named with the job's Job Ref in the Drive folder for that Job Ref's date, using one shared resume for similar jobs at the same company, then saves a Resume Review Doc (revised fit and gaps, why each line is on the resume, keyword audit, interview questions with answers), and links them in the master sheet. It runs as a Claude in Chrome scheduled shortcut or in a Claude Code session. It never applies to jobs."
+description: "This skill should be used when the user wants tailored resumes for their top jobs, for example \"run the daily application pipeline\", \"make resumes for today's top jobs\", \"prepare my top 10 jobs\" or the scheduled resume run after the daily scan. For each of the first jobs in the master sheet's Top jobs tab that has no resume yet, it runs the recruiter review, saves the analysis as a Google Doc, writes a tailored resume as a formatted PDF (with an editable Google Doc) named with the job's Job Ref in the Drive folder for that Job Ref's date, using one shared resume for very similar jobs at the same company, then saves a Resume Review Doc (revised fit and gaps, why each line is on the resume, keyword audit, interview questions with answers), and links them in the master sheet. It runs as a Claude in Chrome scheduled shortcut or in a Claude Code session. It never applies to jobs."
 ---
 
 # Daily Application Pipeline
 
-Turn the top jobs into ready-to-review resumes. For each one: **recruiter review, then tailored resume, then a review of that resume**, saved as Google Docs in the job's day folder (the date in its Job Ref, see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) and linked in the master sheet. Resumes are only for the first `pipeline_n` (default 10) jobs of the master `Top jobs` tab, plus similar jobs at the same company elsewhere in `Top jobs`, which share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`), never for the rest of the list or for every job scanned. The user reviews each resume and job, and applies themselves.
+Turn the top jobs into ready-to-review resumes. For each one: **recruiter review, then tailored resume, then a review of that resume**, saved as Google Docs in the job's day folder (the date in its Job Ref, see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`) and linked in the master sheet. Resumes are only for the first `pipeline_n` (default 10) jobs of the master `Top jobs` tab, plus very similar jobs at the same company elsewhere in `Top jobs`, which share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`), never for the rest of the list or for every job scanned. The user reviews each resume and job, and applies themselves.
 
 This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or Docs step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run. Usually the `daily-autopilot` skill starts this skill right after the scan.
 
@@ -17,7 +17,7 @@ This usually runs unattended as a scheduled Claude in Chrome shortcut, with only
 - **Finish every job.** Make the analysis and resume for every job Step 2 picks, in this run. Run length, context size, "enough for now" or "the next run can do it" are never reasons to stop: the next run is often tomorrow, and the job may have dropped down the list by then. Leave a job undone only for a stop condition of `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` or a reason Step 3 gives, and then name the job and the reason.
 
 ## Step 0: Anything to do?
-Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Success`, end: there is no top list yet. Open the master `Top jobs` tab. If every one of its first `pipeline_n` rows already has a Resume Link, a `Skipped:` status or a status the user set (such as `Applied`), and no two similar open jobs at one company link different resumes, end at once without a Runs row or notification. Skip these checks only when the user starts the run by hand.
+Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Success`, end: there is no top list yet. Open the master `Top jobs` tab. If every one of its first `pipeline_n` rows already has a Resume Link, a `Skipped:` status or a status the user set (such as `Applied`), and no two very similar open jobs at one company link different resumes, end at once without a Runs row or notification. Skip these checks only when the user starts the run by hand.
 
 ## Step 1: Inputs
 1. **Settings:** read them as `${CLAUDE_PLUGIN_ROOT}/references/config.md` describes, for `pipeline_n` (default 10).
@@ -28,10 +28,10 @@ Read the master sheet's **Runs** tab. If today has no `Scan` row with Result `Su
 If the user named specific jobs, use those. Otherwise take the first `pipeline_n` rows of the master `Top jobs` tab with no Resume Link yet and Status `New`. A job carried over from an earlier day usually has its resume already; one that moved up into those rows today gets it now. If another `All jobs` row already links a resume for the same job (a repost, found by repost key), copy those links into this job's `All jobs` row instead of making a new one.
 
 **Group them by company.** Read `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md` and apply it to the first `pipeline_n` rows of `Top jobs`, including rows that already have a resume:
-1. For each company, add its similar jobs from the rest of `Top jobs` (Status `New` or `Resume ready`) and find any similar job already applied to there. Titles suggest a group; confirm it from the JDs in Step 3.
+1. For each company, add its very similar jobs from the rest of `Top jobs` (Status `New` or `Resume ready`) and find any very similar job already applied to there. Titles suggest a group; confirm it from the JDs in Step 3.
 2. Decide which resume the group uses (reuse the one sent, keep the one they share, or make one shared resume).
 3. Each group is one item of this run's list, done together at its lead job's rank. Its jobs that have no JD or Analysis yet get them; its jobs that have them keep them.
-A similar job in the first `pipeline_n` rows that links a different resume from its group is part of the list too.
+A very similar job in the first `pipeline_n` rows that links a different resume from its group is part of the list too.
 
 Each job's files go in the day folder for the date in its Job Ref (`Job Search Automator/<YYYY>-W<ww> (<Mon d>-<d>)/<YYYY-MM-DD>/`, in that date's ISO week folder, where the Job Ref starts `DDMMYYYY`). Find the week and day folders before creating them, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes.
 
@@ -54,7 +54,7 @@ For a group, do items 1 and 2 for each of its jobs, then items 3 to 5 once for t
 
 If a stop condition hits, finish the current resume if possible, then go to Step 4.
 
-**Check before finishing:** re-read the `Top jobs` view rows of the list from Step 2. If any still has no Resume Link and no `Skipped:` status, or similar open jobs at one company still link different resumes, and no stop condition has hit, go back to Step 3 for it. Go to Step 4 only when every job is done, skipped with a reason, or blocked by a stop condition.
+**Check before finishing:** re-read the `Top jobs` view rows of the list from Step 2. If any still has no Resume Link and no `Skipped:` status, or very similar open jobs at one company still link different resumes, and no stop condition has hit, go back to Step 3 for it. Go to Step 4 only when every job is done, skipped with a reason, or blocked by a stop condition.
 
 ## Step 4: Finish
 1. Append a `Resumes` row to the Runs tab: date, time, `Success` (every job in the list done or skipped with a reason) or `Stopped: <reason>` (with the jobs left undone), the number of jobs with a resume as `N of M`, any shared resumes (`Acme: 2 jobs, 1 resume`), and the skipped jobs. Never write `Partial` or leave jobs "for the next run".

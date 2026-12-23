@@ -6,7 +6,7 @@ Use only facts from the master CV, the tailored resume and the JD. Never suggest
 
 Top line: `Resume: <link to the PDF>   Analysis: <link to the Analysis Doc>   JD: <link to the JD Doc>   Job link: <LinkedIn URL>`.
 
-**Shared resume** (several similar jobs at one company, see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`): one review covers all of them, still at most 6 pages. List every job's Job Ref, title, Analysis, JD and job link in the top line. In section 1, start with a table `Job | Before → after | What it covers less well`, one row per job, then the 7-row table for the lead job. In sections 2 and 5, name the job when a gap or keyword applies to only one. In section 4, column 2 names the requirement and which jobs ask for it (`all`, or the Job Ref's last two digits).
+**Shared resume** (several very similar jobs at one company, see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`): one review covers all of them, still at most 6 pages. List every job's Job Ref, title, Analysis, JD and job link in the top line. In section 1, start with a table `Job | Before → after | What it covers less well`, one row per job, then the 7-row table for the lead job. In sections 2 and 5, name the job when a gap or keyword applies to only one. In section 4, column 2 names the requirement and which jobs ask for it (`all`, or the Job Ref's last two digits).
 
 ## 1. Revised fit
 The same layout as sections 1 to 3 of `analysis-template.md`, scored on the tailored resume:

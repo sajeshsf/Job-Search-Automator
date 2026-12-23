@@ -7,7 +7,7 @@ Rules and templates that every skill follows. Skills point here instead of repea
 | File | What it holds |
 |---|---|
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, and when to stop. |
-| [company-groups.md](company-groups.md) | One shared resume for similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
+| [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
 | [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |
 | [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet and archive, week and day folders, Job Refs and file names. |
 | [migration-v0.17.md](migration-v0.17.md) | One-time move to the v0.17 All jobs columns and week folders. |

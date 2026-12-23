@@ -7,7 +7,7 @@ Per job in the first `pipeline_n` rows of `Top jobs`, all in the job's day folde
 - `<Job Ref><Company> - <Role>`: the same resume as a Google Doc, the editable source for changes the user asks for in chat.
 - `<Job Ref><Company> - <Role> - Resume Review`: the tailored resume judged against the JD, in the layout of `resume-review-template.md` (revised fit and gap, CV content left out, why each line is on the resume, keyword audit, interview readiness). About 4 pages, never more than 6. Linked from the Analysis Doc.
 
-Similar jobs at one company share one resume and one Resume Review, saved under the lead job's Job Ref; each keeps its own JD and Analysis (see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`).
+Very similar jobs at one company share one resume and one Resume Review, saved under the lead job's Job Ref; each keeps its own JD and Analysis (see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`).
 
 No separate tailoring report: the Resume Review is it.
 
