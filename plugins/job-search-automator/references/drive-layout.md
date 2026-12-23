@@ -36,7 +36,7 @@ A job gets a **Job Ref** the first time it enters `Top jobs`, and keeps it for g
 `DDMMYYYYHHMMxx_`
 
 - `DDMMYYYYHHMM` is the start time of the run in which the job entered `Top jobs`, in the user's time zone.
-- `xx` is its rank in `Top jobs` at that moment, two digits: `01` is the best match (up to `25` with the default `top_n`).
+- `xx` is its rank in `Top jobs` at that moment, two digits: `01` is the best match (usually up to `25` with the default `top_n`).
 - The underscore is part of the ref, so it can lead a file name.
 
 Example: a job that entered at rank 3 in a run that started 8 December 2026 at 11:43 is `08122026114303_`, and its resume is `08122026114303_Acme - Head of Firmware`.
@@ -48,7 +48,7 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 - **Runs:** one row per scan, score, contacts, resume, inbox, network, archive and migration run (see the scan skill's `references/scheduled-runs.md`).
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
-- **Top jobs** (view): the best `top_n` open Deep jobs from `All jobs`.
+- **Top jobs** (view): the best `top_n` open jobs from `All jobs`, plus every other `Resume ready` job, sorted by total score.
 - **Applied** (view): the jobs the user applied to, kept current from Gmail by the inbox-sweep skill.
 - **Expired** (view): jobs whose posting closed or that the user marked `Not interested`, and closed postings of applied jobs.
 - **To score** (view): unread jobs from the last 7 days, best first: the `score-jobs` skill's work list.

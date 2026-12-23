@@ -53,7 +53,7 @@ Group columns R to AI and collapse the group when creating the tab, so the user 
 - `Expired`: the posting closed or was removed (see Expiry check).
 - `Dealbreaker`: a Deep row with a `Dealbreaker:` gap (work authorization, location and so on).
 
-A job is **open** while its Status is `New`, `Resume ready` or `Skipped: …`. Only open Deep rows show in `Top jobs`.
+A job is **open** while its Status is `New`, `Resume ready` or `Skipped: …`. Only open Deep and Manual rows show in `Top jobs`.
 
 Rules:
 - Job ID is the unique key, and the job link for a row without one. Never write a second row for a job already in this tab or in the archive's (see Archive).
@@ -74,7 +74,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus + Easy Apply points, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
+The best `top_n` (Settings, default 25) open jobs of `All jobs` read in full (Deep or Manual), plus every other `Resume ready` job not applied to yet, in one list ranked by AI Rank score (fit score + freshness counted as of today + visa bonus + Easy Apply points, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked, and a `Resume ready` job stays even when outranked, so the list can be longer than `top_n`. Only the first `pipeline_n` (default 10) get resumes and documents. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Total score | Analysis Link | Score after | Days listed` (R to U, from All jobs AI, T, X). Total score is the rank score as a plain number.
 
 The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 

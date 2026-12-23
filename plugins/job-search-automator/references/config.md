@@ -25,7 +25,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 2 |
 | `deep_score_n` | Jobs the `score-jobs` skill reads in full and scores, per run | | 75 |
 | `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
-| `top_n` | Jobs in the master sheet's `Top jobs` tab (open jobs from every day, best first) | | 25 |
+| `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Every other job with a resume ready and not applied to yet is listed too | | 25 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
 | `network_tracker` | `on` or `off`: whether each autopilot run adds people at newly applied companies to the `Network Tracker` sheet (network-tracker skill) | | on |
 | `network_people` | People listed per company in the `Network Tracker` | | 3 |
