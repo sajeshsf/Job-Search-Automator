@@ -1,6 +1,6 @@
 # Scheduling the daily autopilot
 
-All daily work (scan, resumes, inbox sweep, Friday review) runs as **one** scheduled job that runs the `daily-autopilot` skill. It must run where Claude in Chrome tools reach the user's own Chrome. A fresh cloud session doesn't get those tools, so never schedule a job that starts a new cloud session for this.
+All daily work (search, scoring, contacts, resumes, inbox sweep, Friday review) runs as **one** scheduled job that runs the `daily-autopilot` skill. It must run where Claude in Chrome tools reach the user's own Chrome. A fresh cloud session doesn't get those tools, so never schedule a job that starts a new cloud session for this.
 
 Use the first option that this environment supports.
 

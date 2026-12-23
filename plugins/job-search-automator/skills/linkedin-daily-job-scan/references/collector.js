@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, stopped: null, running: 0, log: [] };
+  const S = { cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, stopped: null, running: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -22,8 +22,9 @@
     const t = c.t;
     if (anyRe(P.exclude, t + ' ' + c.c + ' ' + c.l)) return 0;
     let s = anyRe(P.same, t) ? 40 : anyRe(P.adjacent, t) ? 25 : anyRe(P.domain, t) ? 10 : 0;
-    const d = level(t) - P.level;
-    s += (d === 0 || d === 1) ? 25 : d === -1 ? 15 : 5;
+    // levels: [lowest, highest] the user is looking for, all worth the same. An older profile with one level means that level or one step up.
+    const [lo, hi] = P.levels || [P.level, P.level + 1], n = level(t);
+    s += (n >= lo && n <= hi) ? 25 : n === lo - 1 ? 15 : 5;
     s += Math.min(20, (P.domain || []).filter(p => new RegExp(p, 'i').test(t)).length * 7);
     s += (!P.locations || !P.locations.length || anyRe(P.locations, c.l) || (P.remote && /remote/i.test(c.l))) ? 10 : 0;
     const age = c.d ? (today - Date.parse(c.d)) / 864e5 : 99;
@@ -41,50 +42,92 @@
     })).filter(c => c.id && c.t);
   }
 
+  // Text of the page; '' when LinkedIn has none (400 is how a list ends); null when the run must stop; undefined for a passing error.
   async function get(path) {
-    const r = await fetch(path, { credentials: 'include' });
+    let r;
+    try { r = await fetch(path, { credentials: 'include' }); } catch (e) { return undefined; }
     if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
       S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (sign-in, rate limit or verification)`;
       return null;
     }
-    return r.ok ? r.text() : '';
+    return r.ok ? r.text() : r.status === 400 ? '' : undefined;
   }
 
-  async function sweep(s, C) {
+  // When each search was last swept and saved, kept in this browser. The key is the search's own filters, so an edited search starts over.
+  const lastSweeps = () => { try { return JSON.parse(localStorage.getItem('jsa_last_sweep') || '{}'); } catch (e) { return {}; } };
+  const OVERLAP = 12 * 3600, DAY = 86400, MONTH = 2592000;
+
+  // One search's place in the sweep. stage: 'new' (only postings since its last saved sweep), 'own' (its own time filter) or 'month'.
+  function open(s, C, stage) {
     const u = new URL(s.url, location.origin), q = new URLSearchParams();
     for (const [k, v] of u.searchParams) if (!DROP.includes(k)) q.set(k, v);
-    if (C.laterRun) q.set('sortBy', 'DD'); // newest first, so a later run can stop once it reaches cards it already swept
-    const st = S.searches[s.name] = { read: 0, new: 0, requests: 0, empty: 0, done: false, why: '' };
-    let emptyRuns = 0, sameRuns = 0, prev = '';
-    for (let start = 0; start < (s.max || C.max); start += 10) {
-      if (S.stopped) { st.why = 'stopped'; break; }
-      q.set('start', start);
-      const h = await get('/jobs-guest/jobs/api/seeMoreJobPostings/search?' + q);
-      st.requests++;
-      if (h === null) break;
-      const cards = parse(h);
-      if (!cards.length) { if (++st.empty >= 2) { st.why = 'results ended'; break; } start -= 10; await gap(C); continue; } // retry an empty page once
-      st.empty = 0;
-      const sig = cards.map(c => c.id).join();
-      if (sig === prev) { if (++sameRuns >= 2) { st.why = 'same page repeated'; break; } } else sameRuns = 0;
-      prev = sig;
-      let fresh = 0;
-      for (const c of cards) {
-        st.read++;
-        if (s.company && normCo(c.c) !== normCo(s.company)) continue; // company lookup: only that company's own jobs
-        const k = key(c);
-        if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
-        if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
-        C.seenKeys.add(k);
-        c.s = s.name; c.q = quickScore(c, C.profile, C.today);
-        S.cards[c.id] = c; S.order.push(c.id); st.new++; fresh++;
-      }
-      emptyRuns = fresh ? 0 : emptyRuns + 1;
-      if (C.laterRun && emptyRuns >= 5) { st.why = '5 pages in a row with nothing new'; break; }
-      await gap(C);
+    const id = [...q].map(x => x.join('=')).sort().join('&'), own = Number((q.get('f_TPR') || '').replace(/^r/, '')) || Infinity;
+    const last = s.company || stage !== 'new' ? 0 : Date.parse(lastSweeps()[id]) || 0;
+    if (stage === 'month') q.set('f_TPR', 'r' + MONTH);
+    else if (last) {
+      const since = Math.max(DAY, Math.ceil((Date.now() - last) / 1000) + OVERLAP);
+      if (since < own) q.set('f_TPR', 'r' + since);
     }
-    st.done = true; st.why = st.why || 'max reached';
+    if (C.laterRun) q.set('sortBy', 'DD'); // newest first, so a later run can stop once it reaches cards it already swept
+    const st = S.searches[s.name] = S.searches[s.name] || { ids: new Set(), new: 0, requests: 0 };
+    Object.assign(st, { why: '', window: q.get('f_TPR') || 'any time' });
+    return { s, q, st, id, stage, at: new Date().toISOString(), start: 0, empty: 0, errors: 0, emptyRuns: 0, sameRuns: 0, prev: '' };
   }
+
+  // Reads the next result page of one search. Returns true while the search has more to read.
+  async function page(w, C) {
+    const { s, q, st } = w;
+    const end = (why, whole) => {
+      st.why = why;
+      // Remembered only by commit(), after the rows are in the sheet, and only if the search was read to its end.
+      if (whole && w.stage === 'new' && !s.company) S.swept[w.id] = w.at;
+      return false;
+    };
+    q.set('start', w.start);
+    const h = await get('/jobs-guest/jobs/api/seeMoreJobPostings/search?' + q);
+    st.requests++;
+    if (h === null) return end('stopped');
+    if (h === undefined) return ++w.errors >= 3 ? end('page errors') : true; // try the same page again on this search's next turn
+    w.errors = 0;
+    const cards = parse(h);
+    if (!cards.length) return ++w.empty >= 2 ? end('results ended', true) : true; // retry an empty page once
+    w.empty = 0;
+    const sig = cards.map(c => c.id).join();
+    if (sig === w.prev) { if (++w.sameRuns >= 2) return end('same page repeated', true); } else w.sameRuns = 0;
+    w.prev = sig;
+    let fresh = 0;
+    for (const c of cards) {
+      st.ids.add(c.id);
+      if (s.company && normCo(c.c) !== normCo(s.company)) continue; // company lookup: only that company's own jobs
+      const k = key(c);
+      if (C.seenIds.has(c.id) || S.cards[c.id]) continue;
+      if (C.seenKeys.has(k)) { S.reposts = (S.reposts || 0) + 1; continue; }
+      C.seenKeys.add(k);
+      c.s = s.name; c.q = quickScore(c, C.profile, C.today);
+      S.cards[c.id] = c; S.order.push(c.id); st.new++; fresh++;
+    }
+    w.emptyRuns = fresh ? 0 : w.emptyRuns + 1;
+    if (C.laterRun && w.emptyRuns >= 5) return end('5 pages in a row with nothing new', true);
+    w.start += 10;
+    return w.start < (s.max || C.max) ? true : end('max reached', true);
+  }
+
+  // All searches move forward together: page 1 of each, then page 2 of each. At most C.parallel requests are open at once.
+  async function sweepAll(searches, C, stage, goal) {
+    const queue = searches.map(s => open(s, C, stage));
+    const lane = async () => {
+      while (queue.length && !S.stopped) {
+        if (goal && cardsRead() >= goal) { queue.splice(0).forEach(w => { w.st.why = 'enough cards'; }); return; }
+        const w = queue.shift();
+        if (await page(w, C)) queue.push(w);
+        await gap(C);
+      }
+    };
+    S.running++;
+    try { await Promise.all(Array.from({ length: C.parallel }, lane)); }
+    finally { queue.forEach(w => { w.st.why = w.st.why || 'stopped'; }); S.running--; }
+  }
+  const cardsRead = () => Object.values(S.searches).reduce((n, x) => n + x.ids.size, 0);
 
   // Apply type from the guest job page: an offsite-apply icon means the company's site, a plain apply button Easy Apply (tested 2026-12-19).
   function applyType(h) { return /offsite-apply/i.test(h) ? 'Company site' : /apply-button/i.test(h) ? 'Easy Apply' : ''; }
@@ -110,7 +153,8 @@
       while (i < ids.length && !S.stopped) {
         const id = ids[i++];
         let h = await get('/jobs-guest/jobs/api/jobPosting/' + id);
-        if (h === '') { await gap(C); h = await get('/jobs-guest/jobs/api/jobPosting/' + id); }
+        if (!h && h !== null) { await gap(C); h = await get('/jobs-guest/jobs/api/jobPosting/' + id); }
+        if (h === null) break; // stopped: not this posting's fault
         S.jds[id] = h ? trimJD(h, C) : { unavailable: true };
         await gap(C);
       }
@@ -147,24 +191,32 @@
     try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
   }
 
+  const DEFAULTS = { max: 1000, parallel: 3, gapMs: [2000, 3500], jdChars: 4500, laterRun: false };
   let C = null;
+  const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
   window.JSA = {
-    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,level}}
+    // cfg: {day:'YYYY-MM-DD', searches:[{name,url}], max, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
     start(cfg) {
       // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
       const prevKeys = C ? C.seenKeys : new Set(), prevIds = (C && C.seenIds) || new Set();
-      C = Object.assign({ max: 1000, parallel: 2, gapMs: [2000, 3500], jdChars: 4500, laterRun: false }, cfg);
+      C = Object.assign({}, DEFAULTS, cfg);
+      C.gapMs = [...C.gapMs];
       C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(1500, C.gapMs[0]);
       C.seenIds = new Set([...prevIds, ...(cfg.seenIds || [])]);
       C.seenKeys = new Set([...prevKeys, ...(cfg.seenKeys || [])]);
       C.today = Date.now();
       // Cards swept by earlier runs today (kept in this browser) count as seen, so later runs only read what's new.
       try { const p = JSON.parse(localStorage.getItem('jsa_swept') || '{}'); if (p.day === C.day) { S.earlier = p.ids.length; p.ids.forEach(id => C.seenIds.add(id)); } } catch (e) {}
-      const queue = [...cfg.searches];
-      const worker = async () => { while (queue.length && !S.stopped) await sweep(queue.shift(), C); };
-      S.running++;
-      Promise.all(Array.from({ length: C.parallel }, worker)).finally(() => { S.running--; S.sweptAt = new Date().toISOString(); this.save(); });
+      sweepAll(cfg.searches, C, 'new');
       return 'started ' + cfg.searches.length + ' searches';
+    },
+    // Daily floor: read further back until `goal` cards are read. widen('own', 1000) uses each search's own time filter, widen('month', 1000) the past month.
+    widen(stage, goal) {
+      if (!C || !C.searches) return 'run start() first';
+      if (S.running > 0) return 'still running';
+      if (cardsRead() >= goal) return 'already ' + cardsRead() + ' cards';
+      sweepAll(C.searches, Object.assign(C, { laterRun: false }), stage, goal);
+      return 'widening to ' + stage;
     },
     // Other openings at the companies in the list: companies([{name, words}]), after the sweep has finished.
     // Reuses the sweep's profile and seen jobs, and its first 2 places. Reads at most 30 cards per company and place.
@@ -184,10 +236,13 @@
       C.searches = base; // so a second call still finds the sweep's places
       return r;
     },
+    // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
-      const cardsRead = Object.values(S.searches).reduce((n, x) => n + x.read, 0);
-      return { running: S.running > 0, stopped: S.stopped, cardsRead, newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, searches: S.searches, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
+      const all = Object.values(S.searches);
+      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, jds: Object.keys(S.jds).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0).length };
     },
+    // name|cards read|new cards|requests|time filter used|why it ended
+    searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;
       while (S.running > 0 && !S.stopped && Date.now() < end) await sleep(1000);
@@ -199,9 +254,9 @@
         .map(c => [c.q, c.id, c.t, c.c, c.l, c.d, c.s].join('|')).join('\n');
     },
     card(id) { return S.cards[id]; },
-    fetchJDs(ids) { fetchJDs(ids, C); return 'fetching ' + ids.length + ' JDs'; },
+    fetchJDs(ids) { fetchJDs(ids, conf()); return 'fetching ' + ids.length + ' JDs'; },
     // Expiry check: start it, wait() until running is false, then read openStates() (id:state, one per line).
-    checkOpen(ids) { C = C || { parallel: 2, gapMs: [2000, 3500] }; checkOpen(ids, C); return 'checking ' + ids.length + ' postings'; },
+    checkOpen(ids) { checkOpen(ids, conf()); return 'checking ' + ids.length + ' postings'; },
     applyTypes() { return Object.entries(S.apply).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join('\n'); },
     // New cards as tab-separated All jobs rows, columns A to S (Job Ref .. Score type), best quick score first; quick score 0 is left out.
     rows(found, from = 0, n = 200) {
@@ -214,7 +269,9 @@
     jd(ids) { return ids.map(id => { const j = S.jds[id] || {}; return `### ${id}\n` + (j.unavailable ? 'JD unavailable' : `criteria: ${(j.crit || []).join('; ')}\napply: ${j.apply || 'unknown'}\nflags: ${(j.flags || []).join(' || ') || 'none'}\nyears: ${(j.years || []).join(' || ') || 'none'}\n${j.text}`); }).join('\n\n'); },
     // javascript_tool returns only about 1,000 characters. To read more (top lines, JDs), show it in the page
     // with JSA.show(JSA.top(150)) or JSA.show(JSA.jd([...])), then read it with get_page_text (about 45 KB at most).
-    show(text) {
+    // JSA.show(text, 60000) pads a shorter text, for a session that saves long page reads to a file instead of showing them.
+    show(text, min = 0) {
+      if (text.length < min) text += '\n' + ('.'.repeat(99) + '\n').repeat(Math.ceil((min - text.length) / 100));
       document.getElementById('jsa-out')?.remove();
       const a = document.createElement('article'); a.id = 'jsa-out';
       const p = document.createElement('pre'); p.style.cssText = 'white-space:pre-wrap;font:12px monospace'; p.textContent = text; a.appendChild(p);
@@ -223,13 +280,16 @@
       return 'shown ' + text.length + ' chars';
     },
     jdFull(id) { return (S.jds[id] || {}).full || ''; },
-    // Remember today's swept job IDs in this browser for the next run of the day. Nothing else is stored.
-    save() {
+    // Call once, after the new cards are saved in the sheet. Remembers in this browser today's swept job IDs and when each
+    // finished search was swept, so the next run asks only for newer postings. Before that, a run cut short loses nothing.
+    commit() {
       try {
         const p = JSON.parse(localStorage.getItem('jsa_swept') || '{}');
         const ids = new Set(p.day === C.day ? p.ids : []); S.order.forEach(id => ids.add(id));
-        localStorage.setItem('jsa_swept', JSON.stringify({ day: C.day, ids: [...ids] })); return 'saved ' + ids.size;
-      } catch (e) { return 'save failed: ' + e.message; }
+        localStorage.setItem('jsa_swept', JSON.stringify({ day: C.day, ids: [...ids] }));
+        localStorage.setItem('jsa_last_sweep', JSON.stringify(Object.assign(lastSweeps(), S.swept)));
+        return 'saved ' + ids.size + ' job IDs, ' + Object.keys(S.swept).length + ' searches';
+      } catch (e) { return 'commit failed: ' + e.message; }
     },
     stop() { S.stopped = S.stopped || 'stopped by the run'; return 'stopping'; }
   };

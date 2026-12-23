@@ -2,7 +2,7 @@
 
 Up: [skills](../README.md)
 
-Runs after each scan. For each of the first `pipeline_n` (10) jobs in the master sheet's `Top jobs` view without a resume, it saves a recruiter analysis, the JD, a tailored resume (PDF plus editable Google Doc) and a Resume Review in that day's Drive folder, named with the job's Job Ref. Very similar jobs at the same company share one resume ([rules](../../references/company-groups.md)). It never applies.
+Runs after each scoring. For the first `pipeline_n` (10) jobs in the master sheet's `Top jobs` view, it first makes every missing tailored resume (PDF plus editable Google Doc) and saves the JD, so they are ready to apply to, then saves a recruiter analysis and a Resume Review for each in that day's Drive folder, named with the job's Job Ref. Very similar jobs at the same company share one resume ([rules](../../references/company-groups.md)). It never applies.
 
 | File | What it holds |
 |---|---|

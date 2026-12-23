@@ -19,12 +19,13 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `work_mode` | Work arrangements the user accepts: any of `remote`, `hybrid`, `on-site`, comma-separated. Asked at setup. | | `remote, hybrid, on-site` |
 | `relocation` | `no`, `yes` (anywhere in the countries named in `locations`) or `yes: <places>`. Asked at setup. A hybrid or on-site job outside `locations` and the relocation places is a location dealbreaker, and a work mode the user doesn't accept is one too. | | `no` |
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
-| `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. If the searches return fewer, the scan widens their time filter. | | 1000 |
-| `parallel_searches` | Keyword searches the scan's collector sweeps at the same time, each at a human pace. At most 3. | | 2 |
-| `deep_score_n` | New jobs fully read and scored in pass 2, per run | | 75 |
+| `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
+| `parallel_searches` | LinkedIn requests the collector has open at the same time, each at a human pace. All searches move forward together whatever the number. At most 3. | | 3 |
+| `deep_score_n` | Jobs the `score-jobs` skill reads in full and scores, per run | | 75 |
+| `parallel_scoring` | Batches of about 12 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
 | `top_n` | Jobs in the master sheet's `Top jobs` tab (open jobs from every day, best first) | | 25 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
-| `pipeline_n` | Jobs at the top of the `Top jobs` tab that get an analysis and a tailored resume | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review | | 10 |
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |

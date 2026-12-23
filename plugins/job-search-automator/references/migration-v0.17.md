@@ -13,7 +13,7 @@ v0.15 and v0.16 kept jobs in a `Jobs` tab (columns A to V: Found, Job ID, Title,
    - Write in batches of about 100 rows.
 4. **Other copies.** Any other tab that only repeats jobs (such as a user-made `Resume Ready` list): carry its extra columns into `All jobs` (Apply type, Notes, a Closed status) and delete the tab. Ask nothing; note it in the Runs row.
 5. **Delete `Jobs`** once every row is in `All jobs` (count the Job IDs in both).
-6. **Rebuild `Top jobs`** from `All jobs` as the scan's Step 7 does, without new Job Refs or posting checks.
+6. **Rebuild `Top jobs`** from `All jobs` as the score-jobs skill's Step 5 does, without new Job Refs or posting checks.
 
 ## Folders
 1. For each `YYYY-MM-DD` day folder in the top folder, find or create its ISO week folder `<YYYY>-W<ww> (<Mon d>-<d>)` and move the day folder into it. A move keeps every file's ID, so the links in the sheet keep working.

@@ -6,8 +6,8 @@ The collector (`fast-collector.md`) computes this score as code from the profile
 
 | Part | Points | How |
 |---|---|---|
-| Title match | 0–40 | 40 if the title names the same role family and function as the CV's current or target titles (for example "Head of Firmware" against "Firmware Engineering Manager"). 25 for an adjacent function (for example "Embedded Systems Architect"). 10 if only the domain word matches. 0 if it's unrelated. |
-| Seniority match | 0–25 | 25 if the title's level matches the CV's level or one step up. 15 for one step down. 5 for two or more steps away. Read the level from words such as Intern, Junior, Senior, Staff, Principal, Lead, Manager, Head, Director, VP. |
+| Title match | 0–40 | 40 if the title names the same role family and function as the CV's current titles or the roles in the user's `search` rows that the CV supports (for example "Head of Firmware" against "Firmware Engineering Manager"). 25 for an adjacent function (for example "Embedded Systems Architect"). 10 if only the domain word matches. 0 if it's unrelated. |
+| Seniority match | 0–25 | 25 for any level the user is looking for: from the lowest to the highest among the CV's level and the titles in the `search` rows, all worth the same. If the searches name no level, the CV's level or one step up. 15 for one step below that range. 5 for anything else. Read the level from words such as Intern, Junior, Senior, Staff, Principal, Lead, Manager, Head, Director, VP. |
 | Domain words | 0–20 | Up to 20 for core domains or technologies from the CV that appear in the title, such as "embedded", "firmware", "payments" or "Kubernetes". |
 | Location fit | 0–10 | From the `locations`, `work_mode` and `relocation` settings (the CV's location only when `locations` is blank). 10 if it's in a target or relocation place, or remote where they accept remote. 0 if it's clearly outside all of them. |
 | Freshness | 0–5 | 5 if posted within 3 days, 3 within 7 days, otherwise 0. |
@@ -34,6 +34,8 @@ The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **
 |---|---|
 | Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
 | Sponsorship | Only when `work_authorization` says the user needs sponsorship, from the `visa_points` setting (default `10/6/3`). The highest one that applies, never added together: **+10** the posting says it sponsors or accepts candidates who need it; **+6** the posting is silent and the company had 10 or more H-1B approvals in the latest fiscal year; **+3** the same with 1 to 9 approvals |
+
+Nothing else changes the order. A role type, a job level or a search's place in Settings never adds or removes points: beyond these bonuses, jobs compete only on how well the CV matches (Sam, 2026-12-23).
 
 How to choose the sponsorship level:
 - **Posting:** a JD `flags` line that clearly says yes, such as "H-1B sponsorship available", "we sponsor visas" or "H-1B transfers welcome". A line that asks "will you need sponsorship?", or says it depends, is neither yes nor no: use the company's record. A line that says no is a `Dealbreaker: work authorization`, whatever the company's record.

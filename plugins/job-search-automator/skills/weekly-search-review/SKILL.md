@@ -17,7 +17,7 @@ Turn a week of scored jobs into honest, specific advice on how the user can impr
 ## Step 1: Load
 1. Read the settings and the master CV, as `${CLAUDE_PLUGIN_ROOT}/references/config.md` and `master-cv.md` describe.
 2. From the master sheet's `All jobs` tab, read every row whose Found date is in the last 7 days: title, company, location, fit score and sub-scores, strengths, gaps, missing keywords, source search, Score type, Job Ref (set means it reached `Top jobs`) and Status. Analyse skills and gaps from Deep rows only; use Quick rows for posting volume per search and title trends. From `Top jobs`, `Applied` and `Expired`, read Status, applied and expired counts for the week. For days before the master tab existed (v0.14 or earlier), read the old `<YYYY-MM-DD> Jobs` day sheets instead.
-3. From the `Runs` tab, read the same 7 days: cards read, new cards and deep-scored per run.
+3. From the `Runs` tab, read the same 7 days: cards read and new cards per run (`Scan` rows) and jobs scored (`Score` rows; before v0.21.0 the `Scan` row had both).
 4. For the trend comparison, also read the 4 weeks before: `All jobs` rows (and the archive sheet, or old day sheets) found then, their `Runs` rows, and the earlier `Weekly` rows.
 
 If fewer than 5 jobs were scored this week, write a short report that says so and gives only the search-strategy section, then stop.
