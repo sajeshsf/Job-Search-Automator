@@ -1,6 +1,6 @@
 # Sheet layout and notification format
 
-Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0, Sam 2026-12-20). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: day sheets by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md`, a v0.15 or v0.16 `Jobs` tab by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md`, and stored `Top jobs` / `Applied` / `Expired` rows by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`.
+Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0, Sam 2026-12-20). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: day sheets by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md`, a v0.15 or v0.16 `Jobs` tab by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md`, stored `Top jobs` / `Applied` / `Expired` rows by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`, and v0.18 view columns by `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`. Every view starts with the same columns A to Q as `All jobs`, in the same order; its own extra columns come after Q.
 
 ## All jobs tab (master sheet)
 Every new job card the sweep reads (since v0.17.0), one row per job, appended by each run. Most rows are **Quick** rows, scored from the card only. The jobs read in full are **Deep** rows. Applications the user made elsewhere are **Manual** rows. Header row, columns A to AI, in exactly this order (the user's order, A to Q, then the run columns R to AI):
@@ -16,12 +16,12 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | G | Apply type | `Easy Apply` or `Company site`, from the job page (`apply` line of `JSA.jd`, or `JSA.applyTypes`); blank if unknown |
 | H | Company | Company name |
 | I | Location | Location as listed, including Remote / Hybrid if shown |
-| J | Contacts | For jobs that reached `Top jobs` only (see Contacts); blank for others |
+| J | Contacts | Written by the `find-contacts` skill for the first `contacts_n` Top jobs: `Name (Title) – score – link – via <source>`, up to 3, or `None found <date>`; blank for others |
 | K | Posted | Actual posted date, `YYYY-MM-DD` (see Posted date). Never relative text like `2 days ago` |
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep only: top 3, separated by ` · `; or `JD unavailable` |
 | N | Missing keywords | Deep only: comma-separated, at most 8 |
-| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Email` or `Manual` for a Manual row |
+| O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Email` or `Manual` for a Manual row |
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded); blank for a non-LinkedIn job |
@@ -31,7 +31,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | V | Resume Doc | Link to the tailored resume's editable Google Doc (pipeline) |
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
 | X | Score after | The tailored resume's fit score (pipeline) |
-| Y | Rank bonus | Deep only: text such as `fresh 5, visa 5`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
+| Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
 | Z | Checked | Date its posting was last checked as still open, `YYYY-MM-DD` (see Expiry check) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
 | AB | Next follow-up | 7 days after Applied Date; moved by the inbox-sweep skill |
@@ -74,17 +74,20 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` row still in progress. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (R) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes. Columns: `Job Ref | Status | Fit score | Title | Company | Location | Job link | Analysis Link | Resume Link | Score after | PostedDate | Applied Date | Rank score | Found | Days listed`. Applied Date is always blank here (applied jobs leave the view). Rank score reads like `82 (72 +10)`.
+The best `top_n` (Settings, default 25) open Deep rows of `All jobs`, ranked by AI Rank score (fit score + freshness counted as of today + visa bonus, see `two-pass-scoring.md`), best first, then by fit score, then the more recent posting. A formula in A2 makes it, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes. Columns (since v0.19.0, the same A to Q as `All jobs`, Sam 2026-12-23): A to Q = `Job Ref | Status | Fit score | Title | Job link | Final Resume link | Apply type | Company | Location | Contacts | Posted | Strengths | Gaps | Missing keywords | Source search | Found | Notes`, then `Analysis Link | Score after | Rank score | Days listed` (R to U, from All jobs T, X, AI). Rank score reads like `82 (72 +10)`.
 
 The run never writes this tab. At the end of each run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the pipeline, contacts and final message use.
 
 If the view is empty, it shows nothing; say `No open jobs yet` in the final message.
 
 ## Applied tab (view)
-Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`, newest Applied Date first. Columns: `Job Ref | Status | Fit score | Title | Company | Location | Job link | Analysis Link | Resume Link | Score after | PostedDate | Applied Date | Next follow-up | Notes | Last update | Email | Posting` (All jobs A, B, C, D, H, I, E, T, F, X, K, AA, AB, Q, AC, AD, AE). Nothing is written here: the inbox-sweep skill and the expiry check write those columns in `All jobs`.
+Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview`, `Offer` or `Rejected`, newest Applied Date first. Columns: A to Q = `All jobs` A to Q in the same order, then `Analysis Link | Score after | Applied Date | Next follow-up | Last update | Email | Posting` (R to X, from All jobs T, X, AA, AB, AC, AD, AE). Nothing is written here: the inbox-sweep skill and the expiry check write those columns in `All jobs`.
 
 ## Expired tab (view)
-Every `All jobs` row with Status `Expired` or `Not interested`, plus applied jobs whose posting closed (AF set), newest first. Columns: `Job Ref | Title | Company | Job link | Fit score | Found | Expired on | Reason | Was` (All jobs A, D, H, E, C, P date, AF, AG, AH).
+Every `All jobs` row with Status `Expired` or `Not interested`, plus applied jobs whose posting closed (AF set), newest first. Columns: A to Q = `All jobs` A to Q in the same order, then `Expired on | Reason | Was` (R to T, from All jobs AF, AG, AH).
+
+## Sponsors tab
+Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked`. How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
 ## Expiry check
 Every scan run checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
@@ -119,11 +122,7 @@ Two listings with the same key are the same role. The key is only compared with 
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AI to the user.
 
 ## Contacts
-For each of the first `contacts_n` jobs in `Top jobs` whose Contacts are still blank:
-1. On its job page, read the "Meet the hiring team" section (or "People you can reach out to") if present: name, title, profile URL.
-2. If that gives fewer than 3, open the company's LinkedIn People page with one keyword search for the role's function or for "recruiter" or "talent", and read the first results. One search per job at most.
-3. Score each person 1–5 for outreach value: 5 job poster or hiring manager for this role; 4 recruiter or talent partner for this function; 3 likely manager of the team; 2 other recruiter at the company; 1 peer in the same function. Keep the top 3, breaking ties by seniority.
-4. Write them in `All jobs` column J as `Name (Title) – score – profile URL`, separated by ` · `, or `None found`.
+Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scan and before the resumes in each autopilot run. The scan never writes it.
 
 ## Notification
 One line, under 200 characters, no markdown:

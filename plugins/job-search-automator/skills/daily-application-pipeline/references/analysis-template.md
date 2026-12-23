@@ -46,7 +46,7 @@ One comma-separated line of JD terms absent from the CV.
 One line: `What the tailored resume changed, why each line is on it, the keyword audit and interview questions with answers are in the Resume Review: <link>.` Don't repeat them here.
 
 ## 10. Risks before applying
-Bullets: location or on-site rules, relocation, and **work authorization**. Compare the JD's text with the `work_authorization` setting (see `${CLAUDE_PLUGIN_ROOT}/references/config.md`). Quote any line about sponsorship, citizenship, US-person status, ITAR or clearance. If the JD says nothing, write "the JD does not mention sponsorship; confirm early with the recruiter" when the user needs sponsorship.
+Bullets: location or on-site rules, relocation, and **work authorization**. Compare the JD's text with the `work_authorization` setting (see `${CLAUDE_PLUGIN_ROOT}/references/config.md`). Quote any line about sponsorship, citizenship, US-person status, ITAR or clearance. If the JD says nothing, write "the JD does not mention sponsorship; confirm early with the recruiter" when the user needs sponsorship. For H-1B, add the company's record from the master sheet's `Sponsors` tab, such as "57 H-1B approvals in FY2026 (USCIS), 6 of them transfers", or that none was found.
 
 ## 11. Contacts
 The job's `All jobs` Contacts. If none, suggest one LinkedIn search the user can run for a referral.
