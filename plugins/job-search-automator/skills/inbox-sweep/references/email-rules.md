@@ -60,10 +60,10 @@ An email that mixes a rejection with "other roles that may fit" is `Rejected`. A
 
 Leave a follow-up date the user typed in the future unless the new one is sooner.
 
-## Labeling rejections
-Label only emails sorted as `Rejected` after reading them, never straight from search results.
-- **Gmail connector:** list the labels, create the label if it's missing, then add it to the rejection **message**, not its thread. Some employers put several applications in one thread, and a thread label would also mark the others.
-- **Gmail page:** open the email, click the **Labels** icon in the toolbar above it, tick the label (or type its name and choose **Create new**), and click **Apply**. Check that the label shows next to the subject. The page labels the whole conversation, which is fine. Never click **Move to**, **Archive** or **Delete**, next to it.
+## Labeling emails
+Label only emails sorted as `Received` (applied label) or `Rejected` (rejection label) after reading them, never straight from search results. A `Received` email confirms that an application was sent. Reminders to finish an application, "keep track of your application" links, surveys and account or talent-community welcomes aren't confirmations: `Ignore` them. In a thread with several messages, sort and label each one.
+- **Gmail connector:** list the labels, create the label if it's missing, then add it to the **message**, not its thread. Some employers put several applications in one thread, and a thread label would also mark the others.
+- **Gmail page:** open the email, click the **Labels** icon in the toolbar above it, tick the label (or type its name and choose **Create new**), and click **Apply**. Check that the label shows next to the subject. The page labels the whole conversation, which is fine, and a conversation that holds both kinds gets both labels. Never click **Move to**, **Archive** or **Delete**, next to it.
 - Leave the email where it is, in the inbox, with its other labels. Skip one that already has the label.
 
 ## Draft replies
