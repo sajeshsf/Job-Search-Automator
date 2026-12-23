@@ -33,6 +33,12 @@ The fit score stays the pure CV-to-JD match. The `Top jobs` tab is ordered by **
 | Bonus | Points |
 |---|---|
 | Freshness, from Posted, counted on the day of the ranking | +5 posted today or yesterday, +3 within 3 days, +1 within 7 days |
-| Sponsorship | +5 when `work_authorization` says the user needs sponsorship and a JD `flags` line says the employer sponsors visas or H-1B, or accepts candidates who need sponsorship (for example "H-1B sponsorship available", "we sponsor visas", "open to transfer"). Never for a line that says it doesn't. |
+| Sponsorship | Only when `work_authorization` says the user needs sponsorship, from the `visa_points` setting (default `10/6/3`). The highest one that applies, never added together: **+10** the posting says it sponsors or accepts candidates who need it; **+6** the posting is silent and the company had 10 or more H-1B approvals in the latest fiscal year; **+3** the same with 1 to 9 approvals |
 
-Write the bonus in `All jobs` column Y as text, such as `fresh 5, visa 5`, `fresh 3` or blank. Never start it with `+` or `=`: Sheets reads that as a formula and shows `#ERROR!`. The rank score itself is column AI, a formula (see `sheet-views.md`) that recounts freshness from Posted every day and adds 5 when Y contains `visa`, so the run never has to recount it. Ties: higher fit score, then more recent posting.
+How to choose the sponsorship level:
+- **Posting:** a JD `flags` line that clearly says yes, such as "H-1B sponsorship available", "we sponsor visas" or "H-1B transfers welcome". A line that asks "will you need sponsorship?", or says it depends, is neither yes nor no: use the company's record. A line that says no is a `Dealbreaker: work authorization`, whatever the company's record.
+- **Company record:** look it up as `sponsor-lookup.md` describes. It covers H-1B only, so use it only when `work_authorization` names H-1B, and only for a job located in the US (or remote in the US). For any other visa or country, only the posting level counts.
+- **No record found** means unknown, not "doesn't sponsor": no points and no penalty.
+- These are signs that a company sponsors, not a promise that it will for this job. Say so if you describe them to the user.
+
+Write the bonus in `All jobs` column Y as text, such as `fresh 5, visa 10 (posting)`, `visa 6 (57 approvals FY2026)`, `fresh 3` or blank. Always write `visa`, one space, then the points. Never start it with `+` or `=`: Sheets reads that as a formula and shows `#ERROR!`. The rank score itself is column AI, a formula (see `sheet-views.md`) that recounts freshness from Posted every day and adds the number after `visa` in Y, so the run never has to recount it. Ties: higher fit score, then more recent posting.

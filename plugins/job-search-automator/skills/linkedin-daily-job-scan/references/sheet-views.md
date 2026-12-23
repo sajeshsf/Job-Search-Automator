@@ -6,9 +6,9 @@ Write each formula with the formula-update call (not as a value). Copy them exac
 
 ## All jobs AI1: Rank score
 ```
-={"Rank score";ARRAYFORMULA(IF(S2:S<>"Deep",,IFERROR(VALUE(REGEXEXTRACT(TO_TEXT(C2:C),"^\d+")),0)+IFERROR(LOOKUP(TODAY()-DATEVALUE(TO_TEXT(K2:K)),{-999,2,4,8},{5,3,1,0}),0)+IFERROR(IF(REGEXMATCH(TO_TEXT(Y2:Y),"(?i)visa"),5,0),0)))}
+={"Rank score";ARRAYFORMULA(IF(S2:S<>"Deep",,IFERROR(VALUE(REGEXEXTRACT(TO_TEXT(C2:C),"^\d+")),0)+IFERROR(LOOKUP(TODAY()-DATEVALUE(TO_TEXT(K2:K)),{-999,2,4,8},{5,3,1,0}),0)+IFERROR(VALUE(REGEXEXTRACT(TO_TEXT(Y2:Y),"(?i)visa (\d+)")),0)))}
 ```
-Fit score + 5 (posted today or yesterday), 3 (within 3 days) or 1 (within 7 days), + 5 when Rank bonus (Y) mentions `visa`. Deep rows only. Format column AI as a plain number (`0`).
+Fit score + 5 (posted today or yesterday), 3 (within 3 days) or 1 (within 7 days), + the number after `visa` in Rank bonus (Y), such as 10 in `visa 10 (posting)`. Deep rows only. Format column AI as a plain number (`0`).
 
 ## Top jobs A2
 ```

@@ -94,14 +94,14 @@
     const full = (m ? m[1] : '').replace(/<br\s*\/?>|<\/(p|li|ul|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '- ').replace(/<[^>]+>/g, '')
       .replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
     const crit = [...h.matchAll(/job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?job-criteria-text[^>]*>([\s\S]*?)<\/span>/g)].map(x => txt(x[1]) + ': ' + txt(x[2]));
-    const flags = full.match(/[^.\n]*\b(sponsor\w*|visa|citizen\w*|green card|permanent resident|ITAR|EAR|U\.?S\.? persons?|export control\w*|security clearance|clearance|TS\/SCI|top secret)\b[^.\n]*/gi) || [];
+    const flags = full.match(/[^.\n]*\b(sponsor\w*|visas?|H-?1-?Bs?|work authori[sz]ation|authori[sz]ed to work|citizen\w*|green card|permanent resident|ITAR|EAR|U\.?S\.? persons?|export control\w*|security clearance|clearance|TS\/SCI|top secret)\b[^.\n]*/gi) || [];
     const years = full.match(/[^.\n]*\b\d{1,2}\s*\+?\s*(?:years|yrs)\b[^.\n]*/gi) || [];
     const BOIL = /(equal opportunity|EEO|veteran|disabilit|accommodation|401\(k\)|benefits|paid time off|privacy notice|pay range|salary range|base pay|compensation)/i;
     let body = full.split('\n').filter(l => !BOIL.test(l)).join('\n');
     // Skip a long company introduction: keep the first lines, then jump to the role itself.
     const role = body.search(/\n[^\n]*(about the role|role summary|the opportunity|responsibilit|what you.ll do|job description|role and responsibilit|requirements|qualifications)/i);
     if (role > 600) body = body.slice(0, 300) + '\n[…company introduction skipped…]' + body.slice(role);
-    return { full, crit, apply: applyType(h), flags: [...new Set(flags.map(f => f.trim()))].slice(0, 6), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
+    return { full, crit, apply: applyType(h), flags: [...new Set(flags.map(f => f.trim()))].slice(0, 8), years: [...new Set(years.map(y => y.trim()))].slice(0, 6), text: body.slice(0, C.jdChars) };
   }
 
   async function fetchJDs(ids, C) {

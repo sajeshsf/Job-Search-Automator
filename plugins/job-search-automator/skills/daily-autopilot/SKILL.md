@@ -32,4 +32,5 @@ Between skills, keep only their one-line results. Drop page text and drafts befo
 Before notifying, check that the pipeline's Runs row says `Success`; if it says `Stopped`, the notification names the jobs left and why. Replace the separate notifications with one, under 200 characters, for example:
 `Jobs 2026-12-08: 18 new (61 today), resumes 10 of 10 ready. Top: 88 Head of FW @ Acme. <sheet url>`
 If the inbox sweep found an interview or offer, lead with it: `Interview request from Acme (draft reply ready). Jobs 2026-12-08: 18 new...`
+If the Friday review ran and its verdict is `Adjust` or `Realign`, say so right after any interview news: `Realign your search: 45% of jobs blocked on visa. Jobs 2026-12-11: 18 new...`, and link the review in the final message.
 If a step stopped, say which and what the user must do. End with the Top jobs table (Job Ref, score, title, company, resume link, best contact), the inbox sweep's table of status changes (if any), the folder link, and a reminder that nothing was submitted and no email was sent.

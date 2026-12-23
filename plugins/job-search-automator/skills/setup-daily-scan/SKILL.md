@@ -24,7 +24,7 @@ Then send **one** message that asks, as a short numbered list, only for what you
    - **How:** remote, hybrid, on-site, or any mix (saved as `work_mode`).
    - **Relocation:** no, yes anywhere in those countries, or yes to named places (saved as `relocation`).
    Say in one line that searches and scoring both use this answer, and that jobs needing them on-site somewhere they ruled out stay out of their daily list.
-3. Whether they need visa sponsorship to work in the country of the jobs (saved as `work_authorization`; jobs that rule them out are flagged and kept out of the top list).
+3. Whether they need visa sponsorship to work in the country of the jobs and, if so, which visa and whether they already hold it and need a transfer (saved as `work_authorization`; jobs that rule them out are kept out of the top list, and jobs and companies that sponsor rank higher).
 4. Their time zone, only if the CV and their locale don't make it clear.
 5. A time of day when their computer and Chrome are usually on (optional; the default is several times a day).
 6. Only if Claude in Chrome isn't reachable: install the extension in the Chrome where they're signed in to LinkedIn and Google, and sign in to Claude in it.

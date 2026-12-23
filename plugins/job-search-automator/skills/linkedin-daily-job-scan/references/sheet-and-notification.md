@@ -31,7 +31,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | V | Resume Doc | Link to the tailored resume's editable Google Doc (pipeline) |
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
 | X | Score after | The tailored resume's fit score (pipeline) |
-| Y | Rank bonus | Deep only: text such as `fresh 5, visa 5`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
+| Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
 | Z | Checked | Date its posting was last checked as still open, `YYYY-MM-DD` (see Expiry check) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
 | AB | Next follow-up | 7 days after Applied Date; moved by the inbox-sweep skill |
@@ -85,6 +85,9 @@ Every `All jobs` row with Status `Applied`, `Received`, `Assessment`, `Interview
 
 ## Expired tab (view)
 Every `All jobs` row with Status `Expired` or `Not interested`, plus applied jobs whose posting closed (AF set), newest first. Columns: A to Q = `All jobs` A to Q in the same order, then `Expired on | Reason | Was` (R to T, from All jobs AF, AG, AH).
+
+## Sponsors tab
+Only when `work_authorization` names H-1B: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked`. How to fill and reuse it is in `sponsor-lookup.md`. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.
 
 ## Expiry check
 Every scan run checks whether postings are still open, as `fast-collector.md` describes (`JSA.checkOpen`), for:
