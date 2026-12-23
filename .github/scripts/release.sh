@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Creates a git tag and GitHub Release for every plugin version that doesn't have one yet.
-# The tag points at the first commit where plugin.json reached that version, so past
-# versions are backfilled automatically. Notes come from the README "## Version" line.
+# The current version is tagged at HEAD. Past versions without a tag are backfilled at the
+# first commit where plugin.json reached them. Notes come from the README "## Version" line.
 # Set DRY_RUN=1 to print what would happen without creating anything.
 set -euo pipefail
 
@@ -22,6 +22,10 @@ for commit in $(git log --reverse --format=%H -- "$MANIFEST"); do
     echo "$tag already exists, skipping."
     continue
   fi
+
+  # The newest version is released from the tip of the branch, so a pull request merged with
+  # several commits still ships whole. Older versions keep their first commit.
+  [[ "$version" == "$current" ]] && commit=$(git rev-parse HEAD)
 
   line=$(git show "$commit:README.md" | grep -E "^${version//./\\.}:" | head -1 || true)
   summary=${line#*: }
