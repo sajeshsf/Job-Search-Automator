@@ -38,7 +38,7 @@ Score every job as `references/scoring.md` describes.
 - **With helper agents** (a Claude Code session with the Agent tool): put the descriptions and the CV in files, split the jobs into batches of about 12, and run up to `parallel_scoring` (default 3) helpers at a time. `references/scoring.md` says how.
 - **Without them** (a Claude in Chrome shortcut): read 8 descriptions at a time and score them yourself, as `scan/fast-collector.md` step 7 describes.
 
-**Write each batch as soon as it is scored**, in place in the job's `All jobs` row (found by Job ID): Fit score, Apply type, Strengths, Gaps, Missing keywords, Score type `Deep`, Rank bonus, and Status `Dealbreaker` for a job with a `Dealbreaker:` gap. Re-read the Status first: the user may have changed it. Follow **Writing safely** in `scan/sheet-and-notification.md`. A scored job leaves `To score` by itself.
+**Write each batch as soon as it is scored**, in place in the job's `All jobs` row (found by Job ID): Fit score (the total only, as a number), Apply type, Strengths, Gaps, Missing keywords, Score type `Deep`, Rank bonus, and Status `Dealbreaker` for a job with a `Dealbreaker:` gap. Re-read the Status first: the user may have changed it. Follow **Writing safely** in `scan/sheet-and-notification.md`. A scored job leaves `To score` by itself.
 
 If a helper fails or returns fewer jobs than it was given, score the missing ones in one more batch. If the usage limit stops the run, what is written stays, and the rest is still in `To score` for the next run.
 

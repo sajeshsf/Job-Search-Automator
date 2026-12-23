@@ -9,7 +9,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 |---|---|---|
 | A | Job Ref | Set when the job first shows in `Top jobs`, or when an untracked application is added; blank for others. Never changed once set |
 | B | Status | One value per job, see Status below. The only column the user changes day to day |
-| C | Fit score | Deep: overall score plus sub-scores, such as `72 (22/24/12/14)`; blank if JD unavailable. Quick: the card score and `(card)`, such as `58 (card)` |
+| C | Fit score | Always a plain number from 0 to 100, with no sub-scores and no other text (since v0.23.0, Sam 2026-12-23). Deep: the overall score; blank if JD unavailable. Quick: the estimate from the card. A conditional format shows Quick rows' scores in grey italics |
 | D | Title | Job title as listed |
 | E | Job link | `https://www.linkedin.com/jobs/view/<jobId>/`, or the company page for a Manual row |
 | F | Final Resume link | Link to the tailored resume PDF, written by the daily-application-pipeline skill |
@@ -25,12 +25,12 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
 | Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded); blank for a non-LinkedIn job |
-| S | Score type | `Quick`, `Deep` or `Manual`. A Quick row becomes `Deep` when it is read in full later |
+| S | Score type | `Quick` (Fit score is an estimate from the search card), `Deep` (the whole description was scored) or `Manual`. This is what tells an estimate from a full score: leave Quick rows out of every score average or count, such as jobs at 80 or more. A Quick row becomes `Deep` when it is read in full later |
 | T | Analysis | Link to the recruiter analysis Doc (pipeline) |
 | U | JD | Link to the saved job description Doc (pipeline) |
 | V | Resume Doc | Link to the tailored resume's editable Google Doc (pipeline) |
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
-| X | Score after | The tailored resume's fit score (pipeline) |
+| X | Score after | The tailored resume's fit score, a plain number (pipeline) |
 | Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
 | Z | Checked | Date its posting was last checked as still open, `YYYY-MM-DD` (see Expiry check) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
@@ -122,7 +122,7 @@ A reposted job gets a new Job ID, so also match on company plus normalized title
 - Key = `<company>|<title>`. For example, `Acme, Inc.` + `Head of Firmware (Remote)` → `acme|head of firmware`.
 
 Two listings with the same key are the same role. The key is only compared with `All jobs` rows found in the last 30 days, so a role that reopens later is scored again.
-- Put the bare number first in Fit score so the column sorts sensibly.
+- Fit score holds only the number, so the column sorts and counts properly. **Estimates in grey:** when the tab is created, add a conditional format on C2 and down of `All jobs` with the custom formula `=$S2="Quick"`, grey italic text, and a note on C1: `Grey italic = estimate from the search result card only`.
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AI to the user.
 
 ## Contacts
