@@ -21,7 +21,7 @@ All in the master sheet's `All jobs` tab, the only tab it writes (`Top jobs` is 
 - U, JD: link to the JD Doc
 - V, Resume Doc: link to the resume's Google Doc
 - W, Resume Review: link to the Resume Review Doc
-- X, Score after: the tailored resume's fit score with sub-scores, such as `88 (27/27/16/18)`
+- X, Score after: the tailored resume's fit score, a plain number such as `88` (the Resume Review has the sub-scores)
 Jobs that share a resume have the same F, V and W, and their own T, U and X.
 These keep the links for good, even if the job later drops out of the top list. `Top jobs` shows F as its Final Resume link, and T and X as its Analysis Link and Score after (R and S), by itself.
 

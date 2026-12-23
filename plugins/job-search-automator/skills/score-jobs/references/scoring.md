@@ -2,7 +2,7 @@
 
 ## What to record
 Apply the `resume-jd-alignment-review` rubric exactly as that skill defines it (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Don't write its full report. Record only:
-- **Fit score** with sub-scores, such as `72 (22/24/12/14)`.
+- **Fit score:** the total, a plain number such as `72`. The sub-scores are only for checking the sum; they aren't written to the sheet (the analysis Doc has them).
 - **Strengths:** the top 3 matching CV achievements, a few words each.
 - **Gaps:** the top 3 critical gaps, with any dealbreaker first:
   - A profile dealbreaker: `Dealbreaker: <which>`.
