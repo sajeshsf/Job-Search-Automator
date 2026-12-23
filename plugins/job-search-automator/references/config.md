@@ -22,7 +22,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `parallel_searches` | Keyword searches the scan's collector sweeps at the same time, each at a human pace. At most 3. | | 2 |
 | `deep_score_n` | New jobs fully read and scored in pass 2, per run | | 75 |
 | `top_n` | Jobs in the master sheet's `Top jobs` tab (open jobs from every day, best first) | | 25 |
-| `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up | | 10 |
+| `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
 | `pipeline_n` | Jobs at the top of the `Top jobs` tab that get an analysis and a tailored resume | | 10 |
 | `inbox_sweep` | `on` or `off`: whether each autopilot run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |

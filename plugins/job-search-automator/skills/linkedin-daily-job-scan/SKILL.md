@@ -70,8 +70,7 @@ Score each job independently, as if seeing it for the first time.
    - From those cards and the company's unread Quick rows in `All jobs` found in the last 30 days, choose at most 3 per company and 20 in all whose title is a similar role with a good quick score. Check first that the older ones are still open. Read and score them exactly as in Step 5, and write them as Deep rows as in Step 6. Never raise a score because the company is already in the list.
    - Read `Top jobs` again: new jobs that rank high enough are now in it.
 4. Give each job in it that has no Job Ref yet its **Job Ref**, `DDMMYYYYHHMMxx_`, from this run's start time and its current rank, as `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md` describes. Write it in `All jobs` column A (find the row by its link). Never change an existing Job Ref.
-5. For the first `contacts_n` jobs of `Top jobs` whose Contacts are blank, find up to 3 people to reach out to, as `references/sheet-and-notification.md` describes under Contacts. This is reading only: never connect, message, follow or view-request anyone.
-6. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (cards read, new cards saved as Quick rows, deep-scored, rows archived, reposts skipped, JD unavailable, postings checked and found closed, new applications seen, `companies looked up: <names>`).
+5. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (cards read, new cards saved as Quick rows, deep-scored, rows archived, reposts skipped, JD unavailable, postings checked and found closed, new applications seen, `companies looked up: <names>`).
 
 If the run stops early, write any rows already scored (the view updates by itself), then append a `Stopped: <reason>` row to Runs.
 

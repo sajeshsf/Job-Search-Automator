@@ -16,7 +16,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | G | Apply type | `Easy Apply` or `Company site`, from the job page (`apply` line of `JSA.jd`, or `JSA.applyTypes`); blank if unknown |
 | H | Company | Company name |
 | I | Location | Location as listed, including Remote / Hybrid if shown |
-| J | Contacts | For jobs that reached `Top jobs` only (see Contacts); blank for others |
+| J | Contacts | Written by the `find-contacts` skill for the first `contacts_n` Top jobs: `Name (Title) – score – link – via <source>`, up to 3, or `None found <date>`; blank for others |
 | K | Posted | Actual posted date, `YYYY-MM-DD` (see Posted date). Never relative text like `2 days ago` |
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep only: top 3, separated by ` · `; or `JD unavailable` |
@@ -119,11 +119,7 @@ Two listings with the same key are the same role. The key is only compared with 
 - The user changes Status in `All jobs` only (the views are read-only), and owns Notes (Q). Columns F and T to X of `All jobs` belong to the daily-application-pipeline skill. Leave columns after AI to the user.
 
 ## Contacts
-For each of the first `contacts_n` jobs in `Top jobs` whose Contacts are still blank:
-1. On its job page, read the "Meet the hiring team" section (or "People you can reach out to") if present: name, title, profile URL.
-2. If that gives fewer than 3, open the company's LinkedIn People page with one keyword search for the role's function or for "recruiter" or "talent", and read the first results. One search per job at most.
-3. Score each person 1–5 for outreach value: 5 job poster or hiring manager for this role; 4 recruiter or talent partner for this function; 3 likely manager of the team; 2 other recruiter at the company; 1 peer in the same function. Keep the top 3, breaking ties by seniority.
-4. Write them in `All jobs` column J as `Name (Title) – score – profile URL`, separated by ` · `, or `None found`.
+Column J is written by the `find-contacts` skill (since v0.19.0), which runs after the scan and before the resumes in each autopilot run. The scan never writes it.
 
 ## Notification
 One line, under 200 characters, no markdown:
