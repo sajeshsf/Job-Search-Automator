@@ -2,7 +2,7 @@
 // Paste this whole file into one javascript_tool call on a linkedin.com tab. It only defines window.JSA.
 // Usage and rules: references/fast-collector.md. It never clicks, applies, messages or saves anything.
 (() => {
-  const S = { knownIds: new Set(), cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), saved: new Set(), known: [], openings: {}, boards: {}, stopped: null, running: 0, boarding: 0, log: [] };
+  const S = { knownIds: new Set(), cards: {}, order: [], searches: {}, jds: {}, open: {}, apply: {}, swept: {}, given: new Set(), saved: new Set(), unstored: {}, paused: 0, known: [], openings: {}, boards: {}, stopped: null, running: 0, boarding: 0, log: [] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const gap = c => sleep(c.gapMs[0] + Math.random() * (c.gapMs[1] - c.gapMs[0]));
   const txt = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -194,10 +194,25 @@
   }
 
   // Postings read in full but not yet in the user's Job Postings sheet. Kept in this browser, so a run cut short doesn't lose them.
-  const pending = () => load('jsa_postings', {});
-  function keep(id, p) {
-    try { localStorage.setItem('jsa_postings', JSON.stringify(Object.assign(pending(), { [id]: p }))); } catch (e) { S.log.push('posting ' + id + ' kept in this tab only: ' + e.message); }
+  // The browser gives this site about 5 MB in all, and the request budget needs a little of it too. So past STORE_MAX characters (about 200
+  // postings) reading pauses until postingsSaved(). A posting that no longer fits stays in this tab, and postingRows() still gives it.
+  const STORE_MAX = 1500000;
+  const pending = () => Object.assign(load('jsa_postings', {}), S.unstored);
+  function store(all) {
+    const text = JSON.stringify(all);
+    if (text.length > STORE_MAX) return false;
+    try { localStorage.setItem('jsa_postings', text); S.unstored = {}; return true; } catch (e) { return false; }
   }
+  function keep(id, p) {
+    if (store(Object.assign(pending(), { [id]: p }))) return;
+    S.unstored[id] = p; S.log.push('posting ' + id + ' kept in this tab only: the browser store is full');
+  }
+  // Waits while postings are waiting that the browser store has no room for.
+  async function room() {
+    S.paused++;
+    try { while (Object.keys(S.unstored).length && S.stopped !== STOPPED) await sleep(1000); } finally { S.paused--; }
+  }
+  const STOPPED = 'stopped by the run';
 
   // HTML as text with its line breaks.
   const NAMED = { quot: '"', apos: "'", nbsp: ' ', lt: '<', gt: '>', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bull: '•', hellip: '…', amp: '&' };
@@ -236,6 +251,8 @@
     let i = 0;
     const worker = async () => {
       while (i < ids.length && !S.stopped) {
+        await room();
+        if (S.stopped) break;
         const id = ids[i++];
         if (S.jds[id] && S.jds[id].full) continue;
         const had = pending()[id]; // read by an earlier run and not in the sheet yet: no second request
@@ -316,6 +333,7 @@
     try {
       const seen = {};
       for (const job of list) {
+        await room();
         const id = String(job.id), had = pending()[id];
         if (had && !S.jds[id]) S.jds[id] = Object.assign({}, had, brief(had.full, conf()));
         if (S.jds[id] && S.jds[id].full) { S.boards[id] = { how: 'already read' }; continue; }
@@ -347,6 +365,7 @@
           const l = x.l.filter(Boolean).join('; '), id = found.board + '/' + x.id;
           const c = { id, t: String(x.t || '').trim(), c: name, l, d: x.d ? localDay(new Date(x.d).getTime()) : '', url: x.url, s: source || 'Companies of Interest' };
           if (!x.id || !c.t || !fits(c, C.profile) || anyRe(C.profile.exclude, c.t) || !placeFits(x.l, C.profile) || (places && !x.l.some(p => anyRe([places], p || '')))) continue;
+          await room();
           found.fit++;
           if (S.cards[id] || S.knownIds.has(id) || alreadyListed(c.t, name, l)) continue;
           c.q = quickScore(c, C.profile, C.today);
@@ -380,6 +399,7 @@
     try { await worker(); } finally { S.running--; }
   }
 
+  const full = () => S.paused > 0 && Object.keys(S.unstored).length > 0;
   const DEFAULTS = { max: 1000, maxRequests: 250, gapMs: [2000, 2000], jdChars: 4500, laterRun: false };
   let C = null;
   const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
@@ -440,13 +460,13 @@
     // Short totals (they fit in one javascript_tool answer). searchTotals() has a line per search: read it with show().
     status() {
       const all = Object.values(S.searches);
-      return { running: S.running > 0, stopped: S.stopped, searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0 && !S.saved.has(id)).length, titleMatches: C && C.profile ? S.order.filter(id => S.cards[id].q > 0 && fits(S.cards[id], C.profile)).length : 0 };
+      return { running: S.running > 0, stopped: S.stopped, paused: full() ? 'browser store is full: save the waiting postings (postingRows, postingsSaved), then it goes on' : '', searchesDone: all.filter(x => x.why).length + ' of ' + all.length, cardsRead: cardsRead(), newCards: S.order.length, sweptEarlierToday: S.earlier || 0, reposts: S.reposts || 0, requests: used() + ' of ' + conf().maxRequests, jds: Object.keys(S.jds).length, postingsToSave: Object.keys(pending()).length, checked: Object.keys(S.open).length, rowsTotal: S.order.filter(id => S.cards[id].q > 0 && !S.saved.has(id)).length, titleMatches: C && C.profile ? S.order.filter(id => S.cards[id].q > 0 && fits(S.cards[id], C.profile)).length : 0 };
     },
     // name|cards read|new cards|requests|time filter used|why it ended
     searchTotals() { return Object.entries(S.searches).map(([n, x]) => [n, x.ids.size, x.new, x.requests, x.window, x.why || 'running'].join('|')).join('\n'); },
     async wait(sec = 40) {
       const end = Date.now() + Math.min(sec, 40) * 1000;
-      while (S.running > 0 && (!S.stopped || S.boarding) && Date.now() < end) await sleep(1000);
+      while (S.running > 0 && !full() && (!S.stopped || S.boarding) && Date.now() < end) await sleep(1000);
       return this.status();
     },
     // Compact lines, best quick score first: q|id|title|company|location|posted|search
@@ -493,8 +513,11 @@
     },
     postingsSaved() {
       const left = pending(), n = S.given.size;
-      S.given.forEach(id => delete left[id]); S.given.clear();
-      try { localStorage.setItem('jsa_postings', JSON.stringify(left)); } catch (e) { return 'failed: ' + e.message; }
+      S.given.forEach(id => { delete left[id]; delete S.unstored[id]; }); S.given.clear();
+      if (!store(left)) { // still too many: at least drop the saved ones from the browser's copy
+        const kept = Object.fromEntries(Object.entries(left).filter(([id]) => !(id in S.unstored)));
+        try { localStorage.setItem('jsa_postings', JSON.stringify(kept)); } catch (e) { return 'failed: ' + e.message; }
+      }
       return n + ' postings saved, ' + Object.keys(left).length + ' left';
     },
     // Asked by the user only: start it, wait() until running is false, then read openStates() (id:state, one per line).
@@ -536,7 +559,7 @@
         return 'saved ' + ids.size + ' job IDs, ' + Object.keys(S.swept).length + ' searches';
       } catch (e) { return 'commit failed: ' + e.message; }
     },
-    stop() { S.stopped = S.stopped || 'stopped by the run'; return 'stopping'; }
+    stop() { S.stopped = S.stopped || STOPPED; return 'stopping'; }
   };
   return 'JSA ready';
 })();
