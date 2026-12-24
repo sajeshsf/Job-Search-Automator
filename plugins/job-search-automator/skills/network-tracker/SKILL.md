@@ -1,6 +1,6 @@
 ---
 name: "network-tracker"
-description: "This skill should be used when the user wants to build a network from the companies they applied to, for example \"update my network tracker\", \"find leaders at the companies I applied to\", \"who should I connect with at Acme?\" (after applying there), \"write connection notes for my applications\" or \"add networking contacts for my applied jobs\". It also runs as a step of every daily-autopilot run. For each company with an application, it finds 3 people (leaders first, recruiters where no leader is known) from company pages and public web pages, writes a short connection note for each, and logs them in the user's Network Tracker sheet, where the user marks who they contacted. It never messages, connects with, follows or emails anyone. For people to contact about a job not applied to yet, find-contacts is used instead."
+description: "This skill should be used when the user wants to build a network from the companies they applied to, for example \"update my network tracker\", \"find leaders at the companies I applied to\", \"who should I connect with at Acme?\" (after applying there), \"write connection notes for my applications\" or \"add networking contacts for my applied jobs\". It also runs in the daily-autopilot's housekeeping run every day. For each company with an application, it finds 3 people (leaders first, recruiters where no leader is known) from company pages and public web pages, writes a short connection note for each, and logs them in the user's Network Tracker sheet, where the user marks who they contacted. It never messages, connects with, follows or emails anyone. For people to contact about a job not applied to yet, find-contacts is used instead."
 ---
 
 # Network Tracker
@@ -33,7 +33,7 @@ With no company to add, end without a Runs row.
 For each company, use the sources in `references/finding-leaders.md` and stop once there are enough good people. If the job's Contacts (J) or the job description names a poster or hiring manager, check that person first.
 
 ## Step 4: Write the notes
-Write one note per person as `references/connection-notes.md` describes. Count the characters: a note over `network_note_limit` (Settings, default 300) can't be sent.
+Write one note per person as `references/connection-notes.md` describes, on the most capable model available, never on a lighter helper (`${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, Which model does what). Count the characters: a note over `network_note_limit` (Settings, default 300) can't be sent.
 
 ## Step 5: Add the rows
 Append the rows below the last filled row, in the columns of `references/tracker-sheet.md`: the best person at every new company first, then every second person, then every third. Continue the Send order numbers. Read the new rows back and fix any that landed in the wrong cells.

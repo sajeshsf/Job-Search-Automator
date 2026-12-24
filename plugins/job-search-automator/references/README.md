@@ -6,10 +6,11 @@ Rules and templates that every skill follows. Skills point here instead of repea
 
 | File | What it holds |
 |---|---|
-| [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, and when to stop. |
+| [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, when to stop, and which model does what. |
 | [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
+| [companies-of-interest.md](companies-of-interest.md) | The `Companies of Interest` file: employers whose openings are looked up first, its two groups (US sponsors, Canadian employers), how it is filled, and how their job boards and sites are searched. |
 | [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |
-| [job-postings.md](job-postings.md) | The `Job Postings` sheet: each posting is read from LinkedIn once, saved, and reused by scoring, contacts and resumes. How closed postings are handled. |
+| [job-postings.md](job-postings.md) | The `Job Postings` sheet: which jobs are read (every one whose title fits) and in what order, where their postings are looked for, and how each is saved once and reused by scoring, contacts and resumes. How closed postings are handled. |
 | [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet and archive, week and day folders, Job Refs and file names. |
 | [migration-v0.17.md](migration-v0.17.md) | One-time move to the v0.17 All jobs columns and week folders. |
 | [migration-v0.18.md](migration-v0.18.md) | One-time move to views: Top jobs, Applied and Expired become live views of All jobs, so no job is stored twice. |

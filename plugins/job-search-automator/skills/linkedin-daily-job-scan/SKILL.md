@@ -1,11 +1,11 @@
 ---
 name: "linkedin-daily-job-scan"
-description: "This skill should be used when the user wants their LinkedIn job searches swept, scored against their CV and ranked into a daily shortlist, for example \"run the linkedin-daily-job-scan skill\", \"scan LinkedIn for new jobs\", \"run my daily job scan\" or \"find today's best jobs for me\". It reads LinkedIn in the user's own Chrome (read-only), runs all the searches together, asks only for jobs posted since the last run, and saves every new job to the master sheet's All jobs tab, then starts the score-jobs skill, which reads and scores the best of them and refreshes Top jobs. It runs as a Claude in Chrome scheduled shortcut or in a Claude Code session. It never applies to jobs."
+description: "This skill should be used when the user wants their LinkedIn job searches swept, scored against their CV and ranked into a daily shortlist, for example \"run the linkedin-daily-job-scan skill\", \"scan LinkedIn for new jobs\", \"run my daily job scan\" or \"find today's best jobs for me\". It reads LinkedIn in the user's own Chrome (read-only), runs all the searches together, asks only for jobs posted since the last run, and saves every new job to the master sheet's All jobs tab, then saves the full posting of every job whose title matches, so the score-jobs skill can read and score them all overnight. It runs as a Claude in Chrome scheduled shortcut or in a Claude Code session. It never applies to jobs."
 ---
 
 # LinkedIn Daily Job Scan
 
-Run all the user's LinkedIn searches together and list every new job in the master sheet in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), with an estimate from its card. This skill only searches and lists. Reading the best jobs in full, scoring them and ranking them is a separate job, the `score-jobs` skill, which works from the sheet. This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run, and when something blocks the run, stop and notify. Usually the `daily-autopilot` skill starts this skill, then `score-jobs`, then the resumes.
+Run all the user's LinkedIn searches together and list every new job in the master sheet in their Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), with an estimate from its card. This skill searches, lists, and saves the full postings of every job whose title matches. Scoring and ranking them is a separate job, the `score-jobs` skill, which works from the sheet and the saved postings, normally overnight. This usually runs unattended as a scheduled Claude in Chrome shortcut, with only the browser available: follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` for any file, sheet, Drive or notification step whose tool isn't there. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never wait for answers in an unattended run, and when something blocks the run, stop and notify. Usually the `daily-autopilot` skill starts it.
 
 ## Hard rules
 - **Read-only on LinkedIn.** Never click Apply or Easy Apply, never message anyone, never save, follow, connect, react or dismiss anything, never change search filters. Only open pages, scroll, page through results and read.
@@ -34,12 +34,15 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If AI1 is `CV fit`, the sheet has the current layout: go on. If not, bring it up to date once, in this order:
    - no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`
    - `Top jobs` E1 is not `Job link`: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`; and if the formula in AI1 doesn't contain `visa (\d+)`, that file's Sponsorship points part
-   - always last: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
+   - then: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
 
    Create any view tab still missing, with the formula in `references/sheet-views.md`.
 3. From `All jobs`, build two sets of already-seen jobs: every Job ID (plus the Job IDs in this year's archive sheet, see Archive in `references/sheet-and-notification.md`), and the **repost keys** of rows found in the last 30 days.
 4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, and the Expired on date of `Not interested` jobs, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
 5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
+
+## Step 4a: Companies of interest first
+Before any LinkedIn search, look for new openings at the companies in the user's `Companies of Interest` file, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes: first group 1 (H-1B and green card sponsors, and companies the user added), then group 2 (Canadian employers with LMIAs). For each: company job boards by script, then web searches, with every new job and its full posting saved as it is found. Load the collector and build its profile as `references/fast-collector.md` steps 1 and 2 describe; the same tab and profile serve Step 4. Append a `Runs` row with Type `Companies`: companies searched, new jobs per group, and boards found. With no such file or no rows, and no need for sponsorship, skip this step.
 
 ## Step 4: Run all the searches
 Use the fast collector exactly as `references/fast-collector.md` describes. In short:
@@ -53,17 +56,30 @@ Use the fast collector exactly as `references/fast-collector.md` describes. In s
 Record the totals: cards read and new cards per search, and reposts skipped.
 
 ## Step 5: List the new jobs in the sheet
-Do this before any scoring, so nothing the searches found is lost if the run is cut short.
-1. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `Unscored`, the quick score in Estimate (AJ), Total score (C) left empty, Score type `Quick`, Source search from the card's own `search` field.
-2. Read back the last row to check it landed, then run `JSA.commit()`. It remembers when each search was swept, so the next run asks only for newer jobs. Never run it before the rows are saved.
-3. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (searches run, cards read, reposts skipped, rows archived, new applications seen).
+Do this before anything else, so nothing the searches found is lost if the run is cut short.
+1. **Check the titles.** Read `JSA.show(JSA.unmatched())`: the distinct new titles that matched none of the profile's patterns. For every title that could fit the CV or a `search` row, add a pattern with `JSA.match([...])`. When in doubt, it fits: a job is left out only when its title is clearly another field. The rest are listed too, with `Title not a match` in Gaps, and aren't read.
+2. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `Unscored`, the quick score in Estimate (AJ), Total score (C) left empty, Score type `Quick`, Source search from the card's own `search` field.
+3. Read back the last row to check it landed, then run `JSA.commit()`. It remembers when each search was swept, so the next run asks only for newer jobs. Never run it before the rows are saved.
+4. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (searches run, cards read, titles that match, reposts skipped, rows archived, new applications seen).
 
 If the run stops early, still save the cards already read, run `JSA.commit()` (it remembers the searches whose best results were read), and append a `Stopped: <reason>` row to Runs.
 
-The new jobs now show in `All jobs` with Status `Unscored`. `score-jobs` reads the ones with the highest Estimate first.
+The new jobs now show in `All jobs` with Status `Unscored`.
 
-## Step 6: Hand over to scoring
-- **Started by the autopilot:** return one line (new jobs, cards read, minutes taken) and leave the collector tab open. The autopilot starts `score-jobs`.
-- **Started on its own:** run the `score-jobs` skill now, in the same run (in a shortcut, read `skills/score-jobs/SKILL.md`), as the autopilot would: it scores more jobs only if fewer than `pipeline_n` are ready. It ranks the jobs, notifies and reports. Stop after listing only if the user asked just for the search.
+## Step 6: Save the full postings
+Every job whose title matches is read in full, so save the postings now, while Chrome is open. Nothing is scored here. Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`:
+1. **Other openings at the top companies**, so very similar jobs can share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`): run the company lookup (`references/fast-collector.md`, step 9) for the companies in the first 10 rows of `Top jobs`, except staffing agencies and companies already looked up today, and save its new cards as Quick rows. Skip it if the request budget is used up.
+2. **Company records:** keep the `Companies of Interest` file filled, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes. It decides which jobs are read first and where their postings are looked for.
+3. **Queue:** list every job that has no saved copy, in the reading order.
+4. **Job boards** for all of them (`JSA.fetchBoards`), then save the copies.
+5. **Web search** for the jobs at companies of interest that are still missing, group 1 first.
+6. **LinkedIn** (`JSA.fetchJDs`) for everything still missing. Go down the list until the request budget ends, then save the copies. That is normal: save every 25 as you go, and the late read and the analysis runs' web search do the rest. A posting whose `state` is `closed` is marked as `references/sheet-and-notification.md` describes under Closed postings.
+7. Append a `Runs` row with Type `Postings`: date, time, `Success` or `Stopped: <reason>`, postings saved, and notes (`boards <n>, LinkedIn <n>, web <n>, still to find <n>`, `companies looked up: <names>`).
 
-If the run stopped at a LinkedIn checkpoint, don't start the scoring: notify the user, using the format in `references/sheet-and-notification.md`, close the tabs this run opened, and end.
+**A postings run without a search** (the autopilot's late read) starts here: load the collector as `references/fast-collector.md` step 1 describes and do items 3, 4, 6 and 7. Don't start less than 6 hours after the last search: the budget would still be used up.
+
+## Step 7: Finish
+- **Started by the autopilot:** return one line (new jobs, titles that match, postings saved and still to find, minutes taken).
+- **Started on its own:** ask nothing, and run the `score-jobs` skill now (in a shortcut, read `skills/score-jobs/SKILL.md`), unless the user asked just for the search or an analysis run is scheduled.
+
+If the run stopped at a LinkedIn checkpoint, skip Step 6 and don't start the scoring: notify the user, using the format in `references/sheet-and-notification.md`, close the tabs this run opened, and end.

@@ -22,7 +22,7 @@ Format C, AI and AJ as plain numbers (`0`).
 ```
 =ARRAYFORMULA(LET(j,'All jobs'!A2:AI,ok,(INDEX(j,,3)<>"")*REGEXMATCH(INDEX(j,,2)&"","^(New|Resume ready|Skipped:.*)$"),found,LEFT(TO_TEXT(INDEX(j,,16)),10),v,SORT(FILTER({INDEX(j,,1),INDEX(j,,2),INDEX(j,,3),INDEX(j,,4),INDEX(j,,5),INDEX(j,,6),INDEX(j,,7),INDEX(j,,8),INDEX(j,,9),INDEX(j,,10),TO_TEXT(INDEX(j,,11)),INDEX(j,,12),INDEX(j,,13),INDEX(j,,14),INDEX(j,,15),TO_TEXT(INDEX(j,,16)),INDEX(j,,17),INDEX(j,,20),INDEX(j,,24),INT(NOW())-INT(IFERROR(DATEVALUE(found),NOW())),INDEX(j,,35),TO_TEXT(INDEX(j,,11))},ok),3,FALSE,21,FALSE,22,FALSE),ARRAY_CONSTRAIN(FILTER(v,((SEQUENCE(ROWS(v))<=IFERROR(VLOOKUP("top_n",Settings!A:B,2,FALSE),25))+(INDEX(v,,2)="Resume ready"))>0),ROWS(v),20)))
 ```
-Every scored open job, highest Total score first, then CV fit, then the newer posting. It shows the first `top_n` (Settings), plus every `Resume ready` job further down, so a finished resume never drops out of sight before the user applies (Sam, 2026-12-23). Columns A to Q are `All jobs` A to Q in the same order, then R Analysis Link (T), S CV fit after (X), T Days listed. Format C, S and T as `0`.
+Every scored open job, highest Total score first, then CV fit, then the newer posting. It shows the first `top_n` (Settings, default 25), plus every `Resume ready` job further down, so a finished resume never drops out of sight before the user applies (Sam, 2026-12-23). Columns A to Q are `All jobs` A to Q in the same order, then R Analysis Link (T), S CV fit after (X), T Days listed. Format C, S and T as `0`.
 
 ## Applied A2
 ```
@@ -37,8 +37,8 @@ Columns A to Q are `All jobs` A to Q, then R Analysis Link (T), S CV fit after (
 Columns A to Q are `All jobs` A to Q, then R Expired on (AF), S Reason (AG), T Was (AH). Newest Expired on first, then by company.
 
 ## The unscored list
-There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows with Status `Unscored`. The `score-jobs` skill reads the ones with a blank Gaps (M) found in the last 7 days, highest Estimate (AJ) first, then the newer posting.
-- **With the Sheets connector:** read `All jobs` A to AJ once, and filter and sort the result with a short script. Don't read it into the conversation.
+There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows with Status `Unscored`. The `score-jobs` skill reads **every** one with a blank Gaps (M), from any day, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`.
+- **With the Sheets connector:** read `All jobs` A to AJ, the `search` rows of Settings, `Companies of Interest` and column A of `Postings` once, and filter and sort the result with a short script. Don't read it into the conversation.
 - **Through the page:** run this in the tab that has the sheet open, with the sheet's id and the gid of `All jobs`:
   ```js
   const text = await (await fetch('/spreadsheets/d/<id>/export?format=csv&gid=<gid>')).text();
@@ -53,11 +53,16 @@ There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows 
   }
   if (cell || row.length) { row.push(cell); rows.push(row); }
   const at = name => rows[0].indexOf(name), get = (r, name) => r[at(name)] || '';
-  const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const searches = [/* the Value of each `search` row in Settings, in order */];
+  const saved = new Set([/* Job IDs in column A of Postings */]), sponsors = new Set([/* companies of interest, group 1, as listed */]), canada = new Set([/* group 2 */]);
+  const inCanada = /canada|, (on|qc|bc|ab|mb|sk|ns|nb|nl|pe)\b|ontario|quebec|british columbia|alberta/i;
+  const recent = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
+  const rank = r => { const i = searches.indexOf(get(r, 'Source search')); return i < 0 ? 999 : i; };
+  const group = r => (get(r, 'Found') >= recent ? 0 : 3) + (sponsors.has(get(r, 'Company')) ? 0 : canada.has(get(r, 'Company')) && inCanada.test(get(r, 'Location')) ? 1 : 2);
   window.unscored = rows.slice(1)
-    .filter(r => get(r, 'Status') === 'Unscored' && !get(r, 'Gaps') && get(r, 'Found').slice(0, 10) >= since)
-    .sort((a, b) => get(b, 'Estimate') - get(a, 'Estimate') || get(b, 'Posted').localeCompare(get(a, 'Posted')))
-    .map(r => ['Estimate', 'Job ID', 'Title', 'Company', 'Location'].map(n => get(r, n)).join('|'));
+    .filter(r => get(r, 'Status') === 'Unscored' && !get(r, 'Gaps'))
+    .sort((a, b) => group(a) - group(b) || rank(a) - rank(b) || get(b, 'Estimate') - get(a, 'Estimate') || get(b, 'Posted').localeCompare(get(a, 'Posted')))
+    .map(r => [saved.has(get(r, 'Job ID')) ? 'saved' : 'to find', ...['Job ID', 'Title', 'Company', 'Location'].map(n => get(r, n))].join('|'));
   window.unscored.length + ' unscored';
   ```
   Then read it about 10 lines at a time: `window.unscored.slice(0, 10).join('\n')`.
