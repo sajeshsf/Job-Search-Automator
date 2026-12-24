@@ -23,7 +23,6 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `max_jobs_per_search` | Job cards swept per search in pass 1 | | 1000 |
 | `min_cards_per_day` | Job cards the day's first scan reads across all searches, at the least. A search normally asks only for jobs posted since its last run; if that gives fewer cards than this, the scan reads further back. Lower it for shorter runs. | | 1000 |
 | `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Reading postings may use 200 more; each posting is read once and saved. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
-| `parallel_searches` | LinkedIn requests the collector has open at the same time, each followed by a 2-second wait. All searches move forward together whatever the number. At most 3; 1 is the gentlest on the account. | | 1 |
 | `night_start`, `night_end` | Two rows. The hours, in the user's time zone, in which the analysis runs score jobs in bulk and make resumes, while the user doesn't need their Claude usage. The night may cross midnight: it is night from `night_start` on and before `night_end` | | `23:00`, `08:00` |
 | `day_batch` | Jobs scored in each daytime analysis run (by default every 2 hours from 10:00 to 18:00), for what the night didn't finish. `0` turns the daytime runs off | | 25 |
 | `housekeeping_time` | When the inbox and the Network Tracker are updated each day. It should come after the user wakes and before they start applying | | `09:00` |
@@ -45,7 +44,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Applied |
 | `inbox_rejection_label` | Gmail label the inbox sweep adds to rejection emails, or `off` for none | | Rejection |
 
-Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab` or `deep_score_n` from older versions).
+Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab`, `deep_score_n` or `parallel_searches` from older versions).
 
 ## Reading
 1. Find the spreadsheet and read the `Settings` tab. Apply the defaults for missing settings.

@@ -11,7 +11,7 @@ This usually runs unattended as a scheduled Claude in Chrome shortcut, with only
 
 ## Hard rules
 - **Never submit an application**, never click Apply or Easy Apply, never message, connect with or follow anyone.
-- **LinkedIn is read-only** and follows every rule in the linkedin-daily-job-scan skill: human pace, one new tab, and only for postings with no saved copy, never touch the user's other tabs, and stop the whole run at any sign-in, captcha or verification page.
+- **LinkedIn is read-only** and follows every rule in the linkedin-daily-job-scan skill: 2 seconds after every operation, one new tab, and only for postings with no saved copy, never touch the user's other tabs, and stop the whole run at any sign-in, captcha or verification page.
 - **Never invent experience.** The resumes follow every hard rule of the tailor-application skill: select and rephrase master-resume lines only, never combine or create roles or projects.
 - In the master sheet, write only the columns this skill owns in `All jobs` (see `references/reports.md`); `Top jobs` is a read-only view of it. Never add, move or delete job rows: the scan owns them.
 - **Finish every job.** Make the analysis and resume for every job Step 2 picks, in this run. Run length, context size, "enough for now" or "the next run can do it" are never reasons to stop: the next run is often tomorrow, and the job may have dropped down the list by then. Leave a job undone only for a stop condition of `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` or a reason Step 3 gives, and then name the job and the reason.

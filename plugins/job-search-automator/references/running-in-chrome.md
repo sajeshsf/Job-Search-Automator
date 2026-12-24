@@ -37,5 +37,13 @@ Used by the inbox-sweep skill when no Gmail connector is available.
 ## Notifications
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.
 
+## Pace on LinkedIn
+The user's rule (Sam, 2026-12-24): **wait 2 seconds after every operation on LinkedIn before the next one.** It holds for every skill and every tab together:
+- An operation is anything that touches linkedin.com: opening or reloading a page, clicking, scrolling, going to the next page, and every request a script makes. Reading text that is already loaded isn't one.
+- One operation at a time. After each one, use the browser tool's wait action for 2 seconds, counted from when the page has finished loading. Never put two LinkedIn actions in one batch without a 2-second wait between them.
+- Don't use a second LinkedIn tab while the collector is working. The collector waits by itself between its own requests. Before starting it, and after it finishes, wait 2 seconds.
+- Never write another script that requests LinkedIn pages: use the collector.
+- The wait doesn't replace the request budget or the stop at a sign-in, captcha, verification or rate limit.
+
 ## Pace and tabs
 Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches), at most one more for Google pages, and one for Gmail during the inbox sweep. Close them at the end. Never touch the user's other tabs.

@@ -63,14 +63,29 @@
   }
   const coolUntil = () => load('jsa_limited', 0) + COOLDOWN * HOUR;
 
+  // The user's rule (2026-12-24): 2 seconds between any two LinkedIn operations. Every request waits its turn here, one at a time,
+  // whichever part of the collector asks, and counts from the end of the last one, also after a reload or in another tab.
+  const PACE = 2000;
+  let turn = Promise.resolve(), lastDone = Date.now(); // loading this page was an operation too
+  const markDone = () => { lastDone = Date.now(); try { localStorage.setItem('jsa_last_request', lastDone); } catch (e) {} };
+  function request(path) {
+    const mine = turn.then(async () => {
+      const wait = Math.max(lastDone, load('jsa_last_request', 0)) + PACE - Date.now();
+      if (wait > 0) await sleep(Math.min(wait, PACE));
+      return send(path);
+    });
+    turn = mine.catch(() => {});
+    return mine;
+  }
+
   // Every LinkedIn request goes through here (job boards: boardGet). Returns the response, null when the run must stop, undefined for a passing error.
-  async function request(path) {
+  async function send(path) {
     if (!/(^|\.)linkedin\.com$/.test(location.hostname)) { S.stopped = S.stopped || 'this tab is not on linkedin.com'; return null; }
     if (Date.now() < coolUntil()) { S.stopped = S.stopped || 'LinkedIn limited requests earlier (429). Wait until ' + new Date(coolUntil()).toLocaleString(); return null; }
     if (used() >= conf().maxRequests + EXTRA) { S.stopped = S.stopped || 'request budget used up for now (not a LinkedIn stop)'; return null; }
     count();
     let r;
-    try { r = await fetch(path, { credentials: 'include' }); } catch (e) { return undefined; }
+    try { r = await fetch(path, { credentials: 'include' }); } catch (e) { return undefined; } finally { markDone(); }
     if (/checkpoint|authwall|login|uas\//i.test(r.url) || r.status === 999 || r.status === 429 || r.status === 403) {
       if (r.status === 429) try { localStorage.setItem('jsa_limited', Date.now()); } catch (e) {}
       S.stopped = S.stopped || `LinkedIn returned ${r.status} at ${r.url.split('?')[0]} (${r.status === 429 ? 'rate limit' : 'sign-in or verification'})`;
@@ -148,7 +163,7 @@
     return w.start < (s.max || C.max) ? true : end('max reached', true);
   }
 
-  // All searches move forward together: page 1 of each, then page 2 of each. At most C.parallel requests are open at once.
+  // All searches move forward together: page 1 of each, then page 2 of each. One request at a time.
   async function sweepAll(searches, C, stage, goal) {
     const queue = searches.map(s => open(s, C, stage));
     const lane = async () => {
@@ -161,7 +176,7 @@
       }
     };
     S.running++;
-    try { await Promise.all(Array.from({ length: C.parallel }, lane)); }
+    try { await lane(); }
     finally { queue.forEach(w => leave(w, 'stopped')); S.running--; }
   }
   const cardsRead = () => Object.values(S.searches).reduce((n, x) => n + x.ids.size, 0);
@@ -235,7 +250,7 @@
       }
     };
     S.running++;
-    try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
+    try { await worker(); } finally { S.running--; }
   }
 
   // Company job boards. Greenhouse, Lever and Ashby publish each company's open jobs through a public read-only API made for this,
@@ -362,20 +377,20 @@
       }
     };
     S.running++;
-    try { await Promise.all(Array.from({ length: C.parallel }, worker)); } finally { S.running--; }
+    try { await worker(); } finally { S.running--; }
   }
 
-  const DEFAULTS = { max: 1000, maxRequests: 250, parallel: 1, gapMs: [2000, 2000], jdChars: 4500, laterRun: false };
+  const DEFAULTS = { max: 1000, maxRequests: 250, gapMs: [2000, 2000], jdChars: 4500, laterRun: false };
   let C = null;
   const conf = () => C || Object.assign({}, DEFAULTS); // the scoring job may load the collector without a sweep
   window.JSA = {
-    // cfg: {day:'YYYY-MM-DD', searches:[{name,url,last}], max, maxRequests, parallel, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
+    // cfg: {day:'YYYY-MM-DD', searches:[{name,url,last}], max, maxRequests, gapMs:[min,max], jdChars, laterRun, seenIds:[], seenKeys:[], profile:{same,adjacent,domain,exclude,locations,remote,levels:[min,max]}}
     start(cfg) {
       // A second start in the same tab (the widened sweep) keeps the job IDs and repost keys already collected.
       const prevKeys = (C && C.seenKeys) || new Set(), prevIds = (C && C.seenIds) || new Set();
       C = Object.assign({}, DEFAULTS, cfg);
       C.gapMs = [...C.gapMs];
-      C.parallel = Math.max(1, Math.min(3, C.parallel)); C.gapMs[0] = Math.max(2000, C.gapMs[0]); C.gapMs[1] = Math.max(C.gapMs[0], C.gapMs[1]);
+      C.gapMs[0] = Math.max(PACE, C.gapMs[0]); C.gapMs[1] = Math.max(C.gapMs[0], C.gapMs[1]);
       C.seenIds = new Set([...prevIds, ...(cfg.seenIds || [])]);
       C.seenKeys = new Set([...prevKeys, ...(cfg.seenKeys || [])]);
       C.today = Date.now();

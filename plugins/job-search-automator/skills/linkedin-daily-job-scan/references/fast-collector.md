@@ -6,10 +6,10 @@ It is read-only: it only loads result lists and job descriptions. It never click
 
 ## Which searches use it
 - **Keyword searches:** any `search` URL with a `keywords` parameter, on `/jobs/search/` or `/jobs/search-results/`. Its filters (`geoId`, `location`, `f_TPR`, `f_E`, `f_WT`, `f_JT`, `f_AL`, `distance` and others) carry over. Tracking parameters are dropped.
-- **Page searches:** URLs with `showHowYouFit` or an `origin` of `QUALIFICATION_LANDING` or `SEMANTIC_SEARCH_LANDING_PAGE` (LinkedIn Premium and AI searches) can't be fetched this way. Read the first 2 result pages of those in a second LinkedIn tab (so the collector's tab keeps its data), quick-score their new cards by hand, and close that tab. On these pages each card is an element `[role=button][componentkey^="job-card-component-ref-"]`: the job ID is the end of the `componentkey`, and its text lines give the title, company and location (seen 2026-12-23).
+- **Page searches:** URLs with `showHowYouFit` or an `origin` of `QUALIFICATION_LANDING` or `SEMANTIC_SEARCH_LANDING_PAGE` (LinkedIn Premium and AI searches) can't be fetched this way. Read the first 2 result pages of those in a second LinkedIn tab (so the collector's tab keeps its data), with 2 seconds after every load, scroll and click, quick-score their new cards by hand, and close that tab. On these pages each card is an element `[role=button][componentkey^="job-card-component-ref-"]`: the job ID is the end of the `componentkey`, and its text lines give the title, company and location (seen 2026-12-23).
 
 ## Steps
-1. **Load it.** Open one new tab at `https://www.linkedin.com/jobs/` and check for a checkpoint. Then go to `https://www.linkedin.com/robots.txt` in the same tab: that plain page stays put for the whole run, and lets the collector reach the companies' job boards too. Read `collector.js` (in a shortcut, from raw GitHub) and run the whole file in one `javascript_tool` call on that tab. It answers `JSA ready`.
+1. **Load it.** Open one new tab at `https://www.linkedin.com/jobs/` and check for a checkpoint. Wait 2 seconds, then go to `https://www.linkedin.com/robots.txt` in the same tab: that plain page stays put for the whole run, and lets the collector reach the companies' job boards too. Read `collector.js` (in a shortcut, from raw GitHub) and run the whole file in one `javascript_tool` call on that tab. It answers `JSA ready`.
 2. **Build the profile** from the CV's target profile and the location settings, as JavaScript regex strings (case-insensitive), following `two-pass-scoring.md`:
    - `same`: title patterns for the CV's own role family and function, and for the roles named in the Settings `search` rows that the CV supports (40 points). Each pattern must name the function or domain, not only the level: `firmware.*(manager|director|head)` is right, `software engineering manager` alone lets every generic manager title through.
    - `adjacent`: adjacent functions (25 points)
@@ -23,7 +23,7 @@ It is read-only: it only loads result lists and job descriptions. It never click
 3. **Start all the searches** in one call:
    ```js
    JSA.start({ day: '<YYYY-MM-DD>', searches: [{name, url}, ...], max: <max_jobs_per_search>,
-     maxRequests: <max_linkedin_requests>, parallel: <parallel_searches>, laterRun: <true if today already has a Scan row in Runs>,
+     maxRequests: <max_linkedin_requests>, laterRun: <true if today already has a Scan row in Runs>,
      seenIds: [<every Job ID in the master All jobs tab and this year's archive>], seenKeys: [<repost keys of All jobs rows found in the last 30 days>], profile: {...} })
    ```
    It returns at once and keeps working in the background. Repost keys follow `sheet-and-notification.md`.
@@ -48,8 +48,8 @@ The remaining steps are used by the scan's Step 6 and the `score-jobs` skill. Th
 - **After a rate limit (429)** the collector refuses every request for 8 hours. Stop all LinkedIn work, pages included, and don't retry in the same run. The next run still searches first, and jobs with a saved posting can be scored meanwhile.
 - **Test searches count too.** Don't sweep all the searches as a test on the same day as a real run.
 - **Keep the collector's tab in front** of its window while it works, and wait there rather than in another tab. Chrome slows down timers in a hidden tab, which made one sweep several times slower. Read page searches before or after the sweep, not during it.
-- However many searches there are, the collector makes one LinkedIn request at a time and waits 2 seconds after it (`parallel_searches`, default 1, allows up to 3 at once). Reading postings uses the same pace. Never lower the pause below 2 seconds or raise the limit above 3: more traffic raises the chance that LinkedIn restricts the user's account.
-- Don't open more tabs for speed: Claude in Chrome runs one browser action at a time, so extra tabs don't help. The collector's background requests are where the parallel work happens.
+- However many searches there are, the collector makes one LinkedIn request at a time and waits 2 seconds after it, for searches, postings, checks and the company lookup alike, also after a page reload. This can't be switched off. What you do in the tab yourself needs the same wait (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`, Pace on LinkedIn). Never lower it: more traffic raises the chance that LinkedIn restricts the user's account.
+- Don't open more tabs for speed: the pace is the same for all of them together.
 
 ## If it doesn't work
-If the collector returns no cards for every search (for example LinkedIn changed its result list), fall back to reading result pages in the tab as the skill's older steps did (scroll, read cards, next page), and note `collector failed` in the Runs row.
+If the collector returns no cards for every search (for example LinkedIn changed its result list), fall back to reading result pages in the tab as the skill's older steps did (scroll, read cards, next page, with 2 seconds after each), and note `collector failed` in the Runs row.

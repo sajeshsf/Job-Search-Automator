@@ -22,7 +22,7 @@ If the user named jobs, use those, and refresh their Contacts even if J is fille
 Group the jobs by company: one company's people are looked up once and used for each of its jobs (a staffing agency's jobs are not grouped, see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`). From each job, note the title, team or function (embedded, firmware, platform, hardware...), location, and whether the poster is a staffing agency.
 
 ## Step 2: Search, in this order
-Work through the sources in `references/sources.md`, stopping for a job once it has 3 good people (score 4 or 5) or the source list ends. At most 6 page loads per company, one page at a time, a few seconds apart.
+Work through the sources in `references/sources.md`, stopping for a job once it has 3 good people (score 4 or 5) or the source list ends. At most 6 page loads per company, one page at a time. On LinkedIn, wait 2 seconds after every page load, click and scroll (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`, Pace on LinkedIn).
 1. The job poster in the job's `Job Postings` row (Hiring contact, see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). Only when that is blank, open the LinkedIn job page once for "Meet the hiring team" or the job poster, and write what it shows, or `None shown <YYYY-MM-DD>`, in that cell, so the page is never opened again for this.
 2. LinkedIn people search at the company, for the team's manager and for the recruiter.
 3. Web search (the search engine's results page only), for the team's leader and the company's recruiters.

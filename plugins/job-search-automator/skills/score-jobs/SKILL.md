@@ -10,7 +10,7 @@ Read and score **every** job whose title matches (Sam, 2026-12-23: "You have to 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers in an unattended run) and, when a tool isn't there, `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`. Files named `scan/…` below are in `${CLAUDE_PLUGIN_ROOT}/skills/linkedin-daily-job-scan/references/`.
 
 ## Hard rules
-- **Read-only on LinkedIn**, under every hard rule of the `linkedin-daily-job-scan` skill: no applying, messaging, saving, following or connecting; the collector's pace; and stop the whole run at any sign-in, captcha or verification page.
+- **Read-only on LinkedIn**, under every hard rule of the `linkedin-daily-job-scan` skill: no applying, messaging, saving, following or connecting; 2 seconds after every operation, one at a time; and stop the whole run at any sign-in, captcha or verification page.
 - **Only this run touches LinkedIn, Chrome and the sheet.** Scoring helpers get text and return scores. They never open a browser or write anything.
 - **Never invent scores or facts.** Score only from the job description that was read and the CV.
 
