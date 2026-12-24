@@ -12,7 +12,7 @@ When a skill points to a file under `${CLAUDE_PLUGIN_ROOT}/` and that path can't
 ## Google Sheets through the page
 If no Google Sheets connector is available, use the spreadsheet in a tab. The shortcut prompt gives its URL.
 - **Read a tab:** open the tab (its name is at the bottom of the page), then read the page text. If the grid is too long to read reliably, export the tab as CSV in the same tab: `https://docs.google.com/spreadsheets/d/<id>/export?format=csv&gid=<gid>` (the gid is in the address bar when the tab is open), read the text, then go back.
-- **Paste rows:** for many rows (such as the scan's new jobs), put the tab-separated text on the clipboard from the LinkedIn tab (`await navigator.clipboard.writeText(JSA.rows(found, from, 200))`; if Chrome refuses, click the page once and try again), then in the sheet go to the first empty cell of column A with the Name Box and press Ctrl+V (Cmd+V on a Mac). Read the last pasted row back to check it landed in the right columns. If the clipboard can't be used, save only the jobs read in full and note `unscored jobs not saved` in the Runs row.
+- **Paste rows:** for many rows (such as the scan's new jobs), put the tab-separated text on the clipboard from the LinkedIn tab (`await navigator.clipboard.writeText(JSA.rows(found, from, 200))`; if Chrome refuses, click the page once and try again), then in the sheet go to the first empty cell of column A with the Name Box. **Check that the jump worked before pasting:** `document.querySelector('#t-name-box').value` must be that cell, because right after a page load the jump can fail, and on 2026-12-24 a paste landed on A1. Then press Ctrl+V (Cmd+V on a Mac). If a paste lands in the wrong place, press Ctrl+Z at once and check the cells are back. Read the last pasted row back to check it landed in the right columns. If the clipboard can't be used, save only the jobs read in full and note `unscored jobs not saved` in the Runs row.
 - **Append rows:** go to the tab, click the Name Box (top left, shows a cell reference such as `A1`), type the first empty cell of column A (for example `A245`) and press Enter. Then type each row with Tab between cells and Enter at the end of the row. Sheets returns to column A after Enter. Never type over cells that hold data.
 - **Update one Settings value:** select that cell through the Name Box and type the new value.
 - Keep text short. Replace any tab or line break inside a value with a space before typing it.
@@ -36,6 +36,14 @@ Used by the inbox-sweep skill when no Gmail connector is available.
 
 ## Notifications
 When the skill says "notify", use the extension's notification if it offers one. Otherwise, the run's final message in the side panel is the notification.
+
+## Pace on LinkedIn
+The user's rule (Sam, 2026-12-24): **wait 2 seconds after every operation on LinkedIn before the next one.** It holds for every skill and every tab together:
+- An operation is anything that touches linkedin.com: opening or reloading a page, clicking, scrolling, going to the next page, and every request a script makes. Reading text that is already loaded isn't one.
+- One operation at a time. After each one, use the browser tool's wait action for 2 seconds, counted from when the page has finished loading. Never put two LinkedIn actions in one batch without a 2-second wait between them.
+- Don't use a second LinkedIn tab while the collector is working. The collector waits by itself between its own requests. Before starting it, and after it finishes, wait 2 seconds.
+- Never write another script that requests LinkedIn pages: use the collector.
+- The wait doesn't replace the request budget or the stop at a sign-in, captcha, verification or rate limit.
 
 ## Pace and tabs
 Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches), at most one more for Google pages, and one for Gmail during the inbox sweep. Close them at the end. Never touch the user's other tabs.

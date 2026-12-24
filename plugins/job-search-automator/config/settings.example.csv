@@ -3,7 +3,6 @@ search,Example: Engineering Manager,https://www.linkedin.com/jobs/search/?keywor
 search,Example: Staff Firmware Engineer,https://www.linkedin.com/jobs/search/?keywords=Staff%20Firmware%20Engineer&location=Germany&f_TPR=r604800
 max_jobs_per_search,1000,
 max_linkedin_requests,250,
-parallel_searches,1,
 night_start,23:00,
 night_end,08:00,
 day_batch,25,
