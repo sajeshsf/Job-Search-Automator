@@ -1,6 +1,6 @@
 ---
 name: "tailor-application"
-description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" or \"write a cover letter for this role\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, writes a Resume Review (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers), and saves the resume as a Google Doc in Drive. It never submits an application."
+description: "This skill should be used when the user wants a resume tailored to a specific job description from their master resume, for example \"tailor my resume for this job\", \"rewrite my CV for this JD\", \"build a 1-page resume for this role\" \"write a cover letter for this role\" or \"score my cover letter\". An experienced career coach directs a copywriter who selects and rephrases sentences from the master resume only, then the skill re-scores the result, writes a Resume Review (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers), and saves the resume as a Google Doc in Drive. Cover letters get a fact check and a score out of 100. It never submits an application."
 ---
 
 # Tailor Application
@@ -55,6 +55,10 @@ Write the Resume Review exactly as `${CLAUDE_PLUGIN_ROOT}/skills/daily-applicati
 ## Step 8: Cover letter (only on request)
 If the user asks for one, write it exactly to the template in `references/cover-letter-guide.md`: header from the CV, today's date, the hiring manager only if the posting or user names them (otherwise "Hiring Manager"), the four set paragraphs, and "Sincerely,". Never in batch mode. If the user asks for a cover letter alone for a job that already has a tailored resume (for example a top-list job), skip Steps 2 to 7 and write it from that resume, the master CV and the JD.
 
+Before saving, check and score the letter with `references/cover-letter-scoring.md`: the fact check first, then the score out of 100, then up to two revisions if it is below 85 or fails. Show the score with the links.
+
+If the user asks to **score an existing letter**, skip every other step: get the letter, its JD (the saved posting if the job is in the master sheet) and the master CV, score it with the same file, and suggest changes without editing the letter.
+
 ## Step 9: Save to Google Drive
 Use the Google Drive connector. If it is unavailable, create the Docs through the Google Docs page as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes. If neither works, give the user everything in the chat and say so. Every resume is saved as a Google Doc (the editable source) and a presentable PDF, as `references/resume-layout.md` describes.
 1. Folder: in batch mode, the folder the pipeline gives. Otherwise find or create `Job Search Automator/Applications/` in My Drive (see `${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`).
@@ -63,4 +67,4 @@ Use the Google Drive connector. If it is unavailable, create the Docs through th
 4. Never overwrite: if a name exists, append ` (v2)`, ` (v3)`, and so on.
 
 ## Output to the user
-In interactive mode, end with: links to the resume PDF, its Doc and the Resume Review; the before/after score line; the top three changes and why; remaining gaps to prepare for; and a reminder that nothing was submitted. In batch mode, return the PDF link, the Doc link and the before/after scores to the pipeline. If the user later asks to change a saved resume, follow section 4 of `references/resume-layout.md`.
+In interactive mode, end with: links to the resume PDF, its Doc and the Resume Review; the before/after score line; the top three changes and why; remaining gaps to prepare for; the cover letter's link and score, if one was written; and a reminder that nothing was submitted. In batch mode, return the PDF link, the Doc link and the before/after scores to the pipeline. If the user later asks to change a saved resume, follow section 4 of `references/resume-layout.md`.

@@ -64,6 +64,9 @@ Sincerely,
 - Match the seniority of the role: a Director letter talks about mandate and outcomes, not task lists.
 - Don't mention salary, notice period or visa status unless the user asks.
 
+## Scoring
+Check the facts and score the letter as `cover-letter-scoring.md` describes, and revise it if needed, before saving. After saving, check that the PDF is one page and correct the score if that changed.
+
 ## Saving
 Save the letter as a Google Doc (the editable source) and a PDF, with the same steps as the resume in `resume-layout.md`, sections 2 and 3 (connectors, or only the browser), but with the HTML below: Times New Roman 11 pt, 1 inch margins (72 pt on every side). Instead of the resume's length rule, check that the exported PDF is one page; if it runs over, shorten paragraphs 2 and 3 and export again. Escape `&`, `<` and `>`. Leave out the paragraphs for any recipient line that the rules above drop.
 

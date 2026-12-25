@@ -14,7 +14,7 @@ One folder per skill. Each holds a `SKILL.md` (the instructions Claude loads, wi
 | [find-contacts](find-contacts/README.md) | Finds the hiring manager and recruiter for each top job on LinkedIn and public web pages, read-only, into the Contacts column. |
 | [network-tracker](network-tracker/README.md) | Lists 3 people at each company the user applied to, leaders first, with connection notes, in a separate Network Tracker sheet. |
 | [resume-jd-alignment-review](resume-jd-alignment-review/README.md) | Recruiter-style scoring of a resume against one job description. Diagnosis only. |
-| [tailor-application](tailor-application/README.md) | Tailored 1 or 2 page resume for one job from the master CV, plus a cover letter on request. |
+| [tailor-application](tailor-application/README.md) | Tailored 1 or 2 page resume for one job from the master CV, plus a scored cover letter on request. |
 | [weekly-search-review](weekly-search-review/README.md) | Friday Google Doc on missing skills, gaps, reasons for rejections and search strategy from the week's scored jobs. |
 
 Shared rules that every skill follows live one level up in [`../references/`](../references/README.md).
