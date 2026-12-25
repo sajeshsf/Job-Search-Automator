@@ -7,6 +7,7 @@ Rules and templates that every skill follows. Skills point here instead of repea
 | File | What it holds |
 |---|---|
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, when to stop, and which model does what. |
+| [apply-forms.md](apply-forms.md) | Quick or long company-site applications: the marks in Apply type, which application systems are which, and how a job's form is looked up (`apply-forms.js`). |
 | [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
 | [companies-of-interest.md](companies-of-interest.md) | The `Companies of Interest` file: employers whose openings are looked up first, its two groups (US sponsors, Canadian employers), how it is filled, and how their job boards and sites are searched. |
 | [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |

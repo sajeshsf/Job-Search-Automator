@@ -324,7 +324,8 @@
     const full = x.full || (BOARDS[board.site].full ? await BOARDS[board.site].full(encodeURIComponent(board.name), x) : '');
     if (!full || full.length < 300) return false; // no real description there
     const id = String(job.id), day = x.d ? localDay(new Date(x.d).getTime()) : '';
-    const p = { saved: localDay(), state: 'open', apply: S.apply[id] || 'Company site', t: job.title, c: job.company, l: job.location || '', d: job.posted || day, poster: '', crit: ['Read from: ' + x.url], full };
+    // Greenhouse, Lever and Ashby forms are one page without an account: quick (references/apply-forms.md).
+    const p = { saved: localDay(), state: 'open', apply: S.apply[id] === 'Easy Apply' ? 'Easy Apply' : 'Company site (quick)', t: job.title, c: job.company, l: job.location || '', d: job.posted || day, poster: '', crit: ['Read from: ' + x.url], full };
     keep(id, p); S.jds[id] = Object.assign({}, p, brief(full, conf())); S.open[id] = p.state; S.apply[id] = p.apply;
     return true;
   }
