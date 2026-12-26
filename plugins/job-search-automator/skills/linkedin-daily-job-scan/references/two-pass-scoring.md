@@ -41,7 +41,7 @@ With the defaults the parts add up to exactly 100. Nothing else changes the orde
 
 How to choose the sponsorship level:
 - **Posting:** a JD `flags` line that clearly says yes, such as "H-1B sponsorship available", "we sponsor visas" or "H-1B transfers welcome". A line that asks "will you need sponsorship?", or says it depends, is neither yes nor no: use the company's record. A line that says no is a `Dealbreaker: work authorization`, whatever the company's record.
-- **Company record:** look it up as `sponsor-lookup.md` describes. It covers H-1B only, so use it only when `work_authorization` names H-1B, and only for a job located in the US (or remote in the US). For any other visa or country, only the posting level counts.
+- **Company record:** take it from `Sponsors` or the `Companies of Interest` file, or look it up, as `sponsor-lookup.md` describes. It covers H-1B only, so use it only when `work_authorization` names H-1B, and only for a job located in the US (or remote in the US). For any other visa or country, only the posting level counts.
 - **No record found** means unknown, not "doesn't sponsor": no points and no penalty.
 - These are signs that a company sponsors, not a promise that it will for this job. Say so if you describe them to the user.
 
