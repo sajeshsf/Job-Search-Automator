@@ -29,7 +29,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `scoring_model` | The model of the helper agents that read and score jobs. `sonnet` agreed with the top model in a 40-job test; `haiku` didn't. Resumes, cover letters, notes and drafts always use the top model, whatever this says | | `sonnet` |
 | `parallel_scoring` | Batches of about 25 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
 | `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Jobs with Status `Resume ready` stay in the tab past this number until the user applies | | 25 |
-| `company_searches_per_run` | Companies of interest without a public job board that are searched on the web in one evening run, for each of the two groups, longest ago first | | 25 |
+| `company_searches_per_run` | Companies of interest without a public job board that are searched on the web per day, in the evening or the first night analysis run, for each of the two groups, longest ago first | | 25 |
 | `calendar_log` | `on` or `off`: whether each application the user reports is added to their Google Calendar as a private event | | off |
 | `calendar_log_minutes` | Length of that event, unless the user says how long it took | | 5 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |

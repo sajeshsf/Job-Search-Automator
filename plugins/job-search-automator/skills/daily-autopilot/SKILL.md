@@ -50,15 +50,16 @@ If a step stopped, say which and what the user must do. End with the folder link
 
 ## Analysis runs
 One schedule starts them all; the hour decides which kind it is. It is night from `night_start` on and before `night_end`, also when that crosses midnight.
-1. **Is there work?** Read the `Runs` tab, the unscored list and the first `pipeline_n` rows of `Top jobs`. If no job is waiting and none of those rows lacks a resume, its documents or contacts, end at once with no message and no Runs row. If another analysis run is still working (`score-jobs`, Step 2), end at once too.
-2. **Score:** run the `score-jobs` skill (in a shortcut, read `skills/score-jobs/SKILL.md`). It takes the jobs in the same order as the searches (sponsoring companies, Canadian employers, then the user's search ranking, with new jobs before the backlog) and saves after every batch.
-   - **At night** it goes on until none is left. There is no fixed count per run, only the pause in item 3. If the usage limit stops it, the next hourly run carries on, so a limit that resets during the night is used again.
+1. **Is there work?** (The first run of the night always has item 2.) Read the `Runs` tab, the unscored list and the first `pipeline_n` rows of `Top jobs`. If no job is waiting and none of those rows lacks a resume, its documents or contacts, end at once with no message and no Runs row. If another analysis run is still working (`score-jobs`, Step 2), end at once too.
+2. **Openings on the web, first run of the night only:** search the companies of interest without a public job board that the evening run didn't get to, group 1 then group 2, as `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md` describes. Do this also when item 1 found nothing waiting.
+3. **Score:** run the `score-jobs` skill (in a shortcut, read `skills/score-jobs/SKILL.md`). It takes the jobs in the same order as the searches (sponsoring companies, Canadian employers, then the user's search ranking, with new jobs before the backlog) and saves after every batch.
+   - **At night** it goes on until none is left. There is no fixed count per run, only the pause in item 4. If the usage limit stops it, the next hourly run carries on, so a limit that resets during the night is used again.
    - **During the day** it scores `day_batch` jobs and stops. With `day_batch` 0, score nothing.
-3. **Contacts and resumes** for the first `pipeline_n` rows of `Top jobs`: at night in the last 2 hours before `night_end`, or as soon as the list is empty; during the day after the batch, for rows that lack them.
+4. **Contacts and resumes** for the first `pipeline_n` rows of `Top jobs`: at night in the last 2 hours before `night_end`, or as soon as the list is empty; during the day after the batch, for rows that lack them.
    - **Contacts:** `find-contacts`. Without Chrome, use its web sources only.
    - **Resumes:** `daily-application-pipeline`, for every job in those rows that lacks one. First the missing resumes, then the other documents. Never leave such a job for the next night.
    At night, then go on scoring until `night_end`. If a later job enters the first `pipeline_n` rows, make its resume too.
-4. **Notify once per night,** when the list is empty and the resumes are done, or in the last run before `night_end`:
+5. **Notify once per night,** when the list is empty and the resumes are done, or in the last run before `night_end`:
    `Good morning: 187 jobs read, 12 new in Top jobs, 10 of 10 resumes ready. Top: 88 Head of FW @ Acme. <sheet url>`
    Say how many jobs are left, if any: the daytime batches go on with them. Then the Top jobs table (first `pipeline_n`: Job Ref, score, title, company, resume link, best contact) and a reminder that nothing was submitted. A daytime run says nothing, unless a new job entered the first `pipeline_n` rows: then one line with its title, company, score and resume link.
 

@@ -3,7 +3,7 @@
 Few postings mention sponsorship, so a silent posting says little. The company's record says more: USCIS publishes every employer's H-1B approvals in its H-1B Employer Data Hub. Use this only when `work_authorization` names H-1B, for US jobs. The data is public and needs no sign-in. Send nothing about the user to the site.
 
 ## Reuse first
-Read the master sheet's `Sponsors` tab (columns in `sheet-and-notification.md`; create it if missing). Match companies as the company part of the repost key does. Look up only companies with no row, or whose Fiscal year is older than the latest full one (US fiscal years end on September 30). If every company has a current row, skip the steps below.
+Read the master sheet's `Sponsors` tab (columns in `sheet-and-notification.md`; create it if missing). Match companies as the company part of the repost key does. The `Companies of Interest` file (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`) holds the same record: for a company with a number in `H-1B filings` there and no row in `Sponsors`, take that number and its US year as the approvals, and don't look the company up again. Look up only companies in neither, with no row, or whose Fiscal year is older than the latest full one (US fiscal years end on September 30). If every company has a current row, skip the steps below.
 
 ## Look up
 1. Open one new tab at `https://bigdataanalyticspub-sb.uscis.dhs.gov/views/H1BEmployerDataHub-Final/H1BPublic?:embed=y` and wait until the table shows.

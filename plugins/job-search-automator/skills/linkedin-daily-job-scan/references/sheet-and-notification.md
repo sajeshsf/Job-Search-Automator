@@ -13,7 +13,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | D | Title | Job title as listed |
 | E | Job link | `https://www.linkedin.com/jobs/view/<jobId>/`, or the company page for a Manual row |
 | F | Final Resume link | Link to the tailored resume PDF, written by the daily-application-pipeline skill |
-| G | Apply type | `Easy Apply` or `Company site`, from the job page (`apply` line of `JSA.jd`, or `JSA.applyTypes`), or from a search with the Easy Apply filter; blank if unknown |
+| G | Apply type | `Easy Apply` or `Company site`, from the job page (`apply` line of `JSA.jd`, or `JSA.applyTypes`), or from a search with the Easy Apply filter; blank if unknown. `Company site (quick)` or `Company site (long)` when the application form is known (`${CLAUDE_PLUGIN_ROOT}/references/apply-forms.md`) |
 | H | Company | Company name |
 | I | Location | Location as listed, including Remote / Hybrid if shown |
 | J | Contacts | Written by the `find-contacts` skill for the first `contacts_n` Top jobs: `Name (Title) – score – link – via <source>`, up to 3, or `None found <date>`; blank for others |
@@ -98,7 +98,7 @@ No run checks routinely whether postings are still open (Sam, 2026-12-23; see `$
 - **An applied job:** keep its Status (a closed posting is not a rejection) and set AE to `Closed <date>`, AF to today, AG to `Posting closed` and AH to `Applied`.
 - **A check that gives `unknown`:** change nothing.
 
-When a posting is read or checked and is open, set Z to today and fill a blank Apply type (G).
+When a posting is read or checked and is open, set Z to today and fill a blank Apply type (G). Never replace a `(quick)` or `(long)` mark with plain `Company site`.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:
