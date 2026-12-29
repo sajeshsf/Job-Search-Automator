@@ -9,7 +9,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 |---|---|---|
 | A | Job Ref | Set when the job first shows in `Top jobs`, or when an untracked application is added; blank for others. Never changed once set |
 | B | Status | One value per job, see Status below. The only column the user changes day to day |
-| C | Total score | The one score the user reads, 0 to 100 (since v0.24.0, Sam 2026-12-23). A formula in C1 fills the whole column (see `sheet-views.md`): CV match up to 80, sponsorship up to 10, Easy Apply 5, new posting up to 5. Blank until the job is scored. **Runs never write it** |
+| C | Total score | The one score the user reads, 0 to 100 (since v0.24.0, Sam 2026-12-23). A formula in C1 fills the whole column (see `sheet-views.md`): CV match, sponsorship, remote, leadership, near home, Easy Apply and new posting, each with its points in Settings. Blank until the job is scored. **Runs never write it** |
 | D | Title | Job title as listed |
 | E | Job link | `https://www.linkedin.com/jobs/view/<jobId>/`, or the company page for a Manual row |
 | F | Final Resume link | Link to the tailored resume PDF, written by the daily-application-pipeline skill |
@@ -23,7 +23,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | N | Missing keywords | Deep only: comma-separated, at most 8 |
 | O | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Companies of Interest`, or `Companies of Interest (Canada)` for group 2, for an opening found on such a company's own board or site; `Email` or `Manual` for a Manual row |
 | P | Found | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
-| Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration) |
+| Q | Notes | The user's. A run only writes it for a row it adds itself (inbox sweep, migration), or `Apply here: <link>` in a blank cell when `apply_first` is on |
 | R | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded), or `<site>/<board>/<posting id>` for an opening found on a company's own board or site (`${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`); blank for other non-LinkedIn jobs |
 | S | Score type | `Quick` (not scored yet: only the card was read), `Deep` (the whole description was scored) or `Manual`. A Quick row becomes `Deep` when it is read in full later |
 | T | Analysis | Link to the recruiter analysis Doc (pipeline) |
@@ -31,7 +31,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | V | Resume Doc | Link to the tailored resume's editable Google Doc (pipeline) |
 | W | Resume Review | Link to the Resume Review Doc (pipeline) |
 | X | CV fit after | The tailored resume's CV fit, a plain number from 0 to 100 (pipeline). Compare it with AI, not with the Total score |
-| Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026)`, or blank. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
+| Y | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026), remote (posting)`, or blank. `not remote` when the posting rules it out. Never start it with `+` or `=`, which Sheets reads as a formula (see `two-pass-scoring.md`) |
 | Z | Checked | Date its posting was last seen open, `YYYY-MM-DD` (see Closed postings) |
 | AA | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |
 | AB | Next follow-up | 7 days after Applied Date; moved by the inbox-sweep skill |

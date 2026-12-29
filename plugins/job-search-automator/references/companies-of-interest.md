@@ -18,6 +18,7 @@ Spreadsheet name `Companies of Interest`, one tab `Companies`, header in row 1 (
 | I | Job board | `greenhouse/<name>`, `lever/<name>` or `ashby/<name>`, the link to its careers page, or `none` when it was looked for and has no public board. Blank when not looked for yet |
 | J | Last searched | `YYYY-MM-DD`: the last look at its board or, for a company with `none` in I, the last web search |
 | K | Notes | The user's: a run never writes it |
+| L | Both countries | `yes` for an employer in the user's field that operates in the US and in Canada, which keeps a transfer inside the company open. Used only when the user looks in both. Worth 2 sponsorship levels (`two-pass-scoring.md`). The user can change it; a run fills only a blank cell of a company it adds, from what the company's own site or its counts show, and leaves it blank when unsure |
 
 Find columns by their header, not their letter. "A company of interest" everywhere else means a row here whose Search isn't `no`. Match names as the company part of the repost key does.
 
