@@ -1,10 +1,10 @@
 # Job Search Automator
 
-A growing toolkit for running a more targeted job search with Claude.
+A growing toolkit for running a more targeted job search with Claude Code and Google Antigravity, sharing one set of skills, references, and Google Drive files.
 
 ## Install
 
-In Claude Code:
+### Claude Code
 
 ```
 /plugin marketplace add sajeshsf/job-search-automator
@@ -16,6 +16,16 @@ Or install in one step (Claude Code 2.1.275 or later):
 ```
 /plugin install job-search-automator --marketplace sajeshsf/job-search-automator
 ```
+
+### Google Antigravity
+
+Clone this repository (its `.agents/plugins.json` auto-registers `plugins/job-search-automator` when opened as a workspace), or link/copy `plugins/job-search-automator` into `~/.gemini/config/plugins/job-search-automator`.
+
+Recommended Antigravity plugins (reuses your existing Google sign-in and Chrome profile):
+- **Google Workspace:** `gdrive`, `gsheets`, `gdocs`, `gmail` (and optional `gcalendar` if `calendar_log` is `on`).
+- **LinkedIn scans:** `chrome-devtools-plugin` with Chrome remote debugging enabled at `chrome://inspect/#remote-debugging`.
+
+Both Claude Code and Antigravity read and write the exact same `Job Search Automator/` Google Drive layout, so no data migration is required. See [`plugins/job-search-automator/references/running-in-antigravity.md`](plugins/job-search-automator/references/running-in-antigravity.md).
 
 
 ## Quick start: your ranked jobs and resumes every day

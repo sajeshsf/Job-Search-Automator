@@ -19,4 +19,5 @@ Rules and templates that every skill follows. Skills point here instead of repea
 | [migration-v0.24.md](migration-v0.24.md) | One-time move to one Total score from 0 to 100, the `Unscored` status and no To score tab. Replaces the v0.22 and v0.23 updates. |
 | [master-cv.md](master-cv.md) | How the master CV is taken from the chat, stored as a Drive link and fetched fresh each run. |
 | [running-in-chrome.md](running-in-chrome.md) | How skills work inside a Claude in Chrome shortcut with only the browser: plugin files from raw GitHub, Sheets and Docs through the page. |
+| [running-in-antigravity.md](running-in-antigravity.md) | How all 11 skills run natively in Google Antigravity using official Google Workspace CLIs (`gdrive`, `gsheets`, `gdocs`, `gmail`), `chrome-devtools-plugin`, bundled subagents, and Node.js helpers. |
 | [profile.md](profile.md) | Optional candidate profile template (target roles, preferences, dealbreakers). Placeholders only. |

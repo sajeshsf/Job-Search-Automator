@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Job Search Automator">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <!-- ~10% outer margin baked in -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)"/>
+  <!-- Briefcase / document card -->
+  <rect x="64" y="84" width="104" height="96" rx="14" fill="#FFFFFF"/>
+  <path d="M96 84V72a12 12 0 0 1 12-12h16a12 12 0 0 1 12 12v12" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <!-- Resume lines -->
+  <rect x="82" y="106" width="52" height="10" rx="5" fill="#1E3A8A"/>
+  <rect x="82" y="126" width="68" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="82" y="142" width="56" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="82" y="158" width="40" height="8" rx="4" fill="#CBD5E1"/>
+  <!-- Search lens + checkmark badge -->
+  <circle cx="164" cy="158" r="34" fill="#10B981" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M150 158l10 10 20-22" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "job-search-automator",
+  "displayName": "Job Search Automator",
+  "version": "0.31.0",
+  "description": "Targeted job search toolkit: recruiter-style resume vs. JD reviews, MIT CAPD tailored resumes and cover letters in Google Drive, daily LinkedIn and company board scans, calibrated batch scoring, contact discovery, inbox tracking, and weekly reviews.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Sam",
+    "url": "https://github.com/sajeshsf"
+  },
+  "homepage": "https://github.com/sajeshsf/job-search-automator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sajeshsf/job-search-automator"
+  },
+  "suggestedPrompts": [
+    "Set up my daily job scan from my master CV",
+    "Review my resume against this job description",
+    "Check my Gmail inbox for application replies and update my tracker"
+  ]
+}

@@ -18,10 +18,52 @@ jobs:
           node-version: 22
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
-      - name: Validate marketplace
+      - name: Validate Claude marketplace
         run: claude plugin validate .
-      - name: Validate plugin
+      - name: Validate Claude plugin
         working-directory: plugins/job-search-automator
         run: claude plugin validate .
+      - name: Validate Antigravity plugin bundle
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = "plugins/job-search-automator";
+            const manifest = JSON.parse(fs.readFileSync(path.join(root, "plugin.json"), "utf8"));
+            const allowed = new Set(["name","displayName","version","description","logo","suggestedPrompts","author","homepage","repository","disabled"]);
+            for (const k of Object.keys(manifest)) {
+              if (!allowed.has(k)) throw new Error("Unsupported plugin.json key: " + k);
+            }
+            if (manifest.logo && !fs.existsSync(path.join(root, manifest.logo))) {
+              throw new Error("Missing logo: " + manifest.logo);
+            }
+            const rulesBytes = fs.statSync(path.join(root, "rules/AGENTS.md")).size;
+            if (rulesBytes > 24000) throw new Error("rules/AGENTS.md exceeds 24 KB limit: " + rulesBytes);
+            JSON.parse(fs.readFileSync(path.join(root, "hooks.json"), "utf8"));
+            JSON.parse(fs.readFileSync(".agents/plugins.json", "utf8"));
+            for (const dir of fs.readdirSync(path.join(root, "skills"), { withFileTypes: true })) {
+              if (!dir.isDirectory()) continue;
+              const txt = fs.readFileSync(path.join(root, "skills", dir.name, "SKILL.md"), "utf8");
+              if (!txt.startsWith("---")) throw new Error("Missing frontmatter in skill: " + dir.name);
+              if (!new RegExp("^name:\\s*\"?" + dir.name + "\"?\\s*$", "m").test(txt)) {
+                throw new Error("Skill name mismatch: " + dir.name);
+              }
+            }
+            for (const file of fs.readdirSync(path.join(root, "agents"))) {
+              if (!file.endsWith(".md")) continue;
+              const txt = fs.readFileSync(path.join(root, "agents", file), "utf8");
+              if (!txt.startsWith("---")) throw new Error("Missing frontmatter in agent: " + file);
+            }
+            console.log("Antigravity plugin structure validation passed.");
+          '
+      - name: Smoke-test Antigravity helper scripts
+        working-directory: plugins/job-search-automator
+        run: |
+          node scripts/fetch-boards.mjs self-test
+          node scripts/lookup-filings.mjs self-test
+          echo '{"toolCall":{"name":"run_command","args":{"CommandLine":"gmail mutate send --to a@b.com --subject x --body y"}}}' | node scripts/safety-guard.mjs | grep -q '"decision":"deny"'
+          echo '{"toolCall":{"name":"run_command","args":{"CommandLine":"gmail mutate create-draft --to a@b.com --subject x --body y"}}}' | node scripts/safety-guard.mjs | grep -q '"decision":"allow"'
+      - name: Check README sync
+        run: diff -u README.md plugins/job-search-automator/README.md
       - name: Check versions match
         run: .github/scripts/check-versions.sh
