@@ -17,7 +17,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md` (never wait for answers i
 ## Step 1: Load
 1. **LinkedIn or not:** if Chrome can't be reached, today's `Runs` tab has a row that starts with `Stopped` for a LinkedIn sign-in, captcha or verification, or a rate limit (429) was less than 8 hours ago, use no LinkedIn. Jobs with a saved posting are scored all the same.
 2. Note the time now, in the user's time zone: it is this run's start time, for new Job Refs. After a search in the same run, use the search's start time.
-3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `search` rows, `scoring_model`, `parallel_scoring`, `night_start`, `night_end`, `day_batch`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
+3. Read the settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`): `search` rows, `scoring_model`, `parallel_scoring`, `night_start`, `night_end`, `day_batch`, `top_n`, `pipeline_n`, `locations`, `work_mode`, `relocation`, `work_authorization`, `experience_tolerance`, `visa_points`. Read the CV once (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), unless this run already has it, and `profile.md` if it has real values.
 4. If the formula in `All jobs` C1 doesn't contain `sponsorship_points`, write C1 and AK1 again from `scan/sheet-views.md`. If `All jobs` AI1 isn't `CV fit`, the sheet has an older layout: bring it up to date first, as the scan skill's Step 3 describes for `All jobs`.
 
 ## Step 2: One run at a time
