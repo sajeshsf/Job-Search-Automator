@@ -33,8 +33,8 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Missing keywords | `score-jobs` |
 | Notes | User, `log-application` (the user's own words), `rank-jobs` (only `Apply here: <link>` in a blank cell), `inbox-status` (only on a job it adds) |
 | Source search | the skill that adds the job |
-| Posted | the skill that adds the job |
-| Found | the skill that adds the job |
+| Posted Date | the skill that adds the job |
+| Found Date | the skill that adds the job |
 | Analysis Link | `application-review` |
 | Final Resume Fit Score | `application-review` |
 | Final CL Fit Score | `score-cover-letter` |
@@ -47,7 +47,7 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Checked | `save-postings` |
 | Applied Date | User, `log-application`, `inbox-status` |
 | Next follow-up | `log-application`, `inbox-status` |
-| Last update | `inbox-status` |
+| Last Update Date | `inbox-status` |
 | Email | `inbox-status` |
 | Posting | `save-postings`, `log-application` |
 | Expired on | the skill that sets `Expired` |
