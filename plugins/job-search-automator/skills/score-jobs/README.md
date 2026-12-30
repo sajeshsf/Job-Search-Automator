@@ -1,10 +1,11 @@
 # score-jobs
 
-Up: [skills](../README.md)
+Up: [skills](../README.md) · Pack: Score
 
-Reads and scores every `Pre-score` job whose title matches, mostly overnight, until none is left or morning comes, with small batches in the day for the rest. It works from the full postings saved in the `Job Postings` sheet, scores batches at the same time with helper agents on a lighter model, and gives Job Refs to the jobs in `Top jobs`. Because it works from the sheet, it can also run alone, and picks up where a cut-off run stopped.
+Reads postings in full and scores each against your CV, with strengths, gaps and missing keywords. One job or thousands.
 
 | File | What it holds |
 |---|---|
 | [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
-| [references/scoring.md](references/scoring.md) | What to record per job, the dealbreaker checks, and how to score batches in parallel with helper agents. |
+| [references/scoring.md](references/scoring.md) | What to record for each job, calibration, and scoring with helper agents. |
+| [references/unscored-list.md](references/unscored-list.md) | How to read the waiting jobs from the sheet in order. |

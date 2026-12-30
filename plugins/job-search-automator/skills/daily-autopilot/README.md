@@ -1,8 +1,8 @@
 # daily-autopilot
 
-Up: [skills](../README.md)
+Up: [skills](../README.md) · Pack: Setup
 
-The scheduled runs. The evening run searches and records every new job, saves the full postings, and does the weekly review on Fridays. The analysis runs score every job whose title matches, overnight and in small daytime batches, and make the contacts and resumes for the top 10. The housekeeping run does the inbox sweep and the network tracker each morning. It also handles "I applied to ..." messages, which get the next job ready. It has no references of its own: it follows the shared [autopilot](../../references/autopilot.md) and [running in Chrome](../../references/running-in-chrome.md) rules.
+Runs your recipes: the lists of skills for the evening, the night, the morning and after each application. Say "I applied to Acme" and it records it and gets the next job ready.
 
 | File | What it holds |
 |---|---|

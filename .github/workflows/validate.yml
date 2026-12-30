@@ -28,4 +28,4 @@ jobs:
       - name: Test the tools and the job record
         run: python3 -m unittest discover tools
       - name: Package each skill on its own
-        run: python3 tools/build_skills.py
+        run: python3 tools/build_skills.py --strict

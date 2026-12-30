@@ -48,6 +48,17 @@ for commit in $(git log --reverse --format=%H -- "$MANIFEST"); do
   zip="$OUT/job-search-automator-$version.zip"
   git archive --format=zip --prefix=job-search-automator/ -o "$zip" "$commit:$PLUGIN_DIR"
 
+  # The newest version also ships the skills packaged on their own, by pack and one by one.
+  extra=()
+  if [[ "$version" == "$current" && -f tools/build_skills.py ]]; then
+    python3 tools/build_skills.py --out "$OUT/skills" > /dev/null
+    extra=("$OUT"/skills/packs/*.zip)
+    {
+      echo
+      echo "Want only some skills? The \`-pack\` zips hold one pack each, as folders for \`~/.claude/skills/\`. \`all-skills.zip\` holds one zip per skill, to upload one at a time."
+    } >> "$notes"
+  fi
+
   latest=false
   [[ "$version" == "$current" ]] && latest=true
 
@@ -55,9 +66,10 @@ for commit in $(git log --reverse --format=%H -- "$MANIFEST"); do
   if [[ "${DRY_RUN:-0}" == "1" ]]; then
     sed 's/^/    /' "$notes"
     unzip -l "$zip" | tail -1
+    printf '    %s\n' "${extra[@]##*/}"
     continue
   fi
-  gh release create "$tag" "$zip" \
+  gh release create "$tag" "$zip" "${extra[@]}" \
     --target "$commit" \
     --title "$tag" \
     --notes-file "$notes" \

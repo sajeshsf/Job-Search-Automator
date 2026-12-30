@@ -13,8 +13,8 @@ Title: `Weekly job search review – <YYYY-MM-DD>`
 5. **Expertise to show more clearly:** up to 5 strengths the CV already shows that the JDs reward, each with the CV line and the JD wording to mirror. Only facts already in the CV.
 6. **What the scores say:** the weakest sub-score on average and what that usually means (for example, low language match means the CV's words don't match the postings). Also cover patterns by seniority, title and location.
 7. **Search performance:** a table with columns Search, Cards read, Deep-scored, Avg fit, and In daily top lists.
-8. **Rejections** (up to half a page; see `rejections.md`): how many this week and in total, out of how many applications; the reasons employers stated, quoted; then the likely reasons, each marked `Likely, not stated`, with its count. With no rejections, one line.
-9. **Market trends** (about half a page; see `market-trends.md`):
+8. **Rejections** (up to half a page; from `rejection-reasons`): how many this week and in total, out of how many applications; the reasons employers stated, quoted; then the likely reasons, each marked `Likely, not stated`, with its count. With no rejections, one line.
+9. **Market trends** (about half a page; from `market-trends`):
    - **In your data:** a short table, This week | 4 weeks before | Change, for postings per search, average fit, the 3 keywords rising most in the JDs, remote share, the share blocked by work authorization, and the share where the posting or the company's record shows sponsorship.
    - **In the market:** 3 to 5 bullets, one per topic (demand for the role, skills, immigration and sponsorship, remote and location), each with what it means for this user and a source with its date.
 10. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. Say which Settings row or scoring input changes. For example: "Add a 'Director, Embedded Software' search row: the 6 director-level jobs this week averaged 78 against 64 overall." or "Add 'edge AI' to the domain words: it appeared in 9 of 40 JDs, up from 2 of 35, and job-market reports name it a growing skill (source, date)."
@@ -29,3 +29,5 @@ Header: `Week ending | Jobs analysed | Avg fit | Top missing skill | Top suggest
 - Leave out any job marked JD unavailable from the skill counts.
 - Never suggest adding a skill, title or project to the CV that the CV doesn't support.
 - Keep own-data trends and outside market trends apart, and never pass a web claim off as a count from the user's data.
+- Tie every suggested change to a figure or a cited source, name the Settings row it changes (`search`, `locations`, `work_mode`, or the point settings, whose sum stays 100), and leave the decision to the user.
+- When several jobs are blocked by work authorization, say what share, and how many `Top jobs` are at companies that sponsor.

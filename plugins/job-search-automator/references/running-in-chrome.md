@@ -12,7 +12,7 @@ When a skill points to a file under `${CLAUDE_PLUGIN_ROOT}/` and that path can't
 ## Google Sheets through the page
 If no Google Sheets connector is available, use the spreadsheet in a tab. The shortcut prompt gives its URL.
 - **Read a tab:** open the tab (its name is at the bottom of the page), then read the page text. If the grid is too long to read reliably, export the tab as CSV in the same tab: `https://docs.google.com/spreadsheets/d/<id>/export?format=csv&gid=<gid>` (the gid is in the address bar when the tab is open), read the text, then go back.
-- **Paste rows:** for many rows (such as the scan's new jobs), put the tab-separated text on the clipboard from the LinkedIn tab (`await navigator.clipboard.writeText(JSA.rows(found, from, 200))`; if Chrome refuses, click the page once and try again; if you copy from a text box instead, click into it before Ctrl+A and Ctrl+C. The user shares the clipboard, so copy and paste straight after each other), then in the sheet go to the first empty cell of column A with the Name Box. **Check that the jump worked before pasting:** `document.querySelector('#t-name-box').value` must be that cell, because right after a page load the jump can fail, and on 2026-12-24 a paste landed on A1. Then press Ctrl+V (Cmd+V on a Mac). If a paste lands in the wrong place, press Ctrl+Z at once and check the cells are back. Read the last pasted row back to check it landed in the right columns. If the clipboard can't be used, save only the jobs read in full and note `unscored jobs not saved` in the Runs row.
+- **Paste rows:** for many rows (such as a search's new jobs), put the tab-separated text on the clipboard from the LinkedIn tab (`await navigator.clipboard.writeText(JSA.rows(found, from, 200))`; if Chrome refuses, click the page once and try again; if you copy from a text box instead, click into it before Ctrl+A and Ctrl+C. The user shares the clipboard, so copy and paste straight after each other), then in the sheet go to the first empty cell of column A with the Name Box. **Check that the jump worked before pasting:** `document.querySelector('#t-name-box').value` must be that cell, because right after a page load the jump can fail, and on 2026-12-24 a paste landed on A1. Then press Ctrl+V (Cmd+V on a Mac). If a paste lands in the wrong place, press Ctrl+Z at once and check the cells are back. Read the last pasted row back to check it landed in the right columns. If the clipboard can't be used, save only the jobs read in full and note `unscored jobs not saved` in the Runs row.
 - **Append rows:** go to the tab, click the Name Box (top left, shows a cell reference such as `A1`), type the first empty cell of column A (for example `A245`) and press Enter. Then type each row with Tab between cells and Enter at the end of the row. Sheets returns to column A after Enter. Never type over cells that hold data.
 - **Update one Settings value:** select that cell through the Name Box and type the new value.
 - Keep text short. Replace any tab or line break inside a value with a space before typing it.
@@ -27,11 +27,11 @@ If no Google Sheets connector is available, use the spreadsheet in a tab. The sh
 - **Create a Google Doc in a folder:** open the folder in Drive and click New > Google Docs. Click the title (top left) and type the name, then type the body. Use Format > Paragraph styles for headings, and start bullet lines with "- ".
 
 ## Gmail through the page
-Used by the inbox-sweep skill when no Gmail connector is available.
+When no Gmail connector is available.
 - **Search:** open `https://mail.google.com/mail/u/0/#search/<url-encoded query>` and read the page text for the list of threads. Open a thread by clicking it, read the page text, then go back.
 - **Thread link:** the address bar while the thread is open.
-- **Draft a reply:** see the inbox-sweep skill's `references/email-rules.md`. Never click Send, never press Ctrl+Enter or Cmd+Enter.
-- **Label an application confirmation or a rejection:** the one change allowed, as the inbox-sweep skill's `references/email-rules.md` describes.
+- **Draft a reply:** open the thread, click **Reply** under the last message, type the draft and wait for "Draft saved", then go back to the inbox. Never click Send, never press Ctrl+Enter or Cmd+Enter, and never click the trash icon in the reply box.
+- **Add a label:** the one change allowed, and only by the `inbox-status` skill.
 - Never archive, delete, star, add any other label, mark read or unread, or move mail. Opening a thread marks it read in Gmail; that's expected.
 
 ## Notifications
@@ -46,4 +46,4 @@ The user's rule (Sam, 2026-12-24): **wait 2 seconds after every operation on Lin
 - The wait doesn't replace the request budget or the stop at a sign-in, captcha, verification or rate limit.
 
 ## Pace and tabs
-Open one new tab for LinkedIn (the scan's collector runs there; a second LinkedIn tab only for Premium or AI page searches), at most one more for Google pages, and one for Gmail during the inbox sweep. Close them at the end. Never touch the user's other tabs.
+Open one new tab for LinkedIn (the collector runs there; a second LinkedIn tab only for Premium or AI page searches), at most one more for Google pages, and one for Gmail for the inbox check. Close them at the end. Never touch the user's other tabs.

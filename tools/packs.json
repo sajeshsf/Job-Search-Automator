@@ -1,0 +1,48 @@
+{
+  "setup": [
+    "job-search-setup",
+    "tracker-sheet",
+    "run-log",
+    "schedule-runs",
+    "daily-autopilot"
+  ],
+  "find": [
+    "build-searches",
+    "linkedin-search",
+    "job-board-search",
+    "employer-list",
+    "sponsor-lookup",
+    "save-postings"
+  ],
+  "score": [
+    "resume-jd-alignment-review",
+    "check-dealbreakers",
+    "score-jobs",
+    "rank-jobs",
+    "apply-type"
+  ],
+  "write": [
+    "tailor-resume",
+    "resume-file",
+    "write-cover-letter",
+    "score-cover-letter",
+    "application-review"
+  ],
+  "people": [
+    "find-contacts",
+    "network-tracker",
+    "recruiter-tracker"
+  ],
+  "follow-up": [
+    "log-application",
+    "application-calendar",
+    "inbox-status",
+    "reply-drafts"
+  ],
+  "review": [
+    "weekly-search-review",
+    "rejection-reasons",
+    "market-trends",
+    "cv-gaps"
+  ]
+}

@@ -6,4 +6,4 @@ Placeholder examples only. Real settings live in the private `Settings` tab of t
 
 | File | What it holds |
 |---|---|
-| [settings.example.csv](settings.example.csv) | Example layout of the `Settings` tab: `Setting`, `Value`, `URL` columns, with sample searches and optional settings. |
+| [settings.example.csv](settings.example.csv) | Example layout of the `Settings` tab: `Setting`, `Value`, `URL` columns, with the recipes, sample searches and optional settings. |

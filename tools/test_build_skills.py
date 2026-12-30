@@ -32,7 +32,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("Read `references/x.md`.", (self.out / "a/SKILL.md").read_text())
         self.assertIn("`references/y.md`", (self.out / "a/references/x.md").read_text())
         names = zipfile.ZipFile(self.out / "a.zip").namelist()
-        self.assertEqual(sorted(names), ["SKILL.md", "references/x.md", "references/y.md"])
+        self.assertEqual(sorted(names), ["a/SKILL.md", "a/references/x.md", "a/references/y.md"])
 
     def test_folder_mention_becomes_references(self):
         self.write("skills/a/SKILL.md", HEAD.format("a") + "In `${CLAUDE_PLUGIN_ROOT}/skills/b/references/`, or ${CLAUDE_PLUGIN_ROOT}/.")

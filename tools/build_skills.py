@@ -8,8 +8,12 @@ references/ folder and rewrites the links.
 
   python3 tools/build_skills.py            build into dist/ and print a report
   python3 tools/build_skills.py --strict   also fail on warnings
+
+It also writes dist/packs/: one zip per pack of packs.json with its skills as
+folders, and all-skills.zip with every single zip, ready to upload one by one.
 """
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -127,9 +131,25 @@ def build(skill_dir, plugin, out):
     with zipfile.ZipFile(out / f"{skill}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for file in sorted(target.rglob("*")):
             if file.is_file():
-                archive.write(file, file.relative_to(target))
+                archive.write(file, file.relative_to(out))  # the Claude app wants the skill folder inside the zip
     words = sum(len(t.split()) for t in done.values())
     return {"files": len(done), "words": words, "errors": errors, "warnings": warnings}
+
+
+def build_packs(packs, out):
+    """Zip the built skills by pack, and all the single zips together."""
+    folder = out / "packs"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for pack, skills in packs.items():
+        with zipfile.ZipFile(folder / f"{pack}-pack.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+            for skill in skills:
+                for file in sorted((out / skill).rglob("*")):
+                    if file.is_file():
+                        archive.write(file, file.relative_to(out))
+    with zipfile.ZipFile(folder / "all-skills.zip", "w") as archive:
+        for skill in sorted(s for skills in packs.values() for s in skills):
+            archive.write(out / f"{skill}.zip", f"{skill}.zip")
 
 
 def main():
@@ -148,6 +168,8 @@ def main():
             for line in dict.fromkeys(report[kind]):
                 print(f"  {kind[:-1]}: {line}")
         bad = bad or bool(report["errors"]) or (args.strict and bool(report["warnings"]))
+    if plugin == (REPO / "plugins/job-search-automator").resolve():
+        build_packs(json.loads((REPO / "tools/packs.json").read_text(encoding="utf-8")), args.out)
     return 1 if bad else 0
 
 

@@ -1,12 +1,12 @@
 # network-tracker
 
-Up: [skills](../README.md)
+Up: [skills](../README.md) · Pack: People
 
-For each company the user applied to, finds 3 people worth knowing, leaders first, writes a connection note for each and logs them in the separate `Network Tracker` sheet. The user sends the notes. Runs in the daily housekeeping run and after each application the user reports.
+Lists three people worth knowing at each company you applied to, with a connection note for each.
 
 | File | What it holds |
 |---|---|
 | [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
-| [references/finding-leaders.md](references/finding-leaders.md) | Whom to pick at an employer or an agency, the sources in order, and the checks. |
-| [references/connection-notes.md](references/connection-notes.md) | What a note says, its length limit and an example. |
-| [references/tracker-sheet.md](references/tracker-sheet.md) | The sheet's tabs, columns and formulas. |
+| [references/connection-notes.md](references/connection-notes.md) | How to write a connection note. |
+| [references/finding-leaders.md](references/finding-leaders.md) | Where to find a company's leaders. |
+| [references/tracker-sheet.md](references/tracker-sheet.md) | Columns of the Network Tracker sheet. |

@@ -1,14 +1,15 @@
 ---
 name: "find-contacts"
-description: "This skill should be used when the user wants people to reach out to about a job, for example \"find contacts for my top jobs\", \"who is the hiring manager for this job?\", \"find a recruiter at Acme\", \"who should I reach out to about this role?\", \"find the decision maker for this posting\" or \"look up people for my job list\". It also runs as a step of the daily-autopilot's analysis runs. For the top jobs in the master sheet (or the jobs the user names), it looks for the hiring manager, the recruiter and other likely decision makers on the LinkedIn job page, LinkedIn people search and public web pages (search results, the company's own team pages, news, public org-chart sites), keeps the best 3 per job with where each was found, and writes them to the job's Contacts column. It also checks whether a first-degree LinkedIn connection works there, links that person in the Connection column and marks the job as a Referral. It is read-only: it never messages, connects with, follows or emails anyone."
+description: "Finds people to reach out to about a job: hiring manager, team leader, recruiter, own connections. Use for \"who is the hiring manager?\" or \"find contacts for my top jobs\". Never contacts anyone."
 ---
 
 # Find Contacts
 
-Find the people the user could reach out to about each top job: the person who will decide (hiring manager or the team's leader) and the person who runs the hiring (recruiter or talent partner). Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never stop to ask. In a Claude in Chrome shortcut, only the browser is available: read LinkedIn, the web and the master sheet through the page, as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes.
+Find the people the user could reach out to about each top job: the person who will decide (hiring manager or the team's leader) and the person who runs the hiring (recruiter or talent partner). Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`: never stop to ask. In a Claude in Chrome shortcut, only the browser is available: read the pages and the sheet through the browser, as `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md` describes.
 
 ## Hard rules
 - **Read only.** Never connect, message, InMail, follow, endorse, react, save or "request" anything on LinkedIn or any other site. Never send an email, and never write a draft unless the user asks for one.
+- **LinkedIn only when `linkedin_search` is `on`** in Settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), or the user asks for it in this chat. Without it, use the web sources only.
 - **Don't open LinkedIn profiles.** Opening a profile tells the person who looked. Read names, titles and profile links from the job page, search results and company pages instead. Open a profile only when the user asks about that one person.
 - **Public pages only.** Never sign up, sign in, start a trial, unlock a paid contact, or pass a captcha on a third-party site. If a site asks for any of these, skip it.
 - **No guessing.** Write only people a page names, with the title the page gives. Never guess an email address, phone number or a title. If a page might be out of date (an old news item), say so.
@@ -17,6 +18,8 @@ Find the people the user could reach out to about each top job: the person who w
 - In the master sheet, write only `All jobs` columns AN (Contacts), J (Connection), F (Apply type, only to `Referral`) and the Runs row; in `Job Postings`, only the Hiring contact. Top jobs is a read-only view of `All jobs`.
 
 ## Step 1: Choose the jobs
+**In a chat without a sheet,** take the job or company the user names, do Steps 2 to 4 for it, and give the people as a table: Name, Title, Why them, Link, Source. The rest of this file is about the sheet.
+
 If the user named jobs, use those, and refresh their Contacts even if AN is filled. Otherwise read the master `Top jobs` view and take, from its first `contacts_n` rows (Settings, default 10), the jobs whose Contacts (AN, read in `All jobs`) are blank. With none, end without a Runs row.
 
 Group the jobs by company: one company's people are looked up once and used for each of its jobs (a staffing agency's jobs are not grouped, see `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`). From each job, note the title, team or function (embedded, firmware, platform, hardware...), location, and whether the poster is a staffing agency.
@@ -38,7 +41,7 @@ For a staffing agency job, the agency recruiter who posted it is the contact; th
 Score each person 1 to 5 for how much reaching out could help, as `references/sources.md` describes (5: the job poster or the role's hiring manager; 4: the recruiter for this function, or the leader the role reports to; 3: a likely manager of the team; 2: another recruiter at the company; 1: a peer in the same function). Drop anyone whose page says they left the company. Keep the best 3, with at most 2 recruiters, breaking ties by how sure the source is, then seniority.
 
 ## Step 5: Write
-Re-read the job's `All jobs` row (find it by Job ID or link), then write Contacts (AN) as up to 3 people separated by ` · `:
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`. Write Contacts (AN) as up to 3 people separated by ` · `:
 `Name (Title) – score – link – via <source>`
 where `<source>` is `job page`, `LinkedIn search`, `web search`, `company site`, `news <YYYY-MM>` or the site's name. When nothing good is found, write `None found <YYYY-MM-DD>` so the job isn't searched again every run (the user can clear it to search again).
 
