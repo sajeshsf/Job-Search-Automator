@@ -35,7 +35,7 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Source search | the skill that adds the job |
 | Posted Date | the skill that adds the job |
 | Found Date | the skill that adds the job |
-| Analysis Link | `application-review` |
+| Metadata Link | `application-review` |
 | Final Resume Fit Score | `tailor-resume`, `application-review` (only a blank cell) |
 | Final CL Fit Score | `score-cover-letter` |
 | Job ID | the skill that adds the job |
@@ -60,6 +60,8 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Stage | `inbox-status`, `log-application` |
 
 Skills that add jobs: `linkedin-search`, `job-board-search`, and `log-application` and `inbox-status` for an application made elsewhere. Before adding one, check that its Job ID, its link, and its company, title and place aren't there already.
+
+**Metadata Link** opens the job's Metadata page: scores, analysis, resume and letter checks, and a log of what was done. A skill that changes the row adds a line to that log when the job has a page: with the Docs connector, replace the text `(new entries go above this line)` with `YYYY-MM-DD: <what happened>.`, a line break and the same marker (`replaceAllText`); in the browser, type the line above the marker. Never make a page only for the log, and never change an earlier line. In a sheet from before v0.37 the column is called `Analysis Link`: read and write it the same way.
 
 ## Status
 One of eight values. A skill makes only its own moves, and only from the statuses named:

@@ -34,17 +34,17 @@ Format D, T, U, AK and AL as plain numbers (`0`).
 ```
 Every scored open job, highest Total score first, then CV fit, then the newer posting. It shows the first `top_n` (Settings, default 25), plus every `Resume-Ready` job and every job a referral was asked for (Stage) further down, so a finished resume or a pending request never drops out of sight before the user applies (Sam, 2026-12-23). Its columns are exactly these ten, `All jobs` A to J (Sam, 2026-12-30): `Job Ref | Company | Title | Total score | Status | Apply type | Job link | Final Resume link | Final CL link | Connection`. Give the tab ten columns and no more. Format D as `0`.
 
-A run that needs more about a top job (location, gaps, analysis link, contacts) finds its row in `All jobs` by the job link.
+A run that needs more about a top job (location, gaps, Metadata Link, contacts) finds its row in `All jobs` by the job link.
 
 ## Applied A1
 ```
-=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Stage","Applied Date","Next follow-up","Last Update Date","Email","Posting"},LET(j,'All jobs'!A2:AO,ok,REGEXMATCH(INDEX(j,,5)&"","^(Applied|Shortlisted|Rejected)$"),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),INDEX(j,,41),TO_TEXT(INDEX(j,,29)),TO_TEXT(INDEX(j,,30)),TO_TEXT(INDEX(j,,31)),INDEX(j,,32),INDEX(j,,33)},ok),SORT(v,4,FALSE,23,FALSE,1,FALSE)))))
+=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Metadata Link","Final Resume Fit Score","Final CL Fit Score","Stage","Applied Date","Next follow-up","Last Update Date","Email","Posting"},LET(j,'All jobs'!A2:AO,ok,REGEXMATCH(INDEX(j,,5)&"","^(Applied|Shortlisted|Rejected)$"),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),INDEX(j,,41),TO_TEXT(INDEX(j,,29)),TO_TEXT(INDEX(j,,30)),TO_TEXT(INDEX(j,,31)),INDEX(j,,32),INDEX(j,,33)},ok),SORT(v,4,FALSE,23,FALSE,1,FALSE)))))
 ```
 Columns A to U are `All jobs` A to U, then V Stage (AO), W Applied Date (AC), X Next follow-up (AD), Y Last Update Date (AE), Z Email (AF), AA Posting (AG). Highest Total score first, then the newest Applied Date.
 
 ## Expired A1
 ```
-=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Expired on","Reason","Was"},LET(j,'All jobs'!A2:AO,ok,(INDEX(j,,5)="Expired")+(INDEX(j,,34)<>""),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),TO_TEXT(INDEX(j,,34)),INDEX(j,,35),INDEX(j,,36)},ok>0),SORT(v,4,FALSE,22,FALSE,2,TRUE)))))
+=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Metadata Link","Final Resume Fit Score","Final CL Fit Score","Expired on","Reason","Was"},LET(j,'All jobs'!A2:AO,ok,(INDEX(j,,5)="Expired")+(INDEX(j,,34)<>""),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),TO_TEXT(INDEX(j,,34)),INDEX(j,,35),INDEX(j,,36)},ok>0),SORT(v,4,FALSE,22,FALSE,2,TRUE)))))
 ```
 Columns A to U are `All jobs` A to U, then V Expired on (AH), W Reason (AI), X Was (AJ). Highest Total score first, then the newest Expired on.
 

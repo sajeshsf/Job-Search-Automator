@@ -25,14 +25,14 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | P | Source search | The `name` of the search the collector found it in (the card's own search, never a fixed value); `Company: <name>` for a job found by the company lookup; `Companies of Interest`, or `Companies of Interest (Canada)` for group 2, for an opening found on such a company's own board or site; `Email` or `Manual` for a Manual row |
 | Q | Posted Date | Actual posted date, `YYYY-MM-DD` (see `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`). Never relative text like `2 days ago` |
 | R | Found Date | Run start when the job was first saved, `YYYY-MM-DD HH:MM`, user's local time |
-| S | Analysis Link | Link to the recruiter analysis Doc, written as soon as that Doc is saved, whichever skill made it |
+| S | Metadata Link | Link to the job's Metadata page (`${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md`), written as soon as the page is saved. Called `Analysis Link` before v0.37; an older job may still link to its Analysis Doc |
 | T | Final Resume Fit Score | The tailored resume's CV fit, a plain number from 0 to 100. Compare it with AK, not with the Total score |
 | U | Final CL Fit Score | The cover letter's score, a plain number from 0 to 100 (`score-cover-letter`), only for jobs with a letter |
 | V | Job ID | LinkedIn job ID (digits only, stored as text so it is not rounded), or `<site>/<board>/<posting id>` for an opening found on a company's own board or site; blank for other non-LinkedIn jobs |
 | W | Score type | `Quick` (not scored yet: only the card was read), `Deep` (the whole description was scored) or `Manual`. A Quick row becomes `Deep` when it is read in full later |
 | X | JD | Link to the saved job description Doc |
 | Y | Resume Doc | Link to the tailored resume's editable Google Doc |
-| Z | Resume Review | Link to the Resume Review Doc |
+| Z | Resume Review | Link to the page with the full Resume check: the job's own Metadata page, or the lead job's for a shared resume. An older job links to its Resume Review Doc |
 | AA | Rank bonus | Deep only: text such as `fresh 5, visa 10 (posting)` or `visa 6 (57 approvals FY2026), remote (posting)`, or blank. `not remote` when the posting rules it out. Never start it with `+` or `=`, which Sheets reads as a formula (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`) |
 | AB | Checked | Date its posting was last seen open, `YYYY-MM-DD` |
 | AC | Applied Date | `YYYY-MM-DD`. The user fills it, or a run fills it with that day's date when it first sees an applied Status |

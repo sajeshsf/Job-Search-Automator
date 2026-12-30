@@ -27,8 +27,9 @@ End at once, without a `Runs` row, when all of this is in order:
    - a `Jobs` tab: the v0.17 part of `references/migrations-before-v0.34.md`
    - only if AI1 isn't `CV fit`: no `Applied Date` in AA, or stored rows in the view tabs: the v0.18 part of `references/migrations-before-v0.34.md`; `Top jobs` E1 not `Job link`, or no `visa (\d+)` in AI1's formula: the v0.19 part of `references/migrations-before-v0.34.md`; then the v0.24 part of `references/migrations-before-v0.34.md`
    - `references/migration-v0.34.md`
-2. **Formulas:** the `Top jobs` formula is the one in `sheet-views.md`, and no `#REF!`, `#ERROR!` or `#N/A` in the views, D or AM. Repair as `sheet-views.md` says.
-3. **Archive:** once a week (no `Archive` row in `Runs` since Monday), move old rows as `sheet-layout.md` says under Archive.
+2. **Metadata Link:** if S1 of `All jobs` says `Analysis Link`, change that one cell to `Metadata Link`, and put the `Applied` and `Expired` formulas of `sheet-views.md` in again (their headers name it). The links stay as they are, and no backup is needed.
+3. **Formulas:** the `Top jobs` formula is the one in `sheet-views.md`, and no `#REF!`, `#ERROR!` or `#N/A` in the views, D or AM. Repair as `sheet-views.md` says.
+4. **Archive:** once a week (no `Archive` row in `Runs` since Monday), move old rows as `sheet-layout.md` says under Archive.
 
 ## Rules
 - Never delete a row except in the archive step, after it was read back from the archive sheet.

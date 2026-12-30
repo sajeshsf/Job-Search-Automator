@@ -7,6 +7,7 @@ Rules that more than one skill follows. Skills point here instead of repeating t
 | File | What it holds |
 |---|---|
 | [job-record.md](job-record.md) | What skills share about a job: its fields, which skill writes each, the Status moves and the limits every skill keeps. |
+| [job-metadata.md](job-metadata.md) | The one page per job: its layout, the activity log and how a line is added. |
 | [recipes.md](recipes.md) | Which skills each run starts, the full recipes and five ready-made ones. |
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask once, when to stop, and what the `fast` and `best` models are for. |
 | [config.md](config.md) | The private `Settings` tab: each setting and its default. |
