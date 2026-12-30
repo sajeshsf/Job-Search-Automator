@@ -16,7 +16,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | G | Job link | `https://www.linkedin.com/jobs/view/<jobId>/`, or the company page for another job |
 | H | Final Resume link | Link to the tailored resume PDF, written by `resume-file` |
 | I | Final CL link | Link to the cover letter PDF, only for jobs that have one (Apply type `Resume+CL`, or a letter the user asked for) |
-| J | Connection | LinkedIn profile link of a first-degree connection of the user who works at the company, written by the `find-contacts` skill; blank when there is none. Never someone the user isn't connected to: those go in Contacts (AN) |
+| J | Connection | A friend or first-degree connection of the user who works at the company: their LinkedIn profile link, or their name until the link is known (`${CLAUDE_PLUGIN_ROOT}/references/referrals.md`); blank when there is none. Never someone the user isn't connected to: those go in Contacts (AN) |
 | K | Location | Location as listed, including Remote / Hybrid if shown |
 | L | Strengths | Deep only: top 3, separated by ` · ` |
 | M | Gaps | Deep: top 3, separated by ` · `. On a `Pre-score` row: `Title not a match` or `JD unavailable <date>`, which keep it from being read; blank means it is waiting. Clear the cell to have the job read |
@@ -42,16 +42,18 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | AG | Posting | `Open` or `Closed <date>`, for applied jobs, when known |
 | AH | Expired on | Date the job became `Expired`, or the date an applied job's posting closed |
 | AI | Reason | Why: `No longer accepting applications`, `Posting removed`, `Posting closed` (an applied job), `Not interested`, `Withdrawn` or `Duplicate of <Job ID or Job Ref>`. On a `Pending` row, `Skipped: <reason>` means its resume couldn't be made |
-| AJ | Was | The Status it had before (`Pending`, `Resume-Ready`, `Applied` …) |
+| AJ | Was | For an expired job, the Status it had before (`Pending`, `Resume-Ready`, `Applied` …). For an open `Referral` job, the Apply type it had before |
 | AK | CV fit | How well the CV matches the full job description, a plain number from 0 to 100, written by the run that scores the job. Blank until then |
 | AL | Estimate | The quick score from the search card, a plain number. It only decides which unscored jobs are read first: never show it as a score, average it or count it |
 | AM | Score breakdown | A formula in AM1 fills the whole column, such as `59 CV match (74%) + 10 sponsorship`. Runs never write it |
 | AN | Contacts | Written by the `find-contacts` skill for the first `contacts_n` Top jobs: `Name (Title) – score – link – via <source>`, up to 3, or `None found <date>`; blank for others |
-| AO | Stage | The detail behind Status: `Received`, `Details asked`, `Assessment`, `Interview` or `Offer`, written by `inbox-status`; `Referral` while a referral has been asked for. It stays when the job is rejected, so it shows how far the application got |
+| AO | Stage | The detail behind Status: `Received`, `Details asked`, `Assessment`, `Interview` or `Offer`, written by `inbox-status`; `Referral asked <date>` or `Referred <date>` before the application, with the day the wait ends in Next follow-up (`${CLAUDE_PLUGIN_ROOT}/references/referrals.md`). It stays when the job is rejected, so it shows how far the application got |
 
 Group columns V to AB, AD, and AF to AO, and collapse the groups when creating the tab, so the user sees A to U, Applied Date (AC) and Last Update Date (AE): the columns Sam listed (2026-12-30). Freeze row 1. Add a dropdown on E with the eight statuses and one on F with the five apply types, both only as a warning (`strict` false), below the header row.
 
 **Header names from v0.34.0:** where row 1 still says `Posted`, `Found` or `Last update`, write `Posted Date`, `Found Date` and `Last Update Date` in Q1, R1 and AE1, install the `Applied` and `Expired` formulas of `sheet-views.md` again, and show AC and AE. Nothing else moves.
+
+**Referral requests from v0.36.0:** where the `Top jobs` formula still contains `="Referral")>0`, install it again from `sheet-views.md` before any job is marked from the `Connections` tab, or the view fills up with every marked job. An open job whose Stage is only `Referral` gets `Referral asked by <the day before>`, and a Status `Referral` becomes `Resume-Ready` when it has a resume, else `Pending`.
 
 **Check the header before every write.** A run looks up each column by its header name in row 1. If E1 isn't `Status`, the sheet has an older layout: write nothing and run `migration-v0.34.md` first.
 
@@ -67,7 +69,7 @@ Group columns V to AB, AD, and AF to AO, and collapse the groups when creating t
 | `Deal-breaker` | A Deep row whose Gaps start with `Dealbreaker:` (work authorization, clearance, location and so on) | `check-dealbreakers`, `score-jobs` |
 | `Expired` | Closed, removed, a duplicate, or the user doesn't want it. Reason (AI) says which. The job never comes back | run, or user |
 
-A job is **open** while its Status is `Pre-score`, `Pending` or `Resume-Ready`. Only open jobs with a Total score, and open referrals, show in `Top jobs`. The **applied statuses** are `Applied`, `Shortlisted` and `Rejected`. Never write any other value; more detail goes in Stage, Reason or Last Update Date.
+A job is **open** while its Status is `Pre-score`, `Pending` or `Resume-Ready`. Only open jobs with a Total score, and `Resume-Ready` ones, show in `Top jobs`. The **applied statuses** are `Applied`, `Shortlisted` and `Rejected`. Never write any other value; more detail goes in Stage, Reason or Last Update Date.
 
 How rows are written, added and closed: `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`.
 
@@ -79,7 +81,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` or `Shortlisted` row. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (find it by its header) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and open referral further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
+The best `top_n` (Settings, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and every job a referral was asked for further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
 
 It has **exactly these ten columns, in this order** (Sam, 2026-12-30): `Job Ref | Company | Title | Total score | Status | Apply type | Job link | Final Resume link | Final CL link | Connection`. Never add another column to it. Everything else about a job is in `All jobs`.
 
@@ -92,6 +94,9 @@ Every `All jobs` row with Status `Applied`, `Shortlisted` or `Rejected`, highest
 
 ## Expired tab (view)
 Every `All jobs` row with Status `Expired`, plus applied jobs whose posting closed (AH set), highest Total score first. Columns: A to U = `All jobs` A to U in the same order, then `Expired on | Reason | Was` (V to X, from All jobs AH, AI, AJ).
+
+## Connections tab
+Who the user knows at which company: `Company | Who to ask | LinkedIn profile | Notes`. Jobs at these companies get Apply type `Referral`. See `${CLAUDE_PLUGIN_ROOT}/references/referrals.md`.
 
 ## Sponsors tab
 Only when the user needs a work permit for the US or Canada: one row per company looked up, so later runs don't look it up again. Columns: `Company | H-1B approvals | Transfers | New hires | Fiscal year | Matched names | Checked | PERM filings | PERM year | Canada LMIAs | Global Talent Stream | Canada latest quarter` (H to L since v0.28.0; add the headers when missing). The `sponsor-lookup` skill fills and reuses it. Runs write it; the user may correct a row, and a row whose Matched names starts with `User:` is never overwritten.

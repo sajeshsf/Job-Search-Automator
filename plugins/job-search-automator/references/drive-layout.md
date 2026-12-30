@@ -4,7 +4,7 @@ Every skill keeps the user's files in one folder in their My Drive:
 
 ```
 Job Search Automator/
-  Job Search Master            ← master sheet: Settings, Runs, Progress, Weekly, All jobs, Top jobs, Applied, Expired
+  Job Search Master            ← master sheet: Settings, Runs, Progress, Weekly, All jobs, Top jobs, Applied, Expired, Connections
   Job Postings                 ← the full text of every posting read, one row per job
   Companies of Interest        ← employers whose openings are looked up first, edited by the user
   Network Tracker              ← people to connect with at each company applied to
@@ -50,6 +50,7 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 - **Settings:** see `config.md`.
 - **Runs:** one row per scan, score, contacts, resume, inbox, network, archive and migration run (the `run-log` skill has the columns).
 - **Progress:** what is unfinished and where to pick it up.
+- **Connections:** who the user knows at which company, so jobs there are marked for a referral request (`referrals.md`).
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
 - **Top jobs** (view): the best `top_n` (25) open jobs from `All jobs`, sorted by total score, in ten columns. The first `pipeline_n` (10) have a tailored resume.

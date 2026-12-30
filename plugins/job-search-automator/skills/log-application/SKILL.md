@@ -12,7 +12,8 @@ Find each job by Job Ref, link, or company and title. If two open jobs fit, ask 
 - **"I applied to X":** Status `Applied`, Applied Date today (or the date they give), Next follow-up 7 days later. Leave a row alone that is already `Applied`, `Shortlisted` or `Rejected`. A job that isn't listed becomes a new row, as `job-rows.md` says for an application made elsewhere. If the job has no Job Ref, give it one.
 - **"X is closed":** as `job-rows.md` says under Closing a job.
 - **"Not interested in X":** Status `Expired`, Reason `Not interested`.
-- **"I know someone there":** Apply type `Referral` on that company's open jobs, and the person's profile link in Connection if they give it. When they have asked for the referral, Stage `Referral`.
+- **"I know someone there":** add the company and person to the `Connections` tab and mark that company's open jobs, as `${CLAUDE_PLUGIN_ROOT}/references/referrals.md` says. The same for a LinkedIn connections export they upload.
+- **"I asked <person> for a referral"** or **"<person> referred me":** Stage and Next follow-up as `referrals.md` says: `Referral asked <date>` and the day after, or `Referred <date>` and that day.
 - **Anything they say about the job:** add it to Notes in their words, after what is there.
 - **"I messaged <person>":** if there is a `Network Tracker` or `Recruiter Tracker` sheet, update that person's Status and Date sent, and nothing else.
 

@@ -22,11 +22,11 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Title | the skill that adds the job |
 | Total score | formula |
 | Status | see below |
-| Apply type | the skill that adds the job, `apply-type`, `find-contacts` and `log-application` (both only `Referral`) |
+| Apply type | the skill that adds the job, `apply-type`, `find-contacts` and `log-application` (both only `Referral`, see `referrals.md`) |
 | Job link | the skill that adds the job |
 | Final Resume link | `resume-file` |
 | Final CL link | `write-cover-letter` |
-| Connection | `find-contacts`, `log-application` (a link the user gives) |
+| Connection | `apply-type` (from the `Connections` tab), `find-contacts`, `log-application` |
 | Location | the skill that adds the job |
 | Strengths | `score-jobs` |
 | Gaps | `score-jobs`, `check-dealbreakers`, `save-postings` (only `JD unavailable <date>`), the skill that adds the job (only `Title not a match`) |
@@ -52,7 +52,7 @@ Any skill may read any field. Only the skills listed write it. "User" means the 
 | Posting | `save-postings`, `log-application` |
 | Expired on | the skill that sets `Expired` |
 | Reason | the skill that sets `Expired`, `tailor-resume` and `resume-file` (only `Skipped: <reason>`) |
-| Was | the skill that changes the Status to `Expired` |
+| Was | the skill that changes the Status to `Expired`; the skill that sets Apply type `Referral` (the type before) |
 | CV fit | `score-jobs`, `check-dealbreakers` (only to cap it) |
 | Estimate | the skill that adds the job |
 | Score breakdown | formula |

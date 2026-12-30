@@ -17,9 +17,11 @@
 | `Offer` | `Shortlisted` | `Offer` |
 | `Rejected` | `Rejected` | leave it: it shows how far the application got |
 
-- Move down this table only, never up (`Pending` and `Resume-Ready` count as before `Applied`; `Referral` in Stage counts as blank).
+- Move down this table only, never up (`Pending` and `Resume-Ready` count as before `Applied`; `Referral asked …` and `Referred …` in Stage count as blank).
 - `Rejected` may replace `Applied` and `Shortlisted`, but not Stage `Offer`: then leave the Status and tell the user.
 - Never change a Status that is `Rejected` or `Expired` (the user withdrew or lost interest). Still update Last Update Date and Email for that row.
+
+**A referral email** ("you've been referred", "we received your name as a referral from …") names a job the user hasn't applied to yet: it isn't a confirmation. On that open job set Stage `Referred <email date>`, Next follow-up the same day, Last Update Date and Email, and leave the Status (`${CLAUDE_PLUGIN_ROOT}/references/referrals.md`). List it first in the report, because the user has to apply through the link in that email. It gets no label.
 
 ## Next follow-up (All jobs column AD)
 | Type | Next follow-up |

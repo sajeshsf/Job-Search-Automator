@@ -10,6 +10,7 @@ Rules that more than one skill follows. Skills point here instead of repeating t
 | [recipes.md](recipes.md) | Which skills each run starts, the full recipes and five ready-made ones. |
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask once, when to stop, and what the `fast` and `best` models are for. |
 | [config.md](config.md) | The private `Settings` tab: each setting and its default. |
+| [referrals.md](referrals.md) | The `Connections` tab, how jobs are marked for a referral, and the one-day wait after asking. |
 | [progress-log.md](progress-log.md) | The `Progress` tab: what is unfinished and how a later run picks it up. |
 | [drive-layout.md](drive-layout.md) | The folder in Drive: sheets, week and day folders, Job Refs and file names. |
 | [master-cv.md](master-cv.md) | How the master CV is stored as a link and read fresh each run. |

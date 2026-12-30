@@ -7,7 +7,7 @@ The Apply type (F in `All jobs`) says what applying to a job takes, so the user 
 |---|---|
 | `Resume Only` | Very quick: LinkedIn Easy Apply, or one form on one page without an account (Greenhouse, Lever, Ashby and the like). It can still ask questions |
 | `Resume+CL` | As quick as `Resume Only`, and the form asks for a cover letter or has an optional place for one. A cover letter is then worth writing |
-| `Referral` | A first-degree LinkedIn connection of the user works there (Connection, J), or the user says someone can refer them. It wins over every other value, because asking that person comes before applying |
+| `Referral` | A first-degree LinkedIn connection of the user works there (Connection, J, or the `Connections` tab), or the user says someone can refer them. It wins over every other value, because asking that person comes before applying |
 | `Long` | An account and several pages: Workday, iCIMS and the like |
 | `Company site` | The employer's own application system, such as Amazon's |
 | blank | Not known yet. Never guess |
@@ -35,10 +35,10 @@ For a Greenhouse link found in any of these ways, finish with `FORMS.letter(link
 
 No LinkedIn requests for this, and never open or fill in an application form. A lookup that fails or finds nothing leaves the cell blank. Don't look the job up again.
 
-**Referral:** set by the `find-contacts` skill when it finds a first-degree connection at the company, and whenever the user says they know someone there. When the user has asked for the referral, write `Referral` in Stage (AO).
+**Referral:** set by the `find-contacts` skill when it finds a first-degree connection at the company, and whenever the user says they know someone there. It also marks every open job at a company in the `Connections` tab. The type it replaces goes in Was, and Stage and Next follow-up say when the user asked and when they apply alone: `${CLAUDE_PLUGIN_ROOT}/references/referrals.md`.
 
 ## Writing it
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`: find the row by Job ID right before writing, and write only Apply type.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`: find the row by Job ID right before writing, and write only Apply type (and, for a referral, Was and Connection).
 - Never replace `Referral`, and never replace any value with blank.
 - When LinkedIn's page shows Easy Apply, that makes the job `Resume Only`.
 - A value the user changed stays as they set it.
