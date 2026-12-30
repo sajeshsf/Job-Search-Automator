@@ -2,24 +2,29 @@
 
 Up: [plugin README](../README.md)
 
-Rules and templates that every skill follows. Skills point here instead of repeating them. Skill-specific detail lives in each skill's own `references/` folder (see [skills](../skills/README.md)).
+Rules that more than one skill follows. Skills point here instead of repeating them, and `tools/build_skills.py` copies what a skill needs into its own folder when it is packaged alone. Detail for one skill lives in that skill's own `references/` folder (see [skills](../skills/README.md)).
 
 | File | What it holds |
 |---|---|
-| [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask anything unknown once, when to stop, and which model does what. |
-| [apply-forms.md](apply-forms.md) | The five apply types (Resume Only, Resume+CL, Referral, Long, Company site): which application systems are which, whether a form takes a cover letter, and how a job's form is looked up (`apply-forms.js`). |
-| [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company: which jobs group, when to reuse a resume already sent, files and links. |
-| [companies-of-interest.md](companies-of-interest.md) | The `Companies of Interest` file: employers whose openings are looked up first, its two groups (US sponsors, Canadian employers), how it is filled, and how their job boards and sites are searched. |
-| [config.md](config.md) | The user's private `Settings` tab in the `Job Search Master` sheet: where it is, each setting and its default. |
-| [job-postings.md](job-postings.md) | The `Job Postings` sheet: which jobs are read (every one whose title fits) and in what order, where their postings are looked for, and how each is saved once and reused by scoring, contacts and resumes. How closed postings are handled. |
-| [drive-layout.md](drive-layout.md) | The `Job Search Automator/` folder in Drive: master sheet and archive, week and day folders, Job Refs and file names. |
-| [migration-v0.17.md](migration-v0.17.md) | One-time move to the v0.17 All jobs columns and week folders. |
-| [migration-v0.18.md](migration-v0.18.md) | One-time move to views: Top jobs, Applied and Expired become live views of All jobs, so no job is stored twice. |
-| [migration-v0.19.md](migration-v0.19.md) | One-time update of the views so Top jobs, Applied and Expired start with the same columns A to Q as All jobs, and to install the sponsorship points. |
-| [job-record.md](job-record.md) | What skills share about a job: its fields, which skill writes each, the Status moves and the limits every skill keeps. Written for the small skills the plugin is being split into, so it uses their names. |
-| [progress-log.md](progress-log.md) | The `Progress` tab: how every run records what is unfinished, and how a later run picks it up. |
-| [migration-v0.34.md](migration-v0.34.md) | One-time move to the v0.34 columns, eight statuses, five apply types, ten-column Top jobs and the Progress tab. |
-| [migration-v0.24.md](migration-v0.24.md) | One-time move to one Total score from 0 to 100, the `Pre-score` status and no To score tab. Replaces the v0.22 and v0.23 updates. |
-| [master-cv.md](master-cv.md) | How the master CV is taken from the chat, stored as a Drive link and fetched fresh each run. |
-| [running-in-chrome.md](running-in-chrome.md) | How skills work inside a Claude in Chrome shortcut with only the browser: plugin files from raw GitHub, Sheets and Docs through the page. |
-| [profile.md](profile.md) | Optional candidate profile template (target roles, preferences, dealbreakers). Placeholders only. |
+| [job-record.md](job-record.md) | What skills share about a job: its fields, which skill writes each, the Status moves and the limits every skill keeps. |
+| [recipes.md](recipes.md) | Which skills each run starts, the full recipes and five ready-made ones. |
+| [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask once, when to stop, and what the `fast` and `best` models are for. |
+| [config.md](config.md) | The private `Settings` tab: each setting and its default. |
+| [referrals.md](referrals.md) | The `Connections` tab, how jobs are marked for a referral, and the one-day wait after asking. |
+| [progress-log.md](progress-log.md) | The `Progress` tab: what is unfinished and how a later run picks it up. |
+| [drive-layout.md](drive-layout.md) | The folder in Drive: sheets, week and day folders, Job Refs and file names. |
+| [master-cv.md](master-cv.md) | How the master CV is stored as a link and read fresh each run. |
+| [profile.md](profile.md) | Optional profile template. Placeholders only. |
+| [running-in-chrome.md](running-in-chrome.md) | Working with only the browser, and the pace on LinkedIn. |
+| [job-rows.md](job-rows.md) | Writing to `All jobs` safely, adding a job, reposts, dates, closing a job. |
+| [job-postings.md](job-postings.md) | The `Job Postings` sheet: reading order and how a copy is saved. |
+| [companies-of-interest.md](companies-of-interest.md) | The file of employers to watch: columns and its two groups. |
+| [collector.md](collector.md) | How `collector.js` is run, step by step, and its pace. |
+| [collector.js](collector.js) | Read-only script that reads job lists and postings in a browser tab, one request at a time. |
+| [quick-score.md](quick-score.md) | The estimate from a search card that decides the reading order. |
+| [fit-rubric.md](fit-rubric.md) | The 100-point CV fit rubric. |
+| [dealbreakers.md](dealbreakers.md) | What rules a job out. |
+| [total-score.md](total-score.md) | How CV match and the user's priorities make the Total score. |
+| [company-groups.md](company-groups.md) | One shared resume for very similar jobs at one company. |
+| [doc-and-pdf.md](doc-and-pdf.md) | From HTML to a Google Doc and PDF. |
+| [job-mail.md](job-mail.md) | The Gmail searches for job mail and the types it is sorted into. |

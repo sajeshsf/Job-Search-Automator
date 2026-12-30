@@ -34,7 +34,7 @@ If the usage limit may stop the run at any moment, the row must be right without
 ## After some days away
 Old work can be out of date. Before picking up a row last updated more than 3 days ago:
 - **Search:** don't resume it; a new search reads everything posted since the last saved sweep.
-- **Postings and Scoring:** go on, new jobs first (`job-postings.md`).
+- **Postings and Scoring:** go on, new jobs first.
 - **Contacts, Resumes, Cover letters:** only for jobs still in the first rows of `Top jobs`; the rest is no longer needed.
 - **Inbox:** the next sweep starts from the last `Inbox` row in `Runs`, however long ago.
 - **Weekly review:** write the missed week only if it is the latest one.
@@ -43,4 +43,4 @@ Set a row that is no longer needed to `Done` with `Not needed any more: <reason>
 ## Keeping it short
 Once a week, with the Archive step, delete `Done` rows last updated more than 30 days ago. Never delete a row in another State.
 
-In a Chrome shortcut, write the row through the page (`running-in-chrome.md`). If the log can't be written, go on with the work: the log helps the work, never the other way round.
+In a Chrome shortcut, write the row through the page. If the log can't be written, go on with the work: the log helps the work, never the other way round.

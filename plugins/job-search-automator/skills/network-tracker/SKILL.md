@@ -1,11 +1,11 @@
 ---
 name: "network-tracker"
-description: "This skill should be used when the user wants to build a network from the companies they applied to, for example \"update my network tracker\", \"find leaders at the companies I applied to\", \"who should I connect with at Acme?\" (after applying there), \"write connection notes for my applications\" or \"add networking contacts for my applied jobs\". It also runs in the daily-autopilot's housekeeping run every day. For each company with an application, it finds 3 people (leaders first, recruiters where no leader is known) from company pages and public web pages, writes a short connection note for each, and logs them in the user's Network Tracker sheet, where the user marks who they contacted. It never messages, connects with, follows or emails anyone. For people to contact about a job not applied to yet, find-contacts is used instead."
+description: "Lists people worth knowing at each company the user applied to, with connection notes to paste. Use for \"update my network tracker\" or \"who should I connect with at Acme?\". Never contacts anyone."
 ---
 
 # Network Tracker
 
-Treat every application as a chance to meet people at that company. For each company the user applied to, list `network_people` (Settings, default 3) people worth knowing, with a connection note ready to paste. The user sends the notes. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`. In a Claude in Chrome shortcut, follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`.
+Treat every application as a chance to meet people at that company. For each company the user applied to, list `network_people` (Settings, default 3) people worth knowing, with a connection note ready to paste. The user sends the notes. Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, and read Settings as `${CLAUDE_PLUGIN_ROOT}/references/config.md` says. In a Claude in Chrome shortcut, follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`.
 
 This differs from `find-contacts`, which looks up people for the top jobs *before* the user applies and writes them to `All jobs` column AN.
 
@@ -14,11 +14,15 @@ This differs from `find-contacts`, which looks up people for the top jobs *befor
 - **Don't use LinkedIn for the lookup.** Use web search result titles, company pages and public pages. That keeps LinkedIn requests for the job search and shows no profile views.
 - **No guessing.** Write a person only if a page names them at this company, and a title only as a page gives it. Otherwise write `Title not found`. Never write an email address, phone number or home address, even when a page shows one.
 - **Public pages only.** Skip any page that asks for a sign-up, sign-in, payment or captcha, and any page that refuses automated reading.
-- **Nothing invented about the user.** Every fact in a note must be in the master CV.
+- **Nothing invented about the user.** Every fact in a note must be in the master CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`).
 - **The user owns their columns.** In rows that exist, never change Status, Date sent, Follow up on or an edited note, and never delete, reorder or sort rows.
 - Never write to the master sheet's job tabs. Only read them, and add the Runs row.
 
+**In a chat without a sheet,** take the companies the user names, do Steps 3 and 4, and give a table: Company, Name, Title, Connection note, Link, Check first. The rest is about the sheet.
+
 ## Step 1: Open the tracker
+In a scheduled run, end if `network_tracker` is `off`.
+
 Find the spreadsheet `Network Tracker` in the user's `Job Search Automator` folder in Drive. If it doesn't exist, create it there as `references/tracker-sheet.md` describes. If two exist, use the one that has rows, and tell the user.
 
 ## Step 2: Choose the companies

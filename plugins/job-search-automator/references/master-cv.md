@@ -22,3 +22,5 @@ Older versions kept a local copy at `~/.job-search-automator/master-cv.*`. If su
 
 ## Reading
 Read the CV in full once per run and keep it in context. For a PDF, also look at the rendered page so the layout is understood.
+
+Also read `profile.md` when it has real values (not `TBD`): the user's target roles, preferences and dealbreakers. In a chat without Drive, use the CV the user attaches or pastes and store nothing.

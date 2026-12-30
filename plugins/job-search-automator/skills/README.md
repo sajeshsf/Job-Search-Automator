@@ -2,19 +2,80 @@
 
 Up: [plugin README](../README.md)
 
-One folder per skill. Each holds a `SKILL.md` (the instructions Claude loads, with a `name` and trigger `description` in its frontmatter) and, where the skill needs long detail, a `references/` folder. Each folder's README lists its files.
+32 small skills in seven packs. Each does one thing and works alone, in a chat or on the job sheet. They share only the [job record](../references/job-record.md) and never open each other's files; [recipes](../references/recipes.md) say which run together.
+
+## Setup
+Set up the search, its sheet and its schedule, and run it.
 
 | Skill | What it does |
 |---|---|
-| [setup-daily-scan](setup-daily-scan/README.md) | One-time onboarding: CV, location preference, LinkedIn searches built from the CV, Drive folder and master sheet, test scan, sample resumes, and the daily schedule. |
-| [daily-autopilot](daily-autopilot/README.md) | The scheduled runs: an evening search that saves every matching posting, analysis overnight and in small daytime batches that scores them all and makes the top resumes, a daily housekeeping run for the inbox and network, and the refill after an application. |
-| [linkedin-daily-job-scan](linkedin-daily-job-scan/README.md) | Runs all the user's LinkedIn searches together, read-only, and lists every new job in the master All jobs tab and saves the full posting of each one whose title fits. |
-| [score-jobs](score-jobs/README.md) | Reads and scores every job whose title fits, mostly overnight, from the saved postings, several batches at once on a lighter model, and refreshes the Top jobs list. |
-| [daily-application-pipeline](daily-application-pipeline/README.md) | For the first 10 Top jobs: tailored resume PDF and Doc and the JD Doc first, then the analysis and Resume Review Docs. |
-| [find-contacts](find-contacts/README.md) | Finds the hiring manager and recruiter for each top job on LinkedIn and public web pages, read-only, into the Contacts column. |
-| [network-tracker](network-tracker/README.md) | Lists 3 people at each company the user applied to, leaders first, with connection notes, in a separate Network Tracker sheet. |
-| [resume-jd-alignment-review](resume-jd-alignment-review/README.md) | Recruiter-style scoring of a resume against one job description. Diagnosis only. |
-| [tailor-application](tailor-application/README.md) | Tailored 1 or 2 page resume for one job from the master CV, plus a scored cover letter on request. |
-| [weekly-search-review](weekly-search-review/README.md) | Friday Google Doc on missing skills, gaps, reasons for rejections and search strategy from the week's scored jobs. |
+| [job-search-setup](job-search-setup/README.md) | Asks one set of questions (CV, what to automate, places, work permit, priorities) and sets the rest up: sheet, searches, a short test and the schedule. LinkedIn search stays off unless you turn it on. |
+| [tracker-sheet](tracker-sheet/README.md) | Creates the job tracker in your Google Drive, keeps its columns and formulas right, updates older layouts and archives old rows. |
+| [run-log](run-log/README.md) | Tells you what ran, what is unfinished and where to go on, so work cut off days ago can be picked up. |
+| [schedule-runs](schedule-runs/README.md) | Schedules, changes or stops the evening, night, day and morning runs. |
+| [daily-autopilot](daily-autopilot/README.md) | Runs your recipes: the lists of skills for the evening, the night, the morning and after each application. Say "I applied to Acme" and it records it and gets the next job ready. |
 
-Shared rules that every skill follows live one level up in [`../references/`](../references/README.md).
+## Find
+Find jobs that fit, and keep their full postings.
+
+| Skill | What it does |
+|---|---|
+| [build-searches](build-searches/README.md) | Builds LinkedIn search links from your CV and the places you want to work. |
+| [linkedin-search](linkedin-search/README.md) | Reads your LinkedIn searches in your own Chrome, slowly and read-only, and lists every new job. Off until you turn it on. Stops if LinkedIn asks you to sign in or verify. |
+| [job-board-search](job-board-search/README.md) | Finds new openings on the job boards and career sites of companies you choose. No LinkedIn. |
+| [employer-list](employer-list/README.md) | Keeps your list of companies to watch. If you need a visa, it adds employers with a public record of sponsoring. |
+| [sponsor-lookup](sponsor-lookup/README.md) | Looks up a company's H-1B approvals, green card filings and Canadian LMIAs in public government data. |
+| [save-postings](save-postings/README.md) | Saves the full text of each posting once, from job boards, the web or LinkedIn, so it stays readable after it is taken down. |
+
+## Score
+See which jobs fit, and which to apply to first.
+
+| Skill | What it does |
+|---|---|
+| [resume-jd-alignment-review](resume-jd-alignment-review/README.md) | Scores and critiques one resume against one job the way a senior recruiter would. It does not rewrite your resume. |
+| [check-dealbreakers](check-dealbreakers/README.md) | Checks a posting for what rules you out: visa, clearance, location, your own limits. |
+| [score-jobs](score-jobs/README.md) | Reads postings in full and scores each against your CV, with strengths, gaps and missing keywords. One job or thousands. |
+| [rank-jobs](rank-jobs/README.md) | Orders scored jobs by CV match and your own priorities, such as sponsorship, remote work, leadership or being near home. |
+| [apply-type](apply-type/README.md) | Says what applying takes: a quick form, a cover letter, a long form with an account, or the company's own site. |
+
+## Write
+Write honest applications from your own CV.
+
+| Skill | What it does |
+|---|---|
+| [tailor-resume](tailor-resume/README.md) | Writes a one or two page resume for one job from lines of your master CV only. It never invents, merges or upgrades anything. Very similar jobs at one company share one resume. |
+| [resume-file](resume-file/README.md) | Turns resume text into a formatted PDF with full pages and an editable Google Doc. |
+| [write-cover-letter](write-cover-letter/README.md) | Writes a one-page letter for one job, with every claim traced to your CV or the posting. |
+| [score-cover-letter](score-cover-letter/README.md) | Fact-checks a letter and scores it out of 100, with what would raise the score. |
+| [application-review](application-review/README.md) | Writes a recruiter analysis of a job, and a review of your tailored resume with likely interview questions and answers from your CV. |
+
+## People
+Find people to talk to. You send every message yourself.
+
+| Skill | What it does |
+|---|---|
+| [find-contacts](find-contacts/README.md) | Finds the hiring manager, team leader and recruiter for a job, and anyone you already know there. |
+| [network-tracker](network-tracker/README.md) | Lists three people worth knowing at each company you applied to, with a connection note for each. |
+| [recruiter-tracker](recruiter-tracker/README.md) | Lists recruiters in your field, rated on how likely they are to help you, with a note for each. |
+
+## Follow-up
+Keep track after you apply.
+
+| Skill | What it does |
+|---|---|
+| [log-application](log-application/README.md) | Records what you tell it: applied, closed, not interested, or someone you know there. |
+| [application-calendar](application-calendar/README.md) | Adds a private calendar entry for each application. |
+| [inbox-status](inbox-status/README.md) | Checks Gmail for news on your applications, updates each job and labels the emails. It never sends or deletes mail. |
+| [reply-drafts](reply-drafts/README.md) | Drafts replies to interview requests, questions and recruiters, for you to check and send. |
+
+## Review
+Learn from the results and adjust.
+
+| Skill | What it does |
+|---|---|
+| [weekly-search-review](weekly-search-review/README.md) | Reviews the week: what the scores say, which searches work, whether your strategy is on track, and what to change. |
+| [rejection-reasons](rejection-reasons/README.md) | Shows what employers said when they turned you down, and patterns marked as only likely. |
+| [market-trends](market-trends/README.md) | Reports hiring, skills, visa and remote-work trends for your role, each with a dated source. |
+| [cv-gaps](cv-gaps/README.md) | Compares your CV with many postings to find missing skills, faint wording and questions to answer. |
+
+Rules that several skills follow live one level up in [`../references/`](../references/README.md).

@@ -1,6 +1,6 @@
 # Job Search Automator
 
-A growing toolkit for running a more targeted job search with Claude.
+32 small skills for running a more targeted job search with Claude. Use one on its own in a chat, or combine them into a search that runs every day.
 
 ## Install
 
@@ -17,21 +17,27 @@ Or install in one step (Claude Code 2.1.275 or later):
 /plugin install job-search-automator --marketplace sajeshsf/job-search-automator
 ```
 
+That installs all 32 skills. If you want only some of them, take a pack from the [latest release](https://github.com/sajeshsf/job-search-automator/releases/latest) instead (from v0.36.0 on): each `-pack.zip` holds one pack, and you unzip it into `~/.claude/skills/`. `all-skills.zip` holds one zip per skill, to upload one at a time in the Claude app under your skills settings.
+
+## Two ways to use it
+
+- **In a chat, nothing to set up.** Attach your CV, paste a job posting and ask: "How well does my resume match this job?", "Tailor my resume for this job", "Write a cover letter for this role", "Which of these three jobs should I apply to first?". Every skill can work this way or tells you what it needs.
+- **As a daily search.** A Google Sheet in your own Drive holds your jobs, and scheduled runs fill it. The rest of this page is about that.
 
 ## Quick start: your ranked jobs and resumes every day
 
 1. Install the plugin (above).
 2. Install the Claude in Chrome extension in the Chrome where you're signed in to LinkedIn and Google.
-3. Say "set up my daily job scan", attach your CV (PDF or Google Drive), and answer one short list of questions (where and how you want to work). That's the only time you're asked anything. Claude builds LinkedIn searches from your CV, creates your `Job Search Automator` folder in Drive, runs a quick test scan, makes sample tailored resumes, and schedules the evening search, the analysis and the morning inbox check.
+3. Say "set up my job search", attach your CV (PDF or Google Drive), and answer one short list of questions (what you want done for you, and where and how you want to work). That's the only time you're asked anything. Claude picks the skills for each run, creates your `Job Search Automator` folder in Drive, runs a quick test, makes sample tailored resumes, and schedules the runs. LinkedIn search is off for new users unless you turn it on, because LinkedIn doesn't allow automated access.
 
-Every evening the autopilot searches in your own Chrome, and overnight it analyzes what it found:
+With everything switched on, the autopilot searches every evening in your own Chrome, and overnight it analyzes what it found:
 - **Companies of interest:** first it looks for openings on the job boards and sites of the companies in your `Companies of Interest` file, which you can edit. If you need visa sponsorship, it fills that file with companies that sponsor H-1B and file for green cards. If you want to work in Canada and need a permit, it adds Canadian employers with positive LMIAs, including the Global Talent Stream, and looks at them second.
-- **Search:** runs all your LinkedIn searches together, up to about 1,000 jobs each, asking LinkedIn only for jobs posted since the last run, and lists every new job in the All jobs tab of your one master sheet. Old card-only, closed and rejected rows move to a yearly archive sheet each week, so the sheet stays fast.
+- **LinkedIn search, if you turned it on:** runs all your LinkedIn searches together, up to about 1,000 jobs each, asking LinkedIn only for jobs posted since the last run, and lists every new job in the All jobs tab of your one master sheet. Old card-only, closed and rejected rows move to a yearly archive sheet each week, so the sheet stays fast.
 - **Every job read:** the full posting of every job whose title fits is saved to your Drive as it is found. Only titles from another field and exact reposts are skipped.
-- **Night analysis:** from 11 PM to 8 AM, while you sleep, it reads and scores all of them against your CV, in the same order as the searches: your companies of interest first, then your LinkedIn searches, and new jobs before older ones. What the night misses is done in the day, 25 jobs every 2 hours. A lighter Claude model does the scoring, and the most capable one writes everything in your name. Most of your Claude usage stays free during the day. The Top jobs tab is a live view of the best 25 open jobs, ranked by fit with a few bonus points for fresh postings and jobs that are quick to apply to (and, if you need a visa, 10 points when the posting says it sponsors, or 6 or 3 when the company has recent H-1B approvals in the public USCIS data). Every job with a resume ready, and every referral, also stays in the list until you apply, even past 25. Jobs you haven't applied to yet stay in the list on later days, so you don't miss a good one. Each job in the list gets a Job Ref such as `08122026114303_` (run date, time and rank).
+- **Night analysis:** from 11 PM to 8 AM, while you sleep, it reads and scores all of them against your CV, in the same order as the searches: your companies of interest first, then your LinkedIn searches, and new jobs before older ones. What the night misses is done in the day, 25 jobs every 2 hours. A lighter Claude model does the scoring, and the most capable one writes everything in your name. Most of your Claude usage stays free during the day. The Top jobs tab is a live view of the best 25 open jobs, ranked by fit with a few bonus points for fresh postings and jobs that are quick to apply to (and, if you need a visa, 10 points when the posting says it sponsors, or 6 or 3 when the company has recent H-1B approvals in the public USCIS data). Every job with a resume ready, and every job you asked a referral for, also stays in the list until you apply, even past 25. Jobs you haven't applied to yet stay in the list on later days, so you don't miss a good one. Each job in the list gets a Job Ref such as `08122026114303_` (run date, time and rank).
 - **Resumes and analysis:** the first 10 jobs in Top jobs are kept ready to apply to. As the list moves, any job that enters the first 10 gets its documents, and finished ones stay linked. Every missing resume is made first. A job whose application takes a cover letter also gets one, checked against your CV and scored. Each job gets a tailored resume as a PDF in the MIT CAPD resume format, one full page or two full pages (plus an editable Google Doc you can change by asking in chat), a saved copy of the job description for interview prep, then a recruiter analysis you can read and a review of the resume, all in the folder for the day it joined the list (inside that week's folder), named with its Job Ref. Very similar jobs at the same company share one resume, so an employer never gets two different versions from you, and a new job at a company you already applied to reuses the resume you sent. Jobs further down the list get none of these, unless they share a resume with one of the first 10.
 - **Other openings:** the search also looks up other recent openings at the companies at the top of your list.
-- **Contacts:** for each of the first 10 jobs, finds up to 3 people to reach out to (the hiring manager, the team's leader, the recruiter) on LinkedIn and public web pages, with where each was found. If one of your own LinkedIn connections works there, their profile link goes in the Connection column, so you can ask for a referral. It never messages, connects with or follows anyone.
+- **Contacts:** for each of the first 10 jobs, finds up to 3 people to reach out to (the hiring manager, the team's leader, the recruiter) on LinkedIn and public web pages, with where each was found. If one of your own LinkedIn connections works there, their profile link goes in the Connection column, so you can ask for a referral. A Connections tab keeps who you know at which company, and every open job there gets Apply type `Referral`. Say "I asked Priya for a referral": the job waits one day for an answer, and then it's suggested to you to apply on your own. It never messages, connects with or follows anyone.
 - **Inbox:** every morning at 9, checks Gmail for replies to jobs you applied to, moves each one's Status forward in All jobs (Applied, Shortlisted when the employer comes back to you, Rejected) with a one-line summary and the email link, labels the emails `Application`, `Shortlisted` and `Rejection` in Gmail so you can review each kind together, and saves reply drafts for interview requests and recruiters. It never sends an email.
 - **Networking:** in the same morning run, and when you report an application, for each company you newly applied to, adds 3 people to your Network Tracker sheet, leaders first, each with a connection note to paste. You send them. It never contacts anyone.
 - **Saved postings:** each posting is read once, on the company's job board, LinkedIn or the web, and its full text is saved in your own Job Postings sheet. Scoring, contacts and resumes work from that copy, which keeps LinkedIn requests low and lets you read a posting after it is taken down.
@@ -80,49 +86,129 @@ Job Search Automator/
 
 **Status** in the job list is one of eight words: `Pre-score` (found, not read yet), `Pending` (scored, no resume yet), `Resume-Ready`, `Applied`, `Shortlisted` (the employer asked for details, an assessment or an interview), `Rejected`, `Deal-breaker` (something rules you out, such as a required clearance) and `Expired` (closed, a duplicate, or dropped by you).
 
-**Apply type** says how much work the application is: `Resume Only` (a short form or Easy Apply), `Resume+CL` (the same, and it takes a cover letter), `Referral` (one of your own connections works there), `Long` (several pages and an account, such as Workday) and `Company site` (the employer's own system, such as Amazon's). Blank means it isn't known yet.
+**Apply type** says how much work the application is: `Resume Only` (a short form or Easy Apply), `Resume+CL` (the same, and it takes a cover letter), `Referral` (a friend or connection of yours works there, so ask first), `Long` (several pages and an account, such as Workday) and `Company site` (the employer's own system, such as Amazon's). Blank means it isn't known yet.
 
-**Heads-up:** LinkedIn's user agreement doesn't allow automated access. The scan reads slowly and never clicks, messages or applies, but you use it at your own risk.
+**Heads-up:** LinkedIn's user agreement doesn't allow automated access. The LinkedIn search is off until you turn it on. It reads slowly and never clicks, messages or applies, but you use it at your own risk.
 
 ## Skills
 
+Seven packs. Each skill does one thing, works alone, and can be left out. They share only the job itself: its row in your sheet, or what is in the chat.
+
+### Setup
+Set up the search, its sheet and its schedule, and run it.
+
 | Skill | What it does |
 |---|---|
-| resume-jd-alignment-review | Scores and critiques a resume against a job description the way a senior recruiter would: overall fit score with sub-scores, section scores, gaps, missing keywords, an ATS format check and questions for you. Diagnosis only; it does not rewrite your resume. |
-| tailor-application | Builds a one full page or two full page resume for one job description from your master resume. A career coach decides what to select and how to reframe it, and a copywriter picks and rephrases your own sentences. It never merges or invents roles or projects. You get a Google Doc and PDF, and a Resume Review: before and after scores, the gaps that remain, what was left out and why, why each line is on the resume, a keyword audit, and likely interview questions with how to answer them from your CV. Give it several very similar jobs at one company and it makes one shared resume. Cover letters, when the application takes one or you ask, are fact-checked against your CV and scored out of 100, with what would raise the score. It can also score a letter you already have. Never submits an application. |
-| linkedin-daily-job-scan | Runs all your LinkedIn searches together in your own Chrome (read-only, up to about 1,000 job cards per search, one request at a time with a 2-second wait, within a request budget that protects your account), asks only for jobs posted since the last run, and lists every new job in your master sheet's All jobs tab with the status Pre-score. Reads at least 1,000 cards a day, going further back if needed. Then it saves the full posting of every job whose title fits, from company job boards and LinkedIn, for the night analysis. Skips jobs and exact reposts it has already seen, and moves old rows to a yearly archive. Usually run by the daily autopilot. Stops if LinkedIn asks you to sign in or verify, and never applies. |
-| score-jobs | Reads and scores every unscored job whose title fits, until none is left or morning comes, in the order of your searches (your companies of interest first), with small daytime batches for the rest. It works from the saved postings, looks on the web for those still missing, and scores several batches at once with the alignment review's rubric, on a lighter model that agreed with the top model in a 40-job test. Then it refreshes Top jobs: the best 25 open jobs from any day, plus every other job with a resume ready (by Total score, out of 100: up to 80 for how well your CV matches, 10 for visa sponsorship, 5 for a quick application and 5 for a new posting, with jobs outside your location preference kept out), each with a Job Ref and, where the application form is known, its apply type. Because it works from the sheet, you can run it alone, and it picks up where a cut-off run stopped. Runs overnight and in small daytime batches, or say "score my new jobs" at any time. |
-| setup-daily-scan | Gets you from install to a hands-free daily job search after one message: takes your CV and a few answers, asks where you want to work (places, remote, hybrid or on-site, relocation), builds LinkedIn searches from your CV and that answer (your title, the next level up, adjacent titles, your domains), creates your private tracker sheet, runs a test scan, makes sample tailored resumes, and schedules the evening, analysis and housekeeping runs. Run it again any time to change your searches. |
-| daily-autopilot | The scheduled runs. In the evening it looks for openings at your companies of interest, searches LinkedIn, saves the full postings, and runs the Friday review once a week. Overnight, and in small daytime batches, it scores every job whose title fits, then finds contacts and makes the resumes for the first 10 jobs in Top jobs. In the morning it checks your inbox for application news and adds people to your Network Tracker. Between runs, say "I applied to Acme" or "the Acme job is closed" to record it and get the next job ready. |
-| find-contacts | Finds people you could reach out to about each of your top 10 jobs: the job poster or hiring manager, the leader of the team, and the recruiter, from the LinkedIn job page, LinkedIn people search, web search, the company's own pages and public org-chart or news pages. Keeps the best 3 per job with a score and where each was found in the Contacts column. If one of your own first-degree connections works at the company, their profile link goes in the Connection column. Read-only: it never messages, connects with or follows anyone, and doesn't open profiles. Runs in the analysis runs, or say "find contacts for my top jobs". |
-| network-tracker | Turns each application into a networking opportunity. For every company you applied to, finds 3 people worth knowing (the leader closest to the role, then the CTO or a founder; at an agency, the recruiter and its leaders) from company pages and public web pages, and writes a short connection note for each from facts in your CV. It logs them in a separate Network Tracker sheet, where you mark who you contacted, connected with or skipped. It never messages or connects with anyone, and doesn't use LinkedIn for the lookup. Runs every morning and after each application you report, or say "update my network tracker". |
-| inbox-sweep | Checks Gmail (through the Gmail page in your Chrome, or the Gmail connector) for job mail since its last run: hiring systems such as Greenhouse, Lever and Workday, LinkedIn application notices, and the companies you applied to. It matches each email to a job you applied to in the master sheet's All jobs tab (shown in the Applied view), moves its Status forward (Applied, Shortlisted, Rejected, with the stage such as Interview beside it), records the date, a one-line summary (with the stated reason for a rejection) and the email link, sets the next follow-up, adds applications it finds in the inbox that aren't tracked yet, labels confirmations `Application`, emails where the employer comes back to you `Shortlisted` and rejections `Rejection`, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends, archives or deletes email. Runs every morning, or say "check my inbox for job updates". |
-| weekly-search-review | Every Friday, reads the week's jobs and writes a Google Doc in that week's folder on your most frequent missing skills and keywords, project and domain gaps, strengths your CV should show more clearly, which searches work, why applications were rejected, trends in your own results and in the job market (demand for your role, skills, the visa and sponsorship climate if you need one, remote work), with dated sources, a verdict on whether your strategy is on track or has to be realigned, and 3 to 5 search changes to try, each naming the setting to edit. It never edits your CV or settings. |
-| daily-application-pipeline | Runs at the end of the night analysis and after each application you report, and keeps the first 10 jobs in Top jobs ready to apply to. It first writes every missing tailored resume, from your master CV only, saved as a formatted PDF and an editable Google Doc named with the job's Job Ref in the folder for the day it joined the list and linked in the master sheet. Where the application takes a cover letter, it writes and scores one. Then it saves a recruiter analysis for each job, and a Resume Review Doc on its resume (revised fit and gaps, why each line is kept, keyword audit, interview questions with answers). Very similar jobs at one company share one common resume built from all their job descriptions, scored against each; any other role there keeps its own. You review and apply yourself. |
+| job-search-setup | Asks one set of questions (CV, what to automate, places, work permit, priorities) and sets the rest up: sheet, searches, a short test and the schedule. LinkedIn search stays off unless you turn it on. |
+| tracker-sheet | Creates the job tracker in your Google Drive, keeps its columns and formulas right, updates older layouts and archives old rows. |
+| run-log | Tells you what ran, what is unfinished and where to go on, so work cut off days ago can be picked up. |
+| schedule-runs | Schedules, changes or stops the evening, night, day and morning runs. |
+| daily-autopilot | Runs your recipes: the lists of skills for the evening, the night, the morning and after each application. Say "I applied to Acme" and it records it and gets the next job ready. |
+
+### Find
+Find jobs that fit, and keep their full postings.
+
+| Skill | What it does |
+|---|---|
+| build-searches | Builds LinkedIn search links from your CV and the places you want to work. |
+| linkedin-search | Reads your LinkedIn searches in your own Chrome, slowly and read-only, and lists every new job. Off until you turn it on. Stops if LinkedIn asks you to sign in or verify. |
+| job-board-search | Finds new openings on the job boards and career sites of companies you choose. No LinkedIn. |
+| employer-list | Keeps your list of companies to watch. If you need a visa, it adds employers with a public record of sponsoring. |
+| sponsor-lookup | Looks up a company's H-1B approvals, green card filings and Canadian LMIAs in public government data. |
+| save-postings | Saves the full text of each posting once, from job boards, the web or LinkedIn, so it stays readable after it is taken down. |
+
+### Score
+See which jobs fit, and which to apply to first.
+
+| Skill | What it does |
+|---|---|
+| resume-jd-alignment-review | Scores and critiques one resume against one job the way a senior recruiter would. It does not rewrite your resume. |
+| check-dealbreakers | Checks a posting for what rules you out: visa, clearance, location, your own limits. |
+| score-jobs | Reads postings in full and scores each against your CV, with strengths, gaps and missing keywords. One job or thousands. |
+| rank-jobs | Orders scored jobs by CV match and your own priorities, such as sponsorship, remote work, leadership or being near home. |
+| apply-type | Says what applying takes: a quick form, a cover letter, a long form with an account, or the company's own site. |
+
+### Write
+Write honest applications from your own CV.
+
+| Skill | What it does |
+|---|---|
+| tailor-resume | Writes a one or two page resume for one job from lines of your master CV only. It never invents, merges or upgrades anything. Very similar jobs at one company share one resume. |
+| resume-file | Turns resume text into a formatted PDF with full pages and an editable Google Doc. |
+| write-cover-letter | Writes a one-page letter for one job, with every claim traced to your CV or the posting. |
+| score-cover-letter | Fact-checks a letter and scores it out of 100, with what would raise the score. |
+| application-review | Writes a recruiter analysis of a job, and a review of your tailored resume with likely interview questions and answers from your CV. |
+
+### People
+Find people to talk to. You send every message yourself.
+
+| Skill | What it does |
+|---|---|
+| find-contacts | Finds the hiring manager, team leader and recruiter for a job, and anyone you already know there. |
+| network-tracker | Lists three people worth knowing at each company you applied to, with a connection note for each. |
+| recruiter-tracker | Lists recruiters in your field, rated on how likely they are to help you, with a note for each. |
+
+### Follow-up
+Keep track after you apply.
+
+| Skill | What it does |
+|---|---|
+| log-application | Records what you tell it: applied, closed, not interested, or someone you know there. |
+| application-calendar | Adds a private calendar entry for each application. |
+| inbox-status | Checks Gmail for news on your applications, updates each job and labels the emails. It never sends or deletes mail. |
+| reply-drafts | Drafts replies to interview requests, questions and recruiters, for you to check and send. |
+
+### Review
+Learn from the results and adjust.
+
+| Skill | What it does |
+|---|---|
+| weekly-search-review | Reviews the week: what the scores say, which searches work, whether your strategy is on track, and what to change. |
+| rejection-reasons | Shows what employers said when they turned you down, and patterns marked as only likely. |
+| market-trends | Reports hiring, skills, visa and remote-work trends for your role, each with a dated source. |
+| cv-gaps | Compares your CV with many postings to find missing skills, faint wording and questions to answer. |
+
+## Recipes: choose what each run does
+
+A recipe is a list of skills in your sheet's `Settings` tab, one row per run. Edit the cell to change what happens. An empty value means the run does nothing, and a missing row means everything.
+
+| Setting | When it runs |
+|---|---|
+| `recipe_evening` | once a day, with your Chrome open |
+| `recipe_night` | hourly overnight |
+| `recipe_day` | every 2 hours in the day |
+| `recipe_housekeeping` | every morning |
+| `recipe_applied` | when you say "I applied to Acme" |
+| `recipe_weekly` | Fridays |
+
+For example, someone who only wants replies tracked sets `recipe_housekeeping` to `inbox-status; reply-drafts` and leaves the others empty. Setup offers five ready-made sets: resume and letter only, a daily list, a daily list with visa sponsorship, already applying, and people first. They are in [recipes.md](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/recipes.md).
 
 ## How to use
 
 Ask something like "Review my resume against this JD" and attach or paste the job description and your resume.
 
-Then ask "Tailor my resume for this job" with your master resume uploaded or attached from Google Drive. It asks you a few questions about gaps first, then saves the tailored resume as a formatted PDF and an editable Google Doc, and a Resume Review, in `Job Search Automator/Applications/` in your Google Drive. Ask for a cover letter too if you want one. It comes with a score out of 100, and "Score my cover letter for this job" works on any letter you have.
+Then ask "Tailor my resume for this job" with your master resume uploaded or attached from Google Drive. It saves the tailored resume as a formatted PDF and an editable Google Doc, in the `Job Search Automator` folder of your Google Drive, or in the chat if Drive isn't connected. Ask for a cover letter too if you want one. It comes with a score out of 100, and "Score my cover letter for this job" works on any letter you have.
 
-To set up the daily LinkedIn scan, say "set up my daily job scan" (see Quick start). To scan once by hand, ask "Run the linkedin-daily-job-scan skill". It needs Claude in Chrome, with you signed in to LinkedIn, and the Google Drive and Google Sheets connectors.
+Say "write an analysis and a resume review for this job" to get the recruiter analysis, and why each line is on your resume with likely interview questions.
 
-To make the day's resumes by hand, ask "Run the daily application pipeline". It works from the master sheet's Top jobs tab.
+To set up the daily search, say "set up my job search" (see Quick start). To search LinkedIn once by hand, ask "Run my LinkedIn searches". It needs Claude in Chrome, with you signed in to LinkedIn, and the Google Drive and Google Sheets connectors.
+
+To make the missing resumes by hand, ask "Make resumes for my top jobs". It works from the master sheet's Top jobs tab.
 
 Optional: fill in `plugins/job-search-automator/references/profile.md` with your target roles, preferences and dealbreakers so every skill can use them.
 
-## LinkedIn daily scan: change your filters and schedule
+## Daily search: change your filters and schedule
 
-**Filters.** Your searches live in a private `Settings` tab in your `Job Search Master` sheet, not in the plugin. That keeps your settings out of any public repo, and plugin updates won't overwrite them. The setup-daily-scan skill builds searches from your CV and fills in the tab. The layout is in `plugins/job-search-automator/config/settings.example.csv`.
+**Filters.** Your searches live in a private `Settings` tab in your `Job Search Master` sheet, not in the plugin. That keeps your settings out of any public repo, and plugin updates won't overwrite them. Setup builds searches from your CV and fills in the tab. The layout is in `plugins/job-search-automator/config/settings.example.csv`.
 
 - To add or change a search, edit a `search` row (a short name in Value, the LinkedIn search URL in URL), or run setup again. Pasted URLs are used exactly as written. Delete a row to drop a search.
 - Your master CV isn't typed into the tab. Attach it in the chat (upload a PDF or attach it from Google Drive). An uploaded PDF is copied to `Master CV/`. A Drive link is stored as a link only and never copied. Either way, `cv_drive_link` points to it.
-- Inbox sweep settings: `inbox_sweep` (`on` or `off`, default on), `inbox_lookback_days` (days of mail the first sweep reads, default 30), `inbox_drafts` (`on` or `off`, default on), `inbox_applied_label`, `inbox_shortlisted_label` and `inbox_rejection_label` (the Gmail labels for application confirmations, for emails where the employer comes back to you and for rejections, default `Application`, `Shortlisted` and `Rejection`, or `off`).
+- LinkedIn: `linkedin_search` (`on` or `off`; off for new users).
+- Inbox settings: `inbox_sweep` (`on` or `off`, default on), `inbox_lookback_days` (days of mail the first sweep reads, default 30), `inbox_drafts` (`on` or `off`, default on), `inbox_applied_label`, `inbox_shortlisted_label` and `inbox_rejection_label` (the Gmail labels for application confirmations, for emails where the employer comes back to you and for rejections, default `Application`, `Shortlisted` and `Rejection`, or `off`).
 - Location: `locations` (places you want to work, separated by `;`), `work_mode` (remote, hybrid, on-site) and `relocation` (no, yes, or yes to named places). Setup asks for these. Searches are built from them, and a job that needs you on-site or hybrid somewhere you ruled out is flagged and kept out of Top jobs.
-- Optional settings: `top_n` (best open jobs in the Top jobs tab, default 25; other jobs with a resume ready stay too), `min_cards_per_day` (cards the day's first scan reads at the least, going further back than the last run if needed, default 1000; lower it for shorter runs), `max_jobs_per_search` (cards swept per search, default 1000), `max_linkedin_requests` (requests the searches may make in any 6 hours, 10 job cards each, default 250), `night_start` and `night_end` (the hours for the night analysis, default 23:00 and 08:00), `day_batch` (jobs scored in each daytime run, default 25, 0 for none), `housekeeping_time` (inbox and networking, default 09:00), `scoring_model` (the Claude model that scores jobs, default sonnet), `parallel_scoring` (batches of jobs scored at the same time, default 3, at most 3), `cv_points` (how much of the 100-point Total score is CV match, default 80), `easy_apply_points` (points for jobs with the apply type `Resume Only`, default 5, 0 for off), `cover_letters` (`on` or `off`, default on: write a letter for the first Top jobs whose application takes one), `experience_tolerance` (how far below the years a posting asks for still counts as meeting it, in percent, default off), `company_searches_per_run` (companies of interest without a public job board searched on the web per evening in each group, default 25), `calendar_log` (`on` or `off`, default off: put reported applications on your calendar) and `calendar_log_minutes` (default 5), `contacts_n` (default 10), `network_tracker` (`on` or `off`, default on), `network_people` (people per company, default 3), `network_companies_per_run` (default 15), `network_note_limit` (characters in a connection note, default 300; use 200 for a free LinkedIn account) and `pipeline_n` (jobs at the top of Top jobs kept ready to apply to, default 10).
+- Optional settings: `top_n` (best open jobs in the Top jobs tab, default 25; other jobs with a resume ready stay too), `min_cards_per_day` (cards the day's first LinkedIn search reads at the least, going further back than the last run if needed, default 1000; lower it for shorter runs), `max_jobs_per_search` (cards swept per search, default 1000), `max_linkedin_requests` (requests the searches may make in any 6 hours, 10 job cards each, default 250), `night_start` and `night_end` (the hours for the night analysis, default 23:00 and 08:00), `day_batch` (jobs scored in each daytime run, default 25, 0 for none), `housekeeping_time` (inbox and networking, default 09:00), `scoring_model` (the model that scores jobs, default `fast`, the lighter model that passed our test), `parallel_scoring` (batches of jobs scored at the same time, default 3, at most 3), `cv_points` (how much of the 100-point Total score is CV match, default 80), `easy_apply_points` (points for jobs with the apply type `Resume Only`, default 5, 0 for off), `cover_letters` (`on` or `off`, default on: write a letter for the first Top jobs whose application takes one), `experience_tolerance` (how far below the years a posting asks for still counts as meeting it, in percent, default off), `company_searches_per_run` (companies of interest without a public job board searched on the web per evening in each group, default 25), `calendar_log` (`on` or `off`, default off: put reported applications on your calendar) and `calendar_log_minutes` (default 5), `contacts_n` (default 10), `network_tracker` (`on` or `off`, default on), `network_people` (people per company, default 3), `network_companies_per_run` (default 15), `network_note_limit` (characters in a connection note, default 300; use 200 for a free LinkedIn account) and `pipeline_n` (jobs at the top of Top jobs kept ready to apply to, default 10).
 
-**Schedule.** Setup schedules four runs where it can: the **evening run** (companies of interest, LinkedIn searches, postings, Friday review; 8 PM unless you choose another time), a short **late read** at 2:30 AM for postings the LinkedIn limit left over, the **analysis**, every hour from 11 PM to 7 AM and every 2 hours from 10 AM to 6 PM, which ends at once when nothing waits, and the **housekeeping** at 9 AM (inbox and networking). The first two run in your own Chrome, so it has to be open then. The other two don't need your computer when they run as Claude scheduled tasks. Otherwise setup gives you Claude in Chrome shortcuts to paste and schedule with the clock icon in the side panel, which is the only step Claude can't do for you; then Chrome has to stay open at night. Marking a job Applied in the sheet doesn't start anything by itself: tell Claude, or the next analysis run catches up. The Friday review runs once a week. If you set up three shortcuts in v0.7 or v0.8, they still work, but the new ones replace them. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
+**Schedule.** Setup schedules up to four runs, the ones your recipes use: the **evening run** (companies of interest, LinkedIn searches, postings, Friday review; 8 PM unless you choose another time), a short **late read** at 2:30 AM for postings the LinkedIn limit left over, the **analysis**, every hour from 11 PM to 7 AM and every 2 hours from 10 AM to 6 PM, which ends at once when nothing waits, and the **housekeeping** at 9 AM (inbox and networking). The first two run in your own Chrome, so it has to be open then. The other two don't need your computer when they run as Claude scheduled tasks. Otherwise setup gives you Claude in Chrome shortcuts to paste and schedule with the clock icon in the side panel, which is the only step Claude can't do for you; then Chrome has to stay open at night. Marking a job Applied in the sheet doesn't start anything by itself: tell Claude, or the next analysis run catches up. The Friday review runs once a week. Shortcuts you set up in v0.7 or v0.8 name skills that no longer exist: replace them with the new ones. The shortcuts read the plugin's instructions from this public repository, so you don't need a fork. Fork it only if you want to control when updates reach you.
 
 ## Repository guide
 
@@ -130,13 +216,13 @@ Every folder has a README that lists what's in it and links to the level below:
 
 - [plugins/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/README.md): the plugins in this marketplace (one, Job Search Automator).
 - [plugins/job-search-automator/skills/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/skills/README.md): one folder per skill, each with its own README listing its `SKILL.md` and reference files.
-- [plugins/job-search-automator/references/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/README.md): shared rules every skill follows (autopilot, settings, Drive layout, master CV, running in Chrome, profile).
+- [plugins/job-search-automator/references/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/README.md): shared rules every skill follows (the job record, recipes, autopilot, settings, Drive layout, master CV, running in Chrome).
 - [plugins/job-search-automator/config/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/config/README.md): placeholder settings examples only.
 - `.claude-plugin/` (marketplace manifest) and `.github/` (validate and auto-release workflows) hold no user-facing docs.
 
 ## Roadmap
 
-- Application tracker in Google Sheets
+- The same skills in ChatGPT and Codex, then in the Gemini app and Antigravity
 - Interview prep and Calendar scheduling
 
 ## A note from the developer
@@ -242,3 +328,5 @@ MIT. See [LICENSE](LICENSE).
 0.34.0: a simpler job list: Top jobs has ten columns (Job Ref, Company, Title, Total score, Status, Apply type, Job link, Final Resume link, Final CL link, Connection) and All jobs starts with the same ten. Status is one of eight words (Pre-score, Pending, Resume-Ready, Applied, Shortlisted, Rejected, Deal-breaker, Expired), and Apply type says how much work the application is (Resume Only, Resume+CL, Referral, Long, Company site). Jobs whose application takes a cover letter get one, with its score. A Connection column links someone you know at the company. Gmail labels are now Application, Shortlisted and Rejection. A new Progress tab records unfinished work, so the next run picks it up where it stopped. The first run moves an existing sheet to the new layout, after a backup.
 
 0.35.0: every job tab is sorted by Total score, highest first: Top jobs, Applied and Expired always, and All jobs after each scoring run. The date columns are now called Posted Date, Found Date, Applied Date and Last Update Date, and all four are in sight in All jobs. The Analysis Link is filled in the moment an analysis is saved, and a run that finds an analysis without a link adds it.
+
+0.36.0: 32 small skills instead of 11 large ones, so you can use only the parts you need. They come in seven packs (Setup, Find, Score, Write, People, Follow-up, Review), each skill works on its own in a chat or on your sheet, and the release has a zip per pack and per skill. New recipe settings (recipe_evening, recipe_night, recipe_day, recipe_housekeeping, recipe_applied, recipe_weekly) say which skills each run starts, with five ready-made sets at setup. An existing sheet needs no change: without these rows, every run does what it did. LinkedIn search is now off for new users until they turn it on (linkedin_search), and stays on where searches are already set up. New: check-dealbreakers for one posting, recruiter-tracker for recruiters in your field, and cv-gaps for what your CV misses across many postings. Names that changed: linkedin-daily-job-scan is now linkedin-search, job-board-search, employer-list, sponsor-lookup and save-postings; setup-daily-scan is job-search-setup, tracker-sheet, build-searches and schedule-runs; tailor-application is tailor-resume, resume-file, write-cover-letter and score-cover-letter; daily-application-pipeline is those four and application-review; inbox-sweep is inbox-status and reply-drafts. Chrome shortcuts from v0.7 or v0.8 that name an old skill have to be replaced. Referrals: a new Connections tab lists who you know at which company, every open job there is marked Referral, and Stage and Next follow-up show when you asked and when to stop waiting (one day) and apply yourself.
