@@ -7,6 +7,9 @@ The plugin's promise is that, after a one-time setup, the user only reviews resu
 - When one skill's output is the next skill's input (setup → test scan → resumes, scan → resumes → Friday review), start the next one yourself.
 - Report progress in one line per step while working, not as a question.
 
+## Leave a trail
+Follow `progress-log.md`: read the `Progress` tab at the start, pick up unfinished work first, and update the row after every saved batch, so a run that stops half way can be finished days later by any other run.
+
 ## Defaults instead of questions
 - Use the default from `config.md` or the value the CV shows, say in one line what was chosen, and tell the user where to change it (the `Settings` tab, or run setup again).
 - If several things are truly unknown, ask them **once, together**, in one short numbered list at the start, then run everything else without stopping.
@@ -28,4 +31,4 @@ Sam, 2026-12-23: a lighter model for the analysis, the top model for anything wr
 - If the main run itself is on a lighter model and can't start helpers (a Chrome shortcut), write it anyway and say so in the Runs notes. In Claude in Chrome the user picks the model in the side panel: suggest the most capable one for the run that makes the resumes.
 
 ## Unattended runs
-In a scheduled run nobody is watching. Never wait for an answer: if a stop condition hits, record it in the `Runs` tab, notify, and end.
+In a scheduled run nobody is watching. Never wait for an answer: if a stop condition hits, record it in the `Runs` tab and the `Progress` tab, notify, and end.

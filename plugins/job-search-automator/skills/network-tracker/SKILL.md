@@ -7,7 +7,7 @@ description: "This skill should be used when the user wants to build a network f
 
 Treat every application as a chance to meet people at that company. For each company the user applied to, list `network_people` (Settings, default 3) people worth knowing, with a connection note ready to paste. The user sends the notes. Follow `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`. In a Claude in Chrome shortcut, follow `${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`.
 
-This differs from `find-contacts`, which looks up people for the top jobs *before* the user applies and writes them to `All jobs` column J.
+This differs from `find-contacts`, which looks up people for the top jobs *before* the user applies and writes them to `All jobs` column AN.
 
 ## Hard rules
 - **Never contact anyone.** No message, connection request, InMail, follow or email. The user does it.
@@ -30,7 +30,7 @@ Find the spreadsheet `Network Tracker` in the user's `Job Search Automator` fold
 With no company to add, end without a Runs row.
 
 ## Step 3: Find the people
-For each company, use the sources in `references/finding-leaders.md` and stop once there are enough good people. If the job's Contacts (J) or the job description names a poster or hiring manager, check that person first.
+For each company, use the sources in `references/finding-leaders.md` and stop once there are enough good people. If the job's Connection (J, a first-degree connection), Contacts (AN) or the job description names a poster or hiring manager, check that person first.
 
 ## Step 4: Write the notes
 Write one note per person as `references/connection-notes.md` describes, on the most capable model available, never on a lighter helper (`${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, Which model does what). Count the characters: a note over `network_note_limit` (Settings, default 300) can't be sent.

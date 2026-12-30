@@ -9,7 +9,7 @@ One verdict a week on whether the search still fits the market, so the user hear
 | **Blocked jobs:** Deep rows this week with `Dealbreaker: work authorization` | 25% or more | 40% or more, this week and last |
 | **Sponsors in Top jobs** (only when the user needs sponsorship): rows with any `visa` points | Under 50% | Under 25% |
 | **Fit:** average CV fit of this week's Deep rows against the 4 weeks before | 5 or more points lower | 10 or more points lower |
-| **Replies:** applications sent 14 to 60 days ago, and how many reached Assessment, Interview or Offer | 30 or more sent, under 3% | 60 or more sent, none |
+| **Replies:** applications sent 14 to 60 days ago, and how many reached `Shortlisted` (also those rejected later: Stage `Details asked`, `Assessment`, `Interview` or `Offer`) | 30 or more sent, under 3% | 60 or more sent, none |
 | **Sponsorship rejections:** rejections in the last 30 days whose email or Notes give sponsorship as the reason (no 10 minimum) | 2 or more | 5 or more |
 | **Advice not acted on:** the same Top suggested change in the last 2 `Weekly` rows, and Settings still unchanged | Yes | |
 
