@@ -43,6 +43,8 @@ plugins/job-search-automator/
 - Skills that run on a schedule (linkedin-daily-job-scan, score-jobs, daily-application-pipeline, network-tracker, weekly-search-review) must also work inside a Claude in Chrome shortcut with only the browser: no plugin folder and no connectors. They follow `plugins/job-search-automator/references/running-in-chrome.md` (plugin files read from raw GitHub URLs, Sheets and Docs used through the page). A fresh cloud session does NOT get Claude in Chrome tools, so never build on cloud scheduled tasks for browser work.
 - Profile data shared by every skill lives in one shared reference file inside the plugin (see Roadmap). Skills read it; they do not duplicate it. Never invent its contents: ask Sam for the details.
 
+- Small skills (Sam approved the plan 2026-12-30): the plugin is being split into about 32 small skills in 7 packs that a user combines as they like, and that also work in ChatGPT, Codex, Gemini and Antigravity. Skills share only the job record (`plugins/job-search-automator/references/job-record.md`: fields, which skill writes each, Status moves) and never open each other's files. `tools/build_skills.py` packages each skill to work alone and reports what still ties it to others. New skill descriptions stay under 200 characters. When the `All jobs` columns change, change `job-record.md` too: `python3 -m unittest discover tools` checks it.
+
 ### READMEs
 - The root `README.md` and `plugins/job-search-automator/README.md` must stay identical, including the developer note. Edit one, copy to the other, then confirm with `diff README.md plugins/job-search-automator/README.md`.
 
