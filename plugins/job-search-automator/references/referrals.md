@@ -11,7 +11,7 @@ For each open job (Status `Pre-score`, `Pending` or `Resume-Ready`) whose Compan
 2. Set Apply type to `Referral`.
 3. If Connection is blank, write the LinkedIn profile, or else Who to ask.
 
-Match the whole company name only: `Acme Bank` isn't `Acme`. A company with a similar name is another company. Scores and ranking don't change, and a marked job needs no other look-up.
+Match the whole company name only: `Acme Bank` isn't `Acme`. A company with a similar name is another company. The Total score stays the same, except that a job that was `Resume Only` loses its `easy_apply_points`, because it is no longer a quick application. A marked job needs no other look-up.
 
 ## Asked, answered, over
 | What happened | Stage | Next follow-up |

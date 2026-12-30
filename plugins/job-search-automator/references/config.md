@@ -54,7 +54,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `inbox_applied_label` | Gmail label `inbox-status` adds to application confirmation emails, or `off` for none | | Application |
 | `inbox_rejection_label` | Gmail label `inbox-status` adds to rejection emails, or `off` for none | | Rejection |
 | `inbox_shortlisted_label` | Gmail label `inbox-status` adds when an employer comes back about an application: asks for details, sends an assessment, invites to an interview or makes an offer. `off` for none | | Shortlisted |
-| `cover_letters` | `on` or `off`: whether the runs write a cover letter for each of the first `pipeline_n` jobs whose Apply type is `Resume+CL` | | on |
+| `cover_letters` | `on` or `off`: whether the runs write a cover letter for each of the first `pipeline_n` jobs whose Apply type is `Resume+CL`, or was before it became `Referral` | | on |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab`, `deep_score_n` or `parallel_searches` from older versions).
 

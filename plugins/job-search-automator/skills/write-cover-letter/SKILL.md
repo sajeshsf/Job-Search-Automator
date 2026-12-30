@@ -11,7 +11,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROO
 
 ## Which jobs
 - **In a chat:** the job the user names.
-- **In a run:** unless `cover_letters` is `off` (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), the first `pipeline_n` rows of `Top jobs` whose Apply type is `Resume+CL`, that have a Final Resume link and no Final CL link. Letters are never shared between jobs.
+- **In a run:** unless `cover_letters` is `off` (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), the first `pipeline_n` rows of `Top jobs` whose Apply type is `Resume+CL` (or `Referral` with `Resume+CL` in Was), that have a Final Resume link and no Final CL link. Letters are never shared between jobs.
 
 ## Steps
 1. **Read** the posting in full (the chat, or its saved copy, `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`), the tailored resume if there is one, and the master CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`).
