@@ -53,7 +53,7 @@ Group columns V to AB, AD, and AF to AO, and collapse the groups when creating t
 
 **Header names from v0.34.0:** where row 1 still says `Posted`, `Found` or `Last update`, write `Posted Date`, `Found Date` and `Last Update Date` in Q1, R1 and AE1, install the `Applied` and `Expired` formulas of `sheet-views.md` again, and show AC and AE. Nothing else moves.
 
-**Referral requests from v0.36.0:** where the `Top jobs` formula still contains `="Referral")>0`, install it again from `sheet-views.md` before any job is marked from the `Connections` tab, or the view fills up with every marked job. An open job whose Stage is only `Referral` gets `Referral asked by <the day before>`, and a Status `Referral` becomes `Resume-Ready` when it has a resume, else `Pending`.
+**Referral requests from v0.36.0:** where the `Top jobs` formula still contains `="Referral")>0`, install it again from `sheet-views.md` before any job is marked from the `Connections` tab, or the view fills up with every marked job. An open job whose Stage is only `Referral` gets a blank Stage, because the day of the request isn't known, and a Status `Referral` becomes `Resume-Ready` when it has a resume, else `Pending`.
 
 **Check the header before every write.** A run looks up each column by its header name in row 1. If E1 isn't `Status`, the sheet has an older layout: write nothing and run `migration-v0.34.md` first.
 
