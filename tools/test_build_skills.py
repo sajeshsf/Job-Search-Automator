@@ -34,6 +34,11 @@ class BuildTest(unittest.TestCase):
         names = zipfile.ZipFile(self.out / "a.zip").namelist()
         self.assertEqual(sorted(names), ["SKILL.md", "references/x.md", "references/y.md"])
 
+    def test_folder_mention_becomes_references(self):
+        self.write("skills/a/SKILL.md", HEAD.format("a") + "In `${CLAUDE_PLUGIN_ROOT}/skills/b/references/`, or ${CLAUDE_PLUGIN_ROOT}/.")
+        self.run_build("a")
+        self.assertIn("In `references/`, or references/.", (self.out / "a/SKILL.md").read_text())
+
     def test_missing_file_is_an_error(self):
         self.write("skills/a/SKILL.md", HEAD.format("a") + "`${CLAUDE_PLUGIN_ROOT}/references/gone.md`")
         self.assertTrue(any("missing file" in e for e in self.run_build("a")["errors"]))

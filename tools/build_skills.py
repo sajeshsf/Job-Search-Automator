@@ -93,15 +93,17 @@ def build(skill_dir, plugin, out):
 
         text = path.read_text(encoding="utf-8")
         # Code is copied as it is: a rewrite could break it.
-        done[path] = LINK.sub(rewrite, text) if path.suffix == ".md" else text
+        if path.suffix == ".md":
+            text = LINK.sub(rewrite, text)
+            # A folder rather than a file: everything copied is in references/
+            text = re.sub(re.escape(ROOT_TOKEN) + r"(?:[\w-]+/)*", "references/", text)
+        done[path] = text
         place(path)
 
     for path, text in done.items():
         file = target / place(path)
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding="utf-8")
-        if path.suffix == ".md" and ROOT_TOKEN in text:
-            errors.append(f"{path.name} still points to the plugin folder")
 
     main = done[queue_start]
     fields = frontmatter(main)

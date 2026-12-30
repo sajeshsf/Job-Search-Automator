@@ -25,3 +25,7 @@ jobs:
         run: claude plugin validate .
       - name: Check versions match
         run: .github/scripts/check-versions.sh
+      - name: Test the tools and the job record
+        run: python3 -m unittest discover tools
+      - name: Package each skill on its own
+        run: python3 tools/build_skills.py
