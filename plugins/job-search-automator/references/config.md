@@ -47,7 +47,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `network_people` | People listed per company in the `Network Tracker` | | 3 |
 | `network_companies_per_run` | New companies added to the `Network Tracker` per run | | 15 |
 | `network_note_limit` | Longest connection note, in characters. Use 200 for a free LinkedIn account. | | 300 |
-| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then a cover letter if its form takes one, then its analysis and Resume Review | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then a cover letter if its form takes one, then its Metadata page (scores, analysis, checks, activity log) | | 10 |
 | `inbox_sweep` | `on` or `off`: whether the housekeeping run checks Gmail for news on applied jobs (`inbox-status`) | | on |
 | `inbox_lookback_days` | Days of mail the first check reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether `reply-drafts` saves reply drafts in Gmail (never sent) | | on |

@@ -2,7 +2,7 @@
 
 ## What to record
 Apply the rubric in `${CLAUDE_PLUGIN_ROOT}/references/fit-rubric.md` exactly (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Don't write a full report. Record only:
-- **CV fit** (column AK): the overall fit, a plain number from 0 to 100 such as `72`. The sheet turns it into the Total score by itself. The sub-scores are only for checking the sum; they aren't written to the sheet (the analysis Doc has them).
+- **CV fit** (column AK): the overall fit, a plain number from 0 to 100 such as `72`. The sheet turns it into the Total score by itself. The sub-scores are only for checking the sum; they aren't written to the sheet (the job's Metadata page has them).
 - **Strengths:** the top 3 matching CV achievements, a few words each.
 - **Gaps:** the top 3 critical gaps, with any dealbreaker first:
   - Check every rule in `${CLAUDE_PLUGIN_ROOT}/references/dealbreakers.md` while reading. Also those of a line that is easy to miss: read the whole description, not only the `flags` lines.

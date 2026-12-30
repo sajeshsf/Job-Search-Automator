@@ -39,6 +39,8 @@ For each matched email, following `${CLAUDE_PLUGIN_ROOT}/references/job-rows.md`
 
 **An application that isn't recorded:** if an open row at that company has the same role, that is the one: set it to `Applied` with Stage `Received` and Applied Date the email's date. Otherwise add a row for an application made elsewhere, Source search `Email`, Notes `Added from inbox`, with the email's Status and Stage. `Recruiter outreach` never adds a row.
 
+**The log:** if the job has a Metadata page, add `Employer: <Type>, <summary>.` with the email's date (`Applied.` for an application that wasn't recorded yet) to its Activity log (`${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md`).
+
 Write nothing else, and never the user's Notes on an existing row. Read the rows back.
 
 ## Step 5: Label the emails

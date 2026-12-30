@@ -42,6 +42,8 @@ No run checks routinely whether postings are still open. A job is marked closed 
 - **An applied job:** keep its Status (a closed posting is not a rejection) and set Posting to `Closed <date>`, Expired on to today, Reason to `Posting closed` and Was to its Status.
 - **A check that gives `unknown`:** change nothing.
 
+Whichever of these it is, add a `Status:` line (or `Posting closed.`) to the job's Activity log when it has a Metadata page, as `job-record.md` says.
+
 When a posting is read or checked and is open, set Checked to today.
 
 **A job the user doesn't want** (they say so, or they set `Expired` themselves): Status `Expired`, Was its earlier Status, Expired on today, Reason `Not interested` or their word (`Withdrawn`, `Duplicate of <Job ID or Job Ref>`).

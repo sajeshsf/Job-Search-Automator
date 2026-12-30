@@ -32,7 +32,7 @@ Re-read the group's rows just before writing links. If the user has applied to o
 - **Fit check:** score the finished resume against each JD separately. If it scores below the master CV's own score for a job, change the selection of lines once and score again. If it is still below, that job isn't similar enough: take it out of the group and give it its own resume.
 
 ## Files and links
-- Name the resume `<lead Job Ref><Company> - <Role>`, where `<Role>` is a short title that fits every job in the group, such as `Embedded Software Manager`. Save it (PDF and Google Doc) and its one Resume Review in the lead job's day folder. If that name exists, add ` (v2)`, ` (v3)` and so on.
-- Each job keeps its own JD and Analysis Docs under its own Job Ref.
-- In `All jobs`, write the same Final Resume link (H), Resume Doc (Y) and Resume Review (Z) on every open job in the group, and each job's own Final Resume Fit Score (T). Cover letters are never shared: each `Resume+CL` job gets its own. Never change the links of a job already applied to: they record what was sent.
+- Name the resume `<lead Job Ref><Company> - <Role>`, where `<Role>` is a short title that fits every job in the group, such as `Embedded Software Manager`. Save it (PDF and Google Doc) in the lead job's day folder, with its one full Resume check on the lead job's Metadata page. If that name exists, add ` (v2)`, ` (v3)` and so on.
+- Each job keeps its own JD Doc and Metadata page under its own Job Ref.
+- In `All jobs`, write the same Final Resume link (H), Resume Doc (Y) and Resume Review (Z, the lead job's Metadata page) on every open job in the group, and each job's own Final Resume Fit Score (T). Cover letters are never shared: each `Resume+CL` job gets its own. Never change the links of a job already applied to: they record what was sent.
 - When the user asks to change a shared resume, update the links on every open job that uses it.

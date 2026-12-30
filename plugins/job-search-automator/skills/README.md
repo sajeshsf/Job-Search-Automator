@@ -47,7 +47,7 @@ Write honest applications from your own CV.
 | [resume-file](resume-file/README.md) | Turns resume text into a formatted PDF with full pages and an editable Google Doc. |
 | [write-cover-letter](write-cover-letter/README.md) | Writes a one-page letter for one job, with every claim traced to your CV or the posting. |
 | [score-cover-letter](score-cover-letter/README.md) | Fact-checks a letter and scores it out of 100, with what would raise the score. |
-| [application-review](application-review/README.md) | Writes a recruiter analysis of a job, and a review of your tailored resume with likely interview questions and answers from your CV. |
+| [application-review](application-review/README.md) | Makes one page per job: scores, a log of what happened, a recruiter analysis, and the checks of your resume and cover letter, with likely interview questions. |
 
 ## People
 Find people to talk to. You send every message yourself.

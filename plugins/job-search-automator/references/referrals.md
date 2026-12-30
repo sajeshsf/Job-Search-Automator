@@ -18,9 +18,9 @@ Match the whole company name only: `Acme Bank` isn't `Acme`. A company with a si
 |---|---|---|
 | Not asked yet | blank | blank |
 | The user asked on a day | `Referral asked YYYY-MM-DD` | the day after |
-| Asked, but the day isn't known | `Referral asked by YYYY-MM-DD` (the latest it can have been) | the day after |
 | The friend put the referral in, or an email from the employer says so | `Referred YYYY-MM-DD` | that day |
 
+- **The wait starts only when the user says they reached out**, in chat or by ticking it in their task list, or when their own sent mail shows the request (Sam, 2026-12-30). A note written by a run or another tool is not proof: leave Stage and Next follow-up blank, and never guess a date. If they give no day, use the day they said it.
 - **Until Next follow-up** the user waits: don't suggest applying.
 - **From Next follow-up on**, with the job still open: suggest that the user applies alone. Leave Apply type as it is; Was says what kind of form to expect.
 - **Referred:** suggest applying now, with the personal link from the employer's email, because a referral often counts only through it.

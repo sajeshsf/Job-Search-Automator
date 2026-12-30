@@ -17,6 +17,8 @@ Find each job by Job Ref, link, or company and title. If two open jobs fit, ask 
 - **Anything they say about the job:** add it to Notes in their words, after what is there.
 - **"I messaged <person>":** if there is a `Network Tracker` or `Recruiter Tracker` sheet, update that person's Status and Date sent, and nothing else.
 
+**The log:** if the job has a Metadata page, add a line for each of these events, with the date it happened, to its Activity log (`${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md`).
+
 Record only what they said. Without a sheet, answer with the record as a table row (Company, Title, Status, Applied Date, Next follow-up, Job link, Notes), and add it to the table already in the chat.
 
 ## Catching up (in a run)
@@ -24,6 +26,8 @@ The user also edits the sheet by hand. When a run starts this skill with nothing
 - **An applied Status with a blank Applied Date:** Applied Date today, Next follow-up 7 days later, and a Job Ref if it has none.
 - **`Expired` with a blank Expired on:** Expired on today, and Reason `Not interested` if blank.
 - **A status in other words:** change `New` to `Pending`, `Resume ready` to `Resume-Ready`, `Interview`, `Assessment` or `Offer` to `Shortlisted` with that word in Stage, `Received` to `Applied` with Stage `Received`, `Not interested` or `Withdrawn` to `Expired` with that word in Reason. Leave anything you can't place, and name it.
+
+Add each of these to the job's Activity log too, when it has a Metadata page.
 
 ## Reply
 One or two lines: what was recorded, and the next job to apply to with its link when `Top jobs` has one. This skill never submits anything.

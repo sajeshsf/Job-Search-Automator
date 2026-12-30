@@ -1,8 +1,6 @@
-# Analysis Doc template
+# Analysis template
 
-Every `<Job Ref><Company> - <Role> - Analysis` Doc follows this layout, in this order. It is written for the user to read before applying, in plain sentences, as an honest recruiter would. About 2 pages, never more than 4: keep every section and shorten the wording. Use only facts from the master CV and the JD; where the CV is silent, say so instead of guessing.
-
-Top line: `JD: <link to the JD Doc>   Resume Review: <link to the Resume Review Doc>   Job link: <LinkedIn URL>`. Leave out a link that doesn't exist yet, and add it later.
+The `Analysis` section of every Metadata page (`${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md`) follows this layout, in this order. On the page its headings are heading 3. It is written for the user to read before applying, in plain sentences, as an honest recruiter would. About 2 pages, never more than 4: keep every section and shorten the wording. Use only facts from the master CV and the JD; where the CV is silent, say so instead of guessing.
 
 ## 1. Overall fit
 `Overall fit: NN / 100.` Then 2 to 3 sentences: how well the CV matches the JD's areas (name them), and the single biggest risk.
@@ -43,7 +41,7 @@ After importing the Doc, set the table's column widths (about 130 pt, 45 pt and 
 One comma-separated line of JD terms absent from the CV.
 
 ## 9. Tailored resume and interview prep
-One line: `What the tailored resume changed, why each line is on it, the keyword audit and interview questions with answers are in the Resume Review: <link>.` Don't repeat them here.
+One line: `What the tailored resume changed, why each line is on it, the keyword audit and interview questions with answers are under Resume check.` Don't repeat them here.
 
 ## 10. Risks before applying
 Bullets: location or on-site rules, relocation, and **work authorization**. Compare the JD's text with the `work_authorization` setting . Quote any line about sponsorship, citizenship, US-person status, ITAR or clearance. If the JD says nothing, write "the JD does not mention sponsorship; confirm early with the recruiter" when the user needs sponsorship. For H-1B, add the company's record from the master sheet's `Sponsors` tab, such as "57 H-1B approvals in FY2026 (USCIS), 6 of them transfers", or that none was found.
