@@ -34,7 +34,7 @@ Do this for companies with a blank or older `Canada latest quarter`:
 
 The download links lead to another host, which may refuse a script in the page (`Failed to fetch`). In a session with a shell and network access, run the same file with node instead: load it, call `FILINGS.load('lmia', [<the 4 file links>])`, `await FILINGS.wait(300)`, then `FILINGS.find([...])`. If neither works, leave the cells blank, note `LMIA lookup failed` in the Runs row and go on: companies already in the file keep their group. (Tested on files made in the expected layout, 2026-12-23, not yet on the real ones.)
 
-LMIAs give no points either. They decide only which jobs are looked for and read first. An employer without an LMIA may still hire foreign workers through an LMIA-exempt permit, so never call a job in Canada a dealbreaker for a missing LMIA.
+LMIAs give points only to jobs in Canada (the levels in `two-pass-scoring.md`), and they decide which jobs are looked for and read first. An employer without an LMIA may still hire foreign workers through an LMIA-exempt permit, so never call a job in Canada a dealbreaker for a missing LMIA.
 
 ## Choose the match
 - Take the exact match. Add "starts with" employers only when they are clearly the same employer (`OpenAI` and `OPENAI OPCO LLC`, `Amazon` and `AMAZON WEB SERVICES INC`), and add up their counts.
