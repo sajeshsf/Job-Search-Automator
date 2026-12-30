@@ -2,7 +2,7 @@
 
 ## What to record
 Apply the `resume-jd-alignment-review` rubric exactly as that skill defines it (overall fit /100 from hard requirements /30, experience depth /30, evidence and metrics /20, language match /20). Don't write its full report. Record only:
-- **CV fit** (column AI): the overall fit, a plain number from 0 to 100 such as `72`. The sheet turns it into the Total score by itself. The sub-scores are only for checking the sum; they aren't written to the sheet (the analysis Doc has them).
+- **CV fit** (column AK): the overall fit, a plain number from 0 to 100 such as `72`. The sheet turns it into the Total score by itself. The sub-scores are only for checking the sum; they aren't written to the sheet (the analysis Doc has them).
 - **Strengths:** the top 3 matching CV achievements, a few words each.
 - **Gaps:** the top 3 critical gaps, with any dealbreaker first:
   - A profile dealbreaker: `Dealbreaker: <which>`.
@@ -10,7 +10,7 @@ Apply the `resume-jd-alignment-review` rubric exactly as that skill defines it (
   - **Security clearance:** when the user needs sponsorship, a clearance the posting requires is a dealbreaker whatever the wording: an active one, "must be able to obtain", "eligible for", or a government background or suitability check needed for the job. Write `Dealbreaker: security clearance (<quote>)` and cap the CV fit at 40. "Preferred", "a plus" or "may be required" is a gap. Read the whole description for it, not only the `flags` lines, which can be cut off. "Safety clearance", "FDA clearance" and mechanical clearances mean something else.
   - **Location:** run the location check in the scan skill's `references/two-pass-scoring.md`. A job that needs the user on-site or hybrid somewhere they ruled out gets `Dealbreaker: location (<place>, <mode>)` and a CV fit capped at 40.
 - **Missing keywords:** high-weight keywords absent from the CV, at most 8.
-- **Rank bonus:** the sponsorship level and the remote mark, as `two-pass-scoring.md` describes under Total score. The Easy Apply points come from Apply type, so never leave that blank when the job's `apply` line has it.
+- **Rank bonus:** the sponsorship level and the remote mark, as `two-pass-scoring.md` describes under Total score. The quick-to-apply points come from Apply type, so set it to `Resume Only` when the job's `apply` line says `Easy Apply`.
 
 Use the `years` lines for the experience check. With `experience_tolerance` set (a percentage), the user meets a requirement for years when they have at least that much less: with `25`, 8 years meet "10+ years" (7.5 needed) but not "12+ years" (9 needed). A requirement met this way costs no points and isn't written in Gaps. One that isn't met costs points and is a gap, never a dealbreaker by itself. Count only the years that fit the requirement: 10 years of team management or of one named field is not met by 8 years in total. Score on how well the CV meets the description, not on the job's level: a role below the user's current title is not a gap by itself when their `search` rows look for that level. Score each job on its own: never compare it with the others in its batch. Two postings of one company with the same description get the same scores, each with its own place check. That also holds across runs: when `All jobs` already has a `Deep` row for the same company and title whose saved posting is the same text, take its CV fit, strengths, gaps and keywords instead of scoring again.
 

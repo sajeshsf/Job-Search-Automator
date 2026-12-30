@@ -2,6 +2,10 @@
 
 Read each source as far as it shows without signing in to anything new. Use the LinkedIn tab the run already has (the user's own session). Load pages one at a time, at most 6 per company, and wait 2 seconds after every page load, click and scroll on LinkedIn.
 
+## 0. First-degree connections
+One people search per company, with the first-degree filter:
+`https://www.linkedin.com/search/results/people/?network=%5B%22F%22%5D&keywords=<company>`, plus `&currentCompany=%5B%22<company id>%22%5D` when the company id is known. Read the first page only: name, headline, current job as listed, profile link. Without the company id, count a person only when the headline or the listed current job names the company; a past job there doesn't count. A result page that shows people who aren't marked `1st` ignored the filter: use none of them.
+
 ## 1. LinkedIn job page
 Use the Hiring contact saved in the `Job Postings` sheet. Open the job link only when that cell is blank, and save what you find there. Read "Meet the hiring team" (or "People you can reach out to") and the job poster: name, title, profile link. A poster whose title is a manager or leader in the role's function is usually the hiring manager (score 5). A poster who is a recruiter scores 4 when the role is in their function, else 2.
 

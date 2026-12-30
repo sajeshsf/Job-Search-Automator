@@ -1,6 +1,6 @@
 # Cover letter guide
 
-Write a cover letter only when the user asks for one, never in batch mode. Follow the template below exactly: the same blocks, in the same order, with the four body paragraphs doing exactly the jobs described. Fill every field from the sources named here. Never leave a bracketed placeholder in the letter: a field that can't be filled from a real source is left out, as each rule says.
+Write a cover letter when the user asks for one, and in the pipeline for a job whose Apply type is `Resume+CL` (its form asks for a letter or has a place for one). For a job in `All jobs`, write its link in Final CL link (I) and its score in Final CL Fit Score (U). Follow the template below exactly: the same blocks, in the same order, with the four body paragraphs doing exactly the jobs described. Fill every field from the sources named here. Never leave a bracketed placeholder in the letter: a field that can't be filled from a real source is left out, as each rule says.
 
 ## The template
 

@@ -182,6 +182,8 @@
   const cardsRead = () => Object.values(S.searches).reduce((n, x) => n + x.ids.size, 0);
 
   // Apply type from the guest job page: an offsite-apply icon means the company's site, a plain apply button Easy Apply (tested 2026-12-19).
+  // What was seen (kept as it is in Job Postings) in the words of the Apply type column.
+  const sheetType = v => ({ 'Easy Apply': 'Resume Only', 'Company site (quick)': 'Resume Only', 'Company site (quick, cover letter)': 'Resume+CL' })[v] || '';
   function applyType(h) { return /offsite-apply/i.test(h) ? 'Company site' : /apply-button/i.test(h) ? 'Easy Apply' : ''; }
 
   // Is the posting on this page still open? 'open', 'closed' (No longer accepting applications) or 'unknown'.
@@ -274,11 +276,13 @@
   // so a posting found there needs no LinkedIn request. Only a clear match is used: that company's board, the same title and the same place.
   const BOARDS = {
     greenhouse: { list: b => 'https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs', jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [(x.location || {}).name], url: x.absolute_url, d: x.first_published, id: x.id, more: x.id })),
-      full: async (b, x) => { const j = await boardGet('https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs/' + x.more); return j ? plain(decode(j.content || '')) : ''; } },
+      full: async (b, x) => { const j = await boardGet('https://boards-api.greenhouse.io/v1/boards/' + b + '/jobs/' + x.more + '?questions=true'); if (!j) return ''; x.letter = takesLetter(j); return plain(decode(j.content || '')); } },
     lever: { list: b => 'https://api.lever.co/v0/postings/' + b + '?mode=json', jobs: j => (Array.isArray(j) ? j : []).map(x => ({ t: x.text, l: [...((x.categories || {}).allLocations || [(x.categories || {}).location]), x.workplaceType], url: x.hostedUrl, d: x.createdAt, id: x.id,
       full: [x.descriptionPlain, ...(x.lists || []).map(k => k.text + '\n' + plain(k.content || '')), x.additionalPlain].filter(Boolean).join('\n') })) },
     ashby: { list: b => 'https://api.ashbyhq.com/posting-api/job-board/' + b, jobs: j => (j.jobs || []).map(x => ({ t: x.title, l: [x.location, ...(x.secondaryLocations || []).map(k => k.location), x.isRemote ? 'Remote' : ''], url: x.jobUrl, d: x.publishedAt, id: x.id, full: x.descriptionPlain || plain(x.descriptionHtml || '') })) }
   };
+  // Does the Greenhouse form have a place for a cover letter? Lever and Ashby don't publish their forms.
+  const takesLetter = j => (j.questions || []).some(q => /cover letter/i.test(q.label || '') || (q.fields || []).some(f => /^cover_letter/.test(f.name || '')));
   // The JSON; null when there is no such board; undefined for a passing error.
   async function boardGet(url) {
     try {
@@ -324,8 +328,8 @@
     const full = x.full || (BOARDS[board.site].full ? await BOARDS[board.site].full(encodeURIComponent(board.name), x) : '');
     if (!full || full.length < 300) return false; // no real description there
     const id = String(job.id), day = x.d ? localDay(new Date(x.d).getTime()) : '';
-    // Greenhouse, Lever and Ashby forms are one page without an account: quick (references/apply-forms.md).
-    const p = { saved: localDay(), state: 'open', apply: S.apply[id] === 'Easy Apply' ? 'Easy Apply' : 'Company site (quick)', t: job.title, c: job.company, l: job.location || '', d: job.posted || day, poster: '', crit: ['Read from: ' + x.url], full };
+    // Greenhouse, Lever and Ashby forms are one page without an account (references/apply-forms.md).
+    const p = { saved: localDay(), state: 'open', apply: S.apply[id] === 'Easy Apply' ? 'Easy Apply' : x.letter ? 'Company site (quick, cover letter)' : 'Company site (quick)', t: job.title, c: job.company, l: job.location || '', d: job.posted || day, poster: '', crit: ['Read from: ' + x.url], full };
     keep(id, p); S.jds[id] = Object.assign({}, p, brief(full, conf())); S.open[id] = p.state; S.apply[id] = p.apply;
     return true;
   }
@@ -523,14 +527,15 @@
     },
     // Asked by the user only: start it, wait() until running is false, then read openStates() (id:state, one per line).
     checkOpen(ids) { checkOpen(ids, conf()); return 'checking ' + ids.length + ' postings'; },
-    applyTypes() { return Object.entries(S.apply).filter(([, v]) => v).map(([k, v]) => k + ':' + v).join('\n'); },
-    // New cards as tab-separated All jobs rows, columns A to AJ (Job Ref .. Estimate), best quick score first; quick score 0 is left out.
+    // id:Apply type, in the words of All jobs. A plain company site gives nothing: its form isn't known yet.
+    applyTypes() { return Object.entries(S.apply).filter(([, v]) => sheetType(v)).map(([k, v]) => k + ':' + sheetType(v)).join('\n'); },
+    // New cards as tab-separated All jobs rows, columns A to AL (Job Ref .. Estimate), best quick score first; quick score 0 is left out.
     // A job whose title doesn't fit gets `Title not a match` in Gaps (M), which keeps it off the list of jobs to read.
-    // Column C (Total score) stays empty: a formula fills it. The quick score goes to AJ (Estimate).
+    // Column D (Total score) stays empty: a formula fills it. The quick score goes to AL (Estimate). Column order: references/sheet-and-notification.md.
     rows(found, from = 0, n = 200) {
       const clean = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ').trim();
       return S.order.map(id => S.cards[id]).filter(c => c.q > 0 && !S.saved.has(c.id)).sort((a, b) => b.q - a.q || (b.d > a.d ? 1 : -1)).slice(from, from + n)
-        .map(c => ['', 'Unscored', '', c.t, c.url || 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', S.apply[c.id] || '', c.c, c.l, '', c.d, '', fits(c, C.profile) ? '' : 'Title not a match', '', c.s, found, '', c.id, 'Quick', ...Array(16).fill(''), c.q].map(clean).join('\t')).join('\n');
+        .map(c => ['', c.c, c.t, '', 'Pre-score', sheetType(S.apply[c.id]), c.url || 'https://www.linkedin.com/jobs/view/' + c.id + '/', '', '', '', c.l, '', fits(c, C.profile) ? '' : 'Title not a match', '', '', c.s, c.d, found, '', '', '', c.id, 'Quick', ...Array(14).fill(''), c.q].map(clean).join('\t')).join('\n');
     },
     openStates(onlyNotOpen = false) { return Object.entries(S.open).filter(([, v]) => !onlyNotOpen || v !== 'open').map(([k, v]) => k + ':' + v).join('\n'); },
     // Trimmed JDs for scoring, a few at a time: keep each call under about 45 KB.

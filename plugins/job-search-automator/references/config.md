@@ -15,9 +15,9 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `browser_device_id` | Only for Claude Code sessions that drive Chrome: the browser the user picked from `list_connected_browsers`. A Chrome shortcut doesn't need it. | | none |
 | `work_authorization` | Whether the user needs visa sponsorship, for example `Needs H-1B sponsorship` or `US citizen`. Asked once at setup. Jobs whose JD rules the user out (no sponsorship, citizenship, US person or ITAR, clearance) are flagged in the analysis and kept out of the `Top jobs` tab. When the user needs sponsorship for the US, jobs at companies that sponsor H-1B and file for green cards (the `Companies of Interest` file, which also holds Canadian employers with LMIAs for a user who needs a permit there) are read first, and a JD that says it sponsors visas gets a ranking bonus (see the scan skill's `references/two-pass-scoring.md`), and for H-1B so does a company with recent approvals in the public USCIS data. Say whether the user already holds the visa (`Holds H-1B, needs a transfer`) or needs a new one: the weekly review reads rule changes differently for each. | | blank: nothing is flagged |
 | `visa_points` | Ranking points for sponsorship, three numbers: the posting says it sponsors / the company had 10 or more H-1B approvals last fiscal year / it had 1 to 9. Used only when `work_authorization` says the user needs sponsorship. Write it with semicolons: Google Sheets turns `10/6/3` into a date. If the cell holds the old form, read it the same way. If it already shows a date such as `10/6/2003`, read month, day and the last digits of the year (10, 6, 3), then rewrite the cell as `10; 6; 3`. If the three numbers can't be told, use the default. | | `10; 6; 3` |
-| `easy_apply_points` | Points in the Total score for a job with LinkedIn Easy Apply, which takes less time to apply to. `0` turns it off, the right value for a user who applies on company sites first. The formula reads it, so a change shows at once. | | `5` |
+| `easy_apply_points` | Points in the Total score for a job with Apply type `Resume Only` (LinkedIn Easy Apply or another one-page form), which takes less time to apply to. `0` turns it off, the right value for a user who applies on company sites first. The formula reads it, so a change shows at once. | | `5` |
 | `cv_points` | How many of the 100 points in the Total score come from the CV match. The rest are the most a job can get for the parts below, Easy Apply and a new posting (5). Keep the sum at 100: with the defaults, use `90` when the user needs no sponsorship. | | `80` |
-| `sponsorship_points` | The most points sponsorship can give. The `visa` level in column Y (0 to 10) is scaled to it. Raise it when a visa is the user's first priority | | 10 |
+| `sponsorship_points` | The most points sponsorship can give. The `visa` level in column AA (0 to 10) is scaled to it. Raise it when a visa is the user's first priority | | 10 |
 | `remote_points` | Points for a job that can be done fully remote | | 0 |
 | `remote_not_in` | Places whose remote jobs get no remote points, separated by `;`, for example `Canada; Ontario` for a user who wants US remote | | blank |
 | `leadership_points` | Two numbers: points for head, director, VP, chief and manager titles; points for lead, founding and supervisor titles. Write it with a semicolon, such as `7; 4` | | none |
@@ -36,7 +36,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `housekeeping_time` | When the inbox and the Network Tracker are updated each day. It should come after the user wakes and before they start applying | | `09:00` |
 | `scoring_model` | The model of the helper agents that read and score jobs. `sonnet` agreed with the top model in a 40-job test; `haiku` didn't. Resumes, cover letters, notes and drafts always use the top model, whatever this says | | `sonnet` |
 | `parallel_scoring` | Batches of about 25 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
-| `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Jobs with Status `Resume ready` stay in the tab past this number until the user applies | | 25 |
+| `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Jobs with Status `Resume-Ready` stay in the tab past this number until the user applies | | 25 |
 | `company_searches_per_run` | Companies of interest without a public job board that are searched on the web per day, in the evening or the first night analysis run, for each of the two groups, longest ago first | | 25 |
 | `calendar_log` | `on` or `off`: whether each application the user reports is added to their Google Calendar as a private event | | off |
 | `calendar_log_minutes` | Length of that event, unless the user says how long it took | | 5 |
@@ -45,12 +45,14 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `network_people` | People listed per company in the `Network Tracker` | | 3 |
 | `network_companies_per_run` | New companies added to the `Network Tracker` per run | | 15 |
 | `network_note_limit` | Longest connection note, in characters. Use 200 for a free LinkedIn account. | | 300 |
-| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then its analysis and Resume Review | | 10 |
+| `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then a cover letter if its form takes one, then its analysis and Resume Review | | 10 |
 | `inbox_sweep` | `on` or `off`: whether the housekeeping run checks Gmail for news on applied jobs (inbox-sweep skill) | | on |
 | `inbox_lookback_days` | Days of mail the first inbox sweep reads | | 30 |
 | `inbox_drafts` | `on` or `off`: whether the inbox sweep saves reply drafts in Gmail (never sent) | | on |
-| `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Applied |
+| `inbox_applied_label` | Gmail label the inbox sweep adds to application confirmation emails, or `off` for none | | Application |
 | `inbox_rejection_label` | Gmail label the inbox sweep adds to rejection emails, or `off` for none | | Rejection |
+| `inbox_shortlisted_label` | Gmail label the inbox sweep adds when an employer comes back about an application: asks for details, sends an assessment, invites to an interview or makes an offer. `off` for none | | Shortlisted |
+| `cover_letters` | `on` or `off`: whether the pipeline writes a cover letter for each of the first `pipeline_n` jobs whose Apply type is `Resume+CL` | | on |
 
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab`, `deep_score_n` or `parallel_searches` from older versions).
 
