@@ -30,7 +30,7 @@ In a Claude Code session that drives Chrome through Claude in Chrome tools, also
 Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (in a shortcut, open `cv_drive_link` in a tab). Read it in full once. From it, note the user's **target profile**: current and recent titles, seniority, core domains and technologies, The locations come from the settings, not the CV (unless `locations` is blank). The quick score in Step 4 uses it. Also read `${CLAUDE_PLUGIN_ROOT}/references/profile.md` if it has real values (not `TBD`), for dealbreakers. If the CV can't be read, notify and stop. The autopilot passes the CV on to the next steps, so it is read once.
 
 ## Step 3: Read the master sheet
-1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found column and new Job Refs.
+1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found Date column and new Job Refs.
 2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If E1 is `Status`, the sheet has the current layout: go on. If not, bring it up to date once, in this order:
    - only if AI1 isn't `CV fit` (a layout from before v0.24):
      - no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`

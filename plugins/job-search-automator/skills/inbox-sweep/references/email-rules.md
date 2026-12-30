@@ -35,7 +35,7 @@ Read the subject and body. Pick the first that fits:
 
 "Unfortunately" alone doesn't make an email `Rejected`: a recruiter who asks a question or offers a call first is `Details asked`, `Interview` or `Recruiter outreach`. A role that was paused, cancelled or filled is `Rejected`.
 
-An email that mixes a rejection with "other roles that may fit" is `Rejected`. An interview email that is only a reminder of a time already set doesn't change Status; still record it in Last update.
+An email that mixes a rejection with "other roles that may fit" is `Rejected`. An interview email that is only a reminder of a time already set doesn't change Status; still record it in Last Update Date.
 
 ## Matching an email to an applied row
 1. **Company:** normalize as the scan's repost key does (lowercase, drop `inc`, `llc`, `ltd`, `corp` and the like, drop punctuation). Compare with the sender's display name, the sender's domain (`acme.com`, or the subdomain in `acme.greenhouse.io`, `acme.wd5.myworkdayjobs.com`), the subject and the signature.
@@ -56,7 +56,7 @@ An email that mixes a rejection with "other roles that may fit" is `Rejected`. A
 
 - Move down this table only, never up (`Pending` and `Resume-Ready` count as before `Applied`; `Referral` in Stage counts as blank).
 - `Rejected` may replace `Applied` and `Shortlisted`, but not Stage `Offer`: then leave the Status and tell the user.
-- Never change a Status that is `Rejected` or `Expired` (the user withdrew or lost interest). Still update Last update and Email for that row.
+- Never change a Status that is `Rejected` or `Expired` (the user withdrew or lost interest). Still update Last Update Date and Email for that row.
 
 ## Next follow-up (All jobs column AD)
 | Type | Next follow-up |

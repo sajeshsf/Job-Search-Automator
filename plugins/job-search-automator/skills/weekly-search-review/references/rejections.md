@@ -4,10 +4,10 @@ The Friday review says why applications were rejected (Sam, 2026-12-23). Most re
 
 ## Collect
 For every `Rejected` row of the `Applied` view:
-- **Stated reason:** Last update (AE) holds it after `Reason:`, as the inbox sweep wrote it. If it has no `Reason:` (rows from before v0.28.0), read the email linked in Email (AF), and don't change the row.
+- **Stated reason:** Last Update Date (AE) holds it after `Reason:`, as the inbox sweep wrote it. If it has no `Reason:` (rows from before v0.28.0), read the email linked in Email (AF), and don't change the row.
 - **What the job was:** title, level, company type, location and work mode, CV fit, Gaps, work authorization notes, Apply type and Source search.
 - **Timing:** days from the Posted date to the Applied Date, and from the Applied Date to the rejection. A rejection within 2 days often comes from a screening question or an automatic filter.
-- **How far it got:** the row's Stage (AO), or what its Last update or the email shows (application only, details asked, assessment, interview).
+- **How far it got:** the row's Stage (AO), or what its Last Update Date or the email shows (application only, details asked, assessment, interview).
 
 ## Report
 1. **Counts:** rejections this week and in total, out of all applications, and how many came after an interview.
