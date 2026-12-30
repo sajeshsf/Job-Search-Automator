@@ -11,9 +11,9 @@ Compare this week (the last 7 days) with the 4 weeks before it. Use the master `
 | Average fit by domain | Group jobs by the CV domain words that appear in the title or Strengths, then take the average CV fit per group |
 | Keywords rising or falling | Missing-keyword and Gaps counts as a % of the week's JDs, this week against the 4-week average. List the 3 biggest rises and falls (needing at least 3 jobs) |
 | Remote and location mix | % of jobs that are remote, hybrid and on-site, and the top 3 locations |
-| Work authorization | Only when `work_authorization` is set: % of jobs with a `Dealbreaker: work authorization` gap, % whose JD says it sponsors (Y has `visa … (posting)`), % at a company with H-1B approvals (Y has `visa … (<n> approvals …)`), and the same three for the current `Top jobs` |
+| Work authorization | Only when `work_authorization` is set: % of jobs with a `Dealbreaker: work authorization` gap, % whose JD says it sponsors (Rank bonus has `visa … (posting)`), % at a company with H-1B approvals (Rank bonus has `visa … (<n> approvals …)`), and the same three for the current `Top jobs` |
 | Seniority | % of jobs at, above and below the user's level, and their average fit |
-| Closed postings | Jobs whose Expired on (All jobs AF) is this week, and their median days listed |
+| Closed postings | Jobs whose Expired on (All jobs AH) is this week, and their median days listed |
 
 ## 2. Trends in the market
 Build the queries from the CV's target profile and the settings, using generic terms only (see the skill's hard rules). Run about one search per topic, and read the best 1 or 2 results for each. Prefer recent, primary or data-based sources: government and official immigration sites, job-market and labour-market reports, salary and hiring surveys, and major news. Prefer the last 3 months, and mark anything older than 6 months as dated.

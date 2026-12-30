@@ -16,7 +16,7 @@ Turn the master resume into a 1 or 2 page resume aimed at one job description, b
 
 ## Modes
 - **Interactive** (default): one JD, the user is present. Ask the gap questions in Step 2. Draft a cover letter only if the user asks for one.
-- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the Resume Review (Step 7, which the pipeline writes), and save only the resume Doc, with the name and folder the pipeline gives.
+- **Batch**: invoked by the daily-application-pipeline skill for many jobs. Never ask questions or wait for answers; the pipeline has already made sure the master CV is in the conversation. Use only the master resume, skip the cover letter and the Resume Review (which the pipeline handles itself), and save only the resume Doc, with the name and folder the pipeline gives.
 
 ## Step 1: Gather inputs
 1. **Target JD**: full posting, plus company and role title. Ask if missing. For **several very similar jobs at one company**, take all their JDs and make one shared resume as `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md` describes. If the user gives one JD and their master sheet shows a resume already sent to that company for a very similar role, say so once and suggest reusing it; make a new one only if they still want it.
@@ -53,7 +53,7 @@ Score the tailored resume against the same JD with the resume-jd-alignment-revie
 Write the Resume Review exactly as `${CLAUDE_PLUGIN_ROOT}/skills/daily-application-pipeline/references/resume-review-template.md` lays it out: revised fit (before → after), revised gap, CV content left out with reasons, why each line is on the resume, keyword and terminology audit, and interview readiness. Leave out the Analysis link if there is no Analysis Doc. In batch mode the pipeline writes it instead.
 
 ## Step 8: Cover letter (only on request)
-If the user asks for one, write it exactly to the template in `references/cover-letter-guide.md`: header from the CV, today's date, the hiring manager only if the posting or user names them (otherwise "Hiring Manager"), the four set paragraphs, and "Sincerely,". Never in batch mode. If the user asks for a cover letter alone for a job that already has a tailored resume (for example a top-list job), skip Steps 2 to 7 and write it from that resume, the master CV and the JD.
+If the user asks for one, or the pipeline needs one for a `Resume+CL` job, write it exactly to the template in `references/cover-letter-guide.md`: header from the CV, today's date, the hiring manager only if the posting or user names them (otherwise "Hiring Manager"), the four set paragraphs, and "Sincerely,". If the user asks for a cover letter alone for a job that already has a tailored resume (for example a top-list job), skip Steps 2 to 7 and write it from that resume, the master CV and the JD.
 
 Before saving, check and score the letter with `references/cover-letter-scoring.md`: the fact check first, then the score out of 100, then up to two revisions if it is below 85 or fails. Show the score with the links.
 

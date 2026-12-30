@@ -17,6 +17,9 @@ The search runs inside the `daily-autopilot` skill's evening run, with the posti
 
 Setup schedules them. See the setup-daily-scan skill's `references/chrome-shortcuts.md`.
 
+## Progress tab
+What is unfinished and where to pick it up, updated after every saved batch: `${CLAUDE_PLUGIN_ROOT}/references/progress-log.md`. The `Runs` tab below is the history.
+
 ## Runs tab
 A tab named `Runs` in the master sheet, one row per scan or resume run that gets past its once-a-day check. Header:
 
@@ -41,4 +44,4 @@ A tab named `Runs` in the master sheet, one row per scan or resume run that gets
 ## Long runs
 The collector moves all the searches forward together, one request at a time with 2 seconds after each (see `fast-collector.md`): about 3 seconds per 10 cards, so a full budget of 250 requests (2,500 cards) takes 12 to 15 minutes. Only the first run of a new search reads its whole period; after that a run asks for jobs posted since the last one.
 
-Each part saves its work before the next one starts: the search lists every new job in the sheet, the postings go to the `Job Postings` sheet, and the scoring works from those two. If a run is cut short, the next one carries on from the sheet. To shorten the evening run, lower `max_linkedin_requests` or `min_cards_per_day` in Settings.
+Each part saves its work before the next one starts: the search lists every new job in the sheet, the postings go to the `Job Postings` sheet, and the scoring works from those two. If a run is cut short, its row in the `Progress` tab says what is left, and the next one carries on from the sheet. To shorten the evening run, lower `max_linkedin_requests` or `min_cards_per_day` in Settings.

@@ -31,14 +31,16 @@ Get the master CV as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` describes (
 
 ## Step 3: Read the master sheet
 1. Note the date and time now, in the user's time zone: it's this run's start time, for the Found column and new Job Refs.
-2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If AI1 is `CV fit`, the sheet has the current layout: go on. If not, bring it up to date once, in this order:
-   - no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`
-   - `Top jobs` E1 is not `Job link`: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`; and if the formula in AI1 doesn't contain `visa (\d+)`, that file's Sponsorship points part
-   - then: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
+2. Open the master sheet's `All jobs` tab (columns in `references/sheet-and-notification.md`). If there is a `Jobs` tab (v0.15 or v0.16), move it to the `All jobs` layout first as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.17.md` describes. If there is neither but there are older day sheets (`<YYYY-MM-DD> Jobs` in day folders), move them in as `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.15.md` describes, then run migration-v0.17. If E1 is `Status`, the sheet has the current layout: go on. If not, bring it up to date once, in this order:
+   - only if AI1 isn't `CV fit` (a layout from before v0.24):
+     - no `Applied Date` header in AA, or `Top jobs`, `Applied` or `Expired` still hold stored rows instead of a formula in A2: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.18.md`
+     - `Top jobs` E1 is not `Job link`: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.19.md`; and if the formula in AI1 doesn't contain `visa (\d+)`, that file's Sponsorship points part
+     - `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.24.md`
+   - then: `${CLAUDE_PLUGIN_ROOT}/references/migration-v0.34.md`
 
    Create any view tab still missing, with the formula in `references/sheet-views.md`.
 3. From `All jobs`, build two sets of already-seen jobs: every Job ID (plus the Job IDs in this year's archive sheet, see Archive in `references/sheet-and-notification.md`), and the **repost keys** of rows found in the last 30 days.
-4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, and the Expired on date of `Not interested` jobs, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
+4. Act on what the user changed in `All jobs` since the last run: fill the Applied Date and follow-up of newly applied jobs, the Expired on date and Reason of jobs the user set to `Expired`, and a Status typed in other words, as `references/sheet-and-notification.md` describes under All jobs. Re-read a row just before writing it: the user may be editing the sheet during the run.
 5. **Archive:** if this is the week's first scan run (no `Archive` Runs row since Monday), move old rows to the archive sheet as the reference describes under Archive.
 
 ## Step 4a: Companies of interest first
@@ -58,13 +60,13 @@ Record the totals: cards read and new cards per search, and reposts skipped.
 ## Step 5: List the new jobs in the sheet
 Do this before anything else, so nothing the searches found is lost if the run is cut short.
 1. **Check the titles.** Read `JSA.show(JSA.unmatched())`: the distinct new titles that matched none of the profile's patterns. For every title that could fit the CV or a `search` row, add a pattern with `JSA.match([...])`. When in doubt, it fits: a job is left out only when its title is clearly another field. The rest are listed too, with `Title not a match` in Gaps, and aren't read.
-2. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `Unscored`, the quick score in Estimate (AJ), Total score (C) left empty, Score type `Quick`, Source search from the card's own `search` field.
+2. Append every new card, from the collector and the page searches, to the master `All jobs` tab as a Quick row (`JSA.rows`, see `references/fast-collector.md`), in batches of about 200. Status `Pre-score`, the quick score in Estimate (AL), Total score (D) left empty, Score type `Quick`, Source search from the card's own `search` field.
 3. Read back the last row to check it landed, then run `JSA.commit()`. It remembers when each search was swept, so the next run asks only for newer jobs. Never run it before the rows are saved.
 4. Append a row to the master **Runs** tab, with Type `Scan`: date, time, `Success`, new jobs written, and notes (searches run, cards read, titles that match, reposts skipped, rows archived, new applications seen).
 
 If the run stops early, still save the cards already read, run `JSA.commit()` (it remembers the searches whose best results were read), and append a `Stopped: <reason>` row to Runs.
 
-The new jobs now show in `All jobs` with Status `Unscored`.
+The new jobs now show in `All jobs` with Status `Pre-score`.
 
 ## Step 6: Save the full postings
 Every job whose title matches is read in full, so save the postings now, while Chrome is open. Nothing is scored here. Follow `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`:
