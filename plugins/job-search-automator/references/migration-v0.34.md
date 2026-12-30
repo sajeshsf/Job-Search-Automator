@@ -37,10 +37,10 @@ Old sheets have many blank types, and don't know which forms take a cover letter
 
 ## 4. Paste, and finish
 1. Turn AP to AV into plain values first (paste them as values onto themselves): the formulas read E and F, so they would change while you paste. Then paste them as values over AO, E, F, AI, AH, AJ and I. Read a few rows back, then delete columns AP to AV.
-2. Write the headers that are new or changed: I `Final CL link`, J `Connection`, S `Analysis Link`, T `Final Resume Fit Score`, U `Final CL Fit Score`, AO `Stage`.
+2. Write the headers that are new or changed: I `Final CL link`, J `Connection`, S `Analysis Link`, T `Final Resume Fit Score`, U `Final CL Fit Score`, AO `Stage`, and since v0.35.0 Q `Posted Date`, R `Found Date`, AE `Last Update Date`.
 3. Install D1 and AM1 and the three view formulas in A1 from the scan skill's `sheet-views.md`. Give `Top jobs` 10 columns, `Applied` 27, `Expired` 24.
-4. Set the number formats, the two dropdowns and readable column widths in every tab (the old widths stay with the position, not the content, in the view tabs), group and collapse V to AO, freeze row 1.
-5. Put the filters back without a sort, with the criteria on the same columns' new positions. A filter on Status needs the new words.
+4. Set the number formats, the two dropdowns and readable column widths in every tab (the old widths stay with the position, not the content, in the view tabs), group and collapse V to AB, AD, and AF to AO (AC and AE stay in sight), freeze row 1.
+5. Sort `All jobs` by Total score (`sheet-views.md`, Sorting All jobs), then put the filters back without a sort, with the criteria on the same columns' new positions. A filter on Status needs the new words.
 6. In Settings, rename the values `Applied` of `inbox_applied_label` to `Application`, and add `inbox_shortlisted_label` with `Shortlisted`, when the user hasn't chosen other names. Rename the Gmail label `Applied` too, so labeled emails keep it.
 7. Fill Final CL link and Final CL Fit Score for cover letters found in Drive by their Job Ref.
 8. Create the `Progress` tab (`progress-log.md`) and write a row for all work that is unfinished today.

@@ -20,7 +20,7 @@ All in the master sheet's `All jobs` tab, the only tab it writes (`Top jobs` is 
 - AI, Reason: `Skipped: <reason>` when the resume couldn't be made; clear it once it is made
 - H, Final Resume link: link to the resume PDF
 - I, Final CL link: link to the cover letter PDF, only for a job with a letter
-- S, Analysis Link: link to the analysis Doc
+- S, Analysis Link: link to the analysis Doc, written the moment the Doc is saved
 - U, Final CL Fit Score: the letter's score, a plain number, only with a letter
 - X, JD: link to the JD Doc
 - Y, Resume Doc: link to the resume's Google Doc

@@ -47,9 +47,10 @@ Job Search Automator/
                              Progress: what is unfinished and where to pick it up
                              All jobs: every job seen, one row each. The ten columns of
                                        Top jobs, then Location, Strengths, Gaps, Missing
-                                       keywords, Notes, Source search, Posted, Found, Analysis
-                                       Link, Final Resume Fit Score, Final CL Fit Score (run
-                                       columns grouped after). The only job tab you edit
+                                       keywords, Notes, Source search, Posted Date, Found Date,
+                                       Analysis Link, Final Resume Fit Score, Final CL Fit
+                                       Score, Applied Date, Last Update Date (run columns
+                                       grouped). Sorted by score. The only job tab you edit
                              Top jobs (view): the best 25 open jobs from every day, sorted by
                                        total score, the first 10 with a resume: Job Ref,
                                        Company, Title, Total score, Status, Apply type, Job
@@ -239,3 +240,5 @@ MIT. See [LICENSE](LICENSE).
 0.33.0: fairer scoring of years, and stricter about clearances. New setting experience_tolerance: with 25, a job asking for 10 years no longer loses points when you have 8. A job that requires a security clearance, including one you would have to obtain, is always a dealbreaker when you need visa sponsorship. The same posting listed in several cities now gets the same CV match, and a recruiter that shares its name with an employer no longer gets that employer's sponsorship points.
 
 0.34.0: a simpler job list: Top jobs has ten columns (Job Ref, Company, Title, Total score, Status, Apply type, Job link, Final Resume link, Final CL link, Connection) and All jobs starts with the same ten. Status is one of eight words (Pre-score, Pending, Resume-Ready, Applied, Shortlisted, Rejected, Deal-breaker, Expired), and Apply type says how much work the application is (Resume Only, Resume+CL, Referral, Long, Company site). Jobs whose application takes a cover letter get one, with its score. A Connection column links someone you know at the company. Gmail labels are now Application, Shortlisted and Rejection. A new Progress tab records unfinished work, so the next run picks it up where it stopped. The first run moves an existing sheet to the new layout, after a backup.
+
+0.35.0: every job tab is sorted by Total score, highest first: Top jobs, Applied and Expired always, and All jobs after each scoring run. The date columns are now called Posted Date, Found Date, Applied Date and Last Update Date, and all four are in sight in All jobs. The Analysis Link is filled in the moment an analysis is saved, and a run that finds an analysis without a link adds it.
