@@ -1,6 +1,6 @@
 ---
 name: "inbox-sweep"
-description: "This skill should be used when the user wants their inbox checked for news about jobs they applied to, for example \"check my inbox for job updates\", \"any replies from recruiters?\", \"sweep my Gmail for application emails\", \"update my applications from email\" or \"did anyone reply to my applications?\". It also runs in the daily-autopilot's housekeeping run every day. It reads only job-related Gmail since the last check, matches each email to an applied job in the master sheet's All jobs tab (shown in the Applied view), moves its Status forward (Applied, Shortlisted, Rejected) with the stage reached, records the date, a one-line summary and the email link, labels the emails in Gmail (Application for confirmations, Shortlisted for employers who come back with questions, assessments, interviews or offers, Rejection for refusals), adds applications found in the inbox that aren't tracked yet, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends an email and never applies to jobs."
+description: "This skill should be used when the user wants their inbox checked for news about jobs they applied to, for example \"check my inbox for job updates\", \"any replies from recruiters?\", \"sweep my Gmail for application emails\", \"update my applications from email\" or \"did anyone reply to my applications?\". It also runs in the daily-autopilot's housekeeping run every day. It reads only job-related Gmail since the last check, matches each email to an applied job in the master sheet's All jobs tab (shown in the Applied view), moves its Status forward (Applied, Shortlisted, Rejected) with the stage reached, records the date, a one-line summary and the email link, labels the emails in Gmail (Application for confirmations, Shortlisted for employers who come back with questions, assessments, interviews or offers, Rejection for refusals), adds untracked applications it finds, and saves replies to interview requests and recruiter emails as Gmail drafts. It never sends an email and never applies to jobs."
 ---
 
 # Inbox Sweep
@@ -22,7 +22,7 @@ Keep the user's applications current from their Gmail (the `Applied` tab is a li
 ## Step 2: Find job emails
 Use the Gmail connector if one is available. Otherwise open Gmail in one new tab (`https://mail.google.com/mail/u/0/`) and search through the address bar: `https://mail.google.com/mail/u/0/#search/<url-encoded query>`. If Gmail shows a sign-in page, stop: record `Stopped: Gmail sign-in` in Runs and tell the user to sign in to Gmail in Chrome.
 
-Run the searches in `references/email-rules.md`: the hiring-system and keyword search, and the company search built from the applied rows. Collect the threads, newest first, at most 100 per run. Skip any message already recorded: its link is in an `Email` cell, or its date is earlier than that row's `Last update` date. The exception is a confirmation or rejection email that doesn't have its label yet: Step 5 still labels it, without touching the sheet again.
+Run the searches in `references/email-rules.md`: the hiring-system and keyword search, and the company search built from the applied rows. Collect the threads, newest first, at most 100 per run. Skip any message already recorded: its link is in an `Email` cell, or its date is earlier than that row's `Last Update Date` date. The exception is a confirmation or rejection email that doesn't have its label yet: Step 5 still labels it, without touching the sheet again.
 
 ## Step 3: Read and sort each email
 For each thread, read the newest message from the employer (not the user's own reply). Then:
@@ -33,7 +33,7 @@ For each thread, read the newest message from the employer (not the user's own r
 ## Step 4: Update All jobs
 For each matched email, in its `All jobs` row (re-read the row first; find it by job link):
 - **Status** (E) and **Stage** (AO): move them forward as the ladder in `references/email-rules.md` says. `Details asked`, `Assessment`, `Interview` and `Offer` all make the Status `Shortlisted`; the Stage says which. Leave both if they are already further along.
-- **Last update** (AE): `YYYY-MM-DD <Type>: <summary>`, the email's date.
+- **Last Update Date** (AE): `YYYY-MM-DD <Type>: <summary>`, the email's date.
 - **Email** (AF): the thread link. Connector: `https://mail.google.com/mail/u/0/#all/<threadId>`. Page: the address bar once the thread is open.
 - **Next follow-up** (AD): as `references/email-rules.md` sets it for the type.
 

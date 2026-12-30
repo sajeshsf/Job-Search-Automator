@@ -38,15 +38,29 @@ A run that needs more about a top job (location, gaps, analysis link, contacts) 
 
 ## Applied A1
 ```
-=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted","Found","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Stage","Applied Date","Next follow-up","Last update","Email","Posting"},LET(j,'All jobs'!A2:AO,ok,REGEXMATCH(INDEX(j,,5)&"","^(Applied|Shortlisted|Rejected)$"),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),INDEX(j,,41),TO_TEXT(INDEX(j,,29)),TO_TEXT(INDEX(j,,30)),TO_TEXT(INDEX(j,,31)),INDEX(j,,32),INDEX(j,,33)},ok),SORT(v,23,FALSE,1,FALSE)))))
+=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Stage","Applied Date","Next follow-up","Last Update Date","Email","Posting"},LET(j,'All jobs'!A2:AO,ok,REGEXMATCH(INDEX(j,,5)&"","^(Applied|Shortlisted|Rejected)$"),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),INDEX(j,,41),TO_TEXT(INDEX(j,,29)),TO_TEXT(INDEX(j,,30)),TO_TEXT(INDEX(j,,31)),INDEX(j,,32),INDEX(j,,33)},ok),SORT(v,4,FALSE,23,FALSE,1,FALSE)))))
 ```
-Columns A to U are `All jobs` A to U, then V Stage (AO), W Applied Date (AC), X Next follow-up (AD), Y Last update (AE), Z Email (AF), AA Posting (AG). Newest Applied Date first.
+Columns A to U are `All jobs` A to U, then V Stage (AO), W Applied Date (AC), X Next follow-up (AD), Y Last Update Date (AE), Z Email (AF), AA Posting (AG). Highest Total score first, then the newest Applied Date.
 
 ## Expired A1
 ```
-=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted","Found","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Expired on","Reason","Was"},LET(j,'All jobs'!A2:AO,ok,(INDEX(j,,5)="Expired")+(INDEX(j,,34)<>""),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),TO_TEXT(INDEX(j,,34)),INDEX(j,,35),INDEX(j,,36)},ok>0),SORT(v,22,FALSE,2,TRUE)))))
+=ARRAYFORMULA(IFERROR(VSTACK({"Job Ref","Company","Title","Total score","Status","Apply type","Job link","Final Resume link","Final CL link","Connection","Location","Strengths","Gaps","Missing keywords","Notes","Source search","Posted Date","Found Date","Analysis Link","Final Resume Fit Score","Final CL Fit Score","Expired on","Reason","Was"},LET(j,'All jobs'!A2:AO,ok,(INDEX(j,,5)="Expired")+(INDEX(j,,34)<>""),v,FILTER({CHOOSECOLS(j,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16),TO_TEXT(INDEX(j,,17)),TO_TEXT(INDEX(j,,18)),CHOOSECOLS(j,19,20,21),TO_TEXT(INDEX(j,,34)),INDEX(j,,35),INDEX(j,,36)},ok>0),SORT(v,4,FALSE,22,FALSE,2,TRUE)))))
 ```
-Columns A to U are `All jobs` A to U, then V Expired on (AH), W Reason (AI), X Was (AJ). Newest Expired on first, then by company.
+Columns A to U are `All jobs` A to U, then V Expired on (AH), W Reason (AI), X Was (AJ). Highest Total score first, then the newest Expired on.
+
+## Sorting All jobs
+Every tab that lists jobs is sorted by Total score, highest first (Sam, 2026-12-30). The views sort themselves. `All jobs` holds the stored rows, so a run sorts it: the `score-jobs` skill, as its last write, because only scoring changes the order. New unscored rows belong below the scored ones, where the search adds them.
+
+Sorting moves rows, so a run that still holds old row numbers would write to the wrong job. Sort only when no other run is writing (no `In progress` row in `Progress`, and no `Running` row in `Runs`, updated less than 45 minutes ago, other than this run's own) and all of this run's own writes and helpers are finished. Otherwise leave it for the next run.
+
+- **With the Sheets connector:** read the tab's `basicFilter`, then send one `update_spreadsheet` call with three requests, so nothing can come in between:
+  1. `clearBasicFilter` (sorting under a filter leaves the hidden rows behind);
+  2. `sortRange` over row 2 to the last filled row, columns A to AO, with `sortSpecs` D descending, then AL (Estimate) descending;
+  3. `setBasicFilter` with the same columns and criteria as before, and no `sortSpecs`. Leave it out when there was no filter.
+  Rows without a score end up last, best Estimate first.
+- **Through the page:** skip it, and say so in the `Runs` row. The next run with the connector does it.
+
+Then read back the first five rows and the row count: scores going down, no row lost, and D1 still fills the column.
 
 ## The unscored list
 There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows with Status `Pre-score`. The `score-jobs` skill reads **every** one with a blank Gaps (M), from any day, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`.
@@ -70,10 +84,10 @@ There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows 
   const inCanada = /canada|, (on|qc|bc|ab|mb|sk|ns|nb|nl|pe)\b|ontario|quebec|british columbia|alberta/i;
   const recent = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
   const rank = r => { const i = searches.indexOf(get(r, 'Source search')); return i < 0 ? 999 : i; };
-  const group = r => (get(r, 'Found') >= recent ? 0 : 3) + (sponsors.has(get(r, 'Company')) ? 0 : canada.has(get(r, 'Company')) && inCanada.test(get(r, 'Location')) ? 1 : 2);
+  const group = r => (get(r, 'Found Date') >= recent ? 0 : 3) + (sponsors.has(get(r, 'Company')) ? 0 : canada.has(get(r, 'Company')) && inCanada.test(get(r, 'Location')) ? 1 : 2);
   window.unscored = rows.slice(1)
     .filter(r => get(r, 'Status') === 'Pre-score' && !get(r, 'Gaps'))
-    .sort((a, b) => group(a) - group(b) || rank(a) - rank(b) || get(b, 'Estimate') - get(a, 'Estimate') || get(b, 'Posted').localeCompare(get(a, 'Posted')))
+    .sort((a, b) => group(a) - group(b) || rank(a) - rank(b) || get(b, 'Estimate') - get(a, 'Estimate') || get(b, 'Posted Date').localeCompare(get(a, 'Posted Date')))
     .map(r => [saved.has(get(r, 'Job ID')) ? 'saved' : 'to find', ...['Job ID', 'Title', 'Company', 'Location'].map(n => get(r, n))].join('|'));
   window.unscored.length + ' unscored';
   ```
