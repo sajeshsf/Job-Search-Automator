@@ -12,7 +12,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROO
 ## Hard rules
 - **Never contact anyone:** no message, connection request, InMail, follow or email.
 - **No guessing.** List only people a page names, with the title and company it gives. Never write an email address, phone number or home address.
-- **LinkedIn only when `linkedin_search` is `on`** in Settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), or the user asks for it in this chat: people search result pages only, no profiles, 2 seconds after every page load, click and scroll, and stop at any sign-in, captcha or verification page (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`). Otherwise use the web.
+- **LinkedIn only when `linkedin_search` is `on`** in Settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`; a sheet that has `search` rows but no `linkedin_search` row counts as `on`), or the user asks for it in this chat: people search result pages only, no profiles, 2 seconds after every page load, click and scroll, and stop at any sign-in, captcha or verification page (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`). Otherwise use the web.
 - Every fact about the user in a note comes from the CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`). No visa status, salary or rating in a note.
 - **The user owns** Status, Date sent, Follow up on, and any note they changed. Never delete, reorder or replace rows.
 

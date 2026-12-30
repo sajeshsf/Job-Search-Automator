@@ -9,7 +9,7 @@ Find the people the user could reach out to about each top job: the person who w
 
 ## Hard rules
 - **Read only.** Never connect, message, InMail, follow, endorse, react, save or "request" anything on LinkedIn or any other site. Never send an email, and never write a draft unless the user asks for one.
-- **LinkedIn only when `linkedin_search` is `on`** in Settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), or the user asks for it in this chat. Without it, use the web sources only.
+- **LinkedIn only when `linkedin_search` is `on`** in Settings (`${CLAUDE_PLUGIN_ROOT}/references/config.md`; a sheet that has `search` rows but no `linkedin_search` row counts as `on`), or the user asks for it in this chat. Without it, use the web sources only.
 - **Don't open LinkedIn profiles.** Opening a profile tells the person who looked. Read names, titles and profile links from the job page, search results and company pages instead. Open a profile only when the user asks about that one person.
 - **Public pages only.** Never sign up, sign in, start a trial, unlock a paid contact, or pass a captcha on a third-party site. If a site asks for any of these, skip it.
 - **No guessing.** Write only people a page names, with the title the page gives. Never guess an email address, phone number or a title. If a page might be out of date (an old news item), say so.

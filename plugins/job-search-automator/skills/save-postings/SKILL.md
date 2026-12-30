@@ -10,7 +10,7 @@ Find the full posting of every listed job that has none saved, and keep a copy. 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`, `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, and `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md` for the `Job Postings` sheet, the reading order and how a copy is saved.
 
 ## Hard rules
-- LinkedIn only when `linkedin_search` is `on`, and then under its rules (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`, Pace on LinkedIn): one request at a time with 2 seconds after each, inside the collector's budget, stopping at any sign-in, captcha, verification or rate limit.
+- LinkedIn only when `linkedin_search` is `on` in Settings, `${CLAUDE_PLUGIN_ROOT}/references/config.md` (a sheet that has `search` rows but no `linkedin_search` row counts as `on`), and then under its rules (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`, Pace on LinkedIn): one request at a time with 2 seconds after each, inside the collector's budget, stopping at any sign-in, captcha, verification or rate limit.
 - Never open a posting that has a saved copy.
 - Save the text as posted. Never save a summary as if it were the posting.
 

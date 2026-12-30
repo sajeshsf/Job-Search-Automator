@@ -20,6 +20,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROO
 ## Which jobs
 - **In a chat:** the job the user gives, with its full posting. The user is there, so ask about gaps (Step 2).
 - **In a sheet, in a run:** the first `pipeline_n` (default 10) rows of `Top jobs` with Status `Pending` and no Final Resume link, in rank order. Never a job further down, except a very similar one at the same company. Never ask questions: use only the CV and facts already confirmed. Do every job on the list, and leave one undone only for a stop condition or a reason you write as `Skipped: <reason>` in its Reason.
+- **A repost** of a job that already has a resume (same company, title and place, another `All jobs` row): copy those links and set `Resume-Ready` in this row instead of making a new one.
 - **Very similar jobs at one company** share one resume. `${CLAUDE_PLUGIN_ROOT}/references/company-groups.md` decides which, and whether one already sent there is used again. When the user asks for a resume for one job and a very similar role at that company already got one, say so once and suggest using it again.
 
 ## Step 1: Gather
