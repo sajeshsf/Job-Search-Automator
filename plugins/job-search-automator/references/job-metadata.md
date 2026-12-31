@@ -2,7 +2,7 @@
 
 Everything the user wants to read about one job is on one page: the scores, what happened and when, the recruiter analysis, and the checks of the resume and the cover letter. It replaces the separate Analysis and Resume Review Docs from before v0.37.
 
-- **Name and place:** `<Job Ref><Company> - <Role> - Metadata`, in the job's day folder (`${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`). One page per job, never a second one.
+- **Name and place:** `<Job Ref><Company> - <Role> - Metadata`, in the job's day folder, next to its resume. One page per job, never a second one.
 - **Link:** Metadata Link in the job's row, written the moment the page is saved. In a sheet where that column is still called `Analysis Link`, use it as it is.
 - **Made by** `application-review`. Other skills only add to a page that exists, and never make one.
 
@@ -47,7 +47,7 @@ Use the date the thing happened, not the date it was found. Log only what the ro
 When a resume or a letter changes, replace its check section, its row in `Scores` and its link at the top, and add the log line. Don't touch the other sections, or anything the user wrote on the page. Once a job is applied to, the page records what was sent: don't change its checks, only add to the log.
 
 ## Shared resumes
-Very similar jobs at one company share one resume (`${CLAUDE_PLUGIN_ROOT}/references/company-groups.md`). Each job has its own page, analysis and log. The full Resume check is on the lead job's page; on the others that section has the job's own score and what the resume covers less well for it, and a link to the lead job's page.
+Very similar jobs at one company share one resume. Each job has its own page, analysis and log. The full Resume check is on the lead job's page; on the others that section has the job's own score and what the resume covers less well for it, and a link to the lead job's page.
 
 ## Jobs from before v0.37
 A job with an `- Analysis` Doc and no Metadata page keeps working: its link stays in the same column. When `application-review` next works on that job, it makes the page, copies the text of the Analysis and the Resume Review into their sections word for word, links the old Docs under `Earlier documents`, and changes the link. Never delete, change or trash the old Docs, and don't score them again. If a Doc can't be read, link it instead.

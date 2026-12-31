@@ -7,7 +7,7 @@ description: "Compares a CV with many job postings to find missing skills, faint
 
 Show what a set of postings asks for that the CV doesn't show, so the user can improve the CV once instead of job by job. For one job, `resume-jd-alignment-review` goes deeper.
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`. In a sheet, also `${CLAUDE_PLUGIN_ROOT}/references/config.md`.
 
 ## Hard rules
 - **Never edit the CV** and never write a claim for the user. Something that might be true is a question, not a line.

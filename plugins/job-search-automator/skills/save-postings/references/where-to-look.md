@@ -1,5 +1,5 @@
 # Where to look for a posting
-Sam, 2026-12-23. The sources, in order:
+The sources, in order:
 
 | Jobs | First | Then | Last |
 |---|---|---|---|

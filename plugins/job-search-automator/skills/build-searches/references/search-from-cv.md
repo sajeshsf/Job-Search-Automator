@@ -5,7 +5,7 @@ Propose 3 to 8 LinkedIn searches that together cover the jobs this CV is most co
 ## 1. Read the target profile from the CV
 - **Current title** and the 2 most recent titles
 - **Level:** individual contributor, lead, manager, head, director, executive. Take it from titles, team sizes and scope.
-- **Function:** for example firmware, data engineering, product design
+- **Function:** for example payments, data engineering, product design
 - **Core domains and technologies:** the 3 to 5 that recur across roles and achievements
 - **Locations:** from the user's location answer (`locations`, `work_mode`, `relocation`), never guessed from the CV. The CV only pre-fills the question.
 
@@ -13,8 +13,8 @@ Propose 3 to 8 LinkedIn searches that together cover the jobs this CV is most co
 Build a mix, so the sweep catches different wordings of the same job:
 1. **Same title:** the current title, cleaned of company-specific words.
 2. **Next level up:** the same function one level higher, if the CV shows scope for it (for example "Senior Manager" to "Head of" or "Director").
-3. **Adjacent titles:** 1 or 2 other titles for the same work (for example "Firmware Engineering Manager" and "Embedded Software Lead").
-4. **Domain query:** the function plus the strongest domain (for example "Embedded Software Automotive").
+3. **Adjacent titles:** 1 or 2 other titles for the same work (for example "Data Engineering Manager" and "Data Platform Lead").
+4. **Domain query:** the function plus the strongest domain (for example "Data Engineering Healthcare").
 
 Use plain keywords without quotes or Boolean operators, because LinkedIn's keyword box matches loosely and quotes can drop good results.
 

@@ -1,6 +1,6 @@
 # Apply types
 
-The Apply type (F in `All jobs`) says what applying to a job takes, so the user can filter for it (values by Sam, 2026-12-30). It changes no ranking and no Job Ref; the only score it touches is the small `easy_apply_points` setting for `Resume Only`.
+The Apply type (F in `All jobs`) says what applying to a job takes, so the user can filter for it. It changes no ranking and no Job Ref; the only score it touches is the small `easy_apply_points` setting for `Resume Only`.
 
 ## The values
 | Apply type | Meaning |

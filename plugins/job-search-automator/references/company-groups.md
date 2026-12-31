@@ -3,17 +3,17 @@
 An employer that receives two different resumes from the same person for nearly the same job gets a mixed message. So jobs at one company share **one common resume** only when the roles are very similar. Any other role at the same company keeps its own resume. The `tailor-resume` skill makes and reuses the shared resume.
 
 ## Which jobs belong together
-1. **Same company:** compare names with the company part of the repost key (lowercase, without `Inc`, `LLC`, `Ltd` and the like, without punctuation). Count a clear division or brand of the same employer (`Acme Robotics` and `Acme`) as the same company only if the JD says it is part of it.
+1. **Same company:** compare names with the company part of the repost key (lowercase, without `Inc`, `LLC`, `Ltd` and the like, without punctuation). Count a clear division or brand of the same employer (`Acme Payments` and `Acme`) as the same company only if the JD says it is part of it.
 2. **A real employer:** a staffing agency, recruiting firm or job board (it hires for clients, or the JD says "our client") is never grouped by its own name, because its jobs belong to different employers. If two of its JDs name the same client, group them under the client.
 3. **Very similar roles:** close to the same job, such as one opening posted for two teams or two cities. All four must hold, judged from the full JDs, never from the titles alone:
-   - the same discipline and product area (embedded software and firmware are one discipline; software and hardware development are two; engineering and program management are two)
+   - the same discipline and product area (data engineering and data platform work are one discipline; data engineering and product design are two; engineering and program management are two)
    - the same track: managing people, or individual contributor
    - the same level, or one step apart when the duties are otherwise the same
    - nearly the same must-have requirements and main duties: at least about 80% of each JD's must-haves are also in the other, and a resume tailored to one would need only small wording changes for the other
 
    **When in doubt, don't group:** each job gets its own resume. Being at the same company, or in the same broad field, is never enough. In a group of three or more, every job must be very similar to every other.
 
-A company can have more than one group, for example the same firmware manager job on two teams, sharing a resume, and a hardware manager job with its own.
+A company can have more than one group, for example the same data platform manager job on two teams, sharing a resume, and a product design manager job with its own.
 
 **The group's jobs** are the company's very similar rows in `Top jobs`, whether or not they are in the first `pipeline_n`. The **lead job** is the one ranked highest. A job with no very similar row in `Top jobs` and no application at that company is a group of one and gets a normal tailored resume.
 
@@ -32,7 +32,7 @@ Re-read the group's rows just before writing links. If the user has applied to o
 - **Fit check:** score the finished resume against each JD separately. If it scores below the master CV's own score for a job, change the selection of lines once and score again. If it is still below, that job isn't similar enough: take it out of the group and give it its own resume.
 
 ## Files and links
-- Name the resume `<lead Job Ref><Company> - <Role>`, where `<Role>` is a short title that fits every job in the group, such as `Embedded Software Manager`. Save it (PDF and Google Doc) in the lead job's day folder, with its one full Resume check on the lead job's Metadata page. If that name exists, add ` (v2)`, ` (v3)` and so on.
+- Name the resume `<lead Job Ref><Company> - <Role>`, where `<Role>` is a short title that fits every job in the group, such as `Data Platform Manager`. Save it (PDF and Google Doc) in the lead job's day folder, with its one full Resume check on the lead job's Metadata page. If that name exists, add ` (v2)`, ` (v3)` and so on.
 - Each job keeps its own JD Doc and Metadata page under its own Job Ref.
 - In `All jobs`, write the same Final Resume link (H), Resume Doc (Y) and Resume Review (Z, the lead job's Metadata page) on every open job in the group, and each job's own Final Resume Fit Score (T). Cover letters are never shared: each `Resume+CL` job gets its own. Never change the links of a job already applied to: they record what was sent.
 - When the user asks to change a shared resume, update the links on every open job that uses it.

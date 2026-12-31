@@ -1,6 +1,6 @@
 # The four sheets: which file each tab is in
 
-The user keeps four Google Sheets and no others for their job search (Sam, 2026-12-30), all in the `Job Search Automator` folder of their My Drive. Skills name a tab; this table says which file it is in, so look here whenever a text only says "the master sheet" or "the sheet".
+The user keeps four Google Sheets and no others for their job search, all in the `Job Search Automator` folder of their My Drive. Skills name a tab; this table says which file it is in, so look here whenever a text only says "the master sheet" or "the sheet".
 
 | File | Tabs | What it is for |
 |---|---|---|

@@ -7,7 +7,7 @@ description: "Turns finished resume text into a formatted, full-page PDF and an 
 
 Lay out a finished resume in the MIT career office's format, check that its pages are full, and save it as a Google Doc and a PDF.
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`, `references/resume-layout.md` for the format and length, and `${CLAUDE_PLUGIN_ROOT}/references/doc-and-pdf.md` for making the files.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`, `references/resume-layout.md` for the format and length, and `${CLAUDE_PLUGIN_ROOT}/references/doc-and-pdf.md` for making the files. In a sheet, also `${CLAUDE_PLUGIN_ROOT}/references/config.md`.
 
 ## Hard rules
 - Change no facts and add none. To fill or trim a page, use only the spare lines that came with the text, or lines from the master CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`), most relevant first.

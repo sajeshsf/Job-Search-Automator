@@ -11,11 +11,11 @@
   const normCo = s => s.toLowerCase().replace(/[.,]/g, ' ').replace(/\b(inc|llc|ltd|limited|corp|corporation|co|gmbh|plc)\b\s*$/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
   const flat = s => (s || '').toLowerCase().replace(/[^a-z0-9+#]+/g, ' ').trim();
   const normTi = s => flat(s).replace(/\b(remote|hybrid|on ?site)\b/g, '').replace(/\s+/g, ' ').trim();
-  // Only the same company, title and place is a repost. "Manager - Firmware" and "Manager - Web", or two cities, are different jobs.
+  // Only the same company, title and place is a repost. "Manager - Data" and "Manager - Web", or two cities, are different jobs.
   const key = c => normCo(c.c) + '|' + normTi(c.t) + '|' + flat(c.l);
   // Levels: higher is more senior. The first match wins, so longer phrases come first.
   const LEVELS = [[/\b(svp|evp|vice president|vp)\b/i, 8], [/\bsenior director|sr\.? director\b/i, 7], [/\b(head of|director)\b/i, 6],
-    [/\b(senior|sr\.?) (engineering |software |firmware )?manager\b/i, 5], [/\b(principal|staff|lead|manager)\b/i, 4],
+    [/\b(senior|sr\.?) (engineering |software |firmware |data )?manager\b/i, 5], [/\b(principal|staff|lead|manager)\b/i, 4],
     [/\b(senior|sr\.?)\b/i, 3], [/\b(junior|jr\.?|associate|entry)\b/i, 1], [/\bintern(ship)?\b/i, 0]];
   const level = t => { for (const [re, n] of LEVELS) if (re.test(t)) return n; return 2; };
   const anyRe = (list, s) => (list || []).some(p => new RegExp(p, 'i').test(s));
@@ -49,7 +49,7 @@
 
   // Request budget. LinkedIn limits an account by its requests over time, across runs, so they are counted in this browser over
   // the last 6 hours. Sweeps stop at maxRequests; reading postings may use EXTRA more. After a 429, nothing
-  // is requested for COOLDOWN hours. (Runs of about 690 requests were fine; about 1,000 in little over an hour got a 429, 2026-12-23.)
+  // is requested for COOLDOWN hours. (LinkedIn answers 429 after too many requests in a short time.)
   const HOUR = 36e5, SPAN = 6, COOLDOWN = 8, EXTRA = 200;
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   let tally = load('jsa_requests', []);
@@ -63,7 +63,7 @@
   }
   const coolUntil = () => load('jsa_limited', 0) + COOLDOWN * HOUR;
 
-  // The user's rule (2026-12-24): 2 seconds between any two LinkedIn operations. Every request waits its turn here, one at a time,
+  // 2 seconds between any two LinkedIn operations. Every request waits its turn here, one at a time,
   // whichever part of the collector asks, and counts from the end of the last one, also after a reload or in another tab.
   const PACE = 2000;
   let turn = Promise.resolve(), lastDone = Date.now(); // loading this page was an operation too
@@ -516,6 +516,9 @@
       return some.map(([id, p]) => { const b = brief(p.full, conf());
         return [id, p.saved, p.t, p.c, p.l, p.d, p.apply, p.state, p.crit.join('; '), b.flags.join(' || '), b.years.join(' || '), p.poster, p.full].map(cell).join('\t'); }).join('\n');
     },
+    // Look at what is waiting without marking it: id|title|company|characters. postingRows() marks every row it gives,
+    // and postingsSaved() then forgets them all, so call postingRows() only for rows about to be written.
+    postingsWaiting() { return Object.entries(pending()).map(([id, p]) => [id, p.t, p.c, String(p.full || '').length + (S.given.has(id) ? ' given' : '')].join('|')).join('\n'); },
     postingsSaved() {
       const left = pending(), n = S.given.size;
       S.given.forEach(id => { delete left[id]; delete S.unstored[id]; }); S.given.clear();

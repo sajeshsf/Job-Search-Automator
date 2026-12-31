@@ -2,7 +2,7 @@
 
 Up: [plugin README](../README.md)
 
-Rules that more than one skill follows. Skills point here instead of repeating them, and `tools/build_skills.py` copies what a skill needs into its own folder when it is packaged alone. Detail for one skill lives in that skill's own `references/` folder (see [skills](../skills/README.md)).
+Rules that more than one skill follows. Skills point here instead of repeating them, and `tools/build_skills.py` copies what a skill needs into its own folder when it is packaged alone. A file here must make sense without the others: only the base files `files.md`, `job-record.md`, `profile.md` and the collector may be pointed to from another file here. If a skill needs one more file, its own SKILL.md names it. Detail for one skill lives in that skill's own `references/` folder (see [skills](../skills/README.md)).
 
 | File | What it holds |
 |---|---|

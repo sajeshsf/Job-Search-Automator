@@ -4,7 +4,7 @@ Two separate moves. The first is for a sheet with the columns from before v0.34.
 
 ## One-time move to the v0.34 columns, statuses and apply types
 
-v0.34.0 (Sam, 2026-12-30) puts the user's ten columns first in `All jobs`, shows only those ten in `Top jobs`, and uses eight statuses and five apply types. Run it once, when E1 of `All jobs` isn't `Status` and AI1 is `CV fit` (a v0.24 to v0.33 sheet). On an older sheet run the earlier migrations first (`SKILL.md` names the order).
+v0.34.0 puts the user's ten columns first in `All jobs`, shows only those ten in `Top jobs`, and uses eight statuses and five apply types. Run it once, when E1 of `All jobs` isn't `Status` and AI1 is `CV fit` (a v0.24 to v0.33 sheet). On an older sheet run the earlier migrations first (`SKILL.md` names the order).
 
 Every step checks the header it needs first, so a move that was cut off can go on: if E1 is already `Status`, start at the first step not done. Tested on a copy of a 9,800-row sheet.
 
@@ -65,7 +65,7 @@ Connection stays blank: it is filled by `find-contacts`, or from the user's own 
 
 ## One-time move to the four sheets (v0.38)
 
-v0.38.0 (Sam, 2026-12-30: "I only want the 4 master trackers- Jobs, Networking, Companies of Interest, Config") puts every list in one of four files. Which tab goes where: `files.md`. Do it only when the user asks. `Jobs` and `Networking` are the old `Job Search Master` and `Network Tracker` renamed, so their links and history stay.
+v0.38.0 puts every list in one of four files. Which tab goes where: `files.md`. Do it only when the user asks. `Jobs` and `Networking` are the old `Job Search Master` and `Network Tracker` renamed, so their links and history stay.
 
 Check each step's result before the next, and look at what is already there first, so a move that was cut off can go on. The renames come last: until then every run still finds the old files.
 

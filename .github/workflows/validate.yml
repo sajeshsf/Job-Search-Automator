@@ -29,3 +29,5 @@ jobs:
         run: python3 -m unittest discover tools
       - name: Package each skill on its own
         run: python3 tools/build_skills.py --strict
+      - name: Look for personal data
+        run: python3 tools/check_private.py

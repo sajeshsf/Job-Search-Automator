@@ -24,7 +24,7 @@ Also follow `${CLAUDE_PLUGIN_ROOT}/references/config.md`, `${CLAUDE_PLUGIN_ROOT}
 With no newly scored job, no blank Job Ref and nothing out of order, end without writing.
 
 ## Sorting `All jobs`
-Every tab that lists jobs is sorted by Total score, highest first (Sam, 2026-12-30). The views sort themselves. `All jobs` holds the stored rows, so one skill sorts it: this one, as its last write. New unscored rows belong below the scored ones, where the search adds them.
+Every tab that lists jobs is sorted by Total score, highest first. The views sort themselves. `All jobs` holds the stored rows, so one skill sorts it: this one, as its last write. New unscored rows belong below the scored ones, where the search adds them.
 
 Sorting moves rows, so a run that still holds old row numbers would write to the wrong job. Sort only when no other run is writing (no `In progress` row in `Progress`, and no `Running` row in `Runs`, updated less than 45 minutes ago, other than this run's own) and all of this run's own writes and helpers are finished. Otherwise leave it for the next run.
 
