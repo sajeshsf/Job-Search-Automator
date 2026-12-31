@@ -1,11 +1,11 @@
 # Plan: daily tasks and one chain of runs
 
-State: this runs outside the plugin. Bringing it into the plugin is a proposal: nothing is built before the maintainer says yes.
+State: approved by the maintainer as a plugin skill for everyone. Not started. Built after January 5, 2027, after the clean-up (backlog item 12). Until then it runs outside the plugin.
 
 ## What the user gets
 One sheet a day that says what to do, in order of value, so they finish the list instead of deciding what is next. And runs that catch up by themselves when one was missed.
 
-## Proposal
+## What to build
 **A skill `daily-tasks`** (pack Follow-up):
 - Makes the day's task sheet in its day folder, some days ahead, and updates it in place each morning. Never two for one day.
 - One row per task: type, Job Ref, what to do, link, done. Types: message a connection (every message to a person: recruiters, leaders, friends, answers), apply, ask for a referral, step for a shortlisted job, improve the CV.
@@ -23,11 +23,10 @@ One sheet a day that says what to do, in order of value, so they finish the list
 The task sheets are daily files, not a fifth tracker.
 
 ## Build
-Wait until the setup outside the plugin has run for two weeks without changes to its rules, then take over what stayed. Settings, recipe row, READMEs, packs and tests as for any skill.
+Take over the rules as they stand in the setup outside the plugin when the work starts. Settings, recipe row, READMEs, packs and tests as for any skill.
 
 ## Done when
 The skill makes the same sheet as today's hand-built one for three days in a row.
 
 ## Questions for the maintainer
-1. Should this become part of the plugin for everyone, or stay outside it?
-2. Which numbers per day should a new user start with?
+1. Which numbers per day should a new user start with?
