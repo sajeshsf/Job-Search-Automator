@@ -1,6 +1,6 @@
 # Job Search Automator
 
-32 small skills for running a more targeted job search with Claude Code and Google Antigravity, sharing one set of skills, references, and Google Drive files. Use one on its own in a chat, or combine them into a search that runs every day.
+36 small skills for running a more targeted job search with Claude Code and Google Antigravity, sharing one set of skills, references, and Google Drive files. Use one on its own in a chat, or combine them into a search that runs every day.
 
 ## Install
 
@@ -17,7 +17,7 @@ Or install in one step (Claude Code 2.1.275 or later):
 /plugin install job-search-automator --marketplace sajeshsf/job-search-automator
 ```
 
-That installs all 32 skills. If you want only some of them, take a pack from the [latest release](https://github.com/sajeshsf/job-search-automator/releases/latest) instead (from v0.36.0 on): each `-pack.zip` holds one pack, and you unzip it into `~/.claude/skills/`. `all-skills.zip` holds one zip per skill, to upload one at a time in the Claude app under your skills settings.
+That installs all 36 skills. If you want only some of them, take a pack from the [latest release](https://github.com/sajeshsf/job-search-automator/releases/latest) instead (from v0.36.0 on): each `-pack.zip` holds one pack, and you unzip it into `~/.claude/skills/`. `all-skills.zip` holds one zip per skill, to upload one at a time in the Claude app under your skills settings.
 
 ### Google Antigravity
 
@@ -27,7 +27,7 @@ Recommended Antigravity plugins (reuses your existing Google sign-in and Chrome 
 - **Google Workspace:** `gdrive`, `gsheets`, `gdocs`, `gmail` (and optional `gcalendar` if `calendar_log` is `on`).
 - **LinkedIn scans & USCIS H-1B lookup:** `chrome-devtools-plugin` with Chrome remote debugging enabled at `chrome://inspect/#remote-debugging`.
 
-Both Claude Code and Antigravity reuse the same 32 skills and the exact same `Job Search Automator/` Google Drive layout (`Jobs`, `Networking`, `Companies of Interest`, `Config`, or pre-v0.38 sheets), with no data migration required. See [`plugins/job-search-automator/references/running-in-antigravity.md`](plugins/job-search-automator/references/running-in-antigravity.md) and [`plugins/job-search-automator/scripts/README.md`](plugins/job-search-automator/scripts/README.md).
+Both Claude Code and Antigravity reuse the same 36 skills and the exact same `Job Search Automator/` Google Drive layout (`Jobs`, `Networking`, `Companies of Interest`, `Config`, or pre-v0.38 sheets), with no data migration required. See [`plugins/job-search-automator/references/running-in-antigravity.md`](plugins/job-search-automator/references/running-in-antigravity.md) and [`plugins/job-search-automator/scripts/README.md`](plugins/job-search-automator/scripts/README.md).
 
 ## Two ways to use it
 
@@ -102,7 +102,17 @@ Job Search Automator/
 
 ## Skills
 
-Seven packs. Each skill does one thing, works alone, and can be left out. They share only the job itself: its row in your sheet, or what is in the chat.
+Eight packs. Each skill does one thing, works alone, and can be left out. They share only the job itself: its row in your sheet, or what is in the chat.
+
+### Workflows
+Whole parts of the search in one step. Each starts the small skills below in the right order.
+
+| Skill | What it does |
+|---|---|
+| job-crawler | The evening search in one go: recruiters first, then new jobs and their full postings. |
+| prospect-locator | Share a person, a job or a company, and it finds the matching jobs there, scores them and tells you who to talk to. |
+| job-application | Takes a job from its posting to ready to apply: score, resume, letter, contacts and referral note. Then it follows the replies. You submit. |
+| check-in | Tells you what to do today, most valuable first, and what ran. On Fridays it reviews the week. |
 
 ### Setup
 Set up the search, its sheet and its schedule, and run it.
@@ -228,6 +238,7 @@ Every folder has a README that lists what's in it and links to the level below:
 - [plugins/job-search-automator/skills/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/skills/README.md): one folder per skill, each with its own README listing its `SKILL.md` and reference files.
 - [plugins/job-search-automator/references/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/references/README.md): shared rules every skill follows (the job record, recipes, autopilot, settings, Drive layout, master CV, running in Chrome).
 - [plugins/job-search-automator/config/](https://github.com/sajeshsf/job-search-automator/blob/main/plugins/job-search-automator/config/README.md): placeholder settings examples only.
+- [project-setup/](https://github.com/sajeshsf/job-search-automator/blob/main/project-setup/README.md): sets up the whole daily search in a new Claude project or account: conversations, schedule, rules and the workflow document, as templates.
 - `.claude-plugin/` (marketplace manifest) and `.github/` (validate and auto-release workflows) hold no user-facing docs.
 
 ## Roadmap
@@ -354,3 +365,5 @@ MIT. See [LICENSE](LICENSE).
 0.41.0: works in Google Antigravity too, with the same 32 skills, sheets and Drive folders. It adds an install guide, two helper agents (scoring and resumes), a guard that blocks sending email or deleting files, and scripts for resume files, sheet updates and job boards.
 
 0.41.1: a note that asks a friend for a referral now ends with your full name, phone number and email, which referral forms ask for, and you are told where to send it. Set them once in the new setting contact_signature, or they are read from your CV.
+
+0.42.0: four workflow skills that each run a whole part of the search: job-crawler (find recruiters and jobs), prospect-locator (look into a person, job or company you share), job-application (from posting to ready to apply) and check-in (today's tasks and the weekly review). The small skills keep their names, so nothing you scheduled changes. New folder project-setup in the repo: it sets up the whole daily search in a fresh Claude account, and says how your private data moves.

@@ -18,7 +18,7 @@ Rules that more than one skill follows. Skills point here instead of repeating t
 | [master-cv.md](master-cv.md) | How the master CV is stored as a link and read fresh each run. |
 | [profile.md](profile.md) | Optional profile template. Placeholders only. |
 | [running-in-chrome.md](running-in-chrome.md) | Working with only the browser, and the pace on LinkedIn. |
-| [running-in-antigravity.md](running-in-antigravity.md) | Running all 32 skills in Google Antigravity with official Workspace CLIs (`gdrive`, `gsheets`, `gdocs`, `gmail`), `chrome-devtools-plugin`, bundled subagents, and committed `scripts/` helpers. |
+| [running-in-antigravity.md](running-in-antigravity.md) | Running all 36 skills in Google Antigravity with official Workspace CLIs (`gdrive`, `gsheets`, `gdocs`, `gmail`), `chrome-devtools-plugin`, bundled subagents, and committed `scripts/` helpers. |
 | [job-rows.md](job-rows.md) | Writing to `All jobs` safely, adding a job, reposts, dates, closing a job. |
 | [job-postings.md](job-postings.md) | The `Postings` tab: reading order and how a copy is saved. |
 | [companies-of-interest.md](companies-of-interest.md) | The file of employers to watch: columns and its two groups. |

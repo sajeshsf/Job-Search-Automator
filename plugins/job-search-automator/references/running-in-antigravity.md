@@ -1,6 +1,6 @@
 # Running Job Search Automator in Google Antigravity
 
-This guide is the Antigravity counterpart to `running-in-chrome.md`. All 32 small skills under `skills/*/SKILL.md` and shared guides under `references/*.md` work unmodified in Antigravity by routing Google Workspace, browser automation, subagent fan-out, reusable scripts, and scheduling through Antigravity's native primitives.
+This guide is the Antigravity counterpart to `running-in-chrome.md`. All 36 small skills under `skills/*/SKILL.md` and shared guides under `references/*.md` work unmodified in Antigravity by routing Google Workspace, browser automation, subagent fan-out, reusable scripts, and scheduling through Antigravity's native primitives.
 
 ## Prerequisites
 
