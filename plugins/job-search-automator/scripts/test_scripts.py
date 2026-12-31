@@ -29,11 +29,11 @@ class SafetyGuardTest(unittest.TestCase):
 
     def test_denies_forbidden_gmail_and_destructive_ops(self):
         forbidden = [
-            "gmail mutate send --to a@b.com --subject x --body y",
+            "gmail mutate send --to a@example.com --subject x --body y",
             "gmail mutate reply --message 123 --body ok",
-            "gmail mutate forward 123 a@b.com",
+            "gmail mutate forward 123 a@example.com",
             "gmail mutate send-draft 123",
-            "gmail mutate send-with-attachment --to a@b.com --subject x --body y --file f.pdf",
+            "gmail mutate send-with-attachment --to a@example.com --subject x --body y --file f.pdf",
             "gmail mutate trash 123",
             "gmail mutate archive 123",
             "gmail mutate delete-draft 123",
@@ -49,7 +49,7 @@ class SafetyGuardTest(unittest.TestCase):
 
     def test_allows_safe_ops(self):
         safe = [
-            "gmail mutate create-draft --to a@b.com --subject x --body-file /tmp/d.txt",
+            "gmail mutate create-draft --to a@example.com --subject x --body-file /tmp/d.txt",
             "gmail mutate add-label 123 Label_1",
             "gsheets mutate batch abc -f /tmp/ops.json",
             "gdrive readonly download 123 --out /tmp/master-cv.pdf",
@@ -102,12 +102,12 @@ class SheetOpsTest(unittest.TestCase):
             ]
             rows = [
                 header,
-                ["", "Acme", "Embedded Manager", "", "Pre-score", "Resume Only", "https://example.com/1", "", "", "", "Seattle, WA", "", "", "", "", "Board", "2026-12-30", "2026-12-30 20:00", "", "", "", "1001", "Quick", "", "80"],
-                ["", "Acme Bank", "Firmware Lead", "", "Pre-score", "Resume Only", "https://example.com/2", "", "", "", "Remote", "", "Title not a match", "", "", "Board", "2026-12-30", "2026-12-30 20:00", "", "", "", "1002", "Quick", "", "10"],
+                ["", "Acme", "Data Manager", "", "Pre-score", "Resume Only", "https://example.com/1", "", "", "", "Seattle, WA", "", "", "", "", "Board", "2026-12-30", "2026-12-30 20:00", "", "", "", "1001", "Quick", "", "80"],
+                ["", "Acme Bank", "Data Lead", "", "Pre-score", "Resume Only", "https://example.com/2", "", "", "", "Remote", "", "Title not a match", "", "", "Board", "2026-12-30", "2026-12-30 20:00", "", "", "", "1002", "Quick", "", "10"],
                 ["", "Beta", "Director FW", "", "Applied", "Company site", "https://example.com/3", "", "", "", "Austin, TX", "", "", "", "", "Board", "2026-12-28", "2026-12-28 20:00", "", "", "", "1003", "Quick", "", "75"],
             ]
             self._write_csv(jobs_csv, rows)
-            self._write_csv(conn_csv, [["Company", "Who to ask", "LinkedIn profile", "Notes"], ["Acme", "Priya", "https://linkedin.com/in/priya", ""]])
+            self._write_csv(conn_csv, [["Company", "Who to ask", "LinkedIn profile", "Notes"], ["Acme", "Jordan", "https://linkedin.com/in/example", ""]])
 
             # 1. unscored picks Pre-score (blank Gaps) + Applied Quick, skips Title not a match
             un = json.loads(run_cmd(["python3", str(SCRIPTS / "sheet_ops.py"), "unscored", "--csv", str(jobs_csv)]).stdout)

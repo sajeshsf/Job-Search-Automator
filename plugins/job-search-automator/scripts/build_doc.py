@@ -304,9 +304,9 @@ def self_test():
         build_resume(
             {
                 "name": "Alex Candidate",
-                "contact": "Seattle, WA • +1 555-0100 • alex@example.com • linkedin.com/in/alex",
-                "target_title": "Principal Embedded Systems Engineer | RTOS & Hardware Bring-Up",
-                "summary": "Embedded systems leader with 12+ years building production firmware and connected devices.",
+                "contact": "Seattle, WA • +1 555-0100 • alex@example.com • linkedin.com/in/example",
+                "target_title": "Principal Data Platform Engineer | Pipelines & Warehousing",
+                "summary": "Data platform leader with 12+ years building pipelines and reporting tools.",
                 "sections": [
                     {
                         "type": "experience",
@@ -315,9 +315,9 @@ def self_test():
                             {
                                 "org": "Acme Robotics",
                                 "location": "Seattle, WA",
-                                "title": "Principal Firmware Engineer",
+                                "title": "Principal Data Engineer",
                                 "dates": "Jan 2021 – Present",
-                                "bullets": ["Led FreeRTOS firmware architecture across 10,000+ deployed units."],
+                                "bullets": ["Led the move of 40 pipelines to a new warehouse."],
                             }
                         ],
                     },
@@ -336,7 +336,7 @@ def self_test():
                     {
                         "type": "skills",
                         "heading": "SKILLS",
-                        "groups": [{"label": "Firmware", "items": ["C", "C++", "FreeRTOS", "Linux"]}],
+                        "groups": [{"label": "Data", "items": ["SQL", "Python", "Airflow", "Spark"]}],
                     },
                 ],
             },
