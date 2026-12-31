@@ -18,7 +18,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROO
 
 ## Steps
 1. **What to look for:** the user's field, level and places, from Settings and the CV, or from what they say. Ask once if the field or place is unclear.
-2. **Open the list:** the `Recruiter Tracker` sheet in the user's Drive folder (`${CLAUDE_PLUGIN_ROOT}/references/drive-layout.md`), or create it. In a chat without Drive, use a table with the same columns.
+2. **Open the list:** the `Recruiters` tab of the spreadsheet `Networking`, or its old place (`${CLAUDE_PLUGIN_ROOT}/references/files.md`). Create it when there is neither. In a chat without Drive, use a table with the same columns.
 3. **Find people:** in-house recruiters at employers that fit first (companies of interest, companies in `Top jobs`), then agency recruiters who say they work in this field. Search `technical recruiter <field> <place>` and the like. Take 10 to 20 new people a run unless the user gives a number, skip anyone listed already, and check that the source shows them in the job now.
 4. **Rate** each as the reference says, and write one line on why.
 5. **Write a note** of at most `network_note_limit` characters (default 300): who the user is in one fact, why this recruiter, one clear ask. Use the `best` model.

@@ -182,7 +182,7 @@
   const cardsRead = () => Object.values(S.searches).reduce((n, x) => n + x.ids.size, 0);
 
   // Apply type from the guest job page: an offsite-apply icon means the company's site, a plain apply button Easy Apply (tested 2026-12-19).
-  // What was seen (kept as it is in Job Postings) in the words of the Apply type column.
+  // What was seen (kept as it is in Postings) in the words of the Apply type column.
   const sheetType = v => ({ 'Easy Apply': 'Resume Only', 'Company site (quick)': 'Resume Only', 'Company site (quick, cover letter)': 'Resume+CL' })[v] || '';
   function applyType(h) { return /offsite-apply/i.test(h) ? 'Company site' : /apply-button/i.test(h) ? 'Easy Apply' : ''; }
 
@@ -195,7 +195,7 @@
     return m ? localDay(Date.now() - m[1] * { minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6, year: 31536e6 }[m[2].toLowerCase()]) : '';
   }
 
-  // Postings read in full but not yet in the user's Job Postings sheet. Kept in this browser, so a run cut short doesn't lose them.
+  // Postings read in full but not yet in the user's Postings tab. Kept in this browser, so a run cut short doesn't lose them.
   // The browser gives this site about 5 MB in all, and the request budget needs a little of it too. So past STORE_MAX characters (about 200
   // postings) reading pauses until postingsSaved(). A posting that no longer fits stays in this tab, and postingRows() still gives it.
   const STORE_MAX = 1500000;
@@ -506,7 +506,7 @@
       return 'taken';
     },
     fetchJDs(ids) { fetchJDs(ids, conf()); return 'fetching ' + ids.length + ' JDs'; },
-    // Job Postings sheet rows for every posting not saved there yet, tab-separated: Job ID, Saved on, Title, Company, Location, Posted,
+    // Postings tab rows for every posting not saved there yet, tab-separated: Job ID, Saved on, Title, Company, Location, Posted,
     // Apply type, State, Criteria, Work authorization lines, Experience lines, Hiring contact, Description. A line break inside a cell is ' ¶ '.
     // Once the rows are in the sheet and read back, postingsSaved() forgets the ones postingRows() gave.
     postingRows(from = 0, n = 25) {

@@ -9,7 +9,7 @@ Take a user from install to a job search that runs the way they want, after **on
 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`, `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`, `${CLAUDE_PLUGIN_ROOT}/references/config.md` and `${CLAUDE_PLUGIN_ROOT}/references/recipes.md`. Each step below is done by the skill it names. If that skill isn't available, do what this file says and go on.
 
-If the user already has a `Job Search Master` sheet with settings, show them in a short list, change only what they ask for, and do only the steps that still need doing. Never replace their rows, and never add recipe rows or `linkedin_search` to a sheet that worked without them, unless they ask.
+If the user already has job sheets with settings (`${CLAUDE_PLUGIN_ROOT}/references/files.md`), show them in a short list, change only what they ask for, and do only the steps that still need doing. Never replace their rows, and never add recipe rows or `linkedin_search` to a sheet that worked without them, unless they ask.
 
 ## Hard rules
 - **Never submit an application,** and never message, connect, follow or save anything on LinkedIn.
@@ -36,8 +36,8 @@ Say what happens next, then wait. This is the only question of the setup.
 
 ## Step 2: Set it up
 1. **CV:** store it as `${CLAUDE_PLUGIN_ROOT}/references/master-cv.md` says.
-2. **Sheet:** `tracker-sheet` creates the folder, the sheet and its tabs.
-3. **Settings:** write their answers and every default of `config.md` they don't have yet: `cv_drive_link`, `locations`, `work_mode`, `relocation`, `work_authorization`, the six recipe rows of the recipe they chose, and `linkedin_search` (`off`, or `on` when they said yes). Set the point settings by their priorities, as the example in `${CLAUDE_PLUGIN_ROOT}/references/total-score.md` shows, so they add up to 100; a user who needs no sponsorship and gave no priorities gets `cv_points` 90.
+2. **Sheet:** `tracker-sheet` creates the folder, the sheets `Jobs` and `Config` and their tabs.
+3. **Settings:** write their answers and every default of `config.md` they don't have yet, each in the tab `config.md` gives: `cv_drive_link`, `locations`, `work_mode`, `relocation`, `work_authorization`, the six recipe rows of the recipe they chose, and `linkedin_search` (`off`, or `on` when they said yes). Set the point settings by their priorities, as the example in `${CLAUDE_PLUGIN_ROOT}/references/total-score.md` shows, so they add up to 100; a user who needs no sponsorship and gave no priorities gets `cv_points` 90.
 4. **Searches:** `build-searches` makes 3 to 8 from the CV and the places. With LinkedIn off, still make them: the user can open the links.
 5. **Companies:** `employer-list` adds the ones they named. For a user who needs a permit, it fills itself during the runs.
 

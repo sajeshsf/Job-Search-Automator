@@ -3,7 +3,7 @@
 The one thing skills share. A skill reads the fields it needs, does its work, writes only the fields it owns, and never opens another skill's files. So skills can be combined in any order the user likes.
 
 ## Where the record lives
-- **In the sheet:** one row per job in the `All jobs` tab of `Job Search Master`. Find a column by its header in row 1, never by its letter. Find a job by its Job ID, or by its Job link when it has none, never by its row number. Re-read the row just before writing to it.
+- **In the sheet:** one row per job in the `All jobs` tab of the file `Jobs`. Which file holds any other tab, also for users with an older setup: `files.md`. Find a column by its header in row 1, never by its letter. Find a job by its Job ID, or by its Job link when it has none, never by its row number. Re-read the row just before writing to it.
 - **In the chat:** without a sheet, the record is what the conversation holds: a posting the user pasted, a table from an earlier skill, a link. Give the result as a short table with the same field names, so the next skill can use it. Don't ask the user to make a sheet first.
 
 ## Missing fields

@@ -9,4 +9,4 @@ Lists three people worth knowing at each company you applied to, with a connecti
 | [SKILL.md](SKILL.md) | The skill's instructions and trigger description. |
 | [references/connection-notes.md](references/connection-notes.md) | How to write a connection note. |
 | [references/finding-leaders.md](references/finding-leaders.md) | Where to find a company's leaders. |
-| [references/tracker-sheet.md](references/tracker-sheet.md) | Columns of the Network Tracker sheet. |
+| [references/tracker-sheet.md](references/tracker-sheet.md) | Columns of the People at companies tab. |

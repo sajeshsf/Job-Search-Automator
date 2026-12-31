@@ -16,14 +16,14 @@ This differs from `find-contacts`, which looks up people for the top jobs *befor
 - **Public pages only.** Skip any page that asks for a sign-up, sign-in, payment or captcha, and any page that refuses automated reading.
 - **Nothing invented about the user.** Every fact in a note must be in the master CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`).
 - **The user owns their columns.** In rows that exist, never change Status, Date sent, Follow up on or an edited note, and never delete, reorder or sort rows.
-- Never write to the master sheet's job tabs. Only read them, and add the Runs row.
+- Never write to the job tabs, `Recruiters` or `Connections`. Only read them, and add the Runs row.
 
 **In a chat without a sheet,** take the companies the user names, do Steps 3 and 4, and give a table: Company, Name, Title, Connection note, Link, Check first. The rest is about the sheet.
 
 ## Step 1: Open the tracker
 In a scheduled run, end if `network_tracker` is `off`.
 
-Find the spreadsheet `Network Tracker` in the user's `Job Search Automator` folder in Drive. If it doesn't exist, create it there as `references/tracker-sheet.md` describes. If two exist, use the one that has rows, and tell the user.
+Find the `People at companies` tab of the spreadsheet `Networking`, or its old place (`${CLAUDE_PLUGIN_ROOT}/references/files.md`). If neither exists, create it as `references/tracker-sheet.md` describes. If two files have that name, use the one that has rows, and tell the user.
 
 ## Step 2: Choose the companies
 1. Read the master sheet's `Applied` view: every row counts, whatever its Status. If the user named companies, use those.
@@ -43,6 +43,6 @@ Write one note per person as `references/connection-notes.md` describes, on the 
 Append the rows below the last filled row, in the columns of `references/tracker-sheet.md`: the best person at every new company first, then every second person, then every third. Continue the Send order numbers. Read the new rows back and fix any that landed in the wrong cells.
 
 ## Step 6: Record and report
-Append a Runs row in the master sheet with Type `Network`: date, time, `Success` (or `Stopped: <reason>`), people added, and notes (companies added, companies left for the next run, companies with fewer people than asked).
+Append a `Runs` row with Type `Network`: date, time, `Success` (or `Stopped: <reason>`), people added, and notes (companies added, companies left for the next run, companies with fewer people than asked).
 
 Report the companies and people added, the tracker's link, and how many notes are still `To send`. Suggest about 15 a day in Send order: LinkedIn publishes no weekly number, but it restricts accounts that send many invitations in a short time or whose invitations are often ignored. Remind the user that nothing was sent.

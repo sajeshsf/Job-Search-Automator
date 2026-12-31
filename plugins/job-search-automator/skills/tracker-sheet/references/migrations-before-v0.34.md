@@ -1,6 +1,6 @@
 # Older layouts, one step at a time
 
-For a sheet from before v0.24. Run only the parts the skill names, in this order, then `migration-v0.34.md`. Column letters and status words here are those of that time.
+For a sheet from before v0.24. Run only the parts the skill names, in this order, then the v0.34 part of `migrations.md`. Column letters and status words here are those of that time.
 
 ---
 

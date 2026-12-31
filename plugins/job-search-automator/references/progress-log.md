@@ -1,6 +1,6 @@
 # Progress log: picking up unfinished work
 
-Work can stop half way: a usage limit, a closed laptop, a dropped browser, a sign-in page, a few days away. The `Progress` tab of the master sheet says at any moment what is unfinished and where to go on, so any later run, in any session or tool, picks it up without asking the user (Sam, 2026-12-30). `Runs` stays the history of what each run did; `Progress` is about what is left.
+Work can stop half way: a usage limit, a closed laptop, a dropped browser, a sign-in page, a few days away. The `Progress` tab of `Config` (`files.md`) says at any moment what is unfinished and where to go on, so any later run, in any session or tool, picks it up without asking the user (Sam, 2026-12-30). `Runs` stays the history of what each run did; `Progress` is about what is left.
 
 ## The tab
 One row per piece of work, header in row 1:

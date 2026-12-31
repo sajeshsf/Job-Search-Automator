@@ -1,9 +1,9 @@
 # User config
 
-Every skill that needs the user's settings reads them from a private **Settings** tab in the user's master spreadsheet, so the same settings work in a Claude Code session and in a Claude in Chrome shortcut, and the user can edit them in Google Sheets. Never write the settings, or any value from them, into the plugin folder or a repository: the repository is public.
+Every skill that needs the user's settings reads them from a private **Settings** tab in the user's `Config` spreadsheet, so the same settings work in a Claude Code session and in a Claude in Chrome shortcut, and the user can edit them in Google Sheets. Never write the settings, or any value from them, into the plugin folder or a repository: the repository is public.
 
 ## Location
-The spreadsheet `Job Search Master` in the `Job Search Automator` folder of the user's My Drive (see `drive-layout.md`), tab `Settings`. Use the Google Sheets and Google Drive connectors when available. In a Chrome shortcut, the prompt gives the spreadsheet's URL: read and write it through the page as `running-in-chrome.md` describes. The spreadsheet name is fixed so every skill can find it.
+The spreadsheet `Config` in the `Job Search Automator` folder of the user's My Drive, tab `Settings`. The ten weights that the score formulas read (`top_n`, `cv_points`, `sponsorship_points`, `easy_apply_points`, `remote_points`, `remote_not_in`, `leadership_points`, `near_points`, `near_places`, `near_places_2`) are in the tab `Scoring` of `Jobs` instead, in the same layout. `files.md` lists the four files, and where the tabs are for a user from before v0.38. Use the Google Sheets and Google Drive connectors when available. In a Chrome shortcut, the prompt gives the spreadsheet's URL: read and write it through the page as `running-in-chrome.md` describes. The spreadsheet names are fixed so every skill can find them.
 
 ## Layout
 Columns A to C, with the header row `Setting | Value | URL`. One row per setting, plus one row per search. `${CLAUDE_PLUGIN_ROOT}/config/settings.example.csv` shows the layout with placeholder values.
@@ -35,7 +35,7 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `max_linkedin_requests` | Requests the searches may make to LinkedIn in any 6 hours, 10 job cards each. Reading postings may use 200 more; each posting is read once and saved. It protects the user's LinkedIn account from a rate limit, so raise it with care. | | 250 |
 | `night_start`, `night_end` | Two rows. The hours, in the user's time zone, in which the analysis runs score jobs in bulk and make resumes, while the user doesn't need their Claude usage. The night may cross midnight: it is night from `night_start` on and before `night_end` | | `23:00`, `08:00` |
 | `day_batch` | Jobs scored in each daytime analysis run (by default every 2 hours from 10:00 to 18:00), for what the night didn't finish. `0` turns the daytime runs off | | 25 |
-| `housekeeping_time` | When the inbox and the Network Tracker are updated each day. It should come after the user wakes and before they start applying | | `09:00` |
+| `housekeeping_time` | When the inbox and the `Networking` sheet are updated each day. It should come after the user wakes and before they start applying | | `09:00` |
 | `scoring_model` | The model of the helper agents that read and score jobs. `fast` is the tool's lighter model that passed a 40-job test (Claude Sonnet); a model name such as `sonnet` works too. Resumes, cover letters, notes and drafts always use the best model, whatever this says | | `fast` |
 | `parallel_scoring` | Batches of about 25 jobs scored at the same time, where helper agents are available. At most 3: more hits the user's Claude usage limit sooner. | | 3 |
 | `top_n` | Best open jobs, from every day, in the master sheet's `Top jobs` tab. Jobs with Status `Resume-Ready` stay in the tab past this number until the user applies | | 25 |
@@ -43,9 +43,9 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 | `calendar_log` | `on` or `off`: whether each application the user reports is added to their Google Calendar as a private event | | off |
 | `calendar_log_minutes` | Length of that event, unless the user says how long it took | | 5 |
 | `contacts_n` | Jobs at the top of the `Top jobs` tab that get contacts looked up by the `find-contacts` skill | | 10 |
-| `network_tracker` | `on` or `off`: whether the housekeeping run adds people at newly applied companies to the `Network Tracker` sheet (`network-tracker`) | | on |
-| `network_people` | People listed per company in the `Network Tracker` | | 3 |
-| `network_companies_per_run` | New companies added to the `Network Tracker` per run | | 15 |
+| `network_tracker` | `on` or `off`: whether the housekeeping run adds people at newly applied companies to the `Networking` sheet (`network-tracker`) | | on |
+| `network_people` | People listed per company in `Networking` | | 3 |
+| `network_companies_per_run` | New companies added to `Networking` per run | | 15 |
 | `network_note_limit` | Longest connection note, in characters. Use 200 for a free LinkedIn account. | | 300 |
 | `pipeline_n` | Jobs at the top of the `Top jobs` tab that are kept ready to apply to: each gets a tailored resume first, then a cover letter if its form takes one, then its Metadata page (scores, analysis, checks, activity log) | | 10 |
 | `inbox_sweep` | `on` or `off`: whether the housekeeping run checks Gmail for news on applied jobs (`inbox-status`) | | on |
@@ -59,11 +59,11 @@ Columns A to C, with the header row `Setting | Value | URL`. One row per setting
 Ignore blank rows and rows whose Setting is not listed above (such as `sheet_tab`, `deep_score_n` or `parallel_searches` from older versions).
 
 ## Reading
-1. Find the spreadsheet and read the `Settings` tab. Apply the defaults for missing settings.
-2. If the tab is missing:
+1. Find the spreadsheets and read the `Settings` tab, and `Scoring` when a weight is needed. Apply the defaults for missing settings.
+2. If the tab is missing in the new and the old place:
    - If `~/.job-search-automator/config.json` exists (an older local config), copy its values into the tab (create the spreadsheet and tab if needed), tell the user in one line, and use them.
    - Otherwise, in an interactive session, work from what the user says in the chat, and offer the `job-search-setup` skill once.
    - In an unattended run, stop and notify that the settings are missing, naming the spreadsheet and tab.
 
 ## Writing
-Change only the row for the setting the task needs: update its Value in place, or append a row if it is missing. Never reorder, clear or delete the user's rows.
+Change only the row for the setting the task needs: update its Value in place, or append a row if it is missing (a weight in `Scoring`, anything else in `Settings`). Never reorder, clear or delete the user's rows.
