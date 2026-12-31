@@ -49,6 +49,8 @@ To build:
 - A set of 40 made-up test jobs, with no real sheet or CV data.
 - Run the "resume and letter" recipe first, then the daily list.
 
+Before the guide: move wording that only fits Claude (`javascript_tool`, `get_page_text`, Claude in Chrome) out of `collector.md`, `running-in-chrome.md`, `job-postings.md`, `sponsor-lookup.md` and `chrome-shortcuts.md` into the guide for Claude, so the skills use plain actions only.
+
 To test: writing to Google Sheets, and the LinkedIn collector in its browser extension.
 
 Passes when its scores on the 40 jobs agree with Claude's top model at 0.80 or better and it misses no dealbreaker. For comparison, an earlier 40-job test gave 0.84 for `sonnet` and 0.72 for `haiku`.
@@ -111,6 +113,7 @@ The last open part of the old `find-jobs` item: flag postings that look fake or 
 
 ## 10. Smaller checks and known limits
 
+- **Largest modules:** `tracker-sheet`, `job-board-search`, `save-postings` and `linkedin-search` hold 16,000 to 20,000 words each when packaged. In the first it is mostly old sheet migrations, which could become a separate skill or be dropped once no one uses a sheet from before v0.34; in the others it is the collector script.
 - **`sponsor-lookup`:** the script that reads US and Canadian government files (`filings.js`) has not been seen working on the live pages. The Canadian files sit on another host that may refuse a script in the page.
 - **Job boards:** a posting is found on a public board for about 1 in 7 jobs. Workday career sites aren't covered.
 - **US remote searches:** the weakest group. In the first run, 38 of 88 title matches were really country-wide. The public list ignores LinkedIn's remote filter; the word "remote" in the search works better. Sam wants to revisit the searches once the new workflow has settled.

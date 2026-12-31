@@ -19,7 +19,7 @@ Job ID is the key: never write a second row for a job. A job found outside Linke
 
 **Reading order** (Sam, 2026-12-23). It decides only which job is read first. It never changes a score:
 1. New jobs (found in the last 3 days) before older ones that are still waiting.
-2. Within each, the same order as the searches: jobs at group 1 of `Companies of Interest` (H-1B and green card sponsors, and companies the user added), then jobs in Canada at group 2 (Canadian employers with LMIAs), then all others (`companies-of-interest.md`).
+2. Within each, the same order as the searches: jobs at group 1 of `Companies of Interest` (H-1B and green card sponsors, and companies the user added), then jobs in Canada at group 2 (Canadian employers with LMIAs), then all others.
 3. Within those: the order of the `search` rows in Settings, matched to Source search (P); an unknown source comes last. Then the highest Estimate (AL), then the newer posting.
 
 ## Before opening any posting
@@ -34,7 +34,7 @@ After a LinkedIn rate limit or with the budget used up, jobs that have a copy, o
 ## Saving a copy
 The collector keeps each posting it reads in the browser until it is saved, so a run that is cut short loses nothing. `JSA.status()` shows how many are waiting as `postingsToSave`. The browser has room for about 200: past that the collector pauses, `JSA.wait()` returns at once and `paused` says so. Save the waiting postings and it goes on by itself; don't reload the tab before that. Every job is saved to the user's Drive as it is found (Sam, 2026-12-23), so save them right after each `fetchBoards`, and during a long `openings`, `fetchBoards` or `fetchJDs` whenever 50 or more are waiting, never only at the end of the run:
 
-1. Leave out any Job ID already in column A. Run `JSA.postingRows(0, 25)` for the next 25 as tab-separated rows and put them in the sheet by the clipboard, as `running-in-chrome.md` describes under Paste rows, also in a session with a Sheets connector: retyping full descriptions through a connector is slow and costs a lot of usage. Copy and paste straight after each other, because the user shares the clipboard.
+1. Leave out any Job ID already in column A. Run `JSA.postingRows(0, 25)` for the next 25 as tab-separated rows and put them in the sheet by the clipboard (check in the Name Box that the jump to the first empty cell worked before pasting), also in a session with a Sheets connector: retyping full descriptions through a connector is slow and costs a lot of usage. Copy and paste straight after each other, because the user shares the clipboard.
 2. Read back columns A, B and G of the pasted rows, and check there are as many rows as postings and that each Job ID is in A.
 3. Then run `JSA.postingsSaved()`, which clears the ones just given, and repeat until `postingsToSave` is 0.
 

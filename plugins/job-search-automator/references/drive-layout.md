@@ -47,12 +47,12 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 
 ## Tabs
 Which file each is in: `files.md`.
-- **Settings:** see `config.md`.
+- **Settings:** the user's settings and searches.
 - **Runs:** one row per scan, score, contacts, resume, inbox, network, archive and migration run (the `run-log` skill has the columns).
 - **Progress:** what is unfinished and where to pick it up.
-- **Connections:** who the user knows at which company, so jobs there are marked for a referral request (`referrals.md`).
+- **Connections:** who the user knows at which company, so jobs there are marked for a referral request.
 - **Postings:** the full text of every posting read. The `save-postings` skill fills it.
-- **Scoring:** the weights of the Total score (`config.md`).
+- **Scoring:** the weights of the Total score.
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
 - **Top jobs** (view): the best `top_n` (25) open jobs from `All jobs`, sorted by total score, in ten columns. The first `pipeline_n` (10) have a tailored resume.

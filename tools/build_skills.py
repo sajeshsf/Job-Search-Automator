@@ -25,7 +25,14 @@ ROOT_TOKEN = "${CLAUDE_PLUGIN_ROOT}/"
 LINK = re.compile(r"(?:\$\{CLAUDE_PLUGIN_ROOT\}/)?(?:\.\./)*[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:md|js|csv)\b")
 MAX_DESCRIPTION = 200   # Codex lists all skills in about 8,000 characters
 MAX_WORDS = 3000        # CLAUDE.md
-MAX_FILES = 20          # Copilot Cowork's limit, the lowest of the tools checked
+MAX_FILES = 16          # below Copilot Cowork's 20, the lowest limit of the tools checked
+MAX_PACKAGE_WORDS = 20000  # everything in a packaged skill, scripts included
+# Shared files that another shared file may point to. All others must stand alone:
+# otherwise a small skill drags in files it never uses, one link after the other.
+BASE_FILES = {"files.md", "job-record.md", "profile.md", "collector.js", "collector.md"}
+SETTINGS_FILE = "config.md"
+ALL_SETTINGS = {"job-search-setup", "tracker-sheet"}  # these write every setting
+SETTING_ROW = re.compile(r"^\| (`[a-z_0-9]+`(?:, `[a-z_0-9]+`)*) \|.*\n", re.M)
 
 
 def frontmatter(text):
@@ -60,6 +67,15 @@ def resolve(link, source, plugin):
     return found[0].resolve() if len(found) == 1 else None
 
 
+def used_settings(text, others):
+    """The settings list with only the rows that the skill's other files name."""
+    def keep(row):
+        names = re.findall(r"`([a-z_0-9]+)`", row.group(1))
+        return row.group(0) if any(re.search(rf"\b{name}\b", others) for name in names if name != "search") \
+            or ("search" in names and "`search`" in others) else ""
+    return SETTING_ROW.sub(keep, text).replace("\n## Reading", "\nOnly the settings this skill uses are listed here.\n\n## Reading", 1)
+
+
 def build(skill_dir, plugin, out):
     skill, errors, warnings, needs = skill_dir.name, [], [], set()
     target = out / skill
@@ -70,6 +86,9 @@ def build(skill_dir, plugin, out):
         if names.setdefault(name, path) != path:
             errors.append(f"two different files are both named {name}")
         return name
+
+    def shared(path):
+        return owner(path, plugin) is None
 
     queue_start = queue[0]
     while queue:
@@ -92,6 +111,8 @@ def build(skill_dir, plugin, out):
                     needs.add(hit.parent.name)
                     return f"{hit.parent.name}/SKILL.md"
                 return "SKILL.md"
+            if hit != path and shared(path) and shared(hit) and hit.name not in BASE_FILES:
+                warnings.append(f"shared file {path.name} points to shared file {hit.name}: name it in SKILL.md instead")
             queue.append(hit)
             return place(hit)
 
@@ -103,6 +124,11 @@ def build(skill_dir, plugin, out):
             text = re.sub(re.escape(ROOT_TOKEN) + r"(?:[\w-]+/)*", "references/", text)
         done[path] = text
         place(path)
+
+    settings = plugin.resolve() / "references" / SETTINGS_FILE
+    if settings in done and skill not in ALL_SETTINGS:
+        done[settings] = used_settings(done[settings], "\n".join(
+            t for p, t in done.items() if p.name not in (SETTINGS_FILE, "files.md")))
 
     for path, text in done.items():
         file = target / place(path)
@@ -123,6 +149,9 @@ def build(skill_dir, plugin, out):
     if len(done) > MAX_FILES:
         warnings.append(f"{len(done)} files (aim for {MAX_FILES} at most)")
     borrowed = sorted({owner(p, plugin) for p in done} - {None, skill})
+    words = sum(len(t.split()) for t in done.values())
+    if words > MAX_PACKAGE_WORDS:
+        warnings.append(f"{words} words in all files (aim for {MAX_PACKAGE_WORDS} at most)")
     if borrowed:
         warnings.append("uses files of other skills: " + ", ".join(borrowed))
     if needs:
@@ -132,7 +161,6 @@ def build(skill_dir, plugin, out):
         for file in sorted(target.rglob("*")):
             if file.is_file():
                 archive.write(file, file.relative_to(out))  # the Claude app wants the skill folder inside the zip
-    words = sum(len(t.split()) for t in done.values())
     return {"files": len(done), "words": words, "errors": errors, "warnings": warnings}
 
 
