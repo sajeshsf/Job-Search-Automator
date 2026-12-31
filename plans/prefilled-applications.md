@@ -1,6 +1,6 @@
 # Plan: prefilled application drafts
 
-State: a pilot is running by hand, outside the plugin. The skill is written only after the pilot, and after Sam says yes.
+State: a pilot is running by hand, outside the plugin. The skill is written only after the pilot, and after the maintainer says yes.
 
 ## What the user gets
 Long application forms filled in and saved as a draft. The user checks them, adds what is theirs, and submits.
@@ -27,7 +27,7 @@ A new setting `prefill_applications`, `off` for everyone until they turn it on.
 ## Done when
 The three pilot forms are saved and correct, and the user needed less time for each than by hand.
 
-## Questions for Sam
+## Questions for the maintainer
 1. After the pilot: was it worth it?
 2. Which form system comes after Workday?
 3. Where should your standard answers live: a tab in `Config`, or the appendix of your CV?
