@@ -4,17 +4,19 @@ What is still to be built or checked, written down on 2026-12-30, right after v0
 
 This repository is public: keep names, employers, CV details, sheet links and anything else personal out of this file.
 
-| # | Item | State | Waits for |
-|---|---|---|---|
-| 1 | First full night on v0.36 to v0.38 | To check | The night of 2026-12-30 to 31 |
-| 3 | ChatGPT and Codex | Agreed, not started | Item 1 |
-| 4 | Gemini app and Antigravity | Agreed, not started | Item 3 merged and checked |
-| 5 | Publishing | Agreed, not started | Item 4 merged and checked |
-| 6 | Interview prep | On the roadmap | A plan and Sam's OK |
-| 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then Sam's OK |
-| 8 | Daily task files and run times | Runs outside the plugin | Sam's OK |
-| 9 | Fake-looking postings | On the roadmap | A plan and Sam's OK |
-| 10 | Smaller checks and known limits | Open | Nothing |
+| # | Item | State | Waits for | Draft pull request |
+|---|---|---|---|---|
+| 1 | First full night on v0.36 to v0.38 | To check | The night of 2026-12-30 to 31 | none: checks, no code yet |
+| 3 | ChatGPT and Codex | Agreed, not started | Item 1 | [PR 46](https://github.com/sajeshsf/job-search-automator/pull/46) |
+| 4 | Gemini app and Antigravity | Agreed, not started | Item 3 merged and checked | [PR 36](https://github.com/sajeshsf/job-search-automator/pull/36) (old layout, parts to reuse) |
+| 5 | Publishing | Agreed, not started | Item 4 merged and checked | [PR 47](https://github.com/sajeshsf/job-search-automator/pull/47) |
+| 6 | Interview prep | On the roadmap | A plan and Sam's OK | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
+| 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then Sam's OK | [PR 49](https://github.com/sajeshsf/job-search-automator/pull/49) |
+| 8 | Daily task files and run times | Runs outside the plugin | Sam's OK | [PR 50](https://github.com/sajeshsf/job-search-automator/pull/50) |
+| 9 | Fake-looking postings | On the roadmap | A plan and Sam's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
+| 10 | Smaller checks and known limits | Open | Nothing | none: checks, no code yet |
+
+Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for Sam. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
 
 "Agreed" means Sam approved it. Everything else needs a short plan and Sam's OK first. One pull request per phase; Sam merges.
 
