@@ -1,6 +1,6 @@
 # Plan: daily tasks and one chain of runs
 
-State: this runs for Sam outside the plugin. Bringing it into the plugin is a proposal: nothing is built before Sam says yes.
+State: this runs outside the plugin. Bringing it into the plugin is a proposal: nothing is built before the maintainer says yes.
 
 ## What the user gets
 One sheet a day that says what to do, in order of value, so they finish the list instead of deciding what is next. And runs that catch up by themselves when one was missed.
@@ -26,6 +26,6 @@ Wait until the setup outside the plugin has run for two weeks without changes to
 ## Done when
 The skill makes the same sheet as today's hand-built one for three days in a row.
 
-## Questions for Sam
-1. Should this become part of the plugin for everyone, or stay yours?
+## Questions for the maintainer
+1. Should this become part of the plugin for everyone, or stay outside it?
 2. Which numbers per day should a new user start with?
