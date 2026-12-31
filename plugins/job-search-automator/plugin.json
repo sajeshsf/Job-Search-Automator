@@ -1,0 +1,21 @@
+{
+  "name": "job-search-automator",
+  "displayName": "Job Search Automator",
+  "version": "0.38.0",
+  "description": "32 small job search skills to use alone or together: score a resume against a posting, tailor resumes and cover letters from your own CV, find and rank jobs, track applications and replies, find contacts, and review the week. Never applies or sends email for you.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Sam",
+    "url": "https://github.com/sajeshsf"
+  },
+  "homepage": "https://github.com/sajeshsf/job-search-automator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sajeshsf/job-search-automator"
+  },
+  "suggestedPrompts": [
+    "Set up my job search from my master CV",
+    "Review my resume against this job description",
+    "Check my Gmail inbox for application replies and update my tracker"
+  ]
+}

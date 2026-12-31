@@ -1,10 +1,10 @@
 # Job Search Automator
 
-32 small skills for running a more targeted job search with Claude. Use one on its own in a chat, or combine them into a search that runs every day.
+32 small skills for running a more targeted job search with Claude Code and Google Antigravity, sharing one set of skills, references, and Google Drive files. Use one on its own in a chat, or combine them into a search that runs every day.
 
 ## Install
 
-In Claude Code:
+### Claude Code
 
 ```
 /plugin marketplace add sajeshsf/job-search-automator
@@ -18,6 +18,16 @@ Or install in one step (Claude Code 2.1.275 or later):
 ```
 
 That installs all 32 skills. If you want only some of them, take a pack from the [latest release](https://github.com/sajeshsf/job-search-automator/releases/latest) instead (from v0.36.0 on): each `-pack.zip` holds one pack, and you unzip it into `~/.claude/skills/`. `all-skills.zip` holds one zip per skill, to upload one at a time in the Claude app under your skills settings.
+
+### Google Antigravity
+
+Clone this repository (its `.agents/plugins.json` auto-registers `plugins/job-search-automator` when opened as a workspace), or link/copy `plugins/job-search-automator` into `~/.gemini/config/plugins/job-search-automator`.
+
+Recommended Antigravity plugins (reuses your existing Google sign-in and Chrome profile):
+- **Google Workspace:** `gdrive`, `gsheets`, `gdocs`, `gmail` (and optional `gcalendar` if `calendar_log` is `on`).
+- **LinkedIn scans & USCIS H-1B lookup:** `chrome-devtools-plugin` with Chrome remote debugging enabled at `chrome://inspect/#remote-debugging`.
+
+Both Claude Code and Antigravity reuse the same 32 skills and the exact same `Job Search Automator/` Google Drive layout (`Jobs`, `Networking`, `Companies of Interest`, `Config`, or pre-v0.38 sheets), with no data migration required. See [`plugins/job-search-automator/references/running-in-antigravity.md`](plugins/job-search-automator/references/running-in-antigravity.md) and [`plugins/job-search-automator/scripts/README.md`](plugins/job-search-automator/scripts/README.md).
 
 ## Two ways to use it
 
