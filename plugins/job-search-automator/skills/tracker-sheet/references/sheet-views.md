@@ -1,6 +1,6 @@
 # Sheet views (since v0.18.0)
 
-`Top jobs`, `Applied` and `Expired` are formula views of `All jobs`, so each job is stored once. Install them once (setup, or `migration-v0.34.md`) and never write rows into them. Each tab holds one formula, in **A1**, that makes the header row and the rows below it; every other cell of the tab is empty. (Up to v0.33 the formula was in A2: sorting the tab through its filter moved it down the sheet, and the first rows went empty, seen 2026-12-30. Row 1 is never sorted.) Since v0.34.0 (Sam, 2026-12-30) `Top jobs` has exactly ten columns, `All jobs` A to J in the same order, and nothing else. `Applied` and `Expired` start with `All jobs` A to U in the same order, for muscle memory, and their own extra columns come after U. Protect each view tab with a warning-only protected range, description `View of All jobs: edit Status in All jobs`, so the user gets a warning before typing there.
+`Top jobs`, `Applied` and `Expired` are formula views of `All jobs`, so each job is stored once. Install them once (setup, or the v0.34 part of `migrations.md`) and never write rows into them. Each tab holds one formula, in **A1**, that makes the header row and the rows below it; every other cell of the tab is empty. (Up to v0.33 the formula was in A2: sorting the tab through its filter moved it down the sheet, and the first rows went empty, seen 2026-12-30. Row 1 is never sorted.) Since v0.34.0 (Sam, 2026-12-30) `Top jobs` has exactly ten columns, `All jobs` A to J in the same order, and nothing else. `Applied` and `Expired` start with `All jobs` A to U in the same order, for muscle memory, and their own extra columns come after U. Protect each view tab with a warning-only protected range, description `View of All jobs: edit Status in All jobs`, so the user gets a warning before typing there.
 
 The formulas read the weights from the tab `Scoring` of the same file. In a `Job Search Master` from before v0.38 that tab is still `Settings`: write `Settings!A:B` there.
 
@@ -20,7 +20,7 @@ The one score the user reads, from 0 to 100 (Sam, 2026-12-23). The parts and the
 
 The posting's age is counted on the Applied Date (AC), or the date it expired (AH), so it doesn't drift for a job applied to; for every other job it is counted today. Unscored jobs (Score type `Quick`, or a blank AK) stay blank. (Read AC and AH with their own `TO_TEXT`: an `IF` between them drops the date format, and the age then counts from today.) The formula fills the whole column: **never write a value into column D**, not even in one cell, because the whole column then shows `#REF!`. Leaving D empty in a pasted row is fine.
 
-**An older sheet:** E1 of `All jobs` is `Status` in the current layout. If it isn't, run `migration-v0.34.md` before writing anything.
+**An older sheet:** E1 of `All jobs` is `Status` in the current layout. If it isn't, run the v0.34 part of `migrations.md` before writing anything.
 
 ## All jobs AM1: Score breakdown
 ```

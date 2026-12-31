@@ -1,6 +1,6 @@
 # Sheet layout
 
-Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0, Sam 2026-12-20). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: `migrations-before-v0.34.md`, then `migration-v0.34.md`; SKILL.md says which parts.
+Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0, Sam 2026-12-20). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: `migrations-before-v0.34.md`, then the v0.34 part of `migrations.md`; SKILL.md says which parts.
 
 ## All jobs tab (master sheet)
 Every new job card the sweep reads (since v0.17.0), one row per job, appended by each run. Most rows are **Quick** rows: only the card was read, and their Status is `Pre-score`. The jobs read in full are **Deep** rows. Applications the user made elsewhere are **Manual** rows. Header row, columns A to AO, in exactly this order: A to J are the ten columns of `Top jobs`, K to U the user's other columns (Sam, 2026-12-30), V to AO the run columns, of which Applied Date (AC) and Last Update Date (AE) stay in sight too:
@@ -55,7 +55,7 @@ Group columns V to AB, AD, and AF to AO, and collapse the groups when creating t
 
 **Referral requests from v0.36.0:** where the `Top jobs` formula still contains `="Referral")>0`, install it again from `sheet-views.md` before any job is marked from the `Connections` tab, or the view fills up with every marked job. An open job whose Stage is only `Referral` gets a blank Stage, because the day of the request isn't known, and a Status `Referral` becomes `Resume-Ready` when it has a resume, else `Pending`.
 
-**Check the header before every write.** A run looks up each column by its header name in row 1. If E1 isn't `Status`, the sheet has an older layout: write nothing and run `migration-v0.34.md` first.
+**Check the header before every write.** A run looks up each column by its header name in row 1. If E1 isn't `Status`, the sheet has an older layout: write nothing and run the v0.34 part of `migrations.md` first.
 
 **Status** (E), one of eight values (Sam, 2026-12-30):
 | Status | Meaning | Set by |

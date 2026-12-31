@@ -26,14 +26,14 @@ End at once, without a `Runs` row, when all of this is in order:
    - older day sheets (`<YYYY-MM-DD> Jobs`) and no `Jobs` or `All jobs` tab: the v0.15 part of `references/migrations-before-v0.34.md`
    - a `Jobs` tab: the v0.17 part of `references/migrations-before-v0.34.md`
    - only if AI1 isn't `CV fit`: no `Applied Date` in AA, or stored rows in the view tabs: the v0.18 part of `references/migrations-before-v0.34.md`; `Top jobs` E1 not `Job link`, or no `visa (\d+)` in AI1's formula: the v0.19 part of `references/migrations-before-v0.34.md`; then the v0.24 part of `references/migrations-before-v0.34.md`
-   - `references/migration-v0.34.md`
+   - the v0.34 part of `references/migrations.md` (never its v0.38 part)
 2. **Metadata Link:** if S1 of `All jobs` says `Analysis Link`, change that one cell to `Metadata Link`, and put the `Applied` and `Expired` formulas of `sheet-views.md` in again (their headers name it). The links stay as they are, and no backup is needed.
 3. **Formulas:** the `Top jobs` formula is the one in `sheet-views.md`, and no `#REF!`, `#ERROR!` or `#N/A` in the views, D or AM. Repair as `sheet-views.md` says.
    In a `Job Search Master` that still has its `Settings` tab, the formulas say `Settings!A:B` where `sheet-views.md` says `Scoring!A:B`. That is right for it: change nothing.
 4. **Archive:** once a week (no `Archive` row in `Runs` since Monday), move old rows as `sheet-layout.md` says under Archive.
 
 ## Move to the four sheets
-Only when the user asks ("move me to the four sheets"), never in a scheduled run: follow `references/migration-v0.38.md`. When a user who is present still has the older files, offer it once.
+Only when the user asks ("move me to the four sheets"), never in a scheduled run: follow the v0.38 part of `references/migrations.md`. When a user who is present still has the older files, offer it once.
 
 ## Rules
 - Never delete a row except in the archive step, after it was read back from the archive sheet.
