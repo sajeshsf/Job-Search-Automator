@@ -94,7 +94,7 @@ Learned so far:
 
 These exist as scripts (`tools/run-scripts/`) but not as a skill:
 
-- A daily task sheet, made a week ahead and updated each morning: messages to recruiters, applications, referral requests, shortlisted jobs and CV improvements, ordered by value, each with its Job Ref, plus an activity log.
+- A daily task sheet, made a week ahead and updated each morning: messages to recruiters, applications, referral requests, shortlisted jobs and CV improvements, ordered by value, each with its Job Ref, plus an activity log. All messages to people are one task type, and a task's link opens the place where it is done: the person's LinkedIn profile or an email for a message, the form for an application.
 - One chain of runs through the evening and night, with a missed run done at the next chance.
 
 To decide: a new skill (for example `daily-tasks`) and matching defaults in `schedule-runs`, or keep both outside the plugin.

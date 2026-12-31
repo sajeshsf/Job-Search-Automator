@@ -19,11 +19,17 @@ Write one whenever the user asks for it, and whenever a task or list tells them 
 - **Always in it:** the job's title and company, the job link, and the **Drive link of the resume made for that job** (Final Resume link, H). For a job that shares a resume with others, that shared one.
 - **No resume for the job yet:** make it first (`tailor-resume`, then `resume-file`). When that can't be done now, use the user's master CV link (`cv_drive_link`) and say so to the user. With neither, write `[resume link]` in the note and ask the user for it. Never leave the link out silently.
 - **The friend must be able to open it.** Check who the file is shared with when a tool shows it. If it is private, or can't be checked, tell the user to set it in Drive to "Anyone with the link: Viewer" before they send the note. Never change the sharing yourself: it makes the resume, with its phone number and email, readable by anyone who has the link.
+- **It ends with the user's full name, phone number and email**, because referral forms ask for them. Take them from the setting `contact_signature`, or else from the top of the master CV. When one is missing in both, ask the user and never guess it. Leave them out of a connection request, which has no room for them.
+- **Tell the user where to send it:** the friend's LinkedIn profile or email address (Connection, or the `Connections` tab), not only the job link.
 - Short, friendly, easy to turn down, with only what the CV supports, in the user's own name.
 
-> Hi Priya, hope you're doing well. I'm looking for my next role, and this one at Acme fits my background: Senior Data Manager, <job link>. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume for it: <resume link>. No worries at all if it isn't possible. Thanks, Alex
+> Hi Priya, hope you're doing well. I'm looking for my next role, and this one at Acme fits my background: Senior Data Manager, <job link>. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume for it: <resume link>. No worries at all if it isn't possible.
+>
+> Thanks,
+> Alex Example
+> 555-0100 | alex@example.com
 
-A LinkedIn connection request has room for 300 characters at most: leave out the pleasantries, never the two links. If they don't fit, send it as a message instead.
+A LinkedIn connection request has room for 300 characters at most: leave out the pleasantries and the contact details, never the two links. If they don't fit, send it as a message instead.
 
 ## Asked, answered, over
 | What happened | Stage | Next follow-up |
