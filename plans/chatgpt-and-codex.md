@@ -1,6 +1,6 @@
 # Plan: ChatGPT and Codex
 
-State: approved by Sam as part of the small-skills plan. Not started. Waits for the check of the first full night on the current layout, and for PR 45 (smaller modules).
+State: approved by the maintainer as part of the small-skills plan. Not started. Waits for the check of the first full night on the current layout, and for PR 45 (smaller modules).
 
 ## What the user gets
 The same 32 skills in ChatGPT and in Codex, installed from this repository or as single zips, with one guide for what differs.
@@ -23,6 +23,6 @@ The same 32 skills in ChatGPT and in Codex, installed from this repository or as
 - Its scores on the 40 jobs agree with the reference at 0.80 or better (rank agreement), and it misses no dealbreaker.
 - One "resume and letter" run and one daily list finish without help.
 
-## Needed from Sam
+## Needed from the maintainer
 1. An account on ChatGPT, signed in.
 2. Running the test prompts there, because Claude can't sign in to it.
