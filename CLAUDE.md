@@ -83,6 +83,8 @@ Bake these into every skill's instructions:
 
 ## Roadmap
 
+What is still to be built, with its details and state, is in [BACKLOG.md](BACKLOG.md). Update it when an item ships or a new one is agreed.
+
 Build one skill at a time, in this order unless Sam says otherwise. Show Sam a short plan and wait for Sam's OK before writing each skill.
 
 | # | Skill | Scope |
