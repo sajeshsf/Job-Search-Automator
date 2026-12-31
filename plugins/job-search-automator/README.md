@@ -352,3 +352,5 @@ MIT. See [LICENSE](LICENSE).
 0.40.0: every note that asks a friend for a referral now carries the Drive link of your resume for that job, and you are told when the file isn't shared so they can open it. The scripts for bulk work outside the browser (scoring batches, company list, resume files, recruiter ratings, daily task sheet) are in the repository under tools/run-scripts, with everything about you kept in your own files. Examples in the skills use made-up people and companies only, and an automatic check looks for personal details.
 
 0.41.0: works in Google Antigravity too, with the same 32 skills, sheets and Drive folders. It adds an install guide, two helper agents (scoring and resumes), a guard that blocks sending email or deleting files, and scripts for resume files, sheet updates and job boards.
+
+0.41.1: a note that asks a friend for a referral now ends with your full name, phone number and email, which referral forms ask for, and you are told where to send it. Set them once in the new setting contact_signature, or they are read from your CV.
