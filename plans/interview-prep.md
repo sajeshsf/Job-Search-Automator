@@ -1,6 +1,6 @@
 # Plan: interview prep
 
-State: on the roadmap. This is a proposal: nothing is built before Sam says yes.
+State: on the roadmap. This is a proposal: nothing is built before the maintainer says yes.
 
 ## What the user gets
 When an employer invites them, one page to prepare from, and the interview in their calendar with reminders.
@@ -22,9 +22,9 @@ It uses no sign-in beyond what other skills use, and opens no LinkedIn profiles.
 `SKILL.md`, one reference file for the page's layout, `tools/packs.json`, both READMEs, `skills/README.md`, `job-metadata.md` (the new section) and `job-record.md` if it writes a field. It is not part of a scheduled recipe at first.
 
 ## Done when
-It makes a page for one real interview that Sam finds useful, and for one made-up job in an empty chat, with no fact that isn't in the CV or a source.
+It makes a page for one real interview that the maintainer finds useful, and for one made-up job in an empty chat, with no fact that isn't in the CV or a source.
 
-## Questions for Sam
+## Questions for the maintainer
 1. Is one section on the Metadata page right, or a separate document?
 2. Practice questions in the chat (Claude asks, you answer): now, later or not at all?
 3. Which reminders: a day and an hour before?
