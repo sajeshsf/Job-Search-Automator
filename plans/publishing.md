@@ -1,6 +1,6 @@
 # Plan: publishing
 
-State: approved by the maintainer as the last phase of the small-skills plan. Not started. Waits for ChatGPT and Codex, then the Gemini app and Antigravity.
+State: approved by the maintainer as the last phase, after ChatGPT and Codex and the Gemini app. Another coding assistant builds this, on its own branch; no Claude session starts it. This draft stays as the plan for it.
 
 ## Build
 1. **One page for new users:** pick your AI tool, pick a recipe, install. It replaces the long install section of the README, which then links to it.
