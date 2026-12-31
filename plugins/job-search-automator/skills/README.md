@@ -2,7 +2,17 @@
 
 Up: [plugin README](../README.md)
 
-32 small skills in seven packs. Each does one thing and works alone, in a chat or on the job sheet. They share only the [job record](../references/job-record.md) and never open each other's files; [recipes](../references/recipes.md) say which run together.
+36 small skills in eight packs. Each does one thing and works alone, in a chat or on the job sheet. They share only the [job record](../references/job-record.md) and never open each other's files; [recipes](../references/recipes.md) say which run together.
+
+## Workflows
+Whole parts of the search in one step. Each starts the small skills below in the right order.
+
+| Skill | What it does |
+|---|---|
+| [job-crawler](job-crawler/README.md) | The evening search in one go: recruiters first, then new jobs and their full postings. |
+| [prospect-locator](prospect-locator/README.md) | Share a person, a job or a company, and it finds the matching jobs there, scores them and tells you who to talk to. |
+| [job-application](job-application/README.md) | Takes a job from its posting to ready to apply: score, resume, letter, contacts and referral note. Then it follows the replies. You submit. |
+| [check-in](check-in/README.md) | Tells you what to do today, most valuable first, and what ran. On Fridays it reviews the week. |
 
 ## Setup
 Set up the search, its sheet and its schedule, and run it.

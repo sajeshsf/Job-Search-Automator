@@ -16,17 +16,20 @@ plugins/job-search-automator/
   skills/<kebab-name>/SKILL.md           # one folder per skill
   skills/<kebab-name>/references/        # optional long-form detail for that skill only
   references/                            # rules several skills follow, incl. job-record.md and recipes.md
+project-setup/                           # templates to recreate the whole project on a new Claude account
 tools/                                   # build_skills.py (packages each skill alone), packs.json, tests
 ```
 
 ## Conventions
 
 ### Skills
-- **Small skills (v0.36.0).** 32 skills in 7 packs (`tools/packs.json`): Setup, Find, Score, Write, People, Follow-up, Review. A user combines them as they like, and they are meant to work in ChatGPT, Codex, Gemini and Antigravity too. The rules:
+- **Small skills (v0.36.0).** 36 skills in 8 packs (`tools/packs.json`): Workflows, Setup, Find, Score, Write, People, Follow-up, Review. A user combines them as they like, and they are meant to work in ChatGPT, Codex, Gemini and Antigravity too. The rules:
   - A skill does one thing and works alone, both in a chat and on the sheet. It never opens another skill's files; it may name another skill as the next step.
   - Skills share only the job record (`plugins/job-search-automator/references/job-record.md`: fields, which skill writes each, Status moves). Rules that several skills follow live in `plugins/job-search-automator/references/`; detail for one skill lives in its own `references/`.
   - Keep the modules small, for easy porting. A SKILL.md names every shared file it needs. A shared file never points to another one, except the base files in `BASE_FILES` of `tools/build_skills.py`. A packaged skill has at most 16 files and 20,000 words, and its settings list holds only what it uses; `--strict` checks all of this.
-  - What a scheduled run does is a recipe: a `recipe_*` row in `Settings` listing skill names (`references/recipes.md`). A missing row means the full recipe, so existing sheets keep working; an empty one means nothing. Only `daily-autopilot` runs recipes.
+  - What a scheduled run does is a recipe: a `recipe_*` row in `Settings` listing skill names (`references/recipes.md`). A missing row means the full recipe, so existing sheets keep working; an empty one means nothing. Only `daily-autopilot` and the four workflow skills run recipes.
+  - Workflow skills (v0.42.0): `job-crawler`, `prospect-locator`, `job-application` and `check-in` are named like the user's workflows and hold only the order of work. Put rules in the small skills, never there. Schedules may still name `daily-autopilot`.
+  - `project-setup/` recreates the whole project on a fresh Claude account. When a workflow, schedule or shared run rule changes, change it there too, with `{{placeholders}}` for anything personal.
   - `linkedin_search` is off for new users, and on where the row is missing and `search` rows exist. Never turn it on by default for new users.
   - Name models as `fast` and `best`, not by product name.
   - New descriptions stay under 200 characters. `python3 tools/build_skills.py --strict` (also in CI) must pass: it packages each skill alone and fails when one leans on another.

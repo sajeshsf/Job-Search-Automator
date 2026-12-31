@@ -1,4 +1,10 @@
 {
+  "workflows": [
+    "job-crawler",
+    "prospect-locator",
+    "job-application",
+    "check-in"
+  ],
   "setup": [
     "job-search-setup",
     "tracker-sheet",

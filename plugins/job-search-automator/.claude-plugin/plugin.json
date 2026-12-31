@@ -1,7 +1,7 @@
 {
   "name": "job-search-automator",
-  "version": "0.41.1",
-  "description": "32 small job search skills to use alone or together: score a resume against a posting, tailor resumes and cover letters from your own CV, find and rank jobs, track applications and replies, find contacts, and review the week. Never applies or sends email for you.",
+  "version": "0.42.0",
+  "description": "36 small job search skills to use alone or together: score a resume against a posting, tailor resumes and cover letters from your own CV, find and rank jobs, track applications and replies, find contacts, and review the week. Never applies or sends email for you.",
   "author": {
     "name": "Sam",
     "url": "https://github.com/sajeshsf"

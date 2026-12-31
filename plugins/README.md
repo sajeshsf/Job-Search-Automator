@@ -6,4 +6,4 @@ Each folder here is one Claude Code plugin listed in the marketplace file [`.cla
 
 | Plugin | What it is |
 |---|---|
-| [job-search-automator](job-search-automator/README.md) | Job Search Automator: recruiter-style resume reviews, tailored resumes, a daily LinkedIn shortlist scored against your CV, and a hands-free daily autopilot, as 32 small skills. |
+| [job-search-automator](job-search-automator/README.md) | Job Search Automator: recruiter-style resume reviews, tailored resumes, a daily LinkedIn shortlist scored against your CV, and a hands-free daily autopilot, as 36 small skills. |

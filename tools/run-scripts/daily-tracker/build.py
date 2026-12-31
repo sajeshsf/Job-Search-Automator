@@ -79,7 +79,7 @@ for x in ready:
     if x['Apply type']=='Referral':
         if not(asked and fu and fu<=day): continue  # Next follow-up = the day the user applies alone
         who=(x['Connection'] or 'your contact').split(' (')[0]; who='your friend' if who.startswith('Friend') else 'your contact' if ';' in who else who
-        u=re.search(r'\((https?://[^)\s]+)\)',str(x['Notes'] or '')); wd=d(re.search(r'\d{4}-\d\d-\d\d',str(x['Stage']))[0]); why=f"You asked {who} on {wd:%B} {wd.day}, so the one-day wait is over. If you have a referral link, use it. If not, apply yourself."
+        u=re.search(r'\((https?://[^)\s]+)\)',str(x['Notes'] or '')); wd=d(re.search(r'\d{4}-\d\d-\d\d',str(x['Stage']))[0]); why=f"You asked {who} on {wd:%B} {wd.day}, so apply from {fu:%B} {fu.day} on if there is no answer. If you have a referral link, use it."
         if ref in closes: g1.append(job(x,f"Closes {closes[ref]:%b} {closes[ref].day}. "+why,u and u[1]))
         else: g2.append(job(x,why,u and u[1]))
         continue
@@ -137,6 +137,15 @@ todo=[hand(i) for i in inbox['todo'] if i['key'] not in ticked and (not i.get('f
 # referral asks: one task per person, only jobs nobody was asked about
 handrefs={r for i in inbox['todo']+inbox.get('extra',[]) for r in i.get('jobs',[])}
 ppl={x['Connection'] for x in ready if x['Connection'] and (str(x['Stage'] or '').startswith('Referral asked') and d(x['Next follow-up']) and d(x['Next follow-up'])>day or x['Job Ref'] in handrefs)}
+from urllib.parse import quote
+CON={x['Company']:x for x in rows(npth,'Connections')} if 'Connections' in tabs else {}
+def person(who,co):  # LinkedIn profile from the tab Connections; else a search among the user's own connections
+    p=re.search(r'https://\S+',str((CON.get(co) or {}).get('LinkedIn profile') or ''))
+    if p: return p[0].rstrip(';,')
+    n=(who or '').split(';')[0]; m=re.match(r'(.*?) \((.*)\)$',n.strip()); q=m[1] if m else n.strip()
+    if ' ' not in q: q=(q+' '+co).strip()
+    return 'https://www.linkedin.com/search/results/people/?keywords='+quote(q)+'&network=%5B%22F%22%5D'
+SIGN='Thanks,\n'+state['signature']
 refs=[]
 for x in ready:
     if len(refs)>=T['referrals'] or not n: break
@@ -144,8 +153,8 @@ for x in ready:
     who=x['Connection'] or ''; co=x['Company']
     if (who or co) in ppl or 'ref:'+str(x['Job Ref']) in ticked: continue
     ppl.add(who or co); nm=who.split(' (')[0].split(';')[0].split()[0] if who and not who.startswith('http') and not who.startswith('Friend') else '[Name]'
-    refs.append(dict(type='Ask for referral',value=val('friend',fit(x['Total score'])),key='ref:'+str(x['Job Ref'] or x['Job ID']),task=f"{nm if nm!='[Name]' else 'Your contact'}, {co}: {x['Title']}",how="Tick this when it's sent. The one-day wait starts then.",open=x['Job link'],resume=x['Final Resume link'],cl='',
-      msg=f"Hi {nm}, hope you're doing well. I'm looking for my next role, and this one at {co} fits my background: {x['Title']}, {x['Job link']}. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume for it: {x['Final Resume link'] or '[resume link]'}. No worries at all if it isn't possible. Thanks, {state['sign_name']}",min=5))
+    refs.append(dict(type='Ask for referral',value=val('friend',fit(x['Total score'])),key='ref:'+str(x['Job Ref'] or x['Job ID']),task=f"{nm if nm!='[Name]' else 'Your contact'}, {co}: ask for a referral, {x['Title']}",how="Tick this when it's sent. The one-day wait starts then.",open=person(who,co),resume=x['Final Resume link'],cl='',
+      msg=f"Hi {nm}, hope you're doing well. I'm looking for my next role, and this one at {co} fits my background: {x['Title']}, {x['Job link']}. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume is attached{', and it is also here: '+x['Final Resume link'] if x['Final Resume link'] else ''}. No worries at all if it isn't possible.\n\n{SIGN}",min=5))
 cv=[dict(type='Improve CV',value=i.get('value',40),key='cv:'+i['id'],task=i['task'],how=i['how']+' Only add what is true.',open=state['cv_link'],resume='',cl='',msg='',min=i['min']) for i in cvq if i['id'] not in done_cv][:T['cv']]
 handapps={'app:'+str(jobs[r]['Job ID'] or jobs[r]['Job link']) for i in inbox['todo'] for r in i.get('jobs',[]) if i['key'].startswith('app:') and r in jobs}
 apps=[a for a in apps if a['key'] not in handapps][:n-sum(t['key'].startswith('app:') for t in todo)]
@@ -154,7 +163,10 @@ more=[a for a in sorted(g2+g3,key=lambda a:-a['value']) if a['key'] not in used]
 S=sorted(todo+apps+refs+notes+cv,key=lambda a:(-a['value'],a['min']))
 assert len({a['key'] for a in S})==len(S)
 mk={m['Key'] for m in mine}; S=[a for a in S if a['key'] not in mk]
-mine.sort(key=lambda m:-(m['Value'] or 0))
+MSG={'Message recruiter','Connect with leader','Ask for referral','Ask for introduction','Ask a friend','Answer recruiter','Send correction','Send write-up'}
+nrec=sum(a['type']=='Message recruiter' for a in S)+sum(m['Key'].startswith('rec:') for m in mine)
+for a in S: a['type']='Message Connection' if a['type'] in MSG else a['type']
+for m in mine: m['Task type']='Message Connection' if m['Task type'] in MSG else m['Task type']
 wb=openpyxl.Workbook(); ws=wb.active; ws.title='Today'
 navy='1F3A5F'; fill=lambda c:PatternFill('solid',fgColor=c); F=lambda **k:Font(name='Arial',size=k.pop('size',10),**k); wrap=Alignment(wrap_text=True,vertical='top')
 HD=['Done','#','Task type','Job Ref','Task','What to do','Value','Open','Resume','Cover letter','Message to copy','Min','Key']; W=[7,5,20,20,42,46,8,9,10,12,62,6,12]
@@ -172,16 +184,17 @@ def fmt(ws):
     for c,w in enumerate(W,1): ws.column_dimensions[L(c)].width=w
     ws.column_dimensions['M'].hidden=True
 total=len(S)+len(mine)
-head(ws,1); r=put(ws,2,S)
-for m_ in mine:
-    put(ws,r,[dict(type=m_['Task type'],task=m_['Task'],how=m_['What to do'],value=m_['Value'],open='',resume='',cl='',msg=m_['Message to copy'],min=m_['Min'],key=m_['Key'])]); ws.cell(r,1).value=True; ws.cell(r,2).value=r-1
-    for c in (8,9,10): ws.cell(r,c).value=m_[HD[c-1]]
-    r+=1
+head(ws,1); r=2
+for k,a in enumerate(sorted(S+mine,key=lambda a:-(a.get('value',a.get('Value')) or 0)),1):
+    if 'key' in a: put(ws,r,[a])
+    else:
+        put(ws,r,[dict(type=a['Task type'],task=a['Task'],how=a['What to do'],value=a['Value'],open='',resume='',cl='',msg=a['Message to copy'],min=a['Min'],key=a['Key'])]); ws.cell(r,1).value=True
+        for c in (8,9,10): ws.cell(r,c).value=a[HD[c-1]]
+    ws.cell(r,2).value=k; r+=1
 boxes=[('Today',1,r-1)]
 last=r-1; fmt(ws); ws.freeze_panes='A2'
 # scoreboard
 g=wb.create_sheet('How am I doing'); t0=dt.date.fromisoformat(inbox['as_of'])
-sent=[x for x in sent if (d(x['Applied Date']) or START)>=START]
 sent=[x for x in sent if (d(x['Applied Date']) or START)>=START]; ad=[d(x['Applied Date']) for x in sent if d(x['Applied Date'])]
 rep=[(d(x['Last Update Date']),x['Status']) for x in sent if x['Status']!='Applied']
 nd=[d(x['Date sent']) for x in N+R if d(x['Date sent']) and d(x['Date sent'])>=START]
@@ -222,24 +235,20 @@ g.cell(r,1,'Sources'); g.cell(r,1).font=F(bold=True)
 g.cell(r+1,1,url('https://www.ashbyhq.com/talent-trends-report/reports/referrals','Ashby: referrals report')); g.cell(r+2,1,url('https://huntr.co/blog/job-search-tips','Huntr: job search data'))
 for i in(1,2): g.cell(r+i,1).font=F(color='1155CC',underline='single')
 for c,w in zip('ABCDEF',(42,24,40,18,14,20)): g.column_dimensions[c].width=w
-m=wb.create_sheet('More if you want'); head(m,1)
-ex=more+[hand(i) for i in inbox.get('extra',[]) if day<=now and i['key'] not in ticked and i['key'] not in mk]; ex.sort(key=lambda a:-a['value'])
-e2=put(m,2,ex); fmt(m); m.freeze_panes='A2'
+ex=[]; e2=1  # no optional tasks: a user who is done early opens the next day's file
 lg=wb.create_sheet('Activity log')
 for c,(v,w_) in enumerate(zip(['Time','Who','Workflow','What was done','Link','Minutes'],[11,10,18,90,34,9]),1):
     e=lg.cell(1,c,v); e.font=F(bold=True,color='FFFFFF'); e.fill=fill(navy); lg.column_dimensions[L(c)].width=w_
 for r_ in range(2,201):
     for c in range(1,7): e=lg.cell(r_,c); e.alignment=wrap; e.font=F()
 lg.freeze_panes='A2'
-if not ex: wb.remove(m)
 if day>now: wb.remove(g)  # the scoreboard comes with that day's own morning update
 wb.save(out)
 plan[str(day)]=[a['key'] for a in S]+sorted(mk); json.dump(plan,open(PL,'w'),indent=0)
 json.dump(dict(boxes=boxes,last=last,extra_last=e2-1,chart=c0),open(os.path.splitext(out)[0]+'.layout.json','w'))
 for a in S: print(a['value'],a['type'],'|',a['task'][:80],'|',a['how'][:110],'|',a['min'],a['key'][:30])
-print(sum(a['min'] for a in S),'minutes;',sum(a['type']=='Message recruiter' for a in S),'recruiters')
-nr=sum(a['type']=='Message recruiter' for a in S)+sum(m['Task type']=='Message recruiter' for m in mine)
-if nr<10: print('SHORT OF RECRUITERS:',10-nr)
+print(sum(a['min'] for a in S),'minutes;',nrec,'recruiters')
+if nrec<10: print('SHORT OF RECRUITERS:',10-nrec)
 print('## extra',len(ex),[a['task'][:40] for a in ex])
 print(json.load(open(os.path.splitext(out)[0]+'.layout.json')),total)
 

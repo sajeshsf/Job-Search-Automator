@@ -1,0 +1,21 @@
+{
+ "user_name": "Alex",
+ "google_account": "alex@example.com",
+ "time_zone": "America/Chicago",
+ "review_time": "7:00 AM",
+ "start_date": "2026-01-05",
+ "target_roles": "data platform and analytics engineering roles",
+ "target_places": "Canada and the US",
+ "work_authorization": "needs no sponsorship",
+ "priorities": "remote, leadership, near home",
+ "top_n": 25,
+ "metadata_min_score": 50,
+ "applications_per_day": 10,
+ "messages_per_day": 10,
+ "recruiters_per_evening": 15,
+ "workflow_document": "link, once it is made",
+ "jobs_sheet": "link",
+ "networking_sheet": "link",
+ "config_sheet": "link",
+ "companies_sheet": "link"
+}
