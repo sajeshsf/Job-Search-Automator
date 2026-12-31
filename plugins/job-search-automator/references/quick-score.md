@@ -2,7 +2,7 @@
 
 Score each job card from 0 to 100 using only the card's title, company, location and posted date, against the target profile taken from the CV. Be consistent: the same card always gets the same score.
 
-The collector (`collector.md`) computes this score as code from the profile patterns Claude gives it. Score by hand only for cards from page searches.
+The collector computes this score as code from the profile patterns Claude gives it. Score by hand only for cards from page searches.
 
 | Part | Points | How |
 |---|---|---|
@@ -16,4 +16,4 @@ Only a title that is clearly not wanted (an internship, another field) sets the 
 
 Ties: prefer the more recent posting, then the search listed first in Settings.
 
-The quick score only helps set the reading order: every job whose title matches is read in full, whatever its quick score (`${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). It is written only to the Estimate column (AL) of `All jobs`, never to a score column, and never ranks a job in `Top jobs`.
+The quick score only helps set the reading order: every job whose title matches is read in full, whatever its quick score. It is written only to the Estimate column (AL) of `All jobs`, never to a score column, and never ranks a job in `Top jobs`.

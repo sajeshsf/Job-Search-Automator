@@ -20,7 +20,7 @@ Job Search Automator/
       <Job Ref><Company> - <Role> - JD         ← the job description as posted, for interview prep (Google Doc)
 ```
 
-**Week folders (since v0.17.0).** Day folders and the Friday review sit in a folder for their ISO week: `<YYYY>-W<ww> (<Mon d>-<d>)`, with the ISO year and two-digit week number, then the Monday and Sunday dates (`2026-W51 (Dec 14-20)`, `2026-W01 (Dec 28-Jan 3)` across a month). Find a week folder by its `<YYYY>-W<ww>` prefix; create it when missing; never make a second one. The day folder for a Job Ref date goes in that date's week folder. A review goes in the folder of the week it covers.
+**Week folders (since v0.17.0).** Day folders and the Friday review sit in a folder for their ISO week: `<YYYY>-W<ww> (<Mon d>-<d>)`, with the ISO year and two-digit week number, then the Monday and Sunday dates (`2026-W51 (Dec 14-20)`, `2026-W01 (Dec 28-Jan 3)` across a month). Find a week folder by its `<YYYY>-W<ww>` prefix; create it when missing; never make a second one. The day folder for a Job Ref date goes in that date's week folder. A review goes in the folder of the week it covers. These names keep the ISO week also when the user has a `start_date`: project weeks appear only in the review and the `Weekly` tab, so no link breaks.
 
 **One master sheet for every job (since v0.15.0).** Every job a search sees goes into the master sheet's `All jobs` tab, one row per job (`Pre-score` until its full posting has been read). Since v0.18.0 `Top jobs`, `Applied` and `Expired` are live formula views of it (Sam's rule: no job stored twice), so a job the user hasn't applied to yet stays in `Top jobs` on later days for as long as it ranks high enough and isn't marked closed, and moves to `Applied` or `Expired` the moment its Status changes. The user edits Status only in `All jobs`. Old rows move to the yearly archive sheet. Day folders hold only the per-job files; there is no day sheet any more. Use the sheet's own filter views or sorting to look at the tabs: never write a second copy of a tab.
 
@@ -47,12 +47,12 @@ Write the Job Ref in the job's `All jobs` row (the views show it) and at the sta
 
 ## Tabs
 Which file each is in: `files.md`.
-- **Settings:** see `config.md`.
+- **Settings:** the user's settings and searches.
 - **Runs:** one row per scan, score, contacts, resume, inbox, network, archive and migration run (the `run-log` skill has the columns).
 - **Progress:** what is unfinished and where to pick it up.
-- **Connections:** who the user knows at which company, so jobs there are marked for a referral request (`referrals.md`).
+- **Connections:** who the user knows at which company, so jobs there are marked for a referral request.
 - **Postings:** the full text of every posting read. The `save-postings` skill fills it.
-- **Scoring:** the weights of the Total score (`config.md`).
+- **Scoring:** the weights of the Total score.
 - **Weekly:** one row per Friday review.
 - **All jobs:** every job, one row each, in the user's column order, with one Status per job. The only job tab anything writes to; the user marks applications here.
 - **Top jobs** (view): the best `top_n` (25) open jobs from `All jobs`, sorted by total score, in ten columns. The first `pipeline_n` (10) have a tailored resume.

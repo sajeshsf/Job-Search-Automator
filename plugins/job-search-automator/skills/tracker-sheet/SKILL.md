@@ -16,7 +16,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`, `${CLAUDE_PLUGIN_ROOT}/
 2. Set the time zone of both to the user's: Job Refs use it.
 3. Create the missing tabs: in `Jobs` `Top jobs`, `Applied`, `Expired`, `All jobs`, `Scoring`; in `Config` `Settings`, `Runs`, `Progress`, `Weekly`. Headers: `config.md` (Settings, Scoring), `sheet-layout.md` (job tabs), `${CLAUDE_PLUGIN_ROOT}/references/progress-log.md` (Progress), and:
    - Runs: `Date | Time | Type | Result | Jobs | Notes`
-   - Weekly: `Week ending | Jobs analysed | Avg fit | Top missing skill | Top suggested change | Report | Market note | Strategy`
+   - Weekly: `Week ending | Jobs analysed | Avg fit | Top missing skill | Top suggested change | Report | Market note | Strategy | Project week`
 4. Install the formulas: Total score in D1, Score breakdown in AM1, and the views in A1 of `Top jobs`, `Applied` and `Expired`, each view tab protected with a warning. Then the checks at the end of `sheet-views.md`.
 5. Write only settings that are missing. Never change a value the user has.
 

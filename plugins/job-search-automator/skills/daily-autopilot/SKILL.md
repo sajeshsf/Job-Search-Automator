@@ -27,7 +27,7 @@ A prompt that says "analysis" or "night run" means Analysis runs; "housekeeping"
 - Stop all LinkedIn work at any sign-in, captcha or verification page. After a rate limit (429), use no LinkedIn for 8 hours: do everything else, and say when it can be used again.
 
 ## At the start of every run
-1. Find the sheets (`${CLAUDE_PLUGIN_ROOT}/references/files.md`; the prompt may give links) and read `Settings`, `Runs` and `Progress`. With no sheet at all, say in one line that `job-search-setup` makes one, and that single skills also work in a chat.
+1. Find the sheets (`${CLAUDE_PLUGIN_ROOT}/references/files.md`; the prompt may give links) and read `Settings` (`${CLAUDE_PLUGIN_ROOT}/references/config.md`), `Runs` and `Progress`. With no sheet at all, say in one line that `job-search-setup` makes one, and that single skills also work in a chat.
 2. **Unfinished work first** (`${CLAUDE_PLUGIN_ROOT}/references/progress-log.md`): take over what this kind of run can finish before starting new work of the same kind, and keep the row up to date after every saved batch.
 3. Read the recipe for this run. A missing row means the full recipe.
 

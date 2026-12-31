@@ -14,7 +14,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md` for the page, `${CLAUD
 - Never change the resume or the letter here, and never submit anything.
 
 ## In a chat
-Write what the user asked for, in the layout of `references/analysis-template.md` or `references/resume-review-template.md`: the analysis needs the CV and the posting; the resume check also needs the tailored resume. Keep it in the chat unless they want a document. "What happened with the Acme job?" is answered from the page's Activity log and the row.
+Write what the user asked for, in the layout of `references/analysis-template.md` or `references/resume-review-template.md`: the analysis needs the master CV (`${CLAUDE_PLUGIN_ROOT}/references/master-cv.md`) and the posting; the resume check also needs the tailored resume. Keep it in the chat unless they want a document. "What happened with the Acme job?" is answered from the page's Activity log and the row.
 
 ## In a sheet
 **Which jobs:** the first `pipeline_n` rows of `Top jobs` (`${CLAUDE_PLUGIN_ROOT}/references/config.md`) that have a Final Resume link and lack a Metadata Link or a Resume Review. A job without a resume waits, so resumes always come first. In rank order, for each:

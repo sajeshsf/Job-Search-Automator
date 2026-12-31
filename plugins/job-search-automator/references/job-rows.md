@@ -16,7 +16,7 @@ The user often keeps a filter on this tab. Write with the values API (`update_va
 ## Adding a job
 Check first that it isn't there yet: not its Job ID, not its Job link, not its repost key among rows found in the last 30 days, and not its Job ID in this year's archive sheet (`Job Search Archive <YYYY>`). Then fill:
 - **From a search or a job board:** Status `Pre-score`, Score type `Quick`, Company, Title, Location, Job link, Job ID, Source search, Posted Date, Found Date (when the run started, `YYYY-MM-DD HH:MM`, the user's local time) and the quick score in Estimate. `Title not a match` in Gaps when the title is clearly another field. Everything else stays blank.
-- **An application made elsewhere:** Status `Applied`, Score type `Manual`, Source search `Manual` or `Email`, Company, Title, a link (else the careers page), Found Date now, Applied Date, and Next follow-up 7 days later. Give it a Job Ref from this run's start time with rank `00`.
+- **An application made elsewhere:** Status `Applied`, Score type `Manual`, Source search `Manual` or `Email`, Company, Title, a link (else the careers page), Found Date now, Applied Date, and Next follow-up 7 days later. Give it a Job Ref, `DDMMYYYYHHMMxx_`, from this run's start time in the user's time zone, with rank `00` for `xx`.
 
 ## Posted date
 LinkedIn shows relative times. Convert to a calendar date in the user's local time zone, counting back from the run date:

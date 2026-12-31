@@ -516,6 +516,9 @@
       return some.map(([id, p]) => { const b = brief(p.full, conf());
         return [id, p.saved, p.t, p.c, p.l, p.d, p.apply, p.state, p.crit.join('; '), b.flags.join(' || '), b.years.join(' || '), p.poster, p.full].map(cell).join('\t'); }).join('\n');
     },
+    // Look at what is waiting without marking it: id|title|company|characters. postingRows() marks every row it gives,
+    // and postingsSaved() then forgets them all, so call postingRows() only for rows about to be written.
+    postingsWaiting() { return Object.entries(pending()).map(([id, p]) => [id, p.t, p.c, String(p.full || '').length + (S.given.has(id) ? ' given' : '')].join('|')).join('\n'); },
     postingsSaved() {
       const left = pending(), n = S.given.size;
       S.given.forEach(id => { delete left[id]; delete S.unstored[id]; }); S.given.clear();

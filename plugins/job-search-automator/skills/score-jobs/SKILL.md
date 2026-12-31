@@ -26,7 +26,7 @@ Note the time in the user's time zone. Read Settings (`${CLAUDE_PLUGIN_ROOT}/ref
 Two runs must never score the same jobs. If the newest `Score` row in `Runs` says `Running` and its Notes show an update less than 45 minutes ago, end at once. Otherwise append a `Score` row with Result `Running` and `updated <HH:MM>` in Notes. An older `Running` row belongs to a run that was cut off: set it to `Stopped: cut off` and go on from the sheet.
 
 ### 3. List the jobs
-List every job that is waiting, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`; `references/unscored-list.md` reads them from the sheet with a script. Put a job the user already applied to that was never scored (an applied Status with Score type `Quick`) at the front.
+List every job that is waiting, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md` (groups 1 and 2: `${CLAUDE_PLUGIN_ROOT}/references/companies-of-interest.md`); `references/unscored-list.md` reads them from the sheet with a script. Put a job the user already applied to that was never scored (an applied Status with Score type `Quick`) at the front.
 
 For a job whose title is clearly another field, write `Title not a match` in Gaps instead of reading it. When in doubt, read it. Never skip a job for its company, its place, missing sponsorship or a low Estimate.
 

@@ -7,7 +7,7 @@ description: "Tailors a resume to one job, or very similar jobs at one company, 
 
 Build a one or two page resume for a job from the user's master CV. A career coach picks what matters for this job, and a copywriter rephrases it. The result is the finished text; `resume-file` turns it into a Doc and PDF.
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`.
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md` and `${CLAUDE_PLUGIN_ROOT}/references/autopilot.md`. In a sheet, also `${CLAUDE_PLUGIN_ROOT}/references/config.md`.
 
 ## Hard rules
 - **Never submit an application.**
