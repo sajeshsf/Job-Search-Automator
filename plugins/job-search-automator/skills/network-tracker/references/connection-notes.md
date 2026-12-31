@@ -18,4 +18,4 @@ The note opens a professional relationship. It doesn't ask for the job, a referr
 - Never mention visa status, salary or the fit score.
 
 ## Example
-> Hi Jane, I recently applied for the Senior Firmware Manager role at Acme. I've run over-the-air updates for a fleet of 10,000 devices. Whatever happens with this role, I'd like to stay connected. Alex
+> Hi Jane, I recently applied for the Senior Data Manager role at Acme. I've led the move of a retailer's reporting to one data platform. Whatever happens with this role, I'd like to stay connected. Alex

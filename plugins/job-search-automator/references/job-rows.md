@@ -30,9 +30,9 @@ If the job page shows an exact date, use it instead. Store as `YYYY-MM-DD`.
 ## Repost key
 A reposted job gets a new Job ID, so also match on company, title and place:
 - **Company**: lowercase; drop trailing `inc`, `inc.`, `llc`, `ltd`, `limited`, `corp`, `corporation`, `co`, `gmbh`, `plc`; drop punctuation; collapse spaces.
-- **Title**: lowercase; replace everything except letters, digits, `+` and `#` with a space; drop the words `remote`, `hybrid`, `onsite` and `on-site`; collapse spaces. Keep the part after a dash and in parentheses: `Engineering Manager - Firmware` and `Engineering Manager - Web` are different jobs.
-- **Place**: the location as listed, the same way (without dropping words). The same title in another city is another job (Sam, 2026-12-23: only exact duplicates may be skipped).
-- Key = `<company>|<title>|<place>`. For example, `Acme, Inc.` + `Head of Firmware (Remote)` + `Austin, TX` → `acme|head of firmware|austin tx`.
+- **Title**: lowercase; replace everything except letters, digits, `+` and `#` with a space; drop the words `remote`, `hybrid`, `onsite` and `on-site`; collapse spaces. Keep the part after a dash and in parentheses: `Engineering Manager - Data` and `Engineering Manager - Web` are different jobs.
+- **Place**: the location as listed, the same way (without dropping words). The same title in another city is another job (only exact duplicates may be skipped).
+- Key = `<company>|<title>|<place>`. For example, `Acme, Inc.` + `Head of Data (Remote)` + `Austin, TX` → `acme|head of data|austin tx`.
 
 Two listings with the same key are the same role. The key is only compared with `All jobs` rows found in the last 30 days, so a role that reopens later is read and scored again.
 

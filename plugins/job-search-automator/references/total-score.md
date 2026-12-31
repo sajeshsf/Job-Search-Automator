@@ -1,6 +1,6 @@
 # Total score
 
-Every scored job has one **Total score** from 0 to 100 (Sam, 2026-12-23), and `Top jobs` is ordered by it. Its parts:
+Every scored job has one **Total score** from 0 to 100, and `Top jobs` is ordered by it. Its parts:
 
 | Part | Points |
 |---|---|

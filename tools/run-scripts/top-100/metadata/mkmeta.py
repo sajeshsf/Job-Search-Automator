@@ -1,22 +1,23 @@
-# mkmeta.py N [ID ...] : makes Metadata files (docx in /home/user/up/meta) for the N best open scored jobs with total >= 50, a saved posting and no Metadata Link.
-# Jobs scored again soon (recheck/ not done) are left out. Page format: memory job-metadata.md. Prints: ID, sheet row, sha256, path, title.
+# mkmeta.py N [ID ...] : makes Metadata files (docx in JSA_HOME/out/metadata) for the N best open scored jobs with total >= `metadata_min_score`, a saved posting and no Metadata Link.
+# Jobs scored again soon (recheck/ not done) are left out. Page format: the plugin's references/job-metadata.md. Prints: ID, sheet row, sha256, path, title.
 # After uploading, put the links in links.json ({ID: url}) and write them to column S with `mkmeta.py links` (prints row and link from the newest export).
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
 import sys,json,os,re,html,subprocess,hashlib,datetime as dt
 from zoneinfo import ZoneInfo
-sys.path[:0]=['/mnt/project-files/top-100/queue','/mnt/project-files/top-100/recheck']
+sys.path[:0]=[CODE+'/top-100/queue',CODE+'/top-100/recheck']
 import next as nx, rnext as rr
-B='/mnt/project-files/top-100/metadata/'; OUT='/home/user/up/meta/'; os.makedirs(OUT,exist_ok=True)
+B=HOME+'/top-100/metadata/'; OUT=HOME+'/out/metadata/'; os.makedirs(OUT,exist_ok=True)
 J=lambda f,z:json.load(open(B+f)) if os.path.exists(B+f) else z
 S=nx.sheet(); links=J('links.json',{})
 if sys.argv[1]=='links':
   for k,u in links.items():
     if k in S and not S[k][1][19]: print(S[k][0],k,u,S[k][1][7],'|',S[k][1][3])
   sys.exit()
-MIN=50
-src=open('/mnt/project-files/metadata-pages/compose.py').read(); exec(src[src.index('def style(p):'):])
+MIN=nx.PROF.get('metadata_min_score',50)
+from docstyle import style
 T=rr.texts(); X=rr.J('sets.json',{'order':[]})['order']; D=set(rr.J('done.json',[])); wait=set(X)-D
 e=lambda s:html.escape(re.sub(r'\.0$','',str(s if s is not None else '')))
-today=dt.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m-%d'); MARK='(new entries go above this line)'
+today=dt.datetime.now(ZoneInfo(nx.PROF.get('timezone','UTC'))).strftime('%Y-%m-%d'); MARK='(new entries go above this line)'
 day=lambda v:(re.match(r'\d{4}-\d\d-\d\d',str(v or '')) or [None])[0]
 R=[(k,n,r) for k,(n,r) in S.items() if r[1] in('New','Resume ready') and isinstance(r[2],(int,float)) and r[2]>=MIN and r[18]=='Deep' and not r[19] and k in T and k not in links and k not in wait]
 if len(sys.argv)>2: R=[x for x in R if x[0] in sys.argv[2:]]

@@ -1,11 +1,12 @@
 # usage: next.py N  -> next N unread jobs that have text, best first, condensed
-import sys,glob; sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys,glob; sys.path.insert(0,CODE+'/top-100/queue')
 from lib import *
 try: import openpyxl
 except ImportError:
   import subprocess; subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','openpyxl']); import openpyxl
 def newest(tab):
-  for f in sorted(glob.glob('/tmp/claude-tool-results/*/mcp-Google_Drive_a1224ba9-blob-*.xlsx'),key=os.path.getmtime,reverse=True):
+  for f in sorted(glob.glob(os.environ.get('JSA_EXPORTS','/tmp/claude-tool-results')+'/*/*Google_Drive*blob*.xlsx'),key=os.path.getmtime,reverse=True):
     if tab in openpyxl.load_workbook(f,read_only=True).sheetnames: return f
 # Since plugin v0.34 the sheet has new columns and status words (E1 is Status). The scripts keep their old positions and words:
 # old() turns a new row into the old order. Works with both layouts. Writing uses the NEW letters, see GUIDE.md.
@@ -22,8 +23,6 @@ def sheet():
     r=old(h,r)
     if r[17]: o[re.sub(r'\.0$','',str(r[17]))]=(n,r)
   return o
-# the user's ranking (12-23): 1 H-1B sponsorship, 2 hear back, 3 top applicant, 4 senior/lead/principal/founding/forward deployed,
-# 5 manager/director/head, 6 solutions architect, 7 program manager. Postings that rule out sponsorship go last.
 INT=J('interest.json')
 CAN=re.compile(r'canada|ontario|quebec|québec|british columbia|alberta|manitoba|nova scotia|new brunswick|saskatchewan|toronto|montr|vancouver|ottawa|calgary|markham|mississauga|kitchener|waterloo, on|brampton|oakville|burnaby|edmonton|winnipeg|kanata|laval\b|, (?-i:ON|QC|BC|AB|MB|NS|SK)\b(?!,? (?:US|United))',re.I)
 _c=CAN
@@ -40,7 +39,7 @@ def nz(s):
 COI=J('coi.json') # company -> [filings, LMIAs, Global Talent Stream, both countries] (built by coi_build.py from Companies of Interest)
 def points(d,y):
   c=nz(d['co']); x=COI.get(c) or [SPN.get(c,0),0,0,0]; n,l,g,b=x; f=re.search(r'fresh \d',str(y or ''))
-  if d['co']=='Brain Co.': return ''
+  if d['co'] in PROF.get('no_sponsor_match',[]): return '' # another company has the same name in the data
   bt=', both countries' if b else ''
   if CAN.search(d['loc']):
     if g: v=(6,f'{g} Global Talent Stream approvals')
@@ -56,20 +55,18 @@ def remote(t,loc):
   if not re.search(r'\bremote\b(?! (?:sens|contr|monitor|diagnos|access|device|update|manag|desktop|firmware|debug|operat|site))|work from home|telecommut',t+' '+loc,re.I): return ''
   L=[re.sub(r'\s+',' ',x).strip() for x in re.split(r'(?<=[.;])\s|\n',t) if RMT.search(x)]
   return ' || '.join(dict.fromkeys(x[:170] for x in L))[:520] or 'location field only: '+loc
+TIERS=[(x['where'],re.compile(x['match'],re.I) if x.get('match') else None,x['rank']) for x in PROF.get('tiers',[])]
 def tier(d,src,t):
-  T=d['title'].lower(); b,y=blocks(t)
+  """reading order inside a group: the first line of `tiers` in profile.json that fits; postings that rule out sponsorship go last"""
+  b,y=blocks(t)
   if b: return 9
-  if y or 'H-1B' in src: return 1
-  if 'hear back' in src: return 2
-  if 'top applicant' in src: return 3
-  if re.search(r'program manager|project manager|\btpm\b|delivery manager',T): return 7
-  if re.search(r'solutions? architect|solutions? engineer',T): return 6
-  if re.search(r'manager|director|head|\bvp\b|vice president|chief|\bcto\b|leader',T): return 5
-  return 4
+  for w,m,r in TIERS:
+    if w=='sponsors' and y or w=='search' and m.search(src) or w=='title' and m.search(d['title']): return r
+  return PROF.get('tier_default',4)
 if __name__=='__main__':
   S=sheet();T=texts();Q=[d for d in J('queue.json',[]) if S.get(d['id'],(0,[0,0]))[1][1]=='Unscored']
   R=[d for d in Q if d['id'] in T]; import datetime
-  cut=str(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)-datetime.timedelta(days=3,hours=8))[:16]; cut=max(cut,'2026-12-23 12:00') # new = found in the last 3 days, after the backlog was built
+  cut=str(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)-datetime.timedelta(days=3,hours=8))[:16] # new = found in the last 3 days
   new=lambda d:str(S[d['id']][1][15])[:16]>cut
   R.sort(key=lambda d:(not new(d),group(d,T[d['id']][0]),tier(d,str(S[d['id']][1][14]),T[d['id']][0]),-float(S[d['id']][1][35] or 0) if new(d) else 0,-d['prio']))
   print('left',len(Q),'with text',len(R),'new',sum(new(d) for d in R))

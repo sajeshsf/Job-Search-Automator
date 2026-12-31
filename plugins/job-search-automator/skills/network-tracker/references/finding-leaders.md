@@ -4,7 +4,7 @@ Aim for people who will still matter if this job doesn't work out. At most 6 pag
 
 ## Whom to pick
 **An employer,** in this order:
-1. The leader the role would report to, or that person's manager: VP, senior director or head of the role's function (engineering, firmware, hardware, software, program management).
+1. The leader the role would report to, or that person's manager: VP, senior director or head of the role's function (engineering, data, design, finance, program management).
 2. The CTO or chief product officer. At a large company, the leader of the division that posted the job is better than a company-wide executive.
 3. The CEO or a founder at a company of up to a few hundred people. At a large company, choose the CEO only when nobody closer is found.
 

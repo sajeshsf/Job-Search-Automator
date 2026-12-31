@@ -6,7 +6,7 @@ import sys,json,re,datetime as dt,os
 import openpyxl
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter as L
-H=os.path.dirname(os.path.abspath(__file__))
+H=os.path.join(os.environ['JSA_HOME'],'daily-tracker') if os.environ.get('JSA_HOME') else os.path.dirname(os.path.abspath(__file__))
 day=dt.date.fromisoformat(sys.argv[1]); mp,npth,rp,out=sys.argv[2:6]; opt=dict(a.split('=',1) for a in sys.argv[6:]); prev=opt.get('prev'); own=opt.get('own'); now=dt.date.fromisoformat(opt.get('now') or sys.argv[1])
 J=lambda n:json.load(open(os.path.join(H,n)))
 state=J('state.json'); inbox=J('daily.json'); cvq=J('cv_queue.json'); T=state['targets']; T['applications']=int(opt.get('apps',T['applications']))
@@ -18,8 +18,8 @@ def d(v):
     m=re.match(r'\d{4}-\d\d-\d\d',str(v or '')); return dt.date.fromisoformat(m[0]) if m else None
 tabs=openpyxl.load_workbook(npth,read_only=True).sheetnames
 A=[x for x in rows(mp,'All jobs') if x['Company']]; N=rows(npth,'People at companies' if 'People at companies' in tabs else 'Network'); R=rows(rp,'Recruiters')
-START=dt.date.fromisoformat(state['project_start'])  # the user: the project starts 2026-12-01; nothing before it counts
-week=lambda x:(x-(START-dt.timedelta(START.weekday()))).days//7+1  # Monday to Sunday, week 1 = Nov 30 to Dec 6
+START=dt.date.fromisoformat(state['project_start'])  # nothing before it counts
+week=lambda x:(x-(START-dt.timedelta(START.weekday()))).days//7+1  # Monday to Sunday, week 1 holds the start
 # Job Ref shown on every task about a job, found from the task's key
 byjob={'app:'+str(x['Job ID'] or x['Job link']):str(x['Job Ref'] or '') for x in A}
 bylink={str(x['Job link']):str(x['Job Ref'] or '') for x in A if x['Job link']}; refset={v for v in byjob.values() if v}
@@ -132,7 +132,7 @@ def hand(i):
     j=[jobs[r] for r in i.get('jobs',[]) if r in jobs]; best=max([num(x['Total score']) for x in j],default=0)
     v=i.get('value') or val(i['warm'],fit(best),urg(dt.date.fromisoformat(i['due']) if i.get('due') else None))
     r=next((x['Final Resume link'] for x in j if x['Final Resume link']),'')
-    return dict(type=i['type'],value=v,key=i['key'],task=i['task'],how=i['how'],open=i.get('open') or (j[0]['Job link'] if j else ''),jobs=i.get('jobs'),resume=i.get('resume') or r,cl=i.get('cl',''),msg=i.get('msg',''),min=i['min'])
+    return dict(type=i['type'],value=v,key=i['key'],task=i['task'],how=i['how'],open=i.get('open') or (j[0]['Job link'] if j else ''),jobs=i.get('jobs'),resume=i.get('resume') or r,cl=i.get('cl',''),msg=re.sub(r'\{resume:(\w+)\}',lambda m:jobs[m[1]]['Final Resume link'] or '',i.get('msg','')),min=i['min'])  # {resume:<Job Ref>} = that job's resume link
 todo=[hand(i) for i in inbox['todo'] if i['key'] not in ticked and (not i.get('from') or dt.date.fromisoformat(i['from'])<=day)]
 # referral asks: one task per person, only jobs nobody was asked about
 handrefs={r for i in inbox['todo']+inbox.get('extra',[]) for r in i.get('jobs',[])}
@@ -145,7 +145,7 @@ for x in ready:
     if (who or co) in ppl or 'ref:'+str(x['Job Ref']) in ticked: continue
     ppl.add(who or co); nm=who.split(' (')[0].split(';')[0].split()[0] if who and not who.startswith('http') and not who.startswith('Friend') else '[Name]'
     refs.append(dict(type='Ask for referral',value=val('friend',fit(x['Total score'])),key='ref:'+str(x['Job Ref'] or x['Job ID']),task=f"{nm if nm!='[Name]' else 'Your contact'}, {co}: {x['Title']}",how="Tick this when it's sent. The one-day wait starts then.",open=x['Job link'],resume=x['Final Resume link'],cl='',
-      msg=f"Hi {nm}, hope you're doing well. I'm looking for my next role, and this one at {co} fits my background: {x['Title']}, {x['Job link']}. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume is attached. No worries at all if it isn't possible. Thanks, {state.get('sign_name','[Your name]')}",min=5))
+      msg=f"Hi {nm}, hope you're doing well. I'm looking for my next role, and this one at {co} fits my background: {x['Title']}, {x['Job link']}. Would you be comfortable referring me? I haven't applied yet, so your referral can go in first. My resume for it: {x['Final Resume link'] or '[resume link]'}. No worries at all if it isn't possible. Thanks, {state['sign_name']}",min=5))
 cv=[dict(type='Improve CV',value=i.get('value',40),key='cv:'+i['id'],task=i['task'],how=i['how']+' Only add what is true.',open=state['cv_link'],resume='',cl='',msg='',min=i['min']) for i in cvq if i['id'] not in done_cv][:T['cv']]
 handapps={'app:'+str(jobs[r]['Job ID'] or jobs[r]['Job link']) for i in inbox['todo'] for r in i.get('jobs',[]) if i['key'].startswith('app:') and r in jobs}
 apps=[a for a in apps if a['key'] not in handapps][:n-sum(t['key'].startswith('app:') for t in todo)]
@@ -154,6 +154,7 @@ more=[a for a in sorted(g2+g3,key=lambda a:-a['value']) if a['key'] not in used]
 S=sorted(todo+apps+refs+notes+cv,key=lambda a:(-a['value'],a['min']))
 assert len({a['key'] for a in S})==len(S)
 mk={m['Key'] for m in mine}; S=[a for a in S if a['key'] not in mk]
+mine.sort(key=lambda m:-(m['Value'] or 0))
 wb=openpyxl.Workbook(); ws=wb.active; ws.title='Today'
 navy='1F3A5F'; fill=lambda c:PatternFill('solid',fgColor=c); F=lambda **k:Font(name='Arial',size=k.pop('size',10),**k); wrap=Alignment(wrap_text=True,vertical='top')
 HD=['Done','#','Task type','Job Ref','Task','What to do','Value','Open','Resume','Cover letter','Message to copy','Min','Key']; W=[7,5,20,20,42,46,8,9,10,12,62,6,12]
@@ -213,7 +214,7 @@ r=tbl(r,['Your effort, last 7 days','You','Target','Reading','Week before'],[
 r=tbl(r,['What comes back','You','What is normal'],[
  ['Moved forward (assessment or interview)',f"{fwd} of {tot} ({fwd/tot:.1%})",'About 3% of cold applications and 40% of referred ones reach an interview (Ashby, 2021 to 2024)'],
  ['Answered, of those sent 7 or more days ago',f"{olda} of {len(old)} ({olda/len(old):.0%})",'Answers take time: the median first interview comes 23 days after the first application (Huntr)'],
- ['Rejections',f"{rej} of your first goal of 100",'Part of the volume, and most give no reason'],
+ ['Rejections',f"{rej} of your first goal of {state.get('rejection_goal',100)}",'Part of the volume, and most give no reason'],
  ['Sent through Easy Apply',f"{easy} of {tot} ({easy/tot:.0%})",'LinkedIn applications get a response 3.1% of the time (Huntr). Company sites and referrals are worth more of your day']])
 c0=r; hist=state['history']; days=[t0-dt.timedelta(i) for i in range(13,-1,-1)]
 r=tbl(r,['Day','Applications','Target','Answers received','Notes sent','Tracker tasks done'],[[f"{x:%a %b} {x.day}",wk(ad,x,x),ap,sum(1 for z,_ in rep if z==x),wk(nd,x,x),hist.get(str(x),'')] for x in days])
@@ -247,12 +248,12 @@ def fmt_requests(l):
     for _,a,b in l['boxes']: box("TODAY",a,b)
     if l['extra_last']>1: box("MORE",1,l['extra_last'])
     q.append({"addConditionalFormatRule":{"index":0,"rule":{"ranges":[{"sheetId":"TODAY","startRowIndex":1,"endRowIndex":100,"startColumnIndex":1,"endColumnIndex":12}],"booleanRule":{"condition":{"type":"CUSTOM_FORMULA","values":[{"userEnteredValue":"=$A2=TRUE"}]},"format":{"textFormat":{"strikethrough":True,"foregroundColorStyle":{"rgbColor":{"red":.5,"green":.5,"blue":.5}}}}}}}})
-    if day>now: q.append({"updateSpreadsheetProperties":{"properties":{"timeZone":"America/Los_Angeles"},"fields":"timeZone"}}); return q
+    if day>now: q.append({"updateSpreadsheetProperties":{"properties":{"timeZone":state.get('timezone','UTC')},"fields":"timeZone"}}); return q
     c=l['chart']
     for t,col in(("On track",(.8,.92,.8)),("Behind",(.98,.85,.75))):
         q.append({"addConditionalFormatRule":{"index":0,"rule":{"ranges":[{"sheetId":"SCORE","startRowIndex":9,"endRowIndex":15,"startColumnIndex":3,"endColumnIndex":4}],"booleanRule":{"condition":{"type":"TEXT_EQ","values":[{"userEnteredValue":t}]},"format":{"backgroundColorStyle":{"rgbColor":dict(zip(("red","green","blue"),col))}}}}}})
     src=lambda k:{"sourceRange":{"sources":[{"sheetId":"SCORE","startRowIndex":c-1,"endRowIndex":c+14,"startColumnIndex":k,"endColumnIndex":k+1}]}}
     q.append({"addChart":{"chart":{"spec":{"title":"Applications a day, last 14 days","basicChart":{"chartType":"COMBO","legendPosition":"BOTTOM_LEGEND","headerCount":1,"domains":[{"domain":src(0)}],"series":[{"series":src(1),"type":"COLUMN","targetAxis":"LEFT_AXIS","colorStyle":{"rgbColor":{"red":.12,"green":.23,"blue":.37}}},{"series":src(2),"type":"LINE","targetAxis":"LEFT_AXIS","colorStyle":{"rgbColor":{"red":.9,"green":.5,"blue":.1}}}]}},"position":{"overlayPosition":{"anchorCell":{"sheetId":"SCORE","rowIndex":3,"columnIndex":7},"widthPixels":640,"heightPixels":340}}}}})
-    q.append({"updateSpreadsheetProperties":{"properties":{"timeZone":"America/Los_Angeles"},"fields":"timeZone"}})
+    q.append({"updateSpreadsheetProperties":{"properties":{"timeZone":state.get('timezone','UTC')},"fields":"timeZone"}})
     return q
 json.dump(fmt_requests(dict(boxes=boxes,last=last,extra_last=e2-1,chart=c0)),open(os.path.splitext(out)[0]+'.requests.json','w'),separators=(',',':'))

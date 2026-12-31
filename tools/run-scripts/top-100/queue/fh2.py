@@ -1,7 +1,8 @@
 # fh2.py : second look on freehire.me for queued jobs still without text, by company (one search each), then title alone
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
 import sys,json,re,time,difflib,collections
-sys.argv=['x','0']; exec(open('/mnt/project-files/top-100/queue/fh.py').read().split("SKIP=")[0])
-sys.path.insert(0,'/mnt/project-files/top-100/queue')
+sys.argv=['x','0']; exec(open(CODE+'/top-100/queue/fh.py').read().split("SKIP=")[0])
+sys.path.insert(0,CODE+'/top-100/queue')
 import lib
 T=lib.texts(); M=[d for d in Q if d['id'] not in T]; print('missing',len(M),flush=True)
 def geth(q,n):

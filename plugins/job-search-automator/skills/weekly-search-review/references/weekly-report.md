@@ -17,7 +17,7 @@ Title: `Weekly job search review – <YYYY-MM-DD>`
 9. **Market trends** (about half a page; from `market-trends`):
    - **In your data:** a short table, This week | 4 weeks before | Change, for postings per search, average fit, the 3 keywords rising most in the JDs, remote share, the share blocked by work authorization, and the share where the posting or the company's record shows sponsorship.
    - **In the market:** 3 to 5 bullets, one per topic (demand for the role, skills, immigration and sponsorship, remote and location), each with what it means for this user and a source with its date.
-10. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. Say which Settings row or scoring input changes. For example: "Add a 'Director, Embedded Software' search row: the 6 director-level jobs this week averaged 78 against 64 overall." or "Add 'edge AI' to the domain words: it appeared in 9 of 40 JDs, up from 2 of 35, and job-market reports name it a growing skill (source, date)."
+10. **Search strategy for next week:** 3 to 5 numbered, specific changes, each with the data behind it. Say which Settings row or scoring input changes. For example: "Add a 'Director, Data Platform' search row: the 6 director-level jobs this week averaged 78 against 64 overall." or "Add 'streaming' to the domain words: it appeared in 9 of 40 JDs, up from 2 of 35, and job-market reports name it a growing skill (source, date)."
 11. **Questions for you:** anything marked Ask, plus any strategy change that needs the user's call.
 
 ## Weekly tab

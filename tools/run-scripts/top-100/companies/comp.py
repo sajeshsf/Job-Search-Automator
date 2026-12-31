@@ -1,13 +1,15 @@
-import sys;sys.path.insert(0,'/tmp/work/run')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+WORK=os.environ.get('JSA_WORK','/tmp/work') # downloads and results in between
+import sys;sys.path.insert(0,CODE+'/top-100/companies')
 from match import *
 P=Ix(load(glob.glob(D+'PERM*.json')));L=Ix(load(glob.glob(D+'LCA*.json')))
 _E={k:[v[0],v[1],set()] for k,v in json.load(open(D+'LMIA.json')).items()};_Q={k:v[3] for k,v in json.load(open(D+'LMIA.json')).items()}
 X=Ix(_E)
-q=json.load(open('/mnt/project-files/top-100/queue/queue.json'))
+q=json.load(open(HOME+'/top-100/queue/queue.json'))
 cj=collections.Counter(d['co'] for d in q)
 R=[]
-AL={'Raytheon':['RTX Corporation','Raytheon Company'],'Collins Aerospace':['Rockwell Collins','RTX Corporation'],'Citi':['Citibank','Citigroup','Citigroup Technology'],'Meta':['Meta Platforms'],'JPMorganChase':['JPMorgan Chase & Co','JPMorgan Chase Bank'],'JPMorgan Chase & Co.':['JPMorgan Chase & Co'],'GE Aerospace':['General Electric Company','GE Aerospace'],'CNH':['CNH Industrial America','CNH America'],'Walmart':['Wal-Mart Associates','Walmart Inc'],'Bosch USA':['Robert Bosch'],'Bosch':['Robert Bosch'],'PwC':['PricewaterhouseCoopers Advisory Services','PwC US Consulting'],'CVS Health':['CVS Pharmacy','CVS Health','Aetna Resources'],'BNY':['The Bank of New York Mellon'],'nVent':['Hoffman Enclosures','nVent'],'SAIC':['Science Applications International Corporation'],'Rivian and Volkswagen Group Technologies':['Rivian and VW Group Technology','Rivian and Volkswagen Group Technologies'],'Zipline':['Zipline International'],'EY':['Ernst & Young U.S.'],'Google':['Google LLC'],'Amazon':['Amazon.com Services','Amazon Web Services','Amazon Development Center U.S.'],'Stryker':['Stryker Employment Company','Stryker Corporation'],'Intuitive':['Intuitive Surgical Operations','Intuitive Surgical'],'Hewlett Packard Enterprise':['Hewlett Packard Enterprise'],'Johnson & Johnson':['Johnson & Johnson','Janssen Research & Development','Ethicon'],'Medtronic':['Medtronic','Covidien'],'Stellantis':['FCA US','Stellantis'],'Uber':['Uber Technologies'],'Wayve':['Wayve Technologies','Wayve'],'Block':['Block Inc'],'BMW':['BMW of North America'],'Disney':['Disney Worldwide Services'],'American Express':['American Express Travel Related Services'],'Bank of America':['Bank of America'],'Archer':['Archer Aviation'],'HARMAN International':['Harman International Industries'],'GE HealthCare':['GE Healthcare','GE Precision Healthcare','GE Medical Systems'],'GE Vernova':['GE Vernova Operations','GE Grid Solutions'],'Eaton':['Eaton Corporation'],'Honeywell':['Honeywell International'],'Honeywell Technologies':['Honeywell International'],'Sony':['Sony Corporation of America','Sony Interactive Entertainment'],'Lucid Motors':['Lucid USA','Lucid Group'],'Aurora':['Aurora Operations'],'Nuro':['Nuro'],'Joby Aviation':['Joby Aero'],'Figure':['Figure AI'],'Applied Intuition':['Applied Intuition'],'Cadence':['Cadence Design Systems'],'AVEVA':['AVEVA Software'],'GSK':['GlaxoSmithKline'],'Kodiak':['Kodiak Robotics'],'Motional':['Motional AD'],'Honeywell Aerospace':['Honeywell International'],'Dell Technologies':['Dell USA','Dell Products'],'Milwaukee Tool':['Milwaukee Electric Tool'],'onsemi':['Semiconductor Components Industries'],'Cerence AI':['Cerence Operating Company'],'Generac':['Generac Power Systems'],'Royal Bank of Canada':['RBC'],'RBC':['Royal Bank of Canada']}
-ONLY={'Archer','Antares','Block','Figure','Meta','Aurora','Cadence','AVEVA','GSK','Kodiak','Compass','Real','Vantage'}
+PROF=json.load(open(HOME+'/profile.json')); AL=PROF.get('company_legal_names',{}) # name on job sites -> names in the government files
+ONLY=set(PROF.get('company_exact_only',[])) # short names that match too much: use only their legal names
 def cnt(ix,c):
   ns=[c]+AL.get(c,[]) if c not in ONLY else AL.get(c,[])
   m=set()
@@ -16,4 +18,4 @@ def cnt(ix,c):
 AG=re.compile(r"staffing|recruit|talent|consultants?\b|search group|ladders|jobgether|robert half|kforce|actalent|randstad|insight global|aerotek|teksystems|harvey nash|lumicity|cybercoders|motion recruitment|apex systems|collabera|experis|manpower|adecco|hays|michael page|jobot|dice|lensa|beaconfire|addison|crg|nr consulting|imcs|maxonic|intellectt|applab|itechstack|open systems inc",re.I)
 for c,n in cj.items():
   p=cnt(P,c);l=cnt(L,c);R.append(dict(co=c,jobs=n,perm=p[0],permn=p[2],lca=l[0],chg=l[1],lcan=l[2],agency=bool(AG.search(c))))
-json.dump(R,open('/tmp/work/data/comp.json','w'))
+json.dump(R,open(WORK+'/data/comp.json','w'))

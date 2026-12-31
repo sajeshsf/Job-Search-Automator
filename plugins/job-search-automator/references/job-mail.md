@@ -13,7 +13,7 @@ after:<date> -in:sent -in:chats {from:greenhouse.io from:greenhouse-mail.io from
 **2. Companies applied to**
 From the rows of `All jobs` with Status `Applied`, `Shortlisted` or `Rejected`, the companies of rows with Applied Date (AC) in the last 90 days and Status not `Rejected`, in groups of at most 15:
 ```
-after:<date> -in:sent -in:chats {"Acme" "Beta Robotics" ...}
+after:<date> -in:sent -in:chats {"Acme" "Beta Foods" ...}
 ```
 Use each company's short name (drop `Inc`, `LLC` and the like). Skip names shorter than 4 letters and names that are everyday words (such as `Box` or `Square`): those match through search 1 only.
 

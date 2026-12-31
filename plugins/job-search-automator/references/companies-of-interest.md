@@ -1,6 +1,6 @@
 # Companies of Interest
 
-A separate Google Sheet in the `Job Search Automator` folder that lists the employers whose openings are looked up first, every day, on the web (Sam, 2026-12-23). The user can add, remove or switch off companies at any time; each run reads the file fresh. For a user who needs a work permit it holds the companies that sponsor one. Anyone else can list the companies they want to work for; an empty or missing file just means this step has nothing to do.
+A separate Google Sheet in the `Job Search Automator` folder that lists the employers whose openings are looked up first, every day, on the web. The user can add, remove or switch off companies at any time; each run reads the file fresh. For a user who needs a work permit it holds the companies that sponsor one. Anyone else can list the companies they want to work for; an empty or missing file just means this step has nothing to do.
 
 ## Layout
 Spreadsheet name `Companies of Interest`, one tab `Companies`, header in row 1 (frozen), one row per company:
@@ -23,7 +23,7 @@ Spreadsheet name `Companies of Interest`, one tab `Companies`, header in row 1 (
 Find columns by their header, not their letter. "A company of interest" everywhere else means a row here whose Search isn't `no`. Match names as the company part of the repost key does.
 
 ## The two groups
-The counts decide the group, so no column is needed for it. Group 1 always comes before group 2 (Sam, 2026-12-23):
+The counts decide the group, so no column is needed for it. Group 1 always comes before group 2:
 1. **Group 1:** C and D both above 0 (sponsors H-1B and files for green cards), and every company the user added without counts.
 2. **Group 2, Canada:** any other company with F or G above 0. It counts only for jobs in Canada: a job of such a company elsewhere is treated like any other job.
 

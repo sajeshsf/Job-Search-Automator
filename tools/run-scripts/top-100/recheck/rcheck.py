@@ -1,5 +1,6 @@
 # rcheck.py : check the last batch against a fresh export, add good rows to done.json
-import sys,json,re; sys.path.insert(0,'/mnt/project-files/top-100/recheck'); sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys,json,re; sys.path.insert(0,CODE+'/top-100/recheck'); sys.path.insert(0,CODE+'/top-100/queue')
 import rnext as R, next as nx, lib, statistics as st
 S=nx.sheet();T=R.texts();L=R.J('last.json',{});D=R.J('done.json',[]);bad=[];ok=[];dl=[];O=R.J('sets.json',{})
 for k,(ai,tot,stt) in L.items():

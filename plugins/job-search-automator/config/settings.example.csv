@@ -7,7 +7,7 @@ recipe_applied,log-application; application-calendar; network-tracker; rank-jobs
 recipe_weekly,rejection-reasons; market-trends; weekly-search-review,
 linkedin_search,off,
 search,Example: Engineering Manager,https://www.linkedin.com/jobs/search/?keywords=Engineering%20Manager&location=United%20States&f_TPR=r604800
-search,Example: Staff Firmware Engineer,https://www.linkedin.com/jobs/search/?keywords=Staff%20Firmware%20Engineer&location=Germany&f_TPR=r604800
+search,Example: Staff Data Engineer,https://www.linkedin.com/jobs/search/?keywords=Staff%20Data%20Engineer&location=Germany&f_TPR=r604800
 max_jobs_per_search,1000,
 max_linkedin_requests,250,
 night_start,23:00,

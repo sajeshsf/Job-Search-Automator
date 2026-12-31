@@ -1,6 +1,7 @@
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
 import json,re,time,subprocess,difflib,os,sys,html,urllib.parse as up
-P='/mnt/project-files/top-100/queue/fh.json'
-Q=json.load(open('/mnt/project-files/top-100/queue/queue.json')); D=json.load(open(P)) if os.path.exists(P) else {}
+P=HOME+'/top-100/queue/fh.json'
+Q=json.load(open(HOME+'/top-100/queue/queue.json')); D=json.load(open(P)) if os.path.exists(P) else {}
 AB={'sr':'senior','mgr':'manager','eng':'engineer','engr':'engineer','swe':'software engineer','ii':'2','iii':'3','iv':'4'}
 def N(s): return ' '.join(AB.get(w,w) for w in re.sub(r'[^a-z0-9+#]+',' ',re.sub(r'\(.*?\)',' ',s.lower())).split())
 def C(s): return re.sub(r'[^a-z0-9]','',re.sub(r"\b(inc|llc|ltd|corp|corporation|company|co|technologies|technology|group|the)\b",'',re.sub(r'\(.*?\)','',s.lower())))
@@ -15,7 +16,7 @@ def get(q):
     if c=='429': time.sleep(65); continue
     time.sleep(3)
   return None
-SKIP={k for f in ('li.json','added.json') if os.path.exists('/mnt/project-files/top-100/queue/'+f) for k in json.load(open('/mnt/project-files/top-100/queue/'+f))}
+SKIP={k for f in ('li.json','added.json') if os.path.exists(HOME+'/top-100/queue/'+f) for k in json.load(open(HOME+'/top-100/queue/'+f))}
 fail=0
 for d in Q[:int(sys.argv[1])]:
   if d['id'] in D or d['id'] in SKIP: continue

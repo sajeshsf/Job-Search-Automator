@@ -63,7 +63,7 @@ Append a Runs row with Type `Migration`: date, time, `Success`, rows in `All job
 
 ## Moving to views of All jobs (v0.18.0)
 
-Up to v0.17 the scan rebuilt `Top jobs` as stored rows each run, and `Applied` and `Expired` held their own copies of jobs, so one job could sit in two or three tabs. Since v0.18.0 (Sam's rule: no job stored twice) `All jobs` holds every row, and `Top jobs`, `Applied` and `Expired` are live, read-only formula views of it (see `sheet-layout.md` and `references/sheet-views.md`). Run this once, the first time a run finds no `Applied Date` header in `All jobs` AA, or stored rows (no formula in A2) in a view tab. It runs unattended, like the scan.
+Up to v0.17 the scan rebuilt `Top jobs` as stored rows each run, and `Applied` and `Expired` held their own copies of jobs, so one job could sit in two or three tabs. Since v0.18.0 (no job stored twice) `All jobs` holds every row, and `Top jobs`, `Applied` and `Expired` are live, read-only formula views of it (see `sheet-layout.md` and `references/sheet-views.md`). Run this once, the first time a run finds no `Applied Date` header in `All jobs` AA, or stored rows (no formula in A2) in a view tab. It runs unattended, like the scan.
 
 **Write safely.** Write with the values API or `updateCells` only. Never use `copyPaste`, `cutPaste` or `repeatCell`, and never set a filter or sort with `sortSpecs`: the user's filter on `All jobs` makes the first three skip hidden rows, and a sort moves only the filter's columns. Find every row by Job ID or job link, never by position.
 
@@ -83,7 +83,7 @@ Up to v0.17 the scan rebuilt `Top jobs` as stored rows each run, and `Applied` a
 
 ## Same columns in every view (v0.19.0)
 
-Up to v0.18 the `Top jobs`, `Applied` and `Expired` views each had their own column order. Since v0.19.0 (Sam, 2026-12-23: the same columns in the same order everywhere, for muscle memory) every view starts with `All jobs` A to Q in the same order, and its own extra columns come after Q. Only the views change: nothing is written to `All jobs`, and no job row moves.
+Up to v0.18 the `Top jobs`, `Applied` and `Expired` views each had their own column order. Since v0.19.0 (the same columns in the same order everywhere, for muscle memory) every view starts with `All jobs` A to Q in the same order, and its own extra columns come after Q. Only the views change: nothing is written to `All jobs`, and no job row moves.
 
 Run this once, unattended, the first time a run finds that `Top jobs` E1 is not `Job link`.
 
@@ -108,7 +108,7 @@ Run this once too, the first time a run finds that the formula in `All jobs` AI1
 
 ## One Total score, and Unscored jobs (v0.24.0)
 
-Up to v0.23 column C of `All jobs` held the CV match only, or an estimate for jobs nobody had read, while `Top jobs` was sorted by a second score. Since v0.24.0 (Sam, 2026-12-23) there is one score, the **Total score** from 0 to 100, in column C everywhere. A job that hasn't been read in full has the Status `Unscored` and no score, and there is no `To score` tab.
+Up to v0.23 column C of `All jobs` held the CV match only, or an estimate for jobs nobody had read, while `Top jobs` was sorted by a second score. Since v0.24.0 there is one score, the **Total score** from 0 to 100, in column C everywhere. A job that hasn't been read in full has the Status `Unscored` and no score, and there is no `To score` tab.
 
 Run this once, unattended, the first time a run finds that `All jobs` AI1 isn't `CV fit`. It works from any layout of v0.18 or later, and replaces the v0.22 and v0.23 updates.
 

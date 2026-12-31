@@ -1,0 +1,21 @@
+{
+ "sign_name": "Alex",
+ "closing": "I'm looking at data platform roles and would like to connect.",
+ "facts": {"team": "I built a data engineering team from 2 to 9."},
+ "points": {
+  "visa": {"us": [[100, 30], [10, 24], [1, 14], [0, 5]], "canada": [[5, 30], [1, 24], [0, 18]], "both_countries": 5, "agency": 10, "agency_files_itself": 14},
+  "role": {"exact": 25, "related": 17, "general": 10},
+  "location": {"fits": 20, "region_only": 15, "canada": 12, "us": 8},
+  "leadership": {"hires_leaders": 10, "some": 6, "none": 2},
+  "openings": [[5, 5], [1, 3], [0, 0]],
+  "connection": {"1": 5, "2": 3, "3": 0}
+ },
+ "companies": {
+  "Acme": {"filings": 140, "both_countries": true, "region_job_fits": true, "matching_openings": 6},
+  "Example Staffing": {"agency": true, "filings": 0}
+ },
+ "people": [
+  {"name": "Jordan Example", "company": "Acme", "region": "target", "role_match": "exact", "degree": 2, "opener": "I saw you recruit data engineers at Acme.", "fact": "team"},
+  {"name": "Casey Sample", "company": "Example Staffing", "region": "us", "role_match": "related", "degree": 3, "runs_team": true, "opener": "I saw you place data engineers.", "fact": "team"}
+ ]
+}

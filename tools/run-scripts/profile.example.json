@@ -1,0 +1,44 @@
+{
+ "timezone": "America/Chicago",
+ "years_met": 8,
+ "metadata_min_score": 50,
+ "field_words": ["data", "analytics"],
+ "patterns": {
+  "DEF": "example defense",
+  "NOS": "^example staffing",
+  "CLR": "clearance|ts/sci|secret",
+  "JR": "intern\\b|internship|junior|new grad",
+  "MAIN": "data (engineer|platform|architect)|analytics engineer",
+  "NEAR": "\\betl\\b|warehouse|machine learning platform",
+  "OTHER": "\\bsales\\b|recruit|marketing|nurse",
+  "MGR": "manager|director|head of",
+  "LEAD": "\\blead\\b|principal|staff|senior",
+  "TPM": "program manager|project manager",
+  "PLACE_OK": "united states|canada|(?-i:, [A-Z]{2}\\b)",
+  "PLACE_NO": "germany|india\\b|united kingdom"
+ },
+ "title_fixes": [["\\bdwh\\b", "warehouse", ""]],
+ "title_rules": [
+  {"any": ["JR"], "score": 0, "group": ""},
+  {"any": ["MAIN"], "score": 78, "lead": 86, "manager": 90, "program": 90, "group": "data platform"},
+  {"any": ["OTHER"], "score": 0, "group": ""},
+  {"any": ["NEAR"], "score": 60, "lead": 70, "manager": 74, "group": "related"}
+ ],
+ "tiers": [
+  {"where": "sponsors", "rank": 1},
+  {"where": "search", "match": "sponsorship", "rank": 1},
+  {"where": "title", "match": "manager|director|head", "rank": 3}
+ ],
+ "tier_default": 2,
+ "no_sponsor_match": [],
+ "company_legal_names": {"Acme": ["Acme Holdings", "Acme Data Services"]},
+ "company_exact_only": ["Acme"],
+ "new_jobs": {
+  "groups": ["data platform"],
+  "groups_if": ["related"],
+  "text": "data platform|analytics",
+  "title": "data|analytics",
+  "not_title": "intern|university"
+ },
+ "sweep_queries": ["data platform engineer", "data engineering manager"]
+}

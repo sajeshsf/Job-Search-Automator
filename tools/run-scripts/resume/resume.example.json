@@ -1,0 +1,23 @@
+{
+ "name": "ALEX EXAMPLE",
+ "template_paragraphs": {"name": 0, "contact": 1, "title": 2, "summ": 3, "h": 4, "emp": 5, "role": 6, "b": 7, "sk": 20},
+ "jobs": [
+  {"key": "A", "heading": ["Acme", "Springfield, IL", "Data Engineering Manager", "Jan 2022 – Present"], "max": 6},
+  {"key": "B", "heading": ["Example Labs", "Springfield, IL", "Data Engineer", "Jun 2016 – Dec 2021"], "max": null},
+  {"key": "C", "heading": ["Sample Co", "Springfield, IL", "Analyst", "Jan 2015 – May 2016"], "max": 2, "min": 1, "picks_set_length": true}
+ ],
+ "education": ["Example University", "Springfield, IL", "BSc, Computer Science", "2011 – 2015"],
+ "education_line": "E1",
+ "recognition": ["Recognition", "Employee of the year, Acme"],
+ "pinned_skills": {"SQL": 0},
+ "bullets": {
+  "A1": "Built a data engineering team from 2 to 9.",
+  "A2": "Moved 40 pipelines to a new warehouse.",
+  "B1": "Wrote the batch jobs behind the sales reports.",
+  "B2": "Cut the nightly load from 6 hours to 2.",
+  "C1": "Made weekly reports for three departments.",
+  "E1": "Project: a course planner with a public API."
+ },
+ "skills": {"data": ["Data", "SQL, Python, Airflow, dbt, Spark"]},
+ "archetypes": {"mgr": {"A": "A1 A2", "B": "B2 B1", "C": "C1", "S": "data"}}
+}

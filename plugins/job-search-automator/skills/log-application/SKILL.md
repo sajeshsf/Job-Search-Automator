@@ -14,6 +14,7 @@ Find each job by Job Ref, link, or company and title. If two open jobs fit, ask 
 - **"Not interested in X":** Status `Expired`, Reason `Not interested`.
 - **"I know someone there":** add the company and person to the `Connections` tab and mark that company's open jobs, as `${CLAUDE_PLUGIN_ROOT}/references/referrals.md` says. The same for a LinkedIn connections export they upload.
 - **"I asked <person> for a referral"** or **"<person> referred me":** Stage and Next follow-up as `referrals.md` says: `Referral asked <date>` and two days later (one full day for the friend to answer), or `Referred <date>` and that day.
+- **"Write the note to <person>"** for a referral: write it as "The note to the friend" in `referrals.md` says, always with the job link and the Drive link of the resume for that job. Leave Stage blank until the user says it was sent.
 - **Anything they say about the job:** add it to Notes in their words, after what is there.
 - **"I messaged <person>":** if the person is in `People at companies` or `Recruiters` of the `Networking` sheet, update their Status and Date sent, and nothing else.
 

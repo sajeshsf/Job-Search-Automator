@@ -25,7 +25,7 @@ Keep the `Progress` tab right, as the job record says under Progress: read it at
 When you stop, say exactly what the user must do in one or two lines, and what will happen automatically after that.
 
 ## Which model does what
-Sam, 2026-12-23: a lighter model for the analysis, the top model for anything written in the user's name.
+A lighter model for the analysis, the top model for anything written in the user's name.
 - **`fast`** is for reading and scoring jobs, on helpers with the `scoring_model` setting. In Claude it means Sonnet, which agreed with the top model in a 40-job test; Haiku didn't. A model id or name in the setting is used as it is.
 - **`best`** is the most capable model the tool offers.
 - **Everything written for the user or in their name** is made by `best`: tailored resumes, cover letters, connection notes, pitches, reply drafts, and the Metadata pages. Do it in the main run, or in a helper on that model. Never hand it to a lighter helper, not even for a first draft.

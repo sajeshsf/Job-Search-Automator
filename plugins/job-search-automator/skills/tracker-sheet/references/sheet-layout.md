@@ -1,9 +1,9 @@
 # Sheet layout
 
-Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0, Sam 2026-12-20). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: `migrations-before-v0.34.md`, then the v0.34 part of `migrations.md`; SKILL.md says which parts.
+Every job lives in one tab of the master sheet `Job Search Master`: `All jobs` (since v0.18.0). `Top jobs`, `Applied` and `Expired` are **live, read-only views** of it, made by formulas, so no job is ever stored twice. Runs write only to `All jobs`; the user edits Status only in `All jobs`. The view formulas and how to install them are in `sheet-views.md`. Create a missing tab with its header row. Older layouts are moved in once: `migrations-before-v0.34.md`, then the v0.34 part of `migrations.md`; SKILL.md says which parts.
 
 ## All jobs tab (master sheet)
-Every new job card the sweep reads (since v0.17.0), one row per job, appended by each run. Most rows are **Quick** rows: only the card was read, and their Status is `Pre-score`. The jobs read in full are **Deep** rows. Applications the user made elsewhere are **Manual** rows. Header row, columns A to AO, in exactly this order: A to J are the ten columns of `Top jobs`, K to U the user's other columns (Sam, 2026-12-30), V to AO the run columns, of which Applied Date (AC) and Last Update Date (AE) stay in sight too:
+Every new job card the sweep reads (since v0.17.0), one row per job, appended by each run. Most rows are **Quick** rows: only the card was read, and their Status is `Pre-score`. The jobs read in full are **Deep** rows. Applications the user made elsewhere are **Manual** rows. Header row, columns A to AO, in exactly this order: A to J are the ten columns of `Top jobs`, K to U the user's other columns, V to AO the run columns, of which Applied Date (AC) and Last Update Date (AE) stay in sight too:
 
 | Column | Header | Value |
 |---|---|---|
@@ -49,7 +49,7 @@ Every new job card the sweep reads (since v0.17.0), one row per job, appended by
 | AN | Contacts | Written by the `find-contacts` skill for the first `contacts_n` Top jobs: `Name (Title) – score – link – via <source>`, up to 3, or `None found <date>`; blank for others |
 | AO | Stage | The detail behind Status: `Received`, `Details asked`, `Assessment`, `Interview` or `Offer`, written by `inbox-status`; `Referral asked <date>` or `Referred <date>` before the application, with the day the wait ends in Next follow-up (`${CLAUDE_PLUGIN_ROOT}/references/referrals.md`). It stays when the job is rejected, so it shows how far the application got |
 
-Group columns V to AB, AD, and AF to AO, and collapse the groups when creating the tab, so the user sees A to U, Applied Date (AC) and Last Update Date (AE): the columns Sam listed (2026-12-30). Freeze row 1. Add a dropdown on E with the eight statuses and one on F with the five apply types, both only as a warning (`strict` false), below the header row.
+Group columns V to AB, AD, and AF to AO, and collapse the groups when creating the tab, so the user sees A to U, Applied Date (AC) and Last Update Date (AE): the user's own columns. Freeze row 1. Add a dropdown on E with the eight statuses and one on F with the five apply types, both only as a warning (`strict` false), below the header row.
 
 **Header names from v0.34.0:** where row 1 still says `Posted`, `Found` or `Last update`, write `Posted Date`, `Found Date` and `Last Update Date` in Q1, R1 and AE1, install the `Applied` and `Expired` formulas of `sheet-views.md` again, and show AC and AE. Nothing else moves.
 
@@ -57,7 +57,7 @@ Group columns V to AB, AD, and AF to AO, and collapse the groups when creating t
 
 **Check the header before every write.** A run looks up each column by its header name in row 1. If E1 isn't `Status`, the sheet has an older layout: write nothing and run the v0.34 part of `migrations.md` first.
 
-**Status** (E), one of eight values (Sam, 2026-12-30):
+**Status** (E), one of eight values:
 | Status | Meaning | Set by |
 |---|---|---|
 | `Pre-score` | Open, only its card was read. Every new scanned row starts here, and stays here when its title is no match or its description can't be found | the skill that adds the job |
@@ -81,9 +81,9 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` or `Shortlisted` row. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (find it by its header) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Scoring, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and every job a referral was asked for further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
+The best `top_n` (Scoring, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and every job a referral was asked for further down, so a finished resume stays in sight until the user applies even when the list grows past 25, in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
 
-It has **exactly these ten columns, in this order** (Sam, 2026-12-30): `Job Ref | Company | Title | Total score | Status | Apply type | Job link | Final Resume link | Final CL link | Connection`. Never add another column to it. Everything else about a job is in `All jobs`.
+It has **exactly these ten columns, in this order**: `Job Ref | Company | Title | Total score | Status | Apply type | Job link | Final Resume link | Final CL link | Connection`. Never add another column to it. Everything else about a job is in `All jobs`.
 
 The run never writes this tab. At the end of each scoring run, read it back and, for each row with a blank Job Ref, write the Job Ref to that job's `All jobs` A (find it by link). That read is also the ranking the later skills use.
 

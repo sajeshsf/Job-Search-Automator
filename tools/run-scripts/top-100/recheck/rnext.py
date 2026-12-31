@@ -1,7 +1,8 @@
 # rnext.py N [K] : next N scored jobs to score again (outside runs, or scored without a posting), best total first, split in K files /tmp/r1.txt.. ; done ids in done.json
-import sys,json,re,os,glob; sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys,json,re,os,glob; sys.path.insert(0,CODE+'/top-100/queue')
 import next as nx, lib
-B='/mnt/project-files/top-100/recheck/'; J=lambda f,z:json.load(open(B+f)) if os.path.exists(B+f) else z
+B=HOME+'/top-100/recheck/'; J=lambda f,z:json.load(open(B+f)) if os.path.exists(B+f) else z
 def texts():
   T=lib.texts() # saved texts (li.json = Job Postings) first
   X=J('found.json',{}); 

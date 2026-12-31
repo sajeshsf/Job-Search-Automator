@@ -1,8 +1,9 @@
 # boards.py : postings of queued jobs without text from the companies' own Greenhouse, Lever and Ashby boards -> boards.json
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
 import sys,json,re,time,subprocess,difflib,collections
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0,'/mnt/project-files/top-100/queue')
-src=open('/mnt/project-files/top-100/queue/fh.py').read(); a=sys.argv; exec(src.split("def get(q)")[0]); import lib
+sys.path.insert(0,CODE+'/top-100/queue')
+src=open(CODE+'/top-100/queue/fh.py').read(); a=sys.argv; exec(src.split("def get(q)")[0]); import lib
 T=lib.texts(); M=[d for d in Q if d['id'] not in T]; G=collections.defaultdict(list); [G[d['co']].append(d) for d in M]
 def cj(u):
   r=subprocess.run(['curl','-s','-m','40','-w','\n%{http_code}',u],capture_output=True,text=True).stdout; b,_,c=r.rpartition('\n')
@@ -25,7 +26,7 @@ def boards(co):
     if j: R+=[(x['title'],x.get('location') or '',x['jobUrl'],txt(x.get('descriptionHtml') or '')) for x in j.get('jobs',[])]
     if R: break
   return co,R
-P2='/mnt/project-files/top-100/queue/boards.json'
+P2=HOME+'/top-100/queue/boards.json'
 try: B=json.load(open(P2))
 except Exception: B={}
 nb=n=0

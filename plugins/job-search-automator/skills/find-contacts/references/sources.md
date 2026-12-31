@@ -13,7 +13,7 @@ Use the Hiring contact saved in the `Postings` tab. Open the job link only when 
 Use the people search results page, not profiles:
 `https://www.linkedin.com/search/results/people/?keywords=<words>&currentCompany=<company id>` when the company id is known (from the company page link), otherwise `keywords=<company> <words>`.
 Run at most two searches per company:
-- the team's leader: the role's function plus a manager word, for example `firmware manager`, `embedded director`, `head of platform`;
+- the team's leader: the role's function plus a manager word, for example `data manager`, `analytics director`, `head of platform`;
 - the hiring side: `recruiter` or `talent` plus the function, for example `technical recruiter engineering`.
 Read the first page of results only: name, headline (title), location, profile link. Prefer people in the job's location or region.
 

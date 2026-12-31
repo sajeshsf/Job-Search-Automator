@@ -1,5 +1,5 @@
 # The unscored list
-There is no tab for it (Sam, 2026-12-23): unscored jobs are the `All jobs` rows with Status `Pre-score`. Read **every** one with a blank Gaps (M), from any day, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`.
+There is no tab for it: unscored jobs are the `All jobs` rows with Status `Pre-score`. Read **every** one with a blank Gaps (M), from any day, in the reading order of `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`.
 - **With the Sheets connector:** read `All jobs` A to AO, the `search` rows of Settings, `Companies of Interest` and column A of `Postings` once, and filter and sort the result with a short script. Don't read it into the conversation.
 - **Through the page:** run this in the tab that has the sheet open, with the sheet's id and the gid of `All jobs`:
   ```js

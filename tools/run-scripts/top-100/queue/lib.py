@@ -1,5 +1,6 @@
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
 import json,re,os,html
-P='/mnt/project-files/top-100/queue/'
+P=HOME+'/top-100/queue/'
 J=lambda f,z=None:json.load(open(P+f)) if os.path.exists(P+f) else ({} if z is None else z)
 KEY=re.compile(r"already have (?:\w+ ){0,3}authoriz|sponsor|visa|citizen|\bus persons?\b|clearance|ts/sci|itar\b|green card|lawfully admitted|permanent resident",re.I)
 BL=re.compile(r"ineligible for.{0,40}sponsor|already have (?:\w+ ){0,3}authoriz|\b(?:not|unable|cannot|can't|won't|isn't|no|without)\b.{0,70}(?:sponsor|visa)|sponsorship.{0,40}(?:not (?:available|offered|provided|eligible|be)|unavailable|is not)|\bus citizen(?!s and)|\bus persons?\b|(?:active|current|obtain|maintain|eligib\w+ for|hold|require).{0,60}(?:clearance|ts/sci)|(?:secret|ts/sci).{0,20}clearance|clearance.{0,20}required|\bitar\b|green card (?:holders?|or)|lawfully admitted",re.I)
@@ -43,9 +44,10 @@ def same(a,b):
   if '(' in a or '(' in b or ' - ' in a or ' - ' in b: return difflib.SequenceMatcher(None,n(a),n(b)).ratio()>=.86
   return True
 FOREIGN=re.compile(r'Bengaluru|Hungary|Sweden|Israel|Spain|France|Portugal|Netherlands|Japan|Taiwan|China|Emirates|Bangalore|Hyderabad|Pune|Gurugram|Chennai|India$|United Kingdom|, UK$|, GB$|^London$|^UK$|Pakistan|Malaysia|Poland|, it$|, RO,|, IN,|Sydney|Australia|Singapore|Dublin|Ireland|Germany|Mexico|Brazil')
-GEN=set('senior sr staff principal lead leader software engineer engineering engineers manager director developer development technical program project architect ii iii iv i 1 2 3 4 of and the head team systems system embedded firmware solutions product vice president tpm member'.split())
+PROF=json.load(open(HOME+'/profile.json')) if os.path.exists(HOME+'/profile.json') else {} # the user's own choices, see profile.example.json
+GEN=set('senior sr staff principal lead leader software engineer engineering engineers manager director developer development technical program project architect ii iii iv i 1 2 3 4 of and the head team systems system solutions product vice president tpm member'.split())|set(PROF.get('field_words',[]))
 def generic(t): return not [w for w in re.findall(r'[a-z0-9+#]+',t.lower()) if w not in GEN]
-HOME=re.compile(r'\b(US|USA|U\.S\.|United States|Canada|CAN|Ontario|Quebec|British Columbia|Alberta|Manitoba|Nova Scotia|Remote|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|Carolina|Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|Tennessee|Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming|San Francisco|Seattle|Boston|Chicago|Austin|SF|NYC|Bay Area|Silicon Valley|A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY]|ON|QC|BC|AB|MB|NS|SK)\b')
+NEAR=re.compile(r'\b(US|USA|U\.S\.|United States|Canada|CAN|Ontario|Quebec|British Columbia|Alberta|Manitoba|Nova Scotia|Remote|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|Carolina|Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|Tennessee|Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming|San Francisco|Seattle|Boston|Chicago|Austin|SF|NYC|Bay Area|Silicon Valley|A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY]|ON|QC|BC|AB|MB|NS|SK)\b')
 ST=dict(CA='California',NY='New York',TX='Texas',MA='Massachusetts',WA='Washington',CO='Colorado',MI='Michigan',OH='Ohio',IL='Illinois',PA='Pennsylvania',GA='Georgia',FL='Florida',NC='North Carolina',VA='Virginia',MD='Maryland',MN='Minnesota',WI='Wisconsin',AZ='Arizona',NJ='New Jersey',CT='Connecticut',OR='Oregon',UT='Utah',KS='Kansas',MO='Missouri',TN='Tennessee',IN='Indiana',ON='Ontario',QC='Quebec',BC='British Columbia',AB='Alberta',NH='New Hampshire',AL='Alabama',KY='Kentucky',NV='Nevada',SC='South Carolina',IA='Iowa',LA='Louisiana')
 def states(l):
   l=l.replace('San Francisco Bay','CA').replace('Greater Boston','MA').replace('Greater Seattle','WA').replace('Denver Metro','CO').replace('Los Angeles','CA').replace('Pittsburgh','PA').replace('Toronto','ON').replace('Québec','QC').replace('Montr','QC ')
@@ -53,13 +55,13 @@ def states(l):
 def wrongplace(v,title,want=''):
   l=v.get('loc') or ''
   if FOREIGN.search(l): return True
-  if v['lk']>=1: return bool(l) and not HOME.search(l) and v['lk']==1
+  if v['lk']>=1: return bool(l) and not NEAR.search(l) and v['lk']==1
   a,b=states(want),states(l)
   ca=lambda w:bool(re.search(r'Canada|, CA$(?<=ON, CA)|Ontario|Quebec|Québec|British Columbia|Alberta',w)); us=lambda w:bool(re.search(r'USA|United States',w) or states(w)-{'ON','QC','BC','AB'})
   if v['lk']<1 and (ca(want) and us(l) and not ca(l) or us(want) and ca(l) and not us(l)): return True
   if re.search(r'\bjobot|cybercoders|motion recruitment|insight global',str(v.get('url'))+str(v.get('c')),re.I) and v['lk']<1 and not(a and b and a&b and not generic(title)): return True
   if a and b and a&b or re.fullmatch(r'\W*(US|USA|United States|Canada)?\W*',l): return False
-  return generic(title) or not HOME.search(l)
+  return generic(title) or not NEAR.search(l)
 def texts():
   T={k:(v,'','','',2) for k,v in J('added.json').items()};QL={d['id']:d for d in J('queue.json',[])};QT={k:d['title'] for k,d in QL.items()}
   for h in J('hits3.json',[]):

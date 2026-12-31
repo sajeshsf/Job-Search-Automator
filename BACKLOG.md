@@ -10,15 +10,16 @@ This repository is public: keep names, employers, CV details, sheet links and an
 | 3 | ChatGPT and Codex | Agreed, not started | Item 1 | [PR 46](https://github.com/sajeshsf/job-search-automator/pull/46) |
 | 4 | Gemini app and Antigravity | Agreed, not started | Item 3 merged and checked | [PR 36](https://github.com/sajeshsf/job-search-automator/pull/36) (old layout, parts to reuse) |
 | 5 | Publishing | Agreed, not started | Item 4 merged and checked | [PR 47](https://github.com/sajeshsf/job-search-automator/pull/47) |
-| 6 | Interview prep | On the roadmap | A plan and Sam's OK | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
-| 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then Sam's OK | [PR 49](https://github.com/sajeshsf/job-search-automator/pull/49) |
-| 8 | Daily task files and run times | Runs outside the plugin | Sam's OK | [PR 50](https://github.com/sajeshsf/job-search-automator/pull/50) |
-| 9 | Fake-looking postings | On the roadmap | A plan and Sam's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
+| 6 | Interview prep | On the roadmap | A plan and the maintainer's OK | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
+| 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then the maintainer's OK | [PR 49](https://github.com/sajeshsf/job-search-automator/pull/49) |
+| 8 | Daily task files and run times | Runs outside the plugin | The maintainer's OK | [PR 50](https://github.com/sajeshsf/job-search-automator/pull/50) |
+| 9 | Fake-looking postings | On the roadmap | A plan and the maintainer's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
 | 10 | Smaller checks and known limits | Open | Nothing | none: checks, no code yet |
+| 11 | Search with fewer, larger steps | Agreed, after January 5, 2027 | A pilot that the maintainer tests | none yet |
 
-Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for Sam. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
+Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for the maintainer. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
 
-"Agreed" means Sam approved it. Everything else needs a short plan and Sam's OK first. One pull request per phase; Sam merges.
+"Agreed" means the maintainer approved it. Everything else needs a short plan and the maintainer's OK first. One pull request per phase; the maintainer merges.
 
 ## 1. First full night on the new layout
 
@@ -47,7 +48,7 @@ To test: writing to Google Sheets, and the LinkedIn collector in its browser ext
 
 Passes when its scores on the 40 jobs agree with Claude's top model at 0.80 or better and it misses no dealbreaker. For comparison, an earlier 40-job test gave 0.84 for `sonnet` and 0.72 for `haiku`.
 
-Sam needs an account on the tool and has to run the test prompts there. Read the tool's own documentation again when the phase starts, because these products change quickly.
+The maintainer needs an account on the tool and has to run the test prompts there. Read the tool's own documentation again when the phase starts, because these products change quickly.
 
 ## 4. Gemini app and Antigravity
 
@@ -65,7 +66,7 @@ Close PR 36 when this ships. To test: long night runs and the PDF layout. Micros
 ## 5. Publishing
 
 - One page for new users: pick your AI tool, pick a recipe, install.
-- Later, if Sam wants it, submit the plugin to each tool's directory.
+- Later, if the maintainer wants it, submit the plugin to each tool's directory.
 - Add a plugin icon first: `claude plugin validate` asks for a square PNG, 512 to 2048 px, at `.claude-plugin/icon.png`.
 - Packs can't be marketplace entries of their own: the validator refuses a `skills` list beside this plugin's `plugin.json`. The release has one zip per pack instead.
 
@@ -75,7 +76,7 @@ A new skill: company research, likely questions for the user's field, and the in
 
 ## 7. Prefilled application drafts
 
-The idea: fill in the application form on sites that save drafts, and stop before the end. The user reviews and submits. A pilot on three Workday forms is running by hand; the skill comes only after it.
+The idea: fill in the application form on sites that save drafts, and stop before the end. The user reviews and submits. A pilot comes first; the skill comes only after it.
 
 Rules agreed for the pilot, to carry over:
 
@@ -92,7 +93,7 @@ Learned so far:
 
 ## 8. Daily task files and run times
 
-Sam's own setup now has parts that the plugin doesn't offer to other users:
+These exist as scripts (`tools/run-scripts/`) but not as a skill:
 
 - A daily task sheet, made a week ahead and updated each morning: messages to recruiters, applications, referral requests, shortlisted jobs and CV improvements, ordered by value, each with its Job Ref, plus an activity log.
 - One chain of runs through the evening and night, with a missed run done at the next chance.
@@ -108,7 +109,15 @@ The last open part of the old `find-jobs` item: flag postings that look fake or 
 - **Largest modules:** `tracker-sheet`, `job-board-search`, `save-postings` and `linkedin-search` hold 16,000 to 20,000 words each when packaged. In the first it is mostly old sheet migrations, which could become a separate skill or be dropped once no one uses a sheet from before v0.34; in the others it is the collector script.
 - **`sponsor-lookup`:** the script that reads US and Canadian government files (`filings.js`) has not been seen working on the live pages. The Canadian files sit on another host that may refuse a script in the page.
 - **Job boards:** a posting is found on a public board for about 1 in 7 jobs. Workday career sites aren't covered.
-- **US remote searches:** the weakest group. In the first run, 38 of 88 title matches were really country-wide. The public list ignores LinkedIn's remote filter; the word "remote" in the search works better. Sam wants to revisit the searches once the new workflow has settled.
+- **Country-wide remote searches:** the public list ignores LinkedIn's remote filter, so many matches are not really remote. The word "remote" in the search works better.
 - **Shared city names:** `near_places` needs the state for cities that exist twice.
 - **`Config` can't be exported** once `Postings` is large. Read it in row ranges; check that no skill relies on exporting it.
-- **Old branches:** apart from `feat/antigravity-plugin` (item 4), the unmerged branches found on 2026-12-30 hold early or already included work: `claude/cloud-scan-1796604639` and `claude/project-thread-` with the endings `49hc9m`, `ahlgil`, `efbpye`, `govgra`, `gtbn7b`, `nsch4v`. Delete them only if Sam says so.
+- **Old branches:** apart from `feat/antigravity-plugin` (item 4), the unmerged branches found on 2026-12-30 hold early or already included work: `claude/cloud-scan-1796604639` and `claude/project-thread-` with the endings `49hc9m`, `ahlgil`, `efbpye`, `govgra`, `gtbn7b`, `nsch4v`. Delete them only if the maintainer says so.
+
+## 11. Search with fewer, larger steps
+
+An evening search takes well over a hundred separate steps, and every step sends the whole conversation again. That, not the job texts, is most of what a run costs.
+
+- One script in the page runs many searches in a row at the same LinkedIn pace and within the same request budget, collects cards and postings, and hands them over in large batches. Aim for 30 to 40 steps.
+- Pilot first, beside the present search: same jobs found, no extra LinkedIn requests, steps and tokens counted. It replaces the present search only after the maintainer tested it.
+- Document two habits in `autopilot.md` at the same time: start each scheduled run in a helper with an empty context, and search with the `fast` model.

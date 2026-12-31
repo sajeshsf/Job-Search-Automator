@@ -1,5 +1,7 @@
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+WORK=os.environ.get('JSA_WORK','/tmp/work') # downloads and results in between
 import json,re,collections,glob,sys
-D='/tmp/work/dol/'
+D=WORK+'/dol/'
 SUF=r"\b(inc|incorporated|llc|l l c|ltd|limited|corp|corporation|co|company|lp|l p|llp|plc|pbc|na|n a|usa|us|u s|america|americas|north america|of america|holdings?|group|the|technologies|technology|international|services|solutions|systems|opco|global|industries|enterprises)\b"
 def norm(s): return re.sub(r'\s+',' ',re.sub(r'[^a-z0-9 ]',' ',re.sub(r"\(.*?\)",' ',s.lower().replace('&',' and ').replace("'",'')))).strip()
 LEG=r"\b(inc|incorporated|llc|l l c|ltd|limited|corp|corporation|co|company|lp|l p|llp|plc|pbc|the)\b"

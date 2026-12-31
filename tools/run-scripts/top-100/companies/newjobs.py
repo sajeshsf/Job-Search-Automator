@@ -1,17 +1,19 @@
-import sys;sys.path.insert(0,'/tmp/work/run');sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+WORK=os.environ.get('JSA_WORK','/tmp/work') # downloads and results in between
+import sys;sys.path.insert(0,CODE+'/top-100/companies');sys.path.insert(0,CODE+'/top-100/queue')
 import re,json,collections,html
-src=open('/tmp/work/run/comp.py').read(); exec(src[:src.index("for c,n in cj.items()")])
+src=open(CODE+'/top-100/companies/comp.py').read(); exec(src[:src.index("for c,n in cj.items()")])
 from lib import blocks
-src=open('/tmp/work/run/_r.py').read(); a=src.index("R=lambda p"); exec(src[a:src.index("Q=[];skip=[]")].replace("A=[r for n,r in SH.values()]","A=[]"))
-R0=None
 import importlib.util as iu
-sp=iu.spec_from_file_location('nx','/mnt/project-files/top-100/queue/next.py');nx=iu.module_from_spec(sp);sp.loader.exec_module(nx)
+sp=iu.spec_from_file_location('nx',CODE+'/top-100/queue/next.py');nx=iu.module_from_spec(sp);sp.loader.exec_module(nx)
 S=nx.sheet()
+src=open(CODE+'/top-100/queue/refresh.py').read(); exec(src[src.index('R=lambda p'):src.index('Q=[];skip=[]')].replace('A=[r for n,r in SH.values()]','A=[]')) # cls() and the lists
+NJ=PROF['new_jobs']; NEED,NEEDT=re.compile(NJ['text'],re.I),re.compile(NJ['title'],re.I)
 nn=lambda s:re.sub(r'\W+',' ',re.sub(r'\bsr\b\.?','senior',(s or '').lower())).strip()
 ck=lambda c:core(c or '') or leg(c or '')
 have=collections.defaultdict(set)
 for n,r in S.values(): have[(nn(r[3]),ck(r[7]))].add(nn((r[8] or '').split(',')[0]))
-W=json.load(open('/tmp/work/data/sweep.json'));st=collections.Counter();N=[];seen={}
+W=json.load(open(WORK+'/data/sweep.json'));st=collections.Counter();N=[];seen={}
 CAC=re.compile(r"canada|ontario|quebec|québec|british columbia|alberta|toronto|montr|vancouver|ottawa|calgary|waterloo|, (on|qc|bc|ab)\b",re.I)
 def txt(h):
   h=re.sub(r'<li[^>]*>','\n- ',html.unescape(h)); h=re.sub(r'<(br|/p|/div|/h\d|p|h\d)[^>]*>','\n',h); return re.sub(r'\n\s*\n+','\n',re.sub(r'[ \t\xa0]+',' ',html.unescape(re.sub('<[^>]+>','',h)))).strip()
@@ -23,7 +25,7 @@ def grp(c):
 for s,x in W.items():
   t=x['title'];c=x.get('company') or '';loc=x.get('location') or ''
   sc,g=cls(t)
-  if g not in('embedded','device/robotics') and not(g in('leadership','architect/founding','program') and re.search(r'\biot\b|embedded|firmware|robot|device|hardware|autonom',(x.get('description') or '')[:6000],re.I) and re.search('iot|firmware|embedded|robot|hardware|device',t,re.I)): st['title']+=1;continue
+  if g not in NJ['groups'] and not(g in NJ['groups_if'] and NEED.search((x.get('description') or '')[:6000]) and NEEDT.search(t)): st['title']+=1;continue
   if AG.search(c) or x.get('via_recruiter'): st['agency']+=1;continue
   if DEF.search(c) or CLR.search(t): st['defense']+=1;continue
   cc=[k.upper() for k in (x.get('countries') or [])]; ca=bool(CAC.search(loc)) or cc==['CA']
@@ -39,7 +41,7 @@ for s,x in W.items():
   if k in have: st['already in sheet']+=1;continue
   if k in seen: st['same title and company']+=1;continue
   seen[k]=1; N.append(dict(slug=s,t=t,c=c,loc=loc,posted=(x.get('posted_at') or '')[:10],src=x.get('source'),ext=x.get('external_id'),grp='US' if us else 'CA',score=sc,g=g,visa=bool(y or x.get('visa_sponsorship')),d=d,url='https://freehire.me/jobs/'+s,ca=ca))
-json.dump(N,open('/tmp/work/data/new.json','w'))
+json.dump(N,open(WORK+'/data/new.json','w'))
 print(st,len(N),collections.Counter(n['g'] for n in N),collections.Counter(n['grp'] for n in N),len({n['c'] for n in N}),sum(n['visa'] for n in N),collections.Counter(n['src'] for n in N).most_common(12))
 import random;random.seed(2)
 for n in random.sample(N,min(40,len(N))): print(n['t'][:60],'|',n['c'],'|',n['loc'][:28],'|',n['posted'],n['src'],str(n['ext'])[:50],G[n['c']][:4],G[n['c']][4][:1])

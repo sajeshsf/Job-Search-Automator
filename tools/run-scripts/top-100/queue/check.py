@@ -1,8 +1,9 @@
-import sys,re,time; sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys,re,time; sys.path.insert(0,CODE+'/top-100/queue')
 from lib import *
 import importlib.util as iu
-sp=iu.spec_from_file_location('nx','/mnt/project-files/top-100/queue/next.py');nx=iu.module_from_spec(sp);sp.loader.exec_module(nx)
-S=nx.sheet();ids=J('last.json',[]);TX=texts();bad=[];ok=hi=0
+sp=iu.spec_from_file_location('nx',CODE+'/top-100/queue/next.py');nx=iu.module_from_spec(sp);sp.loader.exec_module(nx)
+S=nx.sheet();ids=J('last.json',[]);TX=texts();bad=[];ok=hi=0;YM=PROF.get('years_met') # asked years that still count as met
 for i in ids:
   n,r=S.get(i,(0,None))
   if not r: bad.append((i,'not in sheet'));continue
@@ -17,7 +18,7 @@ for i in ids:
   if r[1]=='New' and i in TX:
     k=re.search(r'[^.\n]{0,80}(?:security|secret|reliability|public trust|government|applicable|active) clearance[^.\n]{0,80}|TS/SCI',TX[i][0],re.I)
     if k: print('CLEARANCE? must be Dealbreaker unless only preferred',n,r[3][:45],'|',k[0].strip())
-  if r[1]=='New' and re.search(r'(?i)(?:under|less than|short of) 10\+? years(?! of)|10\+? years required, has 8',str(r[12] or '')): print('YEARS up to 10 are met',n,r[12][:120])
+  if r[1]=='New' and YM and re.search(r'(?i)(?:under|less than|short of) %s\+? years(?! of)|%s\+? years required, has \d'%(YM,YM),str(r[12] or '')): print('YEARS up to',YM,'are met',n,r[12][:120])
   if r[34]>=65: print('HIGH',n,r[34],r[1],r[3][:60],'|',r[7],'|',r[8],'|',r[11],'|',r[12],'|',r[24])
   ok+=1; hi+=(r[34]>=68 and r[1]=='New')
 left=[d for d in J('queue.json',[]) if S.get(d['id'],(0,[0,0]))[1][1]=='Unscored'];T=texts()

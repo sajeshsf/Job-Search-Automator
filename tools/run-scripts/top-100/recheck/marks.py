@@ -1,6 +1,7 @@
-import sys;sys.path[:0]=['/mnt/project-files/top-100/queue','/mnt/project-files/top-100/recheck']
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys;sys.path[:0]=[CODE+'/top-100/queue',CODE+'/top-100/recheck']
 import next as nx,rnext as rr,lib,json,re
-S=nx.sheet();T=rr.texts();L=json.load(open('/mnt/project-files/top-100/recheck/last.json'))
+S=nx.sheet();T=rr.texts();L=json.load(open(HOME+'/top-100/recheck/last.json'))
 for i in L:
   n,r=S[i];m=str(r[24] or '');t=T[i][0]
   if r[1]=='Dealbreaker':continue

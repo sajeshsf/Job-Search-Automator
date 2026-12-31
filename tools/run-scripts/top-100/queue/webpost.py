@@ -1,5 +1,6 @@
 # webpost.py OUT.xlsx : web postings of queued jobs that are not in the Job Postings sheet yet, in its columns
-import sys,datetime; sys.path.insert(0,'/mnt/project-files/top-100/queue')
+import os; CODE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HOME=os.environ.get('JSA_HOME',CODE) # code here, the user's own data in JSA_HOME
+import sys,datetime; sys.path.insert(0,CODE+'/top-100/queue')
 from lib import *
 import openpyxl
 T=texts();Q={d['id']:d for d in J('queue.json',[])};li=J('li.json')
