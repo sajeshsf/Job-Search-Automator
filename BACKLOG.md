@@ -7,18 +7,20 @@ This repository is public: keep names, employers, CV details, sheet links and an
 | # | Item | State | Waits for | Draft pull request |
 |---|---|---|---|---|
 | 1 | First full night on v0.36 to v0.38 | To check | The night of 2026-12-30 to 31 | none: checks, no code yet |
-| 3 | ChatGPT and Codex | Agreed, not started | Item 1 | [PR 46](https://github.com/sajeshsf/job-search-automator/pull/46) |
-| 4 | Gemini app; full test of Antigravity | Antigravity added in 0.41.0, Gemini app not started | Item 3 merged and checked | none yet |
-| 5 | Publishing | Agreed, not started | Item 4 merged and checked | [PR 47](https://github.com/sajeshsf/job-search-automator/pull/47) |
-| 6 | Interview prep | On the roadmap | A plan and the maintainer's OK | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
+| 3 | ChatGPT and Codex | Agreed; built by another coding assistant, not by a Claude session | Nothing | [PR 46](https://github.com/sajeshsf/job-search-automator/pull/46) |
+| 4 | Gemini app; full test of Antigravity | Antigravity added in 0.41.0; the Gemini app is built by another coding assistant | Item 3 merged and checked | none yet |
+| 5 | Publishing | Agreed; built by another coding assistant | Item 4 merged and checked | [PR 47](https://github.com/sajeshsf/job-search-automator/pull/47) |
+| 6 | Interview prep | Agreed, after January 5, 2027 | Items 12 and 8 | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
 | 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then the maintainer's OK | [PR 49](https://github.com/sajeshsf/job-search-automator/pull/49) |
-| 8 | Daily task files and run times | Runs outside the plugin | The maintainer's OK | [PR 50](https://github.com/sajeshsf/job-search-automator/pull/50) |
+| 8 | Daily task files and run times | Agreed as a plugin skill, after January 5, 2027 | Item 12 | [PR 50](https://github.com/sajeshsf/job-search-automator/pull/50) |
 | 9 | Fake-looking postings | On the roadmap | A plan and the maintainer's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
 | 10 | Smaller checks and known limits | Open | Nothing | none: checks, no code yet |
 | 11 | Search with fewer, larger steps | Agreed, after January 5, 2027 | A pilot that the maintainer tests | none yet |
 | 12 | Remove repeated rules | Agreed in part, after January 5, 2027 | The date; the maintainer reviews two parts in the pull request | none yet |
 
 Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for the maintainer. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
+
+Order for Claude sessions after January 5, 2027: item 12, then 8, then 6. Items 3 to 5 are built by another coding assistant on branches of its own; don't start them, and don't push to its branches. Item 1 stays with a Claude session, because it needs the user's sheets.
 
 "Agreed" means the maintainer approved it. Everything else needs a short plan and the maintainer's OK first. One pull request per phase; the maintainer merges.
 
@@ -72,7 +74,7 @@ Microsoft Copilot is not planned for now.
 
 ## 6. Interview prep
 
-A new skill: company research, likely questions for the user's field, and the interview with reminders in Google Calendar. It can start from the interview questions on the job's Metadata page. `inbox-status` already sees interview invitations and leaves the calendar part to this skill.
+A new skill that starts once a job is shortlisted (Status `Shortlisted`): company research, likely questions for the user's field, and the interview with reminders in Google Calendar. It can start from the interview questions on the job's Metadata page. `inbox-status` already sees interview invitations and leaves the calendar part to this skill.
 
 ## 7. Prefilled application drafts
 
@@ -98,7 +100,7 @@ These exist as scripts (`tools/run-scripts/`) but not as a skill:
 - A daily task sheet, made a week ahead and updated each morning: messages to recruiters, applications, referral requests, shortlisted jobs and CV improvements, ordered by value, each with its Job Ref, plus an activity log. All messages to people are one task type, and a task's link opens the place where it is done: the person's LinkedIn profile or an email for a message, the form for an application.
 - One chain of runs through the evening and night, with a missed run done at the next chance.
 
-To decide: a new skill (for example `daily-tasks`) and matching defaults in `schedule-runs`, or keep both outside the plugin.
+Agreed: a new skill `daily-tasks` for every user, with matching defaults in `schedule-runs`.
 
 ## 9. Fake-looking postings
 
