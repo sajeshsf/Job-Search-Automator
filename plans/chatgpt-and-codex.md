@@ -1,9 +1,9 @@
 # Plan: ChatGPT and Codex
 
-State: approved by the maintainer as part of the small-skills plan. Not started. Waits for the check of the first full night on the current layout, and for PR 45 (smaller modules).
+State: approved by the maintainer. Another coding assistant builds this, on its own branch; no Claude session starts it. This draft stays as the plan for it.
 
 ## What the user gets
-The same 32 skills in ChatGPT and in Codex, installed from this repository or as single zips, with one guide for what differs.
+The same 36 skills in ChatGPT and in Codex, installed from this repository or as single zips, with one guide for what differs.
 
 ## Build, in this order
 1. **Plain actions.** Replace tool names that only Claude has (`javascript_tool`, `get_page_text`, Claude in Chrome) in the skills and shared files by what is done: run the script in the tab, read the page text. The exact tool goes in a guide per AI tool, the first one for Claude, so nothing changes for present users.
@@ -25,4 +25,4 @@ The same 32 skills in ChatGPT and in Codex, installed from this repository or as
 
 ## Needed from the maintainer
 1. An account on ChatGPT, signed in.
-2. Running the test prompts there, because Claude can't sign in to it.
+2. Running the test prompts there, because no assistant can sign in for the maintainer.
