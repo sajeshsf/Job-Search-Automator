@@ -16,7 +16,7 @@ This repository is public: keep names, employers, CV details, sheet links and an
 | 9 | Fake-looking postings | On the roadmap | A plan and the maintainer's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
 | 10 | Smaller checks and known limits | Open | Nothing | none: checks, no code yet |
 | 11 | Search with fewer, larger steps | Agreed, after January 5, 2027 | A pilot that the maintainer tests | none yet |
-| 12 | Remove repeated rules | Agreed in part, after January 5, 2027 | The date; the maintainer's OK for the open parts | none yet |
+| 12 | Remove repeated rules | Agreed in part, after January 5, 2027 | The date; the maintainer reviews two parts in the pull request | none yet |
 
 Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for the maintainer. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
 
@@ -132,9 +132,9 @@ Agreed:
 - **Helper agents read common files.** `agents/job-scorer.md` and `agents/resume-tailor.md` repeat scoring and writing rules. Leave in them only the input, the output format and the limits of a helper, and point to the shared files and the skills for the rest.
 - **Old notes in `CLAUDE.md`:** remove the layouts, names and versions that were replaced, and keep each rule that still holds, once.
 
-Open, needs the maintainer's OK:
+In the same pull request, but not yet confirmed by the maintainer. List both clearly in its description, for review before the merge:
 
 - `daily-autopilot` and the workflow skills both decide the order of work. Proposal: a short starter that hands over to them. Its name stays, because schedules use it.
-- `scripts/` and `tools/run-scripts/` overlap (item 4), and `fh.py` and `fh2.py` in `top-100/queue/` search the same source. Proposal: one of each.
+- `scripts/` and `tools/run-scripts/` overlap (item 4), and `fh.py` and `fh2.py` in `top-100/queue/` search the same source. Proposal: one of each. Runs outside the repo keep their old copies until they have worked with the new ones.
 
 Passes when the strict packaging check and the tests are green, and each changed skill keeps every hard rule it had.
