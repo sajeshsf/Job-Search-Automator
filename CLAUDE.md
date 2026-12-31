@@ -67,11 +67,11 @@ tools/                                   # build_skills.py (packages each skill 
 
 ### Releases
 For every release:
-1. Bump the version (semver) in **both** `plugins/job-search-automator/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+1. Bump the version (semver) in **all three** manifests: `plugins/job-search-automator/.claude-plugin/plugin.json`, `plugins/job-search-automator/plugin.json` (Antigravity) and `.claude-plugin/marketplace.json`.
 2. Add a line to the `## Version` section of the README (both copies).
 3. Update the Skills table in both READMEs (and the Roadmap list if an item ships).
 
-Tagging and publishing are automatic. When a version bump lands on `main`, `.github/workflows/release.yml` creates the `vX.Y.Z` tag and a GitHub Release, with the README Version line as notes and the plugin folder zipped as an asset. Don't create tags or releases by hand. Write the README Version line as `X.Y.Z: summary`, because the release notes come from it. `.github/workflows/validate.yml` runs `claude plugin validate` and checks that the two manifest versions match, on every PR and push.
+Tagging and publishing are automatic. When a version bump lands on `main`, `.github/workflows/release.yml` creates the `vX.Y.Z` tag and a GitHub Release, with the README Version line as notes and the plugin folder zipped as an asset. Don't create tags or releases by hand. Write the README Version line as `X.Y.Z: summary`, because the release notes come from it. `.github/workflows/validate.yml` runs `claude plugin validate` and checks that the three manifest versions match, on every PR and push.
 
 ### Validation and commits
 - Before every commit, run `claude plugin validate .` at the repo root **and** in `plugins/job-search-automator/`. Fix every error before committing.

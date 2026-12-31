@@ -8,7 +8,7 @@ This repository is public: keep names, employers, CV details, sheet links and an
 |---|---|---|---|---|
 | 1 | First full night on v0.36 to v0.38 | To check | The night of 2026-12-30 to 31 | none: checks, no code yet |
 | 3 | ChatGPT and Codex | Agreed, not started | Item 1 | [PR 46](https://github.com/sajeshsf/job-search-automator/pull/46) |
-| 4 | Gemini app and Antigravity | Agreed, not started | Item 3 merged and checked | [PR 36](https://github.com/sajeshsf/job-search-automator/pull/36) (old layout, parts to reuse) |
+| 4 | Gemini app; full test of Antigravity | Antigravity added in 0.41.0, Gemini app not started | Item 3 merged and checked | none yet |
 | 5 | Publishing | Agreed, not started | Item 4 merged and checked | [PR 47](https://github.com/sajeshsf/job-search-automator/pull/47) |
 | 6 | Interview prep | On the roadmap | A plan and the maintainer's OK | [PR 48](https://github.com/sajeshsf/job-search-automator/pull/48) |
 | 7 | Prefilled application drafts | Pilot running outside the plugin | The pilot, then the maintainer's OK | [PR 49](https://github.com/sajeshsf/job-search-automator/pull/49) |
@@ -50,18 +50,17 @@ Passes when its scores on the 40 jobs agree with Claude's top model at 0.80 or b
 
 The maintainer needs an account on the tool and has to run the test prompts there. Read the tool's own documentation again when the phase starts, because these products change quickly.
 
-## 4. Gemini app and Antigravity
+## 4. Gemini app, and a full test of Antigravity
 
-Same guide and same 40-job check as item 3. The Gemini app takes each skill as a zip; Antigravity installs from the GitHub link.
+Antigravity support is on `main` since 0.41.0: `plugin.json`, `agents/`, `rules/`, `hooks.json`, `scripts/` and `references/running-in-antigravity.md`.
 
-[PR 36](https://github.com/sajeshsf/job-search-automator/pull/36) (branch `feat/antigravity-plugin`) adds Antigravity for v0.31.0 and the old 11 skills. Leave it unmerged and take over what is useful on the new layout:
+Left to do:
 
-- `references/running-in-antigravity.md` and `antigravity-automations.md`, the guides
-- `scripts/verify-resume-pdf.mjs`, the check of the resume PDF
-- `scripts/safety-guard.mjs` with `hooks.json`, the guard against sending email
-- Look at whether these are still needed: `fetch-boards.mjs`, `gsheets-batch.mjs`, `lookup-filings.mjs`, and the `agents/` files
+- The same 40-job check as item 3, in Antigravity, plus long night runs and the PDF layout.
+- `scripts/` in the plugin and `tools/run-scripts/` overlap (job boards, resume files). Keep one of each.
+- The Gemini app, which takes each skill as a zip: a guide and the same check.
 
-Close PR 36 when this ships. To test: long night runs and the PDF layout. Microsoft Copilot is not planned for now.
+Microsoft Copilot is not planned for now.
 
 ## 5. Publishing
 
