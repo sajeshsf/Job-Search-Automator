@@ -1,8 +1,8 @@
-# The Network Tracker sheet
+# The People at companies tab
 
-A separate Google Sheet named `Network Tracker` in the user's `Job Search Automator` folder, next to `Job Search Master`. It has two tabs.
+Two tabs of the Google Sheet `Networking` in the user's `Job Search Automator` folder, which also holds `Recruiters` and `Connections` (before v0.38: the file `Network Tracker`, with this tab named `Network`).
 
-## Tab `Network`: one row per person
+## Tab `People at companies`: one row per person
 
 | Column | Header | Content |
 |---|---|---|

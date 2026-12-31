@@ -27,7 +27,7 @@ A prompt that says "analysis" or "night run" means Analysis runs; "housekeeping"
 - Stop all LinkedIn work at any sign-in, captcha or verification page. After a rate limit (429), use no LinkedIn for 8 hours: do everything else, and say when it can be used again.
 
 ## At the start of every run
-1. Find the master sheet (the prompt gives its link, otherwise `${CLAUDE_PLUGIN_ROOT}/references/config.md`) and read `Settings`, `Runs` and `Progress`. With no sheet at all, say in one line that `job-search-setup` makes one, and that single skills also work in a chat.
+1. Find the sheets (`${CLAUDE_PLUGIN_ROOT}/references/files.md`; the prompt may give links) and read `Settings`, `Runs` and `Progress`. With no sheet at all, say in one line that `job-search-setup` makes one, and that single skills also work in a chat.
 2. **Unfinished work first** (`${CLAUDE_PLUGIN_ROOT}/references/progress-log.md`): take over what this kind of run can finish before starting new work of the same kind, and keep the row up to date after every saved batch.
 3. Read the recipe for this run. A missing row means the full recipe.
 
@@ -50,7 +50,7 @@ These runs need no browser: they work from the saved postings.
 ## Housekeeping
 Run `recipe_housekeeping`. It uses no LinkedIn, and can run while an analysis run works, because it writes other cells. Without a Gmail connector or a browser, skip the inbox and say so.
 
-Notify only if something changed, interviews and offers first: `Interview request from Acme (draft reply ready). 2 rejections, 3 confirmations, 6 people added to your Network Tracker.` Name every job that became `Shortlisted`, then give the table of changes, follow-ups due today, and a reminder that no email was sent.
+Notify only if something changed, interviews and offers first: `Interview request from Acme (draft reply ready). 2 rejections, 3 confirmations, 6 people added to your Networking sheet.` Name every job that became `Shortlisted`, then give the table of changes, follow-ups due today, and a reminder that no email was sent.
 
 ## Refill
 For "I applied to X", "X is closed", or a request for more jobs to be ready. It never searches.

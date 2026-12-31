@@ -81,7 +81,7 @@ So the sheet doesn't grow without limit, the first scan run of each week (Monday
 Never move a row with a Job Ref and an open Status, or an `Applied` or `Shortlisted` row. Append the rows to the archive first, read them back to confirm, then delete them from `All jobs` (delete by row, after checking each row's Job ID or link), at most 2,000 rows a run. Append a Runs row with Type `Archive`: date, time, `Success`, rows moved, and notes (Quick rows, closed or rejected rows, archive sheet link). At the start of each run, read the archive's Job ID column (find it by its header) once and add those IDs to the already-seen set, so archived jobs aren't saved again.
 
 ## Top jobs tab (view)
-The best `top_n` (Settings, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and every job a referral was asked for further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
+The best `top_n` (Scoring, default 25) scored open jobs of `All jobs`, plus every `Resume-Ready` job and every job a referral was asked for further down, so a finished resume stays in sight until the user applies even when the list grows past 25 (Sam, 2026-12-23), in one list with the highest Total score first (see `${CLAUDE_PLUGIN_ROOT}/references/total-score.md`), then by CV fit, then the more recent posting. A formula in A1 makes it, header row included, so it is always current: jobs from earlier days stay until they are applied to, expire, or are outranked. Only the first `pipeline_n` (default 10) get resumes and documents.
 
 It has **exactly these ten columns, in this order** (Sam, 2026-12-30): `Job Ref | Company | Title | Total score | Status | Apply type | Job link | Final Resume link | Final CL link | Connection`. Never add another column to it. Everything else about a job is in `All jobs`.
 
@@ -95,7 +95,7 @@ Every `All jobs` row with Status `Applied`, `Shortlisted` or `Rejected`, highest
 ## Expired tab (view)
 Every `All jobs` row with Status `Expired`, plus applied jobs whose posting closed (AH set), highest Total score first. Columns: A to U = `All jobs` A to U in the same order, then `Expired on | Reason | Was` (V to X, from All jobs AH, AI, AJ).
 
-## Connections tab
+## Connections tab (in `Networking`)
 Who the user knows at which company: `Company | Who to ask | LinkedIn profile | Notes`. Jobs at these companies get Apply type `Referral`. See `${CLAUDE_PLUGIN_ROOT}/references/referrals.md`.
 
 ## Sponsors tab

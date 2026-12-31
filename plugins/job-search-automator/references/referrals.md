@@ -2,8 +2,8 @@
 
 A job at a company where the user knows someone is worth a request before a cold application. The friend gets one full day to answer, the day after the user asked, and then the user applies alone (Sam, 2026-12-30). Claude never sends the request.
 
-## Who the user knows: the `Connections` tab
-One row per company name, as job postings write it: `Company | Who to ask | LinkedIn profile | Notes`. Filled from a LinkedIn connections export the user uploads, from first-degree connections `find-contacts` sees, and from what the user says. Who to ask may be blank when the user knows someone but gave no name. A company that posts under several names gets a row for each. Never list anyone who isn't a connection or friend of the user, and never change a row the user typed. Create the tab, with row 1 frozen, the first time there is something to put in it. Without the tab, nothing is marked from it.
+## Who the user knows: the `Connections` tab of `Networking`
+One row per company name, as job postings write it: `Company | Who to ask | LinkedIn profile | Notes`. Filled from a LinkedIn connections export the user uploads, from first-degree connections `find-contacts` sees, and from what the user says. Who to ask may be blank when the user knows someone but gave no name. A company that posts under several names gets a row for each. Never list anyone who isn't a connection or friend of the user, and never change a row the user typed. Create the tab (and the file, see `files.md`), with row 1 frozen, the first time there is something to put in it. Without the tab, nothing is marked from it.
 
 ## Marking jobs
 For each open job (Status `Pre-score`, `Pending` or `Resume-Ready`) whose Company is in the tab, ignoring capitals and spaces at the ends, whose Apply type isn't `Referral` yet and whose Gaps don't say `Title not a match`:

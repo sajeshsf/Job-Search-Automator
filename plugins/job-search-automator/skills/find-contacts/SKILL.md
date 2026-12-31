@@ -15,7 +15,7 @@ Find the people the user could reach out to about each top job: the person who w
 - **No guessing.** Write only people a page names, with the title the page gives. Never guess an email address, phone number or a title. If a page might be out of date (an old news item), say so.
 - **No personal details** beyond name, work title, company and a public profile or page link. Skip home addresses, personal phones and personal emails even when a site shows them.
 - Stop at any LinkedIn sign-in, captcha or verification page and report it.
-- In the master sheet, write only `All jobs` columns AN (Contacts), J (Connection), F (Apply type, only to `Referral`), AJ (Was, the type it replaces) and the Runs row, and new rows in `Connections`; in `Job Postings`, only the Hiring contact. Top jobs is a read-only view of `All jobs`.
+- In the sheets (`${CLAUDE_PLUGIN_ROOT}/references/files.md`), write only `All jobs` columns AN (Contacts), J (Connection), F (Apply type, only to `Referral`), AJ (Was, the type it replaces) and the Runs row, and new rows in `Connections`; in `Postings`, only the Hiring contact. Top jobs is a read-only view of `All jobs`.
 
 ## Step 1: Choose the jobs
 **In a chat without a sheet,** take the job or company the user names, do Steps 2 to 4 for it, and give the people as a table: Name, Title, Why them, Link, Source. The rest of this file is about the sheet.
@@ -29,7 +29,7 @@ A first-degree connection who works at the company can refer the user, which bea
 
 ## Step 3: Search, in this order
 Work through the sources in `references/sources.md`, stopping for a job once it has 3 good people (score 4 or 5) or the source list ends. At most 6 page loads per company, one page at a time. On LinkedIn, wait 2 seconds after every page load, click and scroll (`${CLAUDE_PLUGIN_ROOT}/references/running-in-chrome.md`, Pace on LinkedIn).
-1. The job poster in the job's `Job Postings` row (Hiring contact, see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). Only when that is blank, open the LinkedIn job page once for "Meet the hiring team" or the job poster, and write what it shows, or `None shown <YYYY-MM-DD>`, in that cell, so the page is never opened again for this.
+1. The job poster in the job's `Postings` row (Hiring contact, see `${CLAUDE_PLUGIN_ROOT}/references/job-postings.md`). Only when that is blank, open the LinkedIn job page once for "Meet the hiring team" or the job poster, and write what it shows, or `None shown <YYYY-MM-DD>`, in that cell, so the page is never opened again for this.
 2. LinkedIn people search at the company, for the team's manager and for the recruiter.
 3. Web search (the search engine's results page only), for the team's leader and the company's recruiters.
 4. The company's own pages: team, leadership, about, press releases, engineering blog.

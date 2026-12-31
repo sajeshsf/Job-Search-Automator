@@ -39,18 +39,16 @@ With everything switched on, the autopilot searches every evening in your own Ch
 - **Other openings:** the search also looks up other recent openings at the companies at the top of your list.
 - **Contacts:** for each of the first 10 jobs, finds up to 3 people to reach out to (the hiring manager, the team's leader, the recruiter) on LinkedIn and public web pages, with where each was found. If one of your own LinkedIn connections works there, their profile link goes in the Connection column, so you can ask for a referral. A Connections tab keeps who you know at which company, and every open job there gets Apply type `Referral`. Say "I asked Priya for a referral": your friend gets the whole next day to answer, and then it's suggested to you to apply on your own. It never messages, connects with or follows anyone.
 - **Inbox:** every morning at 9, checks Gmail for replies to jobs you applied to, moves each one's Status forward in All jobs (Applied, Shortlisted when the employer comes back to you, Rejected) with a one-line summary and the email link, labels the emails `Application`, `Shortlisted` and `Rejection` in Gmail so you can review each kind together, and saves reply drafts for interview requests and recruiters. It never sends an email.
-- **Networking:** in the same morning run, and when you report an application, for each company you newly applied to, adds 3 people to your Network Tracker sheet, leaders first, each with a connection note to paste. You send them. It never contacts anyone.
-- **Saved postings:** each posting is read once, on the company's job board, LinkedIn or the web, and its full text is saved in your own Job Postings sheet. Scoring, contacts and resumes work from that copy, which keeps LinkedIn requests low and lets you read a posting after it is taken down.
+- **Networking:** in the same morning run, and when you report an application, for each company you newly applied to, adds 3 people to your Networking sheet, leaders first, each with a connection note to paste. You send them. It never contacts anyone.
+- **Saved postings:** each posting is read once, on the company's job board, LinkedIn or the web, and its full text is saved in your own Config sheet. Scoring, contacts and resumes work from that copy, which keeps LinkedIn requests low and lets you read a posting after it is taken down.
 - **Picking up again:** the Progress tab says what is finished, what is left and where to go on. If a run is cut off, or you're away for some days, the next run carries on from there.
 - **Closed jobs:** if a posting turns out to be closed when you go to apply, say "the Acme job is closed". It moves to the Expired tab, and the next job moves up.
 - **Fridays:** a review Doc that opens with a verdict on your search strategy (On track, Adjust or Realign) and why, then covers missing skills, why applications were rejected (what employers said, and patterns marked as likely), market trends for your role (demand, skills, sponsorship, remote work) and how to change your searches.
-- **You:** open Top jobs, review each resume and job, and apply yourself. Then tell Claude "I applied to Acme": it records the application (also in your Google Calendar, if you turn that on), adds people to your Network Tracker, and makes the resume for the job that moves into your first 10. Or set the job's Status yourself to `Applied` in All jobs and it moves to the Applied tab at once (or `Expired` to drop it for good). Top jobs, Applied and Expired are read-only views of All jobs, so a job is never in two places. Nothing is ever submitted for you.
+- **You:** open Top jobs, review each resume and job, and apply yourself. Then tell Claude "I applied to Acme": it records the application (also in your Google Calendar, if you turn that on), adds people to your Networking sheet, and makes the resume for the job that moves into your first 10. Or set the job's Status yourself to `Applied` in All jobs and it moves to the Applied tab at once (or `Expired` to drop it for good). Top jobs, Applied and Expired are read-only views of All jobs, so a job is never in two places. Nothing is ever submitted for you.
 
 ```
 Job Search Automator/
-  Job Search Master        your one sheet, with these tabs:
-                             Settings, Runs (run log), Weekly (Friday summaries)
-                             Progress: what is unfinished and where to pick it up
+  Jobs                     your job list, with these tabs:
                              All jobs: every job seen, one row each. The ten columns of
                                        Top jobs, then Location, Strengths, Gaps, Missing
                                        keywords, Notes, Source search, Posted Date, Found Date,
@@ -66,9 +64,11 @@ Job Search Automator/
                                        dates, last update, email and posting
                              Expired (view): postings that closed, and jobs you dropped: the
                                        All jobs columns, then Expired on, Reason, Was
-  Job Postings             the full text of every posting read, one row per job
-  Network Tracker          people to connect with at each company you applied to
+                             Scoring: what counts how much in the score
+  Networking               people at each company you applied to, recruiters, and who you know
   Companies of Interest    employers whose openings are looked up first; edit it any time
+  Config                   Settings, Runs (run log), Progress (what is unfinished), Weekly
+                             (Friday summaries), Postings (the full text of every posting read)
   Job Search Archive 2026  old rows moved out of All jobs
   Master CV/               your CV, if you uploaded it as a file
   2026-W50 (Dec 7-13)/     one folder per week:
@@ -199,7 +199,7 @@ Optional: fill in `plugins/job-search-automator/references/profile.md` with your
 
 ## Daily search: change your filters and schedule
 
-**Filters.** Your searches live in a private `Settings` tab in your `Job Search Master` sheet, not in the plugin. That keeps your settings out of any public repo, and plugin updates won't overwrite them. Setup builds searches from your CV and fills in the tab. The layout is in `plugins/job-search-automator/config/settings.example.csv`.
+**Filters.** Your searches live in a private `Settings` tab in your `Config` sheet, not in the plugin. That keeps your settings out of any public repo, and plugin updates won't overwrite them. Setup builds searches from your CV and fills in the tab. The layout is in `plugins/job-search-automator/config/settings.example.csv`.
 
 - To add or change a search, edit a `search` row (a short name in Value, the LinkedIn search URL in URL), or run setup again. Pasted URLs are used exactly as written. Delete a row to drop a search.
 - Your master CV isn't typed into the tab. Attach it in the chat (upload a PDF or attach it from Google Drive). An uploaded PDF is copied to `Master CV/`. A Drive link is stored as a link only and never copied. Either way, `cv_drive_link` points to it.
@@ -332,3 +332,5 @@ MIT. See [LICENSE](LICENSE).
 0.36.0: 32 small skills instead of 11 large ones, so you can use only the parts you need. They come in seven packs (Setup, Find, Score, Write, People, Follow-up, Review), each skill works on its own in a chat or on your sheet, and the release has a zip per pack and per skill. New recipe settings (recipe_evening, recipe_night, recipe_day, recipe_housekeeping, recipe_applied, recipe_weekly) say which skills each run starts, with five ready-made sets at setup. An existing sheet needs no change: without these rows, every run does what it did. LinkedIn search is now off for new users until they turn it on (linkedin_search), and stays on where searches are already set up. New: check-dealbreakers for one posting, recruiter-tracker for recruiters in your field, and cv-gaps for what your CV misses across many postings. Names that changed: linkedin-daily-job-scan is now linkedin-search, job-board-search, employer-list, sponsor-lookup and save-postings; setup-daily-scan is job-search-setup, tracker-sheet, build-searches and schedule-runs; tailor-application is tailor-resume, resume-file, write-cover-letter and score-cover-letter; daily-application-pipeline is those four and application-review; inbox-sweep is inbox-status and reply-drafts. Chrome shortcuts from v0.7 or v0.8 that name an old skill have to be replaced. Referrals: a new Connections tab lists who you know at which company, every open job there is marked Referral, and Stage and Next follow-up show when you asked and when to stop waiting (one day) and apply yourself.
 
 0.37.0: one Metadata page per job instead of separate Analysis and Resume Review Docs. It opens with the scores of the CV, the tailored resume and the cover letter, then an activity log with dates (resume and letter saved, referral asked, applied, employer replies, status changes), the recruiter analysis as before, the check of the resume (why each line is there, keyword audit, interview questions) and the check of the letter (fact check, points, what would raise it). The skill that changes a job adds the line to its log. The Analysis Link column is now called Metadata Link; the next evening run renames it, and links to older documents keep working. The one-day wait after a referral request now starts only when you say you asked.
+
+0.38.0: four sheets instead of a growing pile: Jobs (every job, with the weights of the score), Networking (people at companies you applied to, recruiters, and who you know), Companies of Interest, and Config (settings, run log, unfinished work, weekly summaries and saved postings). If you already use the plugin, nothing changes until you say "move me to the four sheets": your present files keep working. Saved postings are read in parts, because a sheet with thousands of them can no longer be exported. After you ask someone for a referral, the plugin now gives them one full day to answer before it suggests applying yourself.

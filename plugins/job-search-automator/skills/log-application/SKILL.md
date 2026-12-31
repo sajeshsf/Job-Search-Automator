@@ -15,7 +15,7 @@ Find each job by Job Ref, link, or company and title. If two open jobs fit, ask 
 - **"I know someone there":** add the company and person to the `Connections` tab and mark that company's open jobs, as `${CLAUDE_PLUGIN_ROOT}/references/referrals.md` says. The same for a LinkedIn connections export they upload.
 - **"I asked <person> for a referral"** or **"<person> referred me":** Stage and Next follow-up as `referrals.md` says: `Referral asked <date>` and two days later (one full day for the friend to answer), or `Referred <date>` and that day.
 - **Anything they say about the job:** add it to Notes in their words, after what is there.
-- **"I messaged <person>":** if there is a `Network Tracker` or `Recruiter Tracker` sheet, update that person's Status and Date sent, and nothing else.
+- **"I messaged <person>":** if the person is in `People at companies` or `Recruiters` of the `Networking` sheet, update their Status and Date sent, and nothing else.
 
 **The log:** if the job has a Metadata page, add a line for each of these events, with the date it happened, to its Activity log (`${CLAUDE_PLUGIN_ROOT}/references/job-metadata.md`).
 

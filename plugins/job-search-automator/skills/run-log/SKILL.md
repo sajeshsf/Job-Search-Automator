@@ -7,7 +7,7 @@ description: "Shows and keeps the log of job search runs: what ran, what is unfi
 
 Answer where the job search stands, and make sure work that stopped half way can be picked up by anyone, days later.
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`. The log is two tabs of the master sheet (`${CLAUDE_PLUGIN_ROOT}/references/config.md` says where it is): `Progress` holds what is unfinished (`${CLAUDE_PLUGIN_ROOT}/references/progress-log.md`), `Runs` holds the history (`references/runs-tab.md`).
+Follow `${CLAUDE_PLUGIN_ROOT}/references/job-record.md`. The log is two tabs of the `Config` sheet (`${CLAUDE_PLUGIN_ROOT}/references/files.md`): `Progress` holds what is unfinished (`${CLAUDE_PLUGIN_ROOT}/references/progress-log.md`), `Runs` holds the history (`references/runs-tab.md`).
 
 ## "Where are we?" or "did it run?"
 Read both tabs, then check the claims against the sheet itself: saved rows count, not the log. Answer in this order: what needs the user, what is unfinished and its next step, what ran since they last asked, with numbers. A run that was due and left no row didn't run: say so.

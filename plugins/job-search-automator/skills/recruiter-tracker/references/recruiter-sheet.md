@@ -1,6 +1,6 @@
-# The Recruiter Tracker sheet
+# The Recruiters tab
 
-A separate Google Sheet named `Recruiter Tracker` in the user's `Job Search Automator` folder, apart from the `Network Tracker`. If one exists with other columns, keep its columns and find them by header.
+A tab of the Google Sheet `Networking` in the user's `Job Search Automator` folder (before v0.38: the separate file `Recruiter Tracker`). A person is listed here or in `People at companies`, never in both. If the tab exists with other columns, keep its columns and find them by header.
 
 ## Tab `Recruiters`: one row per person
 

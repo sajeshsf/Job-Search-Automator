@@ -10,7 +10,8 @@ Rules that more than one skill follows. Skills point here instead of repeating t
 | [job-metadata.md](job-metadata.md) | The one page per job: its layout, the activity log and how a line is added. |
 | [recipes.md](recipes.md) | Which skills each run starts, the full recipes and five ready-made ones. |
 | [autopilot.md](autopilot.md) | Hands-free rules: run to the end, use defaults, ask once, when to stop, and what the `fast` and `best` models are for. |
-| [config.md](config.md) | The private `Settings` tab: each setting and its default. |
+| [config.md](config.md) | The private `Settings` and `Scoring` tabs: each setting and its default. |
+| [files.md](files.md) | The four sheets, which tab is in which, and where things were before v0.38. |
 | [referrals.md](referrals.md) | The `Connections` tab, how jobs are marked for a referral, and the one-day wait after asking. |
 | [progress-log.md](progress-log.md) | The `Progress` tab: what is unfinished and how a later run picks it up. |
 | [drive-layout.md](drive-layout.md) | The folder in Drive: sheets, week and day folders, Job Refs and file names. |
@@ -18,7 +19,7 @@ Rules that more than one skill follows. Skills point here instead of repeating t
 | [profile.md](profile.md) | Optional profile template. Placeholders only. |
 | [running-in-chrome.md](running-in-chrome.md) | Working with only the browser, and the pace on LinkedIn. |
 | [job-rows.md](job-rows.md) | Writing to `All jobs` safely, adding a job, reposts, dates, closing a job. |
-| [job-postings.md](job-postings.md) | The `Job Postings` sheet: reading order and how a copy is saved. |
+| [job-postings.md](job-postings.md) | The `Postings` tab: reading order and how a copy is saved. |
 | [companies-of-interest.md](companies-of-interest.md) | The file of employers to watch: columns and its two groups. |
 | [collector.md](collector.md) | How `collector.js` is run, step by step, and its pace. |
 | [collector.js](collector.js) | Read-only script that reads job lists and postings in a browser tab, one request at a time. |
