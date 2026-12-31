@@ -7,7 +7,6 @@ This repository is public: keep names, employers, CV details, sheet links and an
 | # | Item | State | Waits for |
 |---|---|---|---|
 | 1 | First full night on v0.36 to v0.38 | To check | The night of 2026-12-30 to 31 |
-| 2 | Project start date and project weeks | Agreed, not built | Item 1 |
 | 3 | ChatGPT and Codex | Agreed, not started | Item 1 |
 | 4 | Gemini app and Antigravity | Agreed, not started | Item 3 merged and checked |
 | 5 | Publishing | Agreed, not started | Item 4 merged and checked |
@@ -29,15 +28,6 @@ Three releases went live on one day: small skills with recipes (0.36.0), Metadat
 - The views and formulas in `Jobs` show no errors.
 - `inbox-status` and `log-application` added lines to Metadata pages, and `application-review` made pages.
 - Each skill also runs alone in an empty chat. The packaging is tested in CI (`tools/build_skills.py --strict`), but no packaged skill has been run by a model yet.
-
-## 2. Project start date and project weeks
-
-Sam wants one start date for the whole search; every count and week number starts there. It already exists by hand in Sam's `Config` sheet. The plugin should:
-
-- Read a `Settings` row `start_date` (`YYYY-MM-DD`, optional). Blank or missing: keep today's behaviour. Add it to `references/config.md` and the example config, and ask for it once in `job-search-setup`, with the setup day as the default.
-- Keep a last column `Project week` in the `Weekly` tab. Weeks run Monday to Sunday, and week 1 is the week that holds `start_date`. `weekly-search-review` fills it and uses the same number in the report. Totals leave out anything before `start_date`.
-- Add the column to `tracker-sheet` and its migrations. That skill is at the limit of 20 files, so extend `migrations.md` and add no new file.
-- Leave the Drive week folders on ISO week names, so no link breaks.
 
 ## 3. ChatGPT and Codex
 
@@ -118,7 +108,5 @@ The last open part of the old `find-jobs` item: flag postings that look fake or 
 - **Job boards:** a posting is found on a public board for about 1 in 7 jobs. Workday career sites aren't covered.
 - **US remote searches:** the weakest group. In the first run, 38 of 88 title matches were really country-wide. The public list ignores LinkedIn's remote filter; the word "remote" in the search works better. Sam wants to revisit the searches once the new workflow has settled.
 - **Shared city names:** `near_places` needs the state for cities that exist twice.
-- **Collector:** `JSA.postingRows()` marks every row it returns as given, so calling it only to look can lose postings. Add a call that looks without marking.
 - **`Config` can't be exported** once `Postings` is large. Read it in row ranges; check that no skill relies on exporting it.
-- **`CLAUDE.md` roadmap** still lists skills by their names from before v0.36.0. Tidy it with the next release.
 - **Old branches:** apart from `feat/antigravity-plugin` (item 4), the unmerged branches found on 2026-12-30 hold early or already included work: `claude/cloud-scan-1796604639` and `claude/project-thread-` with the endings `49hc9m`, `ahlgil`, `efbpye`, `govgra`, `gtbn7b`, `nsch4v`. Delete them only if Sam says so.

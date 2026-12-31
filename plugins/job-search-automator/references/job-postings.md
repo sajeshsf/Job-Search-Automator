@@ -36,7 +36,7 @@ The collector keeps each posting it reads in the browser until it is saved, so a
 
 1. Leave out any Job ID already in column A. Run `JSA.postingRows(0, 25)` for the next 25 as tab-separated rows and put them in the sheet by the clipboard (check in the Name Box that the jump to the first empty cell worked before pasting), also in a session with a Sheets connector: retyping full descriptions through a connector is slow and costs a lot of usage. Copy and paste straight after each other, because the user shares the clipboard.
 2. Read back columns A, B and G of the pasted rows, and check there are as many rows as postings and that each Job ID is in A.
-3. Then run `JSA.postingsSaved()`, which clears the ones just given, and repeat until `postingsToSave` is 0.
+3. Then run `JSA.postingsSaved()`, which clears the ones just given (to only look at what is waiting, use `JSA.postingsWaiting()`: a row from `postingRows()` counts as given), and repeat until `postingsToSave` is 0.
 
 **Without the clipboard** (a Claude Code session with the Drive and Sheets connectors; done with 104 postings on 2026-12-23):
 1. Show the rows in the page: `JSA.show(JSA.postingRows(0, 35).replace(/\t/g, '~|'), 60000)`, then `get_page_text` with a limit of 240000 characters, so the result is saved to a file instead of the conversation. Go on with `postingRows(35, 35)` and so on. Use fewer rows if a page comes back cut off.
