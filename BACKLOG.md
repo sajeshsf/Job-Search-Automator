@@ -16,6 +16,7 @@ This repository is public: keep names, employers, CV details, sheet links and an
 | 9 | Fake-looking postings | On the roadmap | A plan and the maintainer's OK | [PR 51](https://github.com/sajeshsf/job-search-automator/pull/51) |
 | 10 | Smaller checks and known limits | Open | Nothing | none: checks, no code yet |
 | 11 | Search with fewer, larger steps | Agreed, after January 5, 2027 | A pilot that the maintainer tests | none yet |
+| 12 | Remove repeated rules | Agreed in part, after January 5, 2027 | The date; the maintainer's OK for the open parts | none yet |
 
 Each draft pull request holds the plan (`plans/<name>.md` on its branch) and the questions for the maintainer. Build on that branch, take in `main` first, remove the plan file, then mark it ready.
 
@@ -120,3 +121,20 @@ An evening search takes well over a hundred separate steps, and every step sends
 - One script in the page runs many searches in a row at the same LinkedIn pace and within the same request budget, collects cards and postings, and hands them over in large batches. Aim for 30 to 40 steps.
 - Pilot first, beside the present search: same jobs found, no extra LinkedIn requests, steps and tokens counted. It replaces the present search only after the maintainer tested it.
 - Document two habits in `autopilot.md` at the same time: start each scheduled run in a helper with an empty context, and search with the `fast` model.
+
+## 12. Remove repeated rules
+
+A comparison of the 36 skills found little copied text, but some rules are kept in several places and can drift apart. One pull request.
+
+Agreed:
+
+- **People rules in one shared file** in `references/`: never contact anyone, no guessing, public pages only, LinkedIn limits, and how a connection note is written. `find-contacts`, `network-tracker` and `recruiter-tracker` point to it and stay three skills, because they answer different questions. Keep only what differs in each: `network-tracker` doesn't use LinkedIn for its lookup.
+- **Helper agents read common files.** `agents/job-scorer.md` and `agents/resume-tailor.md` repeat scoring and writing rules. Leave in them only the input, the output format and the limits of a helper, and point to the shared files and the skills for the rest.
+- **Old notes in `CLAUDE.md`:** remove the layouts, names and versions that were replaced, and keep each rule that still holds, once.
+
+Open, needs the maintainer's OK:
+
+- `daily-autopilot` and the workflow skills both decide the order of work. Proposal: a short starter that hands over to them. Its name stays, because schedules use it.
+- `scripts/` and `tools/run-scripts/` overlap (item 4), and `fh.py` and `fh2.py` in `top-100/queue/` search the same source. Proposal: one of each.
+
+Passes when the strict packaging check and the tests are green, and each changed skill keeps every hard rule it had.
